@@ -1,0 +1,136 @@
+id: C-FTPL-GEN
+kind: claim
+school_label: FTPL   # a label for indexing only; analysis is by mechanism, never by label
+title: The price level is determined by the valuation of nominal government debt
+timing: {label: general, date: '2021-12 manuscript; JEP draft 2021-12-13'}
+sources: [FTPL-01, FTPL-02, FTPL-03, FTPL-04, FTPL-05, FTPL-06, FTPL-07, FTPL-08, FTPL-09]
+
+readings:
+  - id: R1
+    basis: stated
+    text: >-
+      In a model with predetermined nominal debt, an active fiscal policy (surpluses
+      that do not adjust one-for-one to the price level), no demand for idle cash at
+      the terminal date and flexible prices, the price level is the unique value that
+      equates the real value of debt to the (present value of) real primary surpluses.
+  - id: R2
+    basis: reconstructed
+    text: >-
+      Strong causal reading: news that lowers expected backing causes the price level
+      to rise, through households trying to spend excess government-bond wealth.
+      Cochrane gives this as the equilibrium-formation story (FTPL-07); the formal
+      model establishes R1, not the causal story.
+
+explanandum:
+  phenomenon: price level (a level, not a rate)
+  sense_of_inflation: inflation.period_change
+  jurisdiction: any issuer of nominal debt in its own currency
+  horizon: equilibrium; one period in the base model
+
+question_type: [equilibrium_determinant]
+
+terms:
+  - term: price level
+    sense: price_level.goods_basket_in_currency
+    defined_by: author_explicit
+    note: '"dollars needed to buy a basket of goods" (book p. 4)'
+  - term: surplus
+    sense: surplus.real_primary
+    defined_by: author_explicit
+    note: taxes less spending, excluding interest; real units
+  - term: debt
+    sense: debt.nominal_consolidated_private_held
+    defined_by: author_explicit
+    note: FTPL-03; consolidated Treasury and central bank, net of central-bank holdings
+  - term: aggregate demand
+    sense: aggregate_demand.mirror_of_bond_demand
+    defined_by: author_explicit
+    note: '"Aggregate demand is, by budget constraint, always the mirror image of demand for government debt." (book p. 27)'
+  - term: money value
+    sense: money_value.tax_receivability
+    defined_by: author_explicit
+    note: FTPL-08
+
+premises:
+  - id: P1
+    role: accounting_identity
+    status: asserted
+    text: 'Budget relation at any price: B0 = P1*s1 + M1 (book eq. 1.15).'
+    quote: FTPL-04
+  - id: P2
+    role: behavioural_assumption
+    status: assumed
+    text: Nobody wants to hold money or bonds after the last date (M1 = 0 is demanded).
+    quote: FTPL-04
+  - id: P3
+    role: equilibrium_condition
+    status: derived
+    from: [P1, P2]
+    text: 'B0/P1 = s1 (eq. 1.1 / 1.14); not a budget constraint.'
+    quote: FTPL-04
+  - id: P4
+    role: policy_rule
+    status: assumed
+    text: >-
+      Active fiscal policy: the surplus does not move so as to satisfy P3 at every
+      price level (excludes s1 = B0/P1).
+    quote: FTPL-05
+  - id: P5
+    role: boundary_condition
+    status: assumed
+    text: In multi-period versions, a transversality condition removes a discounted terminal value of debt.
+    note: Stated in Cochrane ch. 2 and in Astra's MONETARY_ECONOMICS_COMPARISON; not quoted here.
+  - id: P6
+    role: scope_condition
+    status: assumed
+    text: Representative agent, constant endowment (output fixed), flexible prices, no default.
+    quote: FTPL-02
+  - id: P7
+    role: boundary_condition
+    status: assumed
+    text: Government = consolidated Treasury plus central bank.
+    quote: FTPL-03
+  - id: P8
+    role: causal_claim
+    status: asserted
+    text: >-
+      Given P1, P2, P4 and predetermined B0, the price level adjusts to satisfy P3
+      (direction: from surplus expectations to P).
+    quote: FTPL-01
+  - id: P9
+    role: empirical_claim
+    status: asserted
+    text: Little immediate correlation between debt, deficits and inflation (used to motivate the PV formulation).
+    quote: FTPL-09
+
+mechanism:
+  stage_labels: [trigger, transmission, absorption]
+  nodes:
+    - {id: N1, label: expected PV of real primary surpluses (backing), observable: false}
+    - {id: N2, label: real value of outstanding nominal debt at old prices, observable: partly}
+    - {id: N3, label: household attempt to spend excess bond wealth (aggregate demand), observable: partly}
+    - {id: N4, label: price level, observable: true}
+  edges:
+    - {from: N1, to: N2, relation: 'gap N2 - N1 > 0 when backing falls', premise: P3}
+    - {from: N2, to: N3, relation: 'excess wealth -> spending attempt', premise: P2, stage: transmission}
+    - {from: N3, to: N4, relation: 'all absorbed by prices (output fixed)', premise: P6, stage: absorption}
+  invariant_under_intervention: [P4 fiscal rule, monetary policy as specified, endowment]
+
+predictions:
+  - id: PR1
+    under: unexpected fall in expected backing, short debt, flexible prices, fixed interest-rate target
+    outcome: one-time rise in the price level
+    horizon: impact
+    falsifier: requires an independent measure of expected backing (EMPIRICAL_DISCRIMINATION.md sec. 3)
+  - id: PR2
+    under: same, with long-term debt
+    outcome: smaller jump, protracted inflation; long bond prices fall
+    horizon: multi-year
+    falsifier: same measurement requirement
+    note: JEP sec. 4 (not in quote file).
+
+unobservables: [N1 expected surpluses, discount factor, off-equilibrium fiscal behaviour (P4)]
+scope: [nominal own-currency debt, active fiscal regime, consolidated government]
+ambiguities:
+  - Whether P4 holds for the US in a given period is an institutional and behavioural question that cannot be read from equilibrium data (FTPL-06, FTPL-13).
+depends_on: []

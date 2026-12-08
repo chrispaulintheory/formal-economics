@@ -1,0 +1,48 @@
+id: C-FTPL-EXANTE
+kind: claim
+school_label: FTPL
+title: Early-2021 warning that conditions were in place for persistent inflation
+timing: {label: ex_ante, date: '2021-04-27 blog repost (March 2021 CPI 2.6% already public)'}
+sources: [FTPL-17, FTPL-18]
+depends_on: [C-FTPL-GEN]
+note: Co-authored op-ed with Kevin Hassett; public framing, not the formal theory.
+
+readings:
+  - id: R1
+    basis: stated
+    text: >-
+      Demand rising against constrained supply will raise inflation; whether it
+      becomes persistent depends on expectations, on the Fed's response and on
+      trust that debts will be repaid.
+
+explanandum:
+  phenomenon: risk of persistent US inflation from 2021
+  sense_of_inflation: inflation.period_change
+  jurisdiction: United States
+  horizon: next year(s)
+
+question_type: [initiating_cause, policy_lever]
+
+premises:
+  - id: P1
+    role: causal_claim
+    status: asserted
+    text: When demand soars and supply is constrained, inflation will rise.
+    quote: FTPL-17
+  - id: P2
+    role: causal_claim
+    status: asserted
+    text: Expectations of feckless policy entrench inflation.
+    quote: FTPL-17
+  - id: P3
+    role: causal_claim
+    status: asserted
+    text: Inflation comes when people do not trust the government to repay its debts.
+    quote: FTPL-18
+
+predictions:
+  - id: PR1
+    under: continued stimulus and a slow Fed response
+    outcome: risk of persistent inflation; no magnitude given ("But will it boil?")
+    horizon: unspecified
+    falsifier: weak; qualitative and conditional

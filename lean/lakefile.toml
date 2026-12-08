@@ -1,0 +1,12 @@
+name = "formaleconomics"
+version = "0.1.0"
+description = "A machine-verifiable language for economic reasoning"
+license = "Apache-2.0"
+defaultTargets = ["FormalEconomics"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "FormalEconomics"

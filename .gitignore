@@ -16,3 +16,6 @@ research/matheconlib/
 # Milestone 2: copyrighted or downloaded source texts stay local, never committed
 research/milestone-2/sources/private/
 research/milestone-2/sources/open/
+
+# Python caches
+__pycache__/

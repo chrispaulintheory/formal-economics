@@ -202,3 +202,10 @@ FTPL-18: "Inflation comes when people don’t want to hold government bonds, or 
 **MMT-22**, MWW §2.1. "All disciplines have their own language and way of thinking." The authors say directly that their discipline has its own vocabulary.
 
 **MMT-23**, MWW ch. 2 learning objectives. "Note the importance of referring to the stylised facts in analysing theory and policy prescription." The authors state their standard of explanation (map §4.6).
+
+---
+
+## Milestone 3 addendum
+
+- **Correction to the MMT-17 note (review PS-8).** OP65 gives the 29 and 34 percent figures in parentheses without citing a survey or any other source. "Cites survey evidence" over-specified the text. The figure remains unverified.
+- **Additions.** Twenty-three quotations were added in Milestone 3 (FTPL-24 to FTPL-32, MMT-24 to MMT-37). Each was located verbatim by `tools/locate_corpus.py`: 69/69. Their context and reasons are in `research/milestone-3/CORPUS_ADDITIONS.md`.

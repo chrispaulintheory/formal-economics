@@ -1,0 +1,143 @@
+# Mechanism library (Milestone 3 sample). Schema in MECHANISM_LIBRARY_DESIGN.md.
+# 'kind' must be mechanism | identity | equilibrium_condition | statistical_relationship | narrative.
+# Only kind: mechanism entries carry behavioural assumptions and causal edges.
+entries:
+  - id: M-FISCAL-VALUATION
+    kind: mechanism
+    name: Fiscal valuation of nominal debt (active fiscal policy)
+    actors: [consolidated government, bondholding households]
+    inputs: [B_(t-1) (nominal debt), expected real primary surpluses]
+    outputs: [P_t]
+    state: [B]
+    units: {B: USD, s: real goods, P: USD per good}
+    horizon: impact to the end of the debt's maturity
+    prerequisites: [nominal own-currency debt, consolidated government, debt valued by holders]
+    accounting_constraints: [A.gov_flow_budget]
+    behavioural_assumptions: [surpluses do not respond to P (active rule), no demand for government liabilities after the horizon]
+    causal_relationships: ['news lowering expected surpluses -> P rises (direction from the active rule, not the equation)']
+    parameters: [discount factor, surplus path]
+    scope: [active fiscal regime; flexible prices for the impact version]
+    observable_implications: [price-level path shifts permanently after an unbacked transfer, with no later reversal (DYNAMIC_MODEL_COMPARISON sec. 5)]
+    falsifiers: [an independently measured fall in expected backing with no price response, holding discount rates fixed]
+    independently_testable: false   # requires latents L.expected_pv_surpluses and L.discount_factor
+    supporting_evidence: [FTPL-19/20 (author's episode account), F5 forecast cells pass (but tie a random walk)]
+    contradicting_evidence: [FTPL-09 (little immediate debt-inflation correlation; used by the author to motivate the PV form)]
+    blocks: [BUDGET, TERMINAL, FISCAL_ACTIVE_EARLY, FISCAL_ACTIVE_LATE]
+    sources: [FTPL-01, FTPL-04, FTPL-05, FTPL-07]
+
+  - id: M-CONFLICT
+    kind: mechanism
+    name: Conflicting income claims (wage-price spiral)
+    actors: [workers, firms]
+    inputs: [target wage share omega_w, target margin omega_f, last period's wage share]
+    outputs: [W_t, P_t, inflation]
+    state: [W, P]
+    units: {omega: ratio, W: USD per hour, P: USD per good}
+    horizon: quarters to years
+    prerequisites: [nominal wage bargaining, mark-up pricing]
+    accounting_constraints: [wage share + profit share = 1 (definition)]
+    behavioural_assumptions: [workers raise W when omega < omega_w, firms raise P when omega > omega_f]
+    causal_relationships: ['omega_w - omega_f > 0 -> positive steady inflation (Lean conflict_inflation_positive_iff)']
+    parameters: [theta_w, theta_f, omega_w, omega_f]
+    scope: [economies with collective or decentralised wage setting; no full indexation]
+    observable_implications: [steady inflation pi* = theta_f theta_w (omega_w - omega_f)/(theta_f + theta_w); a rise in omega_w raises prices with a lag and lowers output in a demand-led model (MMT_SFC)]
+    falsifiers: [sustained inflation with a stable, measured wage share and no change in margins]
+    independently_testable: partly   # wage share observable; targets latent
+    supporting_evidence: [MMT_SFC conflict shock reproduces stagflation; MMT-04 (author's account)]
+    contradicting_evidence: [F3 primary cell failed - no stagflation by Dec 2024 (EMPIRICAL_FORECAST_EVALUATION sec. 5)]
+    blocks: [WAGES_CONFLICT, PRICES_CONFLICT]
+    sources: [MMT-04, MMT-06, MMT-26]
+
+  - id: M-DEMAND-CAPACITY
+    kind: mechanism
+    name: Demand pressing on capacity (reverse-L with bottlenecks)
+    actors: [firms]
+    inputs: [nominal spending, capacity Y*]
+    outputs: [Y_t, P_t]
+    state: []
+    units: {Y: real goods, P: USD per good}
+    horizon: within the period
+    prerequisites: [spare capacity defined]
+    accounting_constraints: [A.goods_market, A.nominal_spending]
+    behavioural_assumptions: [prices respond to utilisation with slope kappa below capacity; output capped at Y*]
+    causal_relationships: ['spending up -> output up while Y < Y*; prices up with slope kappa']
+    parameters: [kappa, Y*]
+    scope: [below and at capacity]
+    observable_implications: [after a transfer, kappa = 0 gives output only; kappa > 0 gives a price response that decays as the gap closes]
+    falsifiers: [large price response to demand with high measured slack in the same sectors and no cost shock]
+    independently_testable: partly   # kappa estimable; Y* latent
+    supporting_evidence: [MMT-07 (bottlenecks before full capacity, author's account)]
+    contradicting_evidence: []
+    blocks: [PRICES_CONFLICT_DEMAND, CAPACITY]
+    sources: [MMT-02, MMT-07]
+
+  - id: M-SFC-WEALTH
+    kind: mechanism
+    name: Stock-flow consumption (income and wealth effects)
+    actors: [households]
+    inputs: [disposable income, real financial wealth B_(t-1)/P_t, transfers]
+    outputs: [C_t]
+    state: [B]
+    units: {C: real goods}
+    horizon: quarters
+    prerequisites: [households hold government liabilities]
+    accounting_constraints: [A.sectoral_balances]
+    behavioural_assumptions: [C = alpha1 * disposable income + alpha2 * real wealth]
+    causal_relationships: ['transfer -> disposable income -> C -> Y (multiplier)']
+    parameters: [alpha1, alpha2, tau]
+    scope: [no Ricardian offset]
+    observable_implications: [transfers raise spending in proportion to alpha1; deficits endogenous to Y]
+    falsifiers: [spending response to transfers equal to zero in aggregate]
+    independently_testable: true     # propensities are estimable (with the caveats in review EI-1)
+    supporting_evidence: []
+    contradicting_evidence: []
+    blocks: [CONSFN, TAX_RULE]
+    sources: [MWW ch. 5, Godley and Lavoie 2007 (not in corpus)]
+
+  - id: M-RICARDIAN
+    kind: mechanism
+    name: Ricardian offset (optimising households + passive future surplus)
+    actors: [households, government]
+    inputs: [transfer, expected future surplus adjustment]
+    outputs: [C_t (unchanged)]
+    state: [B]
+    units: {}
+    horizon: lifetime of the debt
+    prerequisites: [households anticipate the surplus adjustment]
+    accounting_constraints: [A.gov_flow_budget]
+    behavioural_assumptions: [Euler equation, passive late surplus]
+    causal_relationships: ['transfer -> higher future surplus; no change in C, P or Y']
+    parameters: [beta]
+    scope: [passive regime]
+    observable_implications: [no spending or price response to debt-financed transfers]
+    falsifiers: [any aggregate spending response to a debt-financed transfer]
+    independently_testable: true
+    supporting_evidence: []
+    contradicting_evidence: [both schools reject it for 2021 (FTPL-19/20; MMT-29)]
+    blocks: [EULER, BUDGET, TERMINAL]
+    sources: [none in corpus defend it for 2021]
+
+  - id: I-GOV-BUDGET
+    kind: identity
+    name: Government flow budget
+    relation: B_(t-1) = P_t s_t + Q_t B_t
+    note: holds for every behaviour; not a mechanism (no actor decides anything)
+    blocks: [BUDGET]
+
+  - id: E-VALUATION
+    kind: equilibrium_condition
+    name: Valuation equation B_(t-1)/P_t = PV(s)
+    note: identity + terminal condition; becomes M-FISCAL-VALUATION only with the active rule
+    blocks: [BUDGET, TERMINAL]
+
+  - id: S-PHILLIPS
+    kind: statistical_relationship
+    name: Inflation-unemployment correlation
+    note: an estimated regularity; compatible with M-DEMAND-CAPACITY, M-CONFLICT and sticky-price FTPL; not a mechanism until a behavioural story is attached
+    blocks: []
+
+  - id: N-HELICOPTER
+    kind: narrative
+    name: '"Fiscal helicopter drop" (FTPL-20)'
+    note: a story naming a cause; maps to M-FISCAL-VALUATION + a transfer shock only after the active rule is assumed
+    blocks: []

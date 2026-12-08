@@ -1,3 +1,4 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
 id: CTRL
 kind: control_set
 title: Control comparisons - can the method tell verbal from substantive difference?
@@ -33,7 +34,8 @@ controls:
     claim_a: An unbacked deficit-financed transfer with fixed backing raises the price level on impact.
     claim_b: An unbacked deficit-financed transfer below capacity leaves the price level unchanged on impact.
     expected: logically_incompatible (given both closures and the same intervention)
-    lean: [Controls.Closures.closures_incompatible, Controls.Closures.each_closure_satisfiable]
+    lean: [Controls.Closures.closures_incompatible, Controls.Closures.each_closure_satisfiable, Controls.Closures.compatible_with_cost_shock]
+    lean_note: M3 - incompatibility holds only with unit labour cost unchanged (hypothesis hulc); compatible_with_cost_shock shows both closures fit when unit costs rise.
     result: logically_incompatible
     method_must_report: type 9 between closures; NOT between schools, because neither source asserts its closure universally (Cochrane adds sticky prices; MWW adds bottlenecks)
 

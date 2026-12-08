@@ -127,3 +127,19 @@ No result of this test decides between FTPL and MMT as wholes. It decides one pr
 - **Separate the schools as wholes.** There is no theorem of observational equivalence between FTPL and MMT, and none of distinguishability either. Cochrane's observational-equivalence claim is about FTPL versus passive-fiscal and New Keynesian models (FTPL-06, FTPL-13), not about MMT.
 - **Identify the 2021 initiating cause** while backing news, transfers, supply shocks and monetary accommodation all moved together. Some disagreements will remain **unresolved** with the data from this episode. That is a legitimate result.
 - **Settle normative disagreements** about what relief should have targeted (CMP-02 D4).
+
+---
+
+## Milestone 3 addendum: re-evaluation of designs E1 to E6 (the text above is the original)
+
+The Milestone 2 review (EI-1 to EI-5) argued that no design here discriminates between the explanations. I reproduced each argument. Verdicts are in `research/milestone-3/MILESTONE_2_REVIEW_RESOLUTION.md`.
+
+**Correction.** Chris's Milestone 2 brief §11 lists **12** questions, not 11. They are in `taxonomy.yaml`.
+
+| Design | M2 claim | M3 verdict | Why | Replacement |
+|---|---|---|---|---|
+| E1+E2 | Cheapest decisive test | Tests a premise (C-MMT-EXANTE P1), not the explanation | A micro propensity to consume is not the general-equilibrium outcome; "sufficiently" is undefined; several treatments arrived together | Pre-registered scoring of dated forecasts (`research/milestone-3/forecast/`) |
+| E3 | Impact closure test | Does not discriminate | Sticky-price FTPL and catalogue mark-up pricing coincide on impact; one-good flexible prices are a straw man | The models disagree on *persistence* of the price effect of a transfer, not on its sign: FTPL raises the whole price path permanently, the stock-flow MMT model's effect decays (DYNAMIC_MODEL_COMPARISON §5) |
+| E4 | Expected backing | Cannot refute FTPL alone | Discount-rate variation absorbs surplus news (book §22.5) | Needs an identified discount-factor model; recorded as an obstacle |
+| E5 | Regime by institutions | Sound but uncoded | No coding rules | Protocol sketch in EMPIRICAL_FORECAST_EVALUATION §6; Lean `active_passive_same_path` shows why time series alone cannot settle it |
+| E6 | Supply-shock regressions | Flawed as written | Conditioned on post-treatment sector demand; input prices partly endogenous | Drop the demand conditioning; use dated supply events (e.g. the 2022 energy shock) as instruments with a stated exclusion restriction |

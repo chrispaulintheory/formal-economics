@@ -1,3 +1,4 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
 id: C-FTPL-GEN
 kind: claim
 school_label: FTPL   # a label for indexing only; analysis is by mechanism, never by label
@@ -27,7 +28,12 @@ explanandum:
   jurisdiction: any issuer of nominal debt in its own currency
   horizon: equilibrium; one period in the base model
 
-question_type: [equilibrium_determinant]
+abstraction_level: general_theory
+question_type: [equilibrium_determinant, initiating_cause, transmission_mechanism]
+question_type_note: >-
+  M3 (review SA-3): encoded symmetrically with C-MMT-GEN. Cochrane names an initiating
+  cause (news about backing, FTPL-07) and a transmission story (excess bond wealth spent,
+  FTPL-07, FTPL-26 aggregate-demand mirror), not only an equilibrium condition.
 
 terms:
   - term: price level
@@ -67,6 +73,8 @@ premises:
     status: derived
     from: [P1, P2]
     text: 'B0/P1 = s1 (eq. 1.1 / 1.14); not a budget constraint.'
+    derivation: 'Set M1 = 0 (P2) in P1 and divide by P1 > 0. Lean analogue with an extra period: JointModel.fiscal_core_iff.'
+    lean: JointModel.fiscal_core_iff
     quote: FTPL-04
   - id: P4
     role: policy_rule
@@ -111,10 +119,14 @@ mechanism:
     - {id: N3, label: household attempt to spend excess bond wealth (aggregate demand), observable: partly}
     - {id: N4, label: price level, observable: true}
   edges:
-    - {from: N1, to: N2, relation: 'gap N2 - N1 > 0 when backing falls', premise: P3}
+    - {from: N1, to: N2, relation: 'gap N2 - N1 > 0 when backing falls', premise: P3, non_causal: true,
+       note: 'M3 (SA-6): a comparison of two quantities inside the valuation equation, not a causal edge; the causal content is in P4 and P8'}
     - {from: N2, to: N3, relation: 'excess wealth -> spending attempt', premise: P2, stage: transmission}
     - {from: N3, to: N4, relation: 'all absorbed by prices (output fixed)', premise: P6, stage: absorption}
-  invariant_under_intervention: [P4 fiscal rule, monetary policy as specified, endowment]
+  invariant_under_intervention:
+    - {premise: P4, item: fiscal rule (active)}
+    - {premise: P5, item: monetary policy / interest-rate target as specified}
+    - {premise: P6, item: endowment (output fixed)}
 
 predictions:
   - id: PR1
@@ -127,7 +139,8 @@ predictions:
     outcome: smaller jump, protracted inflation; long bond prices fall
     horizon: multi-year
     falsifier: same measurement requirement
-    note: JEP sec. 4 (not in quote file).
+    quote: FTPL-29
+    note: JEP sec. 4; quote added in Milestone 3 (review PS-7).
 
 unobservables: [N1 expected surpluses, discount factor, off-equilibrium fiscal behaviour (P4)]
 scope: [nominal own-currency debt, active fiscal regime, consolidated government]

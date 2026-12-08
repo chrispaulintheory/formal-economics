@@ -1,3 +1,4 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
 id: C-FTPL-EXANTE
 kind: claim
 school_label: FTPL
@@ -17,10 +18,12 @@ readings:
 
 explanandum:
   phenomenon: risk of persistent US inflation from 2021
-  sense_of_inflation: inflation.period_change
+  sense_of_inflation: inflation.persistent
+  sense_note: M3 (review SA-3/SA-5) - the explanandum is whether a rise persists, which is closer to MMT's continuous-rise sense than to a one-period change.
   jurisdiction: United States
   horizon: next year(s)
 
+abstraction_level: episode_forecast
 question_type: [initiating_cause, policy_lever]
 
 premises:
@@ -46,3 +49,8 @@ predictions:
     outcome: risk of persistent inflation; no magnitude given ("But will it boil?")
     horizon: unspecified
     falsifier: weak; qualitative and conditional
+
+mechanism:   # added in M3 (review SA-3)
+  inherits: C-FTPL-GEN
+  non_causal: true
+  note: The op-ed names conditions (soaring demand, constrained supply, expectations, Fed response, trust in repayment) without a model linking them; no edge is asserted beyond P1.

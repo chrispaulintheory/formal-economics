@@ -1,0 +1,75 @@
+# Disagreement taxonomy and empirical-design questions (added in Milestone 3, review SA-1).
+# Source of the 13 types and the 12 questions: Chris's Milestone 2 brief (sec. 3 and sec. 11),
+# quoted from the project chat. The one-line definitions and the decision tests are
+# Milestone 3 additions written by Claude; they are operational definitions, not
+# quotations, and a reviewer may replace them.
+version: 1
+types:
+  - {id: 1, name: identical words with different meanings,
+     test: 'The same term has two senses (terms[].sense differ) and swapping senses changes a truth value.'}
+  - {id: 2, name: different words for equivalent phenomena,
+     test: 'Two terms map to provably equivalent definitions (e.g. a Lean equivalence) under stated conditions.'}
+  - {id: 3, name: different entities or relationships represented,
+     test: 'A variable or relation in one account has no counterpart in the other (an unmatched mechanism node).'}
+  - {id: 4, name: different system boundaries,
+     test: 'Accounts consolidate or exclude different sectors, or treat as exogenous what the other makes endogenous.'}
+  - {id: 5, name: different mathematical assumptions,
+     test: 'Accounts differ in a functional-form, closure or boundary assumption with no behavioural content (e.g. flexible vs predetermined prices as a modelling device).'}
+  - {id: 6, name: different behavioural mechanisms,
+     test: 'Accounts attribute an outcome to different agents decision rules (behavioural_assumption premises differ).'}
+  - {id: 7, name: different causal interpretations of the same mathematics,
+     test: 'The same equation set is read with different exogenous variables or edge directions (cf. Determinacy.same_equation_different_rule).'}
+  - {id: 8, name: different aspects of the same phenomenon explained,
+     test: 'Explananda differ (phenomenon, sense of inflation, horizon or question_type) while both could be true.'}
+  - {id: 9, name: genuinely incompatible explanations,
+     test: 'The conjunction of the two accounts restricted to the shared explanandum is unsatisfiable (a MUS straddles both).'}
+  - {id: 10, name: compatible mechanisms that could coexist,
+     test: 'A joint model containing both mechanisms is satisfiable and admissible on a non-empty parameter set.'}
+  - {id: 11, name: observationally equivalent models,
+     test: 'Both models generate the same observable paths for every admissible parameter choice of one of them.'}
+  - {id: 12, name: disagreement about empirical evidence,
+     test: 'Accounts agree on mechanism set but disagree on magnitudes, measurements or which data are relevant.'}
+  - {id: 13, name: different normative judgments,
+     test: 'The dispute survives agreement on all positive claims (premise role normative_judgment).'}
+
+questions:   # Chris's M2 brief sec. 11 lists twelve; EMPIRICAL_DISCRIMINATION.md said eleven (finding M3-own-1).
+  - {id: Q1, text: predictions under the same intervention}
+  - {id: Q2, text: initial conditions held constant}
+  - {id: Q3, text: institutional arrangements}
+  - {id: Q4, text: monetary policy response}
+  - {id: Q5, text: fiscal policy response}
+  - {id: Q6, text: time horizon}
+  - {id: Q7, text: outcome measured}
+  - {id: Q8, text: observable variables}
+  - {id: Q9, text: variables to estimate}
+  - {id: Q10, text: evidence favouring one explanation}
+  - {id: Q11, text: evidence compatible with both}
+  - {id: Q12, text: evidence against both}
+
+verdicts:
+  logically_equivalent: same content, provably
+  compatible_but_different: both can hold; they say different things
+  complementary: both can hold and together explain more than either
+  conditionally_compatible: a joint model is consistent only under stated conditions (must cite the joint model)
+  logically_incompatible: no model satisfies both (must cite a MUS or proof)
+  empirically_distinguishable: a feasible observation would favour one
+  observationally_equivalent: no observation can separate them (must cite an equivalence argument)
+  insufficiently_specified_to_compare: the accounts do not yet fix enough to decide any of the above
+
+senses:   # registered term senses; claims may only use these (or 'unclear', which the checker reports)
+  - inflation.period_change
+  - inflation.continuous_rise
+  - inflation.persistent
+  - price_level.goods_basket_in_currency
+  - surplus.real_primary
+  - debt.nominal_consolidated_private_held
+  - aggregate_demand.mirror_of_bond_demand
+  - aggregate_demand.nominal_spending_on_output
+  - capacity.real_output_at_full_employment
+  - money_value.tax_receivability
+  - supply_shock.relative_price_change
+  - supply_shock.capacity_and_input_shortfall
+  - taxes.reduce_current_private_spending
+  - transfer.unbacked_by_expected_surpluses
+
+abstraction_levels: [general_theory, episode_explanation, episode_forecast]

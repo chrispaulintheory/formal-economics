@@ -1,0 +1,87 @@
+# Claim Schema, Disagreement Map, and Lean Formalization — Adversarial Audit
+
+**Reviewer:** Astra (Independent Scientific & Technical Review)  
+**Date:** 8 December 2026  
+**Scope:** Adversarial audit of [ECONOMIC_CLAIM_SCHEMA.md](file:///Volumes/projects/formal_economics/research/milestone-2/ECONOMIC_CLAIM_SCHEMA.md), [MMT_FTPL_DISAGREEMENT_MAP.md](file:///Volumes/projects/formal_economics/research/milestone-2/MMT_FTPL_DISAGREEMENT_MAP.md), [FORMALIZATION_STRATEGY.md](file:///Volumes/projects/formal_economics/research/milestone-2/FORMALIZATION_STRATEGY.md), `claims/*.yaml`, `tools/check_claims.py`, and [Disagreement.lean](file:///Volumes/projects/formal_economics/lean/FormalEconomics/Experimental/Disagreement.lean).
+
+---
+
+## 1. Structural & Reproducibility Audit
+
+### Finding SA-1 [Critical] — The 13-Type Disagreement Taxonomy (and 11 Empirical Questions) Are Missing from the Repository
+
+- **Verified observation:** [MILESTONE_2_RESEARCH_PLAN.md](file:///Volumes/projects/formal_economics/research/milestone-2/MILESTONE_2_RESEARCH_PLAN.md) §1 asks whether a transparent method can *"sort each disagreement into the 13 kinds in Chris's brief"*. [check_claims.py](file:///Volumes/projects/formal_economics/research/milestone-2/tools/check_claims.py) L114 validates `1 <= t <= 13`. [CMP-01-general.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/CMP-01-general.yaml) and [CMP-02-episode.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/CMP-02-episode.yaml) assign integer codes `1..13` (`[1]`, `[1, 7]`, `[3, 8]`, `[5]`, `[7, 11]`, `[4, 6]`, `[6, 10]`, `[8, 9]`, `[12]`, `[13]`). Likewise, [EMPIRICAL_DISCRIMINATION.md](file:///Volumes/projects/formal_economics/research/milestone-2/EMPIRICAL_DISCRIMINATION.md) L42 states it answers *"Chris's eleven questions (§11 of the brief)"*.
+- **Failure:** Neither the 13-type taxonomy legend nor the 11 questions exist in **any** file in the repository (`grep` across all root `.md` and `research/milestone-2/` files confirms zero definitions). From scattered prose mentions, types `1, 2, 7, 8, 9, 10, 11, 12, 13` can be partially inferred, while **types 3, 4, 5, and 6 are never explicitly defined anywhere**.
+- **Impact on Reproducibility & Semantic Adequacy:** An independent researcher cannot reproduce or audit classifications like `types: [3, 8]`, `types: [4, 6]`, `types: [5]`, or `types: [6, 10]` without guessing the taxonomy behind closed doors (or possessing Chris's off-repo prompt). Instead of clarifying ambiguity, undefined integer codes introduce opaque jargon.
+
+### Finding SA-2 [High] — `check_claims.py` Validates Only a Thin Subset of Fields and Does Not Check Semantic Links to Lean or Deductive Validity
+
+- **Verified observation** of [check_claims.py](file:///Volumes/projects/formal_economics/research/milestone-2/tools/check_claims.py):
+  1. `check_claims.py` checks `disagreements[].lean` and `controls[].lean`, **ignoring `shared[].lean`** (e.g., [CMP-01-general.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/CMP-01-general.yaml) L22 cites `Controls.Accounting.wordings_equivalent` on `shared` without validation).
+  2. It never validates `disagreements[].term` against `terms` in the target claim (`CMP-01 D2` has free prose `taxes via surplus.real_primary (expected future)`; `CMP-02 D2` cites `term: supply_shock.capacity_and_input_shortfall`, whereas [C-MMT-RETRO.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/C-MMT-RETRO.yaml) L31 defines `term: supply side` with `sense: supply_shock.capacity_and_input_shortfall`).
+  3. It does not require `mechanism` on causal claims (none of the 4 episode claims `C-FTPL-EP`, `C-FTPL-EXANTE`, `C-MMT-EXANTE`, `C-MMT-RETRO` has a `mechanism` block, even though all 4 contain `causal_claim` premises!).
+  4. It checks that `from` IDs exist for `status: derived`, **not** that the deduction is valid, nor does it check that a cited Lean theorem actually models the claim's equation/terms.
+
+---
+
+## 2. Adversarial Audit of Schema Classifications & Disagreements
+
+### Finding SA-3 [Critical] — Artificial Type-8 Separation via Selective `question_type` and Abstraction-Level Tagging (`CMP-01`, `CMP-02`)
+
+- **Verified observation:** [C-FTPL-GEN.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/C-FTPL-GEN.yaml) L30 assigns `question_type: [equilibrium_determinant]` only, while [C-MMT-GEN.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/C-MMT-GEN.yaml) L30 assigns `[initiating_cause, transmission_mechanism, policy_lever]`. From this, [ECONOMIC_CLAIM_SCHEMA.md](file:///Volumes/projects/formal_economics/research/milestone-2/ECONOMIC_CLAIM_SCHEMA.md) §4 (L91) and [MMT_FTPL_DISAGREEMENT_MAP.md](file:///Volumes/projects/formal_economics/research/milestone-2/MMT_FTPL_DISAGREEMENT_MAP.md) §0.1 conclude the schools answer *different* questions (`type 8`).
+- **Concrete Counterexamples (from Claude's own YAML records and corpus):**
+  1. `C-FTPL-GEN` explicitly contains an **initiating cause** (`PR1`: *"unexpected fall in expected backing"* -> price rise), a **transmission mechanism** (`mechanism` edges `N1 -> N2 -> N3 -> N4` citing `FTPL-07`: households spending excess bond wealth), and **policy levers** (`P4`, `FTPL-23`, Book §1.4–1.6, §2.5).
+  2. `C-MMT-GEN` explicitly contains **equilibrium price-level determination** (`P2`: mark-up pricing `P = (1+m)W/γ` from `MMT-06`, plus the Job Guarantee currency-value anchor `MMT-09` in the corpus).
+  3. Similarly, in `CMP-02`, restricting `C-MMT-RETRO` to *"late 2022 continuing pressure"* manufactures a type-8 separation from `C-FTPL-EP`, despite `OP 70` explicitly denying the `$5T` fiscal-transfer root cause for pandemic inflation (see [PRIMARY_SOURCE_VERIFICATION.md](file:///Volumes/projects/formal_economics/research/reviews/milestone-2/PRIMARY_SOURCE_VERIFICATION.md) Finding PS-6).
+- **Verdict:** The headline claim that "much of the apparent conflict is type 8, not type 9" is **partly an artifact of asymmetric `question_type` and `explanandum` encoding**.
+
+### Finding SA-4 [High] — `CMP-01` Verdict (`conditionally_compatible`) Masks a General-Equilibrium Contradiction and Hidden Modular Ontology
+
+- **Verified observation:** [CMP-01-general.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/CMP-01-general.yaml) L100–108 issues `verdict: conditionally_compatible` (*"Read FTPL as a theory of the level/trigger and MMT as a theory of transmission and propagation"*), while simultaneously admitting under `not_established`: *"That combining the mechanisms yields a coherent model. No such joint model was built here."*
+- **Hidden theoretical commitment & counterexample:** Placing FTPL at *trigger/level* and MMT at *transmission/propagation* presupposes a **sequential, modular pipeline** (`trigger -> transmission -> absorption -> propagation`). In general equilibrium, however, FTPL's intertemporal valuation identity ($B_{t-1}/P_t = E_t \sum_{j=0}^\infty \beta^j s_{t+j}$, Cochrane Book §2.1, JEP §4) constrains the **entire future path** of $P_t$, not merely an initial shock.
+  - *Counterexample:* Suppose an imported raw-material shock triggers an autonomous MMT wage–price conflict spiral (`C-MMT-GEN P5, P6`, MWW §11.9–11.10) sustained by endogenous commercial bank credit and passive monetary accommodation, raising $P_{t+k}$ persistently with unchanged real primary surpluses $s_{t+j}$ and constant discount factor $\beta$. Then $B_{t-1}/P_t$ falls while $E_t \sum \beta^j s_{t+j}$ is unchanged—**violating the active-FTPL valuation equation!** To restore consistency, either (i) fiscal policy must passively cut future real surpluses $s_{t+j}$ to match lower real debt (contradicting active FTPL), or (ii) real discount rates must adjust, or (iii) active FTPL forbids the autonomous cost-push inflation path without fiscal deterioration.
+- **Verdict:** Calling the two theories `conditionally_compatible` before writing or solving a joint equation system violates Claude's own rule (*"a conclusion never moves up a layer without a stated bridge"*, [FORMALIZATION_STRATEGY.md](file:///Volumes/projects/formal_economics/research/milestone-2/FORMALIZATION_STRATEGY.md) §1). The defensible verdict without a joint model is `insufficiently_specified_to_compare`.
+
+### Finding SA-5 [High] — Genuine Disagreements Prematurely Marked "Resolved by Relabelling" (`CMP-01 D1`, `CMP-02 D2`)
+
+- **`CMP-01 D1` ("inflation", `type 1`, `resolved_by_relabelling`):** Once `inflation` is relabelled into `period_change` vs `continuous_rise`, the semantic confusion over a *one-period jump* disappears. **However**, Cochrane's realistic FTPL with long-term debt (`JEP §4`) and sticky prices (`JEP §6`, `Hoover §3`) explicitly generates **multi-period continuous inflation** (`ContinuousRise` holds!). Relabelling "inflation" therefore does **not** resolve the substantive disagreement over what causes sustained multi-period inflation (fiscal/discount-rate news + interest-rate targets vs capacity bottlenecks + distributional conflict).
+- **`CMP-02 D2` ("supply shock", `type 1`, `resolved_by_relabelling`):** Relabelling separates relative-price shocks (`FTPL-20`) from economy-wide input/capacity shortfalls (`MMT-19`), and `FTPL-21` notes supply shocks *could* enter via a Phillips curve. Yet Cochrane (`Hoover §2`) and Wray (`OP 70`) genuinely disagree over **which** mechanism caused the bulk of 2021–22 US CPI inflation (`$5T` helicopter drop vs oil/food/shelter/supply chains). Marking `D2` `resolved_by_relabelling` risks hiding that the substantive causal dispute in `D1` remains untouched.
+
+### Finding SA-6 [High] — Non-Deductive `derived` Premise (`C-MMT-EXANTE P3`) and Informal `mechanism` Graphs (`C-FTPL-GEN`)
+
+- **Counterexample (`C-MMT-EXANTE P3`):** [C-MMT-EXANTE.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/C-MMT-EXANTE.yaml) L36–41 marks `P3` (*"The consumption boost can be handled without inflation"*) as `status: derived, from: [P1, P2]`, where `P1` = *"propensity to consume out of the checks will not be high"* and `P2` = *"Production around the world has rebounded sufficiently."* `P3` does **not** follow from `P1` and `P2`: even a `29%` MPC on a `$1.4–$2T` package can exceed slack in specific US goods sectors (especially given contemporaneous UI/state aid and pandemic service-to-goods substitution). Unstated premises (`sector capacity >= MPC * checks`, `no domestic bottlenecks`, `no cost-push conflict`) are missing.
+- **Informal `mechanism` graph errors (`C-FTPL-GEN`):** [C-FTPL-GEN.yaml](file:///Volumes/projects/formal_economics/research/milestone-2/claims/C-FTPL-GEN.yaml) L114 writes an edge `from: N1 (expected PV of surpluses), to: N2 (real value of outstanding debt at old prices), relation: 'gap N2 - N1 > 0 when backing falls'`. Since `N2 = B₀ / P_old` is predetermined, `N1` does not *causally* change `N2`; the node represents an accounting comparison, not a causal mechanism. Furthermore, `invariant_under_intervention: [P4 fiscal rule, monetary policy as specified, endowment]` is unindexed to an intervention: under a monetary-policy intervention (`M5`), `monetary policy as specified` is by definition *not* invariant.
+
+### Finding SA-7 [Medium] — False Equivalences and Overstated Consensus (`FTPL-23` vs `MMT-15`; `FTPL-08` vs `MMT-08`)
+
+- **`FTPL-23` vs `MMT-15` (Map §4.2, L94):** Both say higher interest rates can raise inflation unless offset, **but via fundamentally incompatible mechanisms and policy implications**: Cochrane (`FTPL-23`, JEP §1) invokes higher debt-service costs *plus* the Fisherian/intertemporal PV equation (`i_t = r + E_t π_{t+1}`), concluding the government **must run fiscal austerity** (`$1T/yr` tightening) to stop inflation; Kelton (`MMT-15`, PDF p. 83) invokes *contemporaneous bondholder spending out of interest income* pushing demand past capacity, while elsewhere MMT advocates lowering rates and targeted fiscal/JG tools rather than austerity. Treating these as "same direction of effect" conflates Fisherian equilibrium revaluation with Keynesian MPC income effects.
+- **`FTPL-08` vs `MMT-08` (`CMP-01 shared` #1):** As documented in [PRIMARY_SOURCE_VERIFICATION.md](file:///Volumes/projects/formal_economics/research/reviews/milestone-2/PRIMARY_SOURCE_VERIFICATION.md) Finding PS-2, Cochrane explicitly states tax payment in dollars is *"not essential"* (`Book §1.2`) and separates Knapp's chartalism from price-level determination (`Book §23.2`).
+
+---
+
+## 3. Adversarial Audit of `Disagreement.lean` and Synthetic Controls
+
+### 3.1 Verification Status
+- `lake build` (6 jobs), `lake build FormalEconomics.Experimental.Disagreement` (3 jobs), and `lake env lean scripts/PrintAxiomsExperimental.lean` all succeed cleanly on Lean v4.36.0 with zero `sorry`, `admit`, `axiom`, or `native_decide`. Axiom audit matches Claude's report (`7` no axioms, `2` `[propext]`, `4` `[propext, Quot.sound]`).
+
+### 3.2 Concrete Mathematical & Translation Counterexamples in `Disagreement.lean`
+
+| Namespace & Theorem | What the Prose Claims | What the Lean Theorem Actually Proves / Fails to Capture | Severity |
+|---|---|---|---|
+| `Determinacy.passiveRule` (`L72`), `passive_indeterminate` (`L74–76`) | *"chooses the surplus that makes the equation hold at whatever price level occurs"* | Because `Nat` `/` truncates (`4 / 3 = 1`, `3 * 1 ≠ 4`), `passiveRule B P = B / P` **only** holds at divisors of `B`. Worse, for **`B = 1`**, `IsEq 1 (passiveRule 1) P` holds **uniquely at `P = 1`** (`∀ P, 0 < P ∧ 1 = P * (1 / P) → P = 1`)—an arithmetic artifact that reverses the theorem's intended meaning! | **High** |
+| `Determinacy.active_unique` (`L63–67`) | *"there is at most one equilibrium price level"* | Proves uniqueness *without* existence. In `Nat`, for `B = 5, s = 2` there is **no** `P` satisfying `IsEq 5 (constantRule 2) P` (`5 = P * 2` is unsatisfiable). | **Medium** |
+| `Controls.Accounting.wordings_equivalent` (`L213–221`) & `CTRL-A` | Equivalent sectoral-balance wordings; cited in `CMP-01 shared` #3 for `deficit = nonGov surplus; AD = PY` | In Lean, proves only `gov + nonGov = 0 ↔ ∀ d, gov = -d → nonGov = d` on `Int` (ignoring `AD = PY` completely). In English, `CTRL-A claim_a` asserts a **stock change** (*"adds... net financial assets"*) whereas `claim_b` asserts a **flow balance** (*"financial balance... sum to zero"*); these are equivalent only under an unstated zero-revaluation premise (`ΔNFA = financial balance`). | **Medium** |
+| `Controls.Definitions.ContinuousRise` (`L171`) | Models `MMT-01` ("rising for a number of time periods") | Requires strict increase in **every** period (`∀ t < n, P t < P (t+1)`). A 12-month `10%`-per-quarter inflation that is flat for 1 month fails `ContinuousRise`, even though it is an inflationary episode under `MMT-01`. | **Low** |
+| `Controls.Closures.FixedMarkupBelowCapacity` (`L260–261`) & `closures_incompatible` (`L266–273`) | Models MWW §8.4 below capacity vs Cochrane flexible-price valuation | Forces MWW's `P = (1+m)[W/γ]` into static `output < capacity → p1 = p0` inside FTPL's `ImpactScenario` (`debt0, debt1, backing`). **Counterexample:** Under MWW §8.5 and §11.10, if an oil/import shock raises unit costs `W/γ` or `m` rises while `output < capacity`, `p1 > p0` even below capacity; conversely, sticky-price FTPL (`JEP §6`) also violates `FlexValuation` on impact. Thus `closures_incompatible` proves an incompatibility between two stylized `ImpactScenario` predicates, not between the schools' impact predictions. | **High** |
+| `CMP-01 D5` citation of `Determinacy.same_equation_different_rule` | Cited for both `B/P = S` and `nominal spending = P·Y` | `Determinacy` models only `B = P * s`. Nothing in Lean checks `nominal spending = P * Y` with `Y` vs `P` adjustment rules, and `check_claims.py` does not verify semantic correspondence. | **Medium** |
+
+### 3.3 Control Set Assessment (`CTRL-A`, `CTRL-B`, `CTRL-C`)
+- As Claude candidly flags in [MMT_FTPL_DISAGREEMENT_MAP.md](file:///Volumes/projects/formal_economics/research/milestone-2/MMT_FTPL_DISAGREEMENT_MAP.md) §8, the three controls were authored alongside the method and tailored to pass the Lean predicates, so they provide a *minimum sanity check* rather than independent validation. Even within that check, `CTRL-A` misses the stock-vs-flow premise and `CTRL-C` encodes a narrower predicate (`p1 = p0`) than MWW's actual mark-up equation (`P = (1+m)[W/γ]`).
+
+---
+
+## 4. Summary Separation
+
+- **Verified:** Missing definitions of types 3–6 and the 11 brief questions; `check_claims.py` coverage gaps; asymmetric `question_type` tags on `C-FTPL-GEN` vs `C-MMT-GEN`; absence of `mechanism` blocks in all 4 episode claims; `C-MMT-EXANTE P3` non-deductivity; `Determinacy.passiveRule` `Nat`-division uniqueness at `B = 1` and divisor-only behavior; `Controls.Accounting` omitting `AD = PY` and stock-vs-flow conditions; `Controls.Closures` reducing mark-up pricing to `p1 = p0`.
+- **Interpretations:** That `CMP-01`'s `conditionally_compatible` verdict is unearned without a solved joint model and masks genuine dynamic GE tension; that `CMP-01 D1` and `CMP-02 D2` are prematurely marked `resolved_by_relabelling`.
+- **Unresolved questions:** Whether a faithful joint dynamic model uniting FTPL valuation with MMT mark-up/conflict dynamics exists and remains determinate/consistent; what types 3–6 originally denoted in Chris's brief.

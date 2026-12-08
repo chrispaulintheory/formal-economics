@@ -1,0 +1,98 @@
+# Lean theorem <-> economic claim correspondence (added in Milestone 3, review Lean-3 / SA-2).
+# For each theorem: what it proves (mathematics), what economic statement it is cited for,
+# and what it does NOT establish. 'support' is one of:
+#   proves      - the theorem is the formal content of the cited statement, given the encoding
+#   illustrates - a concrete instance or counterexample; it shows possibility, not generality
+#   bounds      - it shows the cited statement needs an extra hypothesis
+# Files: lean/FormalEconomics/Experimental/{Disagreement,JointModel}.lean (exact Rat arithmetic).
+theorems:
+  Determinacy.active_exists_unique:
+    math: 'For B, s > 0 there is exactly one P > 0 with B = P*s.'
+    cited_for: C-FTPL-GEN R1 (one-period valuation equation pins P under an active rule)
+    support: proves
+    not_established: that any real fiscal authority follows an active rule; dynamics; sticky prices.
+  Determinacy.active_unique:
+    math: uniqueness half of the above.
+    cited_for: C-FTPL-GEN R1
+    support: proves
+    not_established: as above.
+  Determinacy.passive_every_price:
+    math: 'If s = B/P for every P (passive rule), every P > 0 satisfies the equation.'
+    cited_for: CMP-01 D5 (passive regime leaves P undetermined by this equation)
+    support: proves
+    not_established: that other equations (monetary rule) cannot pin P in the passive regime.
+  Determinacy.passive_indeterminate:
+    math: three distinct prices all satisfy the passive equation.
+    cited_for: CMP-01 D5
+    support: illustrates
+    not_established: generality beyond the instance (see passive_every_price).
+  Determinacy.same_equation_different_rule:
+    math: the same equation is determinate under one rule and indeterminate under another.
+    cited_for: CMP-01 D5 (causal reading comes from the policy rule, not the identity)
+    support: illustrates
+    not_established: which rule is true in any economy (an institutional/empirical question).
+  Residual.both_closures_fit / residual_backing_always_fits / residual_capacity_always_fits:
+    math: 'If backing (or capacity) is computed as a residual from observed P, it always fits.'
+    cited_for: EMPIRICAL_DISCRIMINATION (designs using residual measures cannot discriminate; review EI-1..3)
+    support: proves
+    not_established: that independent measures exist.
+  Residual.backing_measure_can_refute / separation_example:
+    math: an independently measured backing can contradict the valuation equation while the goods equation still fits.
+    cited_for: the revised empirical designs (independent measurement requirement)
+    support: illustrates
+    not_established: that such a measure is available in practice.
+  Controls.Definitions.same_word_different_truth:
+    math: a path with a once-off jump is inflation in the period-change sense and not in the continuous-rise sense.
+    cited_for: CMP-01 D1, CTRL-B
+    support: illustrates
+    not_established: that relabelling settles the substantive dispute (it does not; D1 reopened in M3).
+  Controls.Definitions.continuous_implies_some / continuous_but_not_accelerating:
+    math: continuous rise implies period-change inflation; a steady 10% path rises continuously without accelerating.
+    cited_for: forecast F1 definitions (MMT-21 'not accelerating'), MMT-24
+    support: proves / illustrates
+    not_established: any empirical fact.
+  Controls.Accounting.wordings_equivalent:
+    math: with zero revaluation, 'balances sum to zero' and 'deficit adds net financial assets' are equivalent.
+    cited_for: CMP-01 shared accounting identity, CTRL-A
+    support: proves
+    not_established: equivalence with revaluations (see wordings_differ_with_revaluation); stock vs flow distinction (review CTRL-A) is handled only by the revaluation term.
+  Controls.Accounting.wordings_differ_with_revaluation:
+    math: with a revaluation term the two wordings come apart.
+    cited_for: CTRL-A (M3 qualification)
+    support: bounds
+  Controls.Closures.closures_incompatible:
+    math: 'with unit labour cost unchanged, flexible valuation and mark-up-below-capacity give different impact prices.'
+    cited_for: CMP-01 D4, CTRL-C
+    support: bounds (needs hypothesis hulc)
+    not_established: incompatibility when unit costs move; see compatible_with_cost_shock.
+  Controls.Closures.each_closure_satisfiable / compatible_with_cost_shock:
+    math: each closure alone is satisfiable; both hold together when unit labour cost rises enough.
+    cited_for: CTRL-C, CMP-01 compatibility conditions
+    support: illustrates
+  JointModel.ftpl_exists_unique:
+    math: 'two-period FTPL with peg and Euler: P1 = B0/(s1 + beta*s2), P2 = beta*P1/q, unique.'
+    cited_for: DYNAMIC_MODEL_COMPARISON (FTPL model closes)
+    support: proves
+  JointModel.fiscal_core_iff:
+    math: 'an equilibrium path exists iff B0 = p1*s1 + q*p2*s2 (fiscal core consistency).'
+    cited_for: C-FTPL-GEN P3 (derivation), DYNAMIC_MODEL_COMPARISON
+    support: proves
+  JointModel.fiscal_core_unsat / fiscal_core_minimal:
+    math: with prices predetermined at both dates, active surpluses at both dates, a peg, the budget and terminal conditions, no path exists; dropping any one of the seven makes it satisfiable.
+    cited_for: CMP-01 D7 evidence, DYNAMIC_MODEL_COMPARISON minimal conflict, DISAGREEMENT_DEBUGGER case 1
+    support: proves (for the calibration constants; generic version is the structural argument in the debugger)
+    not_established: inconsistency for other parameter values (it holds generically, not universally - knife-edge calibrations satisfy it).
+  JointModel.euler_core_unsat / euler_core_minimal:
+    math: predetermined prices + peg + Euler with endowment are inconsistent unless beta*P1 = q*P2; minimality witnesses.
+    cited_for: DYNAMIC_MODEL_COMPARISON (second conflict: Fisher relation vs predetermined prices)
+    support: proves (for the calibration)
+  JointModel.active_passive_same_path / rules_differ_off_path:
+    math: an active and a passive rule can generate the same equilibrium path and differ only off it.
+    cited_for: observational equivalence of fiscal regimes (FTPL-06, FTPL-13); CMP-01 unresolved item
+    support: proves
+    not_established: any test of which regime holds.
+  JointModel.conflict_steady_state / conflict_inflation_positive_iff:
+    math: 'conflict model steady state: share is the theta-weighted mean of targets; inflation positive iff omega_w > omega_f.'
+    cited_for: C-MMT-GEN P5/P6, mechanism library M-CONFLICT
+    support: proves
+    not_established: that the targets are observable or stable.

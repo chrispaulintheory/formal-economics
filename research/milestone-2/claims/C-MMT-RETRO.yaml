@@ -1,9 +1,10 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
 id: C-MMT-RETRO
 kind: claim
 school_label: MMT
 title: Late-2022 explanation that continuing US inflation pressure came mostly from the supply side
 timing: {label: retro, date: '2022-12-06'}
-sources: [MMT-19, MMT-20, MMT-21]
+sources: [MMT-19, MMT-20, MMT-21, MMT-28, MMT-29, MMT-36]
 depends_on: [C-MMT-GEN]
 
 readings:
@@ -20,11 +21,16 @@ readings:
       inflation pressure (MMT-20).
 
 explanandum:
-  phenomenon: continuing US inflation pressure in late 2022 (not the 2021 onset)
+  phenomenon: the US pandemic-era inflation episode as a whole, with emphasis on continuing pressure in late 2022
+  phenomenon_note: >-
+    M3 (review SA-3): widened because OP70 also addresses the cause of the 2021 onset
+    (MMT-28 rejects the claim that MMT-guided relief caused the inflation; MMT-29 concedes that relief
+    restored demand). The original narrower reading is kept at tag m2-original.
   sense_of_inflation: unclear
   jurisdiction: United States (Europe discussed separately)
   horizon: 2022 and forecast beyond
 
+abstraction_level: episode_explanation
 question_type: [largest_contribution, policy_lever]
 
 terms:
@@ -57,3 +63,10 @@ predictions:
     horizon: 2023+
     falsifier: re-acceleration of inflation in 2023, or falling inflation without rising unemployment
     note: Scoring against 2023 data is outside this milestone.
+
+mechanism:   # added in M3 (review SA-3)
+  inherits: C-MMT-GEN
+  episode_specific_edges:
+    - {from: supply shortfall (energy, food, shelter, supply chains), to: unit costs, relation: input-cost shock, premise: P1}
+    - {from: restored demand, to: price level, relation: 'demand meeting constrained supply added pressure (MMT-29)', premise: P1}
+  model_counterpart: research/milestone-3/models/blocks.py MMT_SFC (cost and demand channels)

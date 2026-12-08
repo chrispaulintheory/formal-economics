@@ -1,0 +1,51 @@
+# Common economic substrate (Milestone 3 draft). See COMMON_ECONOMIC_SUBSTRATE.md.
+# Layer O: observables (measured, with a named series). Layer L: latent constructs (not
+# measured; inferred only through a model). Layer A: accounting relations (hold by
+# construction for any theory). Nothing here is a behavioural or causal claim.
+# 'series' entries marked fetched: true were downloaded in M3 (forecast/data); others are
+# standard FRED/BEA identifiers cited from general knowledge and not fetched here.
+version: 0.1
+units_conventions: {money: USD nominal, real: chained 2017 USD, rate: percent per year, time: month|quarter}
+sectors: [government_consolidated, government_federal, central_bank, households, firms, rest_of_world]
+sna_reference: System of National Accounts 2008 (UN et al.), sector and transaction codes; cited, not imported
+
+observables:
+  - {id: O.price_level.cpi, model_symbol: P, unit: index, series: CPIAUCNS, fetched: true}
+  - {id: O.price_level.core_cpi, model_symbol: P, unit: index, series: CPILFENS, fetched: true}
+  - {id: O.price_level.pce, model_symbol: P, unit: index, series: PCEPI, fetched: true}
+  - {id: O.price_level.core_pce, model_symbol: P, unit: index, series: PCEPILFE, fetched: true}
+  - {id: O.unemployment_rate, model_symbol: none (proxy for Y*-Y), unit: percent, series: UNRATE, fetched: true}
+  - {id: O.inflation_expectations.5y5y, model_symbol: none, unit: percent, series: T5YIFR, fetched: true, note: market-based; contains risk premia}
+  - {id: O.forecast.spf_median, model_symbol: none, unit: various, series: Philadelphia Fed SPF medianLevel.xlsx, fetched: true}
+  - {id: O.output.real_gdp, model_symbol: Y, unit: real, series: GDPC1, fetched: false}
+  - {id: O.consumption.real_pce, model_symbol: C, unit: real, series: PCECC96, fetched: false}
+  - {id: O.wages.ahe, model_symbol: W, unit: USD/hour, series: CES0500000003, fetched: false}
+  - {id: O.wage_share, model_symbol: omega, unit: ratio, series: compensation / GDP (BEA NIPA), fetched: false}
+  - {id: O.federal_debt_held_by_public, model_symbol: B, unit: USD, series: FYGFDPUN, fetched: false}
+  - {id: O.primary_surplus, model_symbol: s (after deflating), unit: USD, series: derived from FYFSD and interest outlays, fetched: false}
+  - {id: O.policy_rate, model_symbol: Q = 1/(1+i), unit: percent, series: FEDFUNDS, fetched: false}
+  - {id: O.transfers.economic_impact_payments, model_symbol: transfer, unit: USD, series: Treasury/IRS reports, fetched: false}
+
+latent:
+  - {id: L.expected_pv_surpluses, used_by: [FTPL], measured_by: none; inferred from P via valuation equation (circular: Lean residual_backing_always_fits)}
+  - {id: L.discount_factor_on_government_debt, used_by: [FTPL], measured_by: none; absorbs surplus news (review EI-3)}
+  - {id: L.fiscal_regime.active_or_passive, used_by: [FTPL], measured_by: institutional coding only (Lean active_passive_same_path)}
+  - {id: L.capacity.Y_star, used_by: [MMT, FTPL_STICKY], measured_by: CBO potential output (a model estimate, not an observation)}
+  - {id: L.nairu, used_by: [mainstream, critiqued by MMT-37], measured_by: inferred from wage behaviour}
+  - {id: L.target_wage_share.omega_w, used_by: [MMT conflict], measured_by: none}
+  - {id: L.target_markup_share.omega_f, used_by: [MMT conflict], measured_by: none}
+  - {id: L.price_response_below_capacity.kappa, used_by: [MMT_SFC], measured_by: estimable slope (Phillips-type regression), identification contested}
+  - {id: L.expected_permanence_of_demand, used_by: [MMT-27], measured_by: surveys (partly)}
+
+accounting:   # hold for every theory; verified in models as blocks BUDGET and GOODS
+  - {id: A.gov_flow_budget, relation: 'B_{t-1} = P_t s_t + Q_t B_t (consolidated, nominal one-period debt)', blocks: [BUDGET]}
+  - {id: A.sectoral_balances, relation: 'sum of sectoral financial balances = 0', lean: Controls.Accounting.wordings_equivalent}
+  - {id: A.nfa_change, relation: 'change in NFA = financial balance + revaluation', lean: Controls.Accounting.wordings_differ_with_revaluation}
+  - {id: A.goods_market, relation: 'Y = C + G (+ I + NX)', blocks: [GOODS]}
+  - {id: A.nominal_spending, relation: 'nominal expenditure = P * Y (definition of the deflator)'}
+
+disputed_not_in_substrate:   # would presuppose a conclusion if included
+  - valuation equation as an equilibrium condition (FTPL) - included only as a removable block
+  - mark-up pricing rule (MMT) - removable block
+  - Euler equation / consumption function - removable blocks
+  - transversality / terminal condition - removable block (part of the minimal conflict)

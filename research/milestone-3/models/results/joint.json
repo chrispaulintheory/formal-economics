@@ -1,0 +1,129 @@
+{
+ "JOINT_PREDET": {
+  "algebraic_consistent": false,
+  "deletion_mus": [
+   "BUDGET",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "PEG",
+   "PRICES_CONFLICT",
+   "TERMINAL",
+   "WAGES_CONFLICT"
+  ],
+  "single_block_repairs": [
+   "BUDGET",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "PEG",
+   "PRICES_CONFLICT",
+   "TERMINAL",
+   "WAGES_CONFLICT"
+  ],
+  "structure": {
+   "equations": 20,
+   "unknowns": 19,
+   "surplus_equations": 1,
+   "free_unknowns": 0,
+   "overdetermined_blocks": [
+    "BUDGET",
+    "FISCAL_ACTIVE_EARLY",
+    "FISCAL_ACTIVE_LATE",
+    "PEG",
+    "PRICES_CONFLICT",
+    "TERMINAL",
+    "WAGES_CONFLICT"
+   ],
+   "underdetermined_vars": []
+  },
+  "mus_unique": true
+ },
+ "JOINT_DEMAND": {
+  "algebraic_consistent": false,
+  "deletion_mus": [
+   "BUDGET",
+   "EULER",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "GOODS",
+   "PEG",
+   "PRICES_CONFLICT_DEMAND",
+   "TERMINAL",
+   "TERMINAL_OUTPUT",
+   "WAGES_CONFLICT"
+  ],
+  "single_block_repairs": [
+   "BUDGET",
+   "EULER",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "GOODS",
+   "PEG",
+   "PRICES_CONFLICT_DEMAND",
+   "TERMINAL",
+   "TERMINAL_OUTPUT",
+   "WAGES_CONFLICT"
+  ],
+  "structure": {
+   "equations": 20,
+   "unknowns": 19,
+   "surplus_equations": 1,
+   "free_unknowns": 0,
+   "overdetermined_blocks": [
+    "BUDGET",
+    "EULER",
+    "FISCAL_ACTIVE_EARLY",
+    "FISCAL_ACTIVE_LATE",
+    "GOODS",
+    "PEG",
+    "PRICES_CONFLICT_DEMAND",
+    "TERMINAL",
+    "TERMINAL_OUTPUT",
+    "WAGES_CONFLICT"
+   ],
+   "underdetermined_vars": []
+  },
+  "mus_unique": true
+ },
+ "JOINT_DEMAND_OPEN": {
+  "with_capacity": {
+   "status": "unsat",
+   "note": "9 algebraic solution(s), none real and admissible (positivity or inequality violated)",
+   "free_or_reasons": [
+    "non-positive C1,P1,W3,Y1",
+    "non-positive C1,P1,W3,Y1",
+    "violates Y1 <= 100; Y2 <= 100; Y3 <= 100",
+    "complex",
+    "complex",
+    "complex",
+    "complex",
+    "complex",
+    "complex"
+   ]
+  },
+  "without_capacity": {
+   "status": "unique",
+   "note": "",
+   "solution": {
+    "B1": 91.25147513463902,
+    "B2": 74.83223404470395,
+    "C1": 84.47226746878627,
+    "C2": 84.36358842521638,
+    "C3": 84.25868121596739,
+    "P1": 1.0223613373439313,
+    "P2": 1.0454587566308655,
+    "P3": 1.0690319149243421,
+    "Q1": 0.94,
+    "Q2": 0.94,
+    "W1": 0.615,
+    "W2": 0.629898814876148,
+    "W3": 0.6448559250881266,
+    "Y1": 104.47226746878627,
+    "Y2": 104.36358842521638,
+    "Y3": 104.25868121596739,
+    "s1": 10.0,
+    "s2": 20.0,
+    "s3": 70.0
+   }
+  }
+ }
+}

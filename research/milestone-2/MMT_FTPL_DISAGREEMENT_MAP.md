@@ -275,3 +275,18 @@ The method returned three different verdicts that match the answers fixed in adv
 5. **Can capacity and bottlenecks be measured independently of the price outcome?** If not, the same holds for the MMT explanation.
 6. **Would a capacity-constrained FTPL model and a fiscal-expectations-augmented MMT model be observationally distinguishable?** Not investigated. No such joint model exists in the corpus.
 7. **Do the two schools disagree about the episode at all, once explananda are aligned?** The aligned version would be "the 2021 onset, CPI 12-month inflation, Feb 2021 to Jun 2022". To answer this needs an MMT statement about the onset written during the episode, which was not obtained (corpus §2).
+
+---
+
+## Milestone 3 addendum (the text above is the Milestone 2 original, unchanged)
+
+Revisions follow the Milestone 2 review. Details are in `research/milestone-3/MILESTONE_2_REVIEW_RESOLUTION.md`. The original is at git tag `m2-original`.
+
+1. **§0.1 and §7, explananda.** C-MMT-RETRO now covers the whole pandemic episode (OP70, MMT-28/29). CMP-02 D1 is reclassified from types 8/9 to 9/12. The disagreement is over which contribution was largest, not over different explananda. Wray rejects the conjunction "MMT guided the relief and this caused the inflation" (MMT-28). He concedes that relief restored demand into constrained supply (MMT-29).
+2. **§3, expectations.** The line "the MMT sources use expectations of inflation (where at all)" was too narrow. MWW give firms expectations of future costs (catalogue pricing, MMT-26) and of whether a demand rise is permanent (MMT-27). Kelton describes the Fed inferring the NAIRU from wage behaviour (MMT-37). This is the same residual-inference problem that `Residual.residual_capacity_always_fits` identifies for capacity.
+3. **§3, "an ambiguity, not an equivocation".** Withdrawn. Kelton uses three senses of inflation within pp. 45 to 47 (MMT-24, MMT-10, MMT-35), and the choice of sense decides whether MMT-18 and MMT-21 can be falsified. The Milestone 3 forecast evaluation fixes the sense before scoring.
+4. **§4.2, FTPL-23 and MMT-15.** Same predicted direction, but different mechanisms and opposite policy conclusions. Cochrane concludes fiscal tightening is needed; Kelton treats rising interest income as stimulus to be weighed against lower rates. This should not be listed as convergence.
+5. **§6, CMP-01 compatibility.** The Milestone 2 verdict was asserted without a joint model. A joint model now exists (`research/milestone-3/DYNAMIC_MODEL_COMPARISON.md`):
+   - With prices predetermined by conflict dynamics, active fiscal policy at every date, a peg and a terminal condition, the system is inconsistent. The minimal conflicting set has seven assumptions, proved in Lean.
+   - With prices that also respond to current demand, the system is consistent. The fiscal valuation equation then determines output rather than prices, and output stays within capacity only for a large enough final surplus.
+6. **CMP-01 shared entry, tax receivability.** Not a shared premise. Tax receivability is sufficient but "not essential" for Cochrane (FTPL-24, FTPL-27), and foundational for MWW. It is now disagreement D8.

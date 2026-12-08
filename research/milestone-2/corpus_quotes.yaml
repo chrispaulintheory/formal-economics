@@ -435,3 +435,239 @@
   timing: general
   text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
   quote: "Note the importance of referring to the stylised facts in analysing theory and policy prescription."
+
+# ---------------- Milestone 3 additions (8 Dec 2026) ----------------
+# Added in response to the Milestone 2 review (findings PS-1..PS-7) and to close the
+# March 2021 - November 2022 MMT timing gap. Same rules: verbatim, machine-checked.
+# Context and interpretation: research/milestone-3/CORPUS_ADDITIONS.md.
+
+- id: FTPL-24
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 1.2
+  printed_page: '5'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: That we pay taxes in dollars is not essential. The government could accept goods or foreign currency for tax payments and then sell those to soak up dollars.
+  added: milestone-3
+
+- id: FTPL-25
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 1.4 (summary after eq. 1.9)
+  printed_page: '10'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: determine expected inflation. Fiscal policy sets unexpected inflation.
+  added: milestone-3
+
+- id: FTPL-26
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 9.6 (on a federal jobs guarantee as a price-level peg)
+  printed_page: '285'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: But unskilled labor is also a small part of the economy, not well linked to the general level of prices and wages.
+  added: milestone-3
+
+- id: FTPL-27
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 23.2 Precursors (on Kelton 2020 and MMT)
+  printed_page: '520'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: they mix one good idea—money can be soaked up by taxes to prevent inflation—with a great number of wrong ideas
+  added: milestone-3
+
+- id: FTPL-28
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 23.2 Precursors (on Lerner 1943)
+  printed_page: '520'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: His view is basically a static L-shaped aggregate supply curve.
+  added: milestone-3
+
+- id: FTPL-29
+  author: John H. Cochrane
+  source: '"The Fiscal Theory of the Price Level" (JEP draft), sec. 4 long-term debt'
+  printed_page: '7'
+  date: 13 December 2021 draft
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: protracted periods of inflation. Long-term debt is a first ingredient that can describe that result. (Sticky prices also draw out dynamics.)
+  added: milestone-3
+
+- id: FTPL-30
+  author: John H. Cochrane
+  source: '"Inflation Past, Present and Future" (Hoover essay), sec. 1'
+  printed_page: '3'
+  date: 29 April 2022
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: I show that with sticky prices, inflation has considerable persistence.
+  added: milestone-3
+
+- id: FTPL-31
+  author: John H. Cochrane
+  source: '"Inflation Past, Present and Future" (Hoover essay), sec. 1'
+  printed_page: '3'
+  date: 29 April 2022
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: Thus, even with no additional fiscal or monetary stimulus, we should expect inflation to be relatively persistent.
+  added: milestone-3
+
+- id: FTPL-32
+  author: John H. Cochrane
+  source: Remarks prepared for the Reserve Bank of Australia (2023)
+  printed_page: '2-3 (PDF p. 3)'
+  date: 25 July 2023
+  timing: retro
+  text_file: open/cochrane_rba_2023.raw.txt
+  quote: The hoped-for negative effect may not be there, and experience may have reflected fiscal policy movements.
+  added: milestone-3
+
+- id: MMT-24
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2 "Think Inflation"
+  printed_page: '45'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: Since prices weren’t accelerating, the deficit couldn’t possibly be too big.
+  added: milestone-3
+
+- id: MMT-25
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2
+  printed_page: 46-47
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: You might find yourself paying more for your morning coffee, a gallon of gas, or your monthly cable, but that doesn’t mean that the overall price level is accelerating.
+  added: milestone-3
+
+- id: MMT-35
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2
+  printed_page: '47'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: What matters is how the overall price of the basket changes from month to month and year to year, and whether average earnings are rising fast enough to keep up with rising prices.
+  added: milestone-3
+
+- id: MMT-26
+  author: William Mitchell, L. Randall Wray, Martin Watts
+  source: Modern Monetary Theory and Practice (2016 CofFEE ed.), sec. 11.8 (catalogue pricing)
+  printed_page: PDF p. 238
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: firms will forecast their expected costs over some future period and set prices according to their desired return.
+  added: milestone-3
+
+- id: MMT-27
+  author: William Mitchell, L. Randall Wray, Martin Watts
+  source: Modern Monetary Theory and Practice (2016 CofFEE ed.), sec. 8.5 (firm responses to demand)
+  printed_page: PDF p. 178
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: If the rise in demand is not expected to be permanent (or the firm is not sure of its durability) then it will use overtime as the cheapest means of increasing output.
+  added: milestone-3
+
+- id: MMT-28
+  author: L. Randall Wray
+  source: Levy Institute One-Pager No. 70, "The Causes of Pandemic Inflation"
+  printed_page: '1'
+  date: 6 December 2022
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: Some falsely claim that Modern Money Theory (MMT) policy guided the Covid relief spending in the US and elsewhere—and that this is what has caused high inflation.
+  added: milestone-3
+
+- id: MMT-29
+  author: L. Randall Wray
+  source: Levy Institute One-Pager No. 70, "The Causes of Pandemic Inflation"
+  printed_page: '1'
+  date: 6 December 2022
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: Pandemic relief in the United States and some other countries helped to restore demand, although spending patterns were unusual—more goods, fewer services (as consumers avoided contact).
+  added: milestone-3
+
+- id: MMT-30
+  author: Yeva Nersisyan and L. Randall Wray
+  source: 'Levy Institute Working Paper No. 1003, "What''s Causing Accelerating Inflation: Pandemic or Policy Response?", abstract'
+  printed_page: abstract page (unnumbered)
+  date: March 2022
+  timing: during
+  text_file: open/wray_nersisyan_wp1003_2022.raw.txt
+  quote: We conclude that there is little evidence that excess demand is the problem, although we agree that in the absence of the relief checks, recovery would have been sufficiently slow to minimize inflation
+    pressure.
+  added: milestone-3
+
+- id: MMT-31
+  author: Yeva Nersisyan and L. Randall Wray
+  source: Levy Institute Working Paper No. 1003, abstract
+  printed_page: abstract page (unnumbered)
+  date: March 2022
+  timing: during
+  text_file: open/wray_nersisyan_wp1003_2022.raw.txt
+  quote: We present evidence that suggests there is currently little danger that higher inflation will become entrenched.
+  added: milestone-3
+
+- id: MMT-32
+  author: William Mitchell
+  source: billy blog, "The current inflation trajectory still looks to be transitory" (billmitchell.org/blog/?p=48729); discusses BIS Bulletin 48, mostly global/euro-area evidence
+  printed_page: n/a (web page)
+  date: 22 November 2021
+  timing: during
+  text_file: open/mitchell_blog_48729.txt
+  quote: the current inflation trajectory still looks to be transitory and the forces that led to the supply bottlenecks will also likely unwind in the other direction to depress price rises.
+  added: milestone-3
+
+- id: MMT-33
+  author: William Mitchell
+  source: billy blog post of 10 February 2022 (billmitchell.org/blog/?p=49191), "Covid-specific inflationary pressures are dominant and are transitory"
+  printed_page: n/a (web page)
+  date: 10 February 2022
+  timing: during
+  text_file: open/mitchell_blog_49191.txt
+  quote: Transitory means as long as the special circumstances are present.
+  added: milestone-3
+
+- id: MMT-34
+  author: Stephanie Kelton
+  source: The Lens (Substack), "How Do You Solve A Problem Like Inflation?"
+  printed_page: n/a (web page)
+  date: 18 January 2022
+  timing: during
+  text_file: open/kelton_substack_solve_inflation.txt
+  quote: There was, however, a big move up in inflation following the passage of the March 2021 fiscal package.
+  added: milestone-3
+- id: MMT-36
+  author: L. Randall Wray
+  source: Levy Institute One-Pager No. 70, "The Causes of Pandemic Inflation"
+  printed_page: '1'
+  date: 6 December 2022
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: "However, it will take more time for inflation to come down to the Fed’s 2 percent target. I expect we will (again) suffer stagflation (rising unemployment with inflation), as we did when Chairman Volcker sharply increased rates in the early 1980s."
+  added: milestone-3
+
+
+- id: MMT-37
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2 "Think Inflation" (context - she quotes William Dudley that the NAIRU is not directly observed but inferred from wage and price responses)
+  printed_page: '53'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: In other words, the Fed watches the labor market for evidence that wages might be accelerating and interprets rising pay as a prelude to higher inflation.
+  added: milestone-3

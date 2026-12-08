@@ -140,3 +140,19 @@ The MMT record `C-MMT-GEN` has the same shape. The identity is nominal spending 
 - **Granularity is uneven.** C-FTPL-GEN has nine premises and C-MMT-EXANTE has three. The difference reflects the sources (a book chapter versus a one-page note), but it may bias how "rigorous" each looks.
 - **`mechanism` graphs are informal.** Edges are not structural equations, and no identification algorithm runs on them (FORMALIZATION_STRATEGY.md §3).
 - **Vocabularies are closed.** A new kind of premise means changing the schema and the checker together, which is deliberate friction.
+
+---
+
+## Milestone 3 addendum: schema changes
+
+- **Disagreement types and verdicts** are now defined in `taxonomy.yaml`. It holds the 13 type names from Chris's M2 brief §3, an operational decision test for each, the 12 empirical-design questions (§11), and the verdicts. `types:` values must be ids from that file. The decision tests are Milestone 3 additions and are not taken from the brief.
+- **New claim fields:**
+  - `abstraction_level`: one of `general_theory`, `episode_explanation` or `episode_forecast`. Required.
+  - `mechanism`: required on every claim. Episode claims may use `inherits: <claim id>` and add `episode_specific_edges`.
+  - Edges may carry `non_causal: true` when they record a relation inside an equation rather than a cause.
+  - `invariant_under_intervention` entries are `{premise, item}`.
+- **Premise fields:**
+  - A `derived` premise must give `lean:` or `derivation:`.
+  - An inference that does not follow deductively uses `status: asserted`, `inference: non_deductive`, `inference_from` and `missing_premises`.
+- **Term senses** must be registered in `taxonomy.yaml`. `unclear` is allowed but reported as a warning.
+- **Comparisons:** `shared[]` entries may be `partial_agreement` with a `qualification`. The verdicts `conditionally_compatible`, `logically_incompatible` and `observationally_equivalent` must cite evidence.

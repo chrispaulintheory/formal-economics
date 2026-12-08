@@ -1,0 +1,2514 @@
+[
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_all",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "FISCAL_ACTIVE_LATE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "active_early_passive_late",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "FISCAL_ACTIVE_EARLY",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "underdetermined",
+  "surplus": 0,
+  "free": 1
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "peg",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "PEG",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "determinate",
+  "surplus": 0,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "euler",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "EULER",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "flex_endowment",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "ENDOWMENT",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "sticky_pc",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "STICKY_PC",
+   "WAGES_FIXED",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_predet",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "open"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 1,
+  "free": 0
+ },
+ {
+  "choice": {
+   "fiscal": "tax_rule_terminal",
+   "monetary": "taylor",
+   "households": "sfc",
+   "prices": "conflict_demand",
+   "horizon": "output_returns"
+  },
+  "blocks": [
+   "BUDGET",
+   "GOODS",
+   "TAX_RULE",
+   "TERMINAL",
+   "TAYLOR",
+   "CONSFN",
+   "PRICES_CONFLICT_DEMAND",
+   "WAGES_CONFLICT",
+   "TERMINAL_OUTPUT"
+  ],
+  "cls": "overdetermined",
+  "surplus": 2,
+  "free": 0
+ }
+]

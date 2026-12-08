@@ -1,3 +1,4 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
 id: CMP-02
 kind: comparison
 title: Episode explanations - 2021-23 US inflation
@@ -21,7 +22,8 @@ shared:
 disagreements:
   - id: D1
     aspect: causal
-    types: [8, 9]
+    types: [9, 12]
+    revision_note: M3 (review SA-5/PS-6) - types 8 replaced by 12. OP70 (MMT-28/MMT-29) addresses the onset too, so the explananda overlap; the remaining dispute is over the size of contributions (largest_contribution), an empirical question.
     left: {claim: C-FTPL-EP, premise: P3}
     right: {claim: C-MMT-RETRO, premise: P1}
     summary: Root cause fiscal (expected non-repayment) vs mostly supply side. Different dates and partly different explananda (onset vs continuing pressure).
@@ -37,7 +39,8 @@ disagreements:
       capacity shortfall in energy, food, shelter and supply chains (Wray). Cochrane's
       own qualification (FTPL-21) allows the channel MMT conflict theory describes.
     resolvable_by: definition
-    status: resolved_by_relabelling
+    status: partly_open
+    revision_note: M3 (review SA-5) - relabelling separates the words, but whether a relative-price shock propagates (FTPL-21) is the substantive question left open.
   - id: D3
     aspect: empirical
     types: [12]

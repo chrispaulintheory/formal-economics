@@ -1,3 +1,4 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
 id: C-MMT-GEN
 kind: claim
 school_label: MMT   # label for indexing only
@@ -27,7 +28,12 @@ explanandum:
   jurisdiction: currency-issuing government (MWW, Kelton); examples mostly US and Australia
   horizon: multi-period process
 
-question_type: [initiating_cause, transmission_mechanism, policy_lever]
+abstraction_level: general_theory
+question_type: [initiating_cause, transmission_mechanism, policy_lever, equilibrium_determinant]
+question_type_note: >-
+  M3 (review SA-3): equilibrium_determinant added because MWW name a price-level anchor
+  (the Job Guarantee buffer-stock wage, MMT-09) and mark-up pricing on normal costs
+  (MMT-26) determines the level, not only its rate of change.
 
 terms:
   - term: inflation
@@ -112,7 +118,10 @@ mechanism:
     - {from: N3, to: N4, relation: mark-up pricing, premise: P2}
     - {from: N4, to: N5, relation: real-wage / margin resistance, premise: P5, stage: propagation}
     - {from: N5, to: N3, relation: wage-price spiral if claims exceed output, premise: P6, stage: propagation}
-  invariant_under_intervention: [mark-up rule, capacity Y*, bargaining institutions]
+  invariant_under_intervention:
+    - {premise: P2, item: mark-up rule}
+    - {premise: P3, item: capacity Y*}
+    - {premise: P5, item: bargaining institutions}
 
 predictions:
   - id: PR1

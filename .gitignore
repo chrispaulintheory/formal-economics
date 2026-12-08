@@ -1,0 +1,14 @@
+# Lean / Lake build output
+.lake/
+lake-packages/
+build/
+*.olean
+*.ilean
+*.trace
+*.c.o
+
+# Third-party clones kept for reading only
+research/matheconlib/
+
+# macOS
+.DS_Store

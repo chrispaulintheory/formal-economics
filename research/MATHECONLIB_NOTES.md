@@ -78,3 +78,24 @@ Authors: Chris Paul
 5. **Open the PR** on a topic branch from `main`, meeting the verification bar (`lake build`, `update-imports.sh`, `check-proof-integrity.py`), reporting the build and axiom checks in the description, and adding pins in `MathEconLibTest/`.
 
 Nothing will be posted to MathEconLib without the owner's approval.
+
+## 6. Related design issues and how our design relates (added 8 Dec 2026)
+
+All six issues below were opened by `Svyable` between 5 and 7 Dec 2026. None has any comments, and each describes itself as AI-assisted design that has not been compiled [read].
+
+| Issue | Proposes | Debt | Government | Money | Relation to `MonetaryObligations` |
+|---|---|---|---|---|---|
+| [#442](https://github.com/matheconlib/matheconlib/issues/442) Debt-to-GDP dynamics | exact reachable set of terminal debt ratios under bounded surpluses | one signed nominal stock, `B(t+1) = R·B(t) − S(t)` | a single unconsolidated fiscal agent | absent | **Complements.** It tracks how the stock evolves; we classify whether an obligation can be settled. It says explicitly "not sovereign solvency". **Definitional difference:** a homogeneous stock erases denomination vs. settlement asset (DD-3, DD-12). |
+| [#539](https://github.com/matheconlib/matheconlib/issues/539) Ricardian equivalence | tax schedules with equal PV give equal budget sets | implicit in a PV constraint | a tax path | absent | **Complements.** It is about real allocation, not settlement. |
+| [#540](https://github.com/matheconlib/matheconlib/issues/540) Tax smoothing | constant taxes minimize quadratic distortion for a fixed PV | implicit | a tax path | absent | **Complements.** No overlap. |
+| [#518](https://github.com/matheconlib/matheconlib/issues/518) Taylor principle | a bounded solution exists uniquely iff φ > 1 | absent | absent | absent | No overlap. There are no balance sheets. |
+| [#547](https://github.com/matheconlib/matheconlib/issues/547), [#548](https://github.com/matheconlib/matheconlib/issues/548) Discretionary policy, inflation bias | the period optimum and the bounded discretion path (Galí ch. 5) | absent | the central bank as a loss-minimizing rule | absent | No overlap. |
+
+**Not in the handoff: LeanEconomics.** Robert Kirkby's [LeanEconomics/MonetaryEconomics](https://github.com/LeanEconomics/MonetaryEconomics) (Apache-2.0, last pushed 2 Dec 2026) is the source three of these issues adapt from (blanket adaptation permission in MathEconLib #474 [read]). Its `Cochrane/` folder formalizes Cochrane's *Fiscal Theory of the Price Level* in about 800 Lean files. According to its READMEs [read; code not built or audited], this includes:
+- nominal, indexed, foreign-currency and defaultable debt, with `RealDebt.foreign_default_required`;
+- `CentralBankIndependence.independence_default_vs_inflation`;
+- consolidated vs. separate balance sheets (`BalanceSheets`).
+
+These **overlap** with our theorems (e) and (f) and come from a different school. That makes them a natural cross-school check (OPEN_QUESTIONS 16, 22). The main **possible conflict**: in FTPL, nominal debt "cannot default" because the price level adjusts. That is a settlement effect we deliberately keep out of the formal layer (DD-7). So the handoff's line "Nobody found so far has formalized monetary sovereignty" needs qualifying: FTPL covers neighbouring ground. It does not appear to formalize the debt-limit legal bar or creditor-indexed convertibility.
+
+**Overall fit.** Nothing open in MathEconLib conflicts with our design. #442 is the nearest neighbour, and a bridge (summing obligations by settlement asset into #442's stock) is possible later. Before proposing anything there, we should check against the LeanEconomics FTPL code as well as MathEconLib.

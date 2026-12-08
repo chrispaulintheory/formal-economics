@@ -200,7 +200,7 @@ Every entry has the same parts: **Decision**, **Justification**, **Alternatives*
 
 ## DD-11. Core Lean now, Mathlib later
 
-**Decision.** The first file uses core Lean 4 only (pinned to v4.34.1, the toolchain installed on the owner's Mac; v4.36.0 is blocked by a full disk). It does not use the `module` system.
+**Decision.** The first file uses core Lean 4 only (pinned to v4.36.0, the MathEconLib toolchain; also checked on v4.34.1). It does not use the `module` system.
 
 **Justification.** The build takes seconds instead of downloading several GB of Mathlib cache, and the theorems need no mathematics beyond Booleans and lists.
 

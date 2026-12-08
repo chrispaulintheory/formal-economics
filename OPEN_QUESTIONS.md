@@ -24,7 +24,7 @@ Unresolved questions, grouped by type. Each one names the design decision it aff
 
 13. **Bool vs. Prop.** The core-Lean file uses `Bool` fields for decidability. A Mathlib port would use `Prop` with `Decidable` instances. Does anything change in the statements? (DD-9, DD-11)
 14. **Amounts.** Natural numbers cannot represent net positions or interest. Which results would need `ℚ` or `ℝ`? (DD-9)
-15. **Lean version.** The file is checked on Lean 4.34.1. MathEconLib uses 4.36.0, which is not yet installed because the internal disk is full. Re-check on 4.36.0 before any contribution. (DD-11)
+15. **Lean version.** Resolved for now: the file is checked on Lean 4.36.0, matching MathEconLib. Upgrades to 4.37 and later need a re-check. (DD-11)
 16. **Bridge to the FTPL formalization.** Can we state and prove, on one shared case, how our classification relates to `RealDebt.foreign_default_required` and `CentralBankIndependence.independence_default_vs_inflation` in LeanEconomics? This would be a direct cross-school check. (DD-12)
 
 ## Empirical (for the tribunal, not the formal layer)

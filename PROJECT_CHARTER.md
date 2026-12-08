@@ -53,7 +53,7 @@ Apache License 2.0, compatible with MathEconLib. Copyright 2026 Chris Paul.
 
 - [ ] this charter is agreed
 - [x] the git repository exists with an Apache-2.0 licence
-- [x] Lean is installed and the MathEconLib conventions have been surveyed (its build is skipped until disk space allows)
+- [x] Lean is installed and the MathEconLib conventions have been surveyed (MathEconLib's own build not yet run)
 - [ ] the foundational monetary concepts are defined (first draft in `MonetaryObligations.lean`; under review)
 - [x] `MonetaryObligations.lean` compiles, with a verification report
 - [ ] real-world monetary arrangements are documented (six cases encoded; source checks still pending)

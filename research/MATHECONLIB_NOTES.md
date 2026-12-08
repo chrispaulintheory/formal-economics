@@ -8,12 +8,12 @@ Labels used here: **[read]** = taken directly from a file or issue I read; **[in
 
 | Item | MathEconLib | Formal Economics now |
 |---|---|---|
-| Lean toolchain | `leanprover/lean4:v4.36.0` (latest stable release, 16 Nov 2026) [read] | `v4.34.1` (the only toolchain installed on this Mac) |
+| Lean toolchain | `leanprover/lean4:v4.36.0` (latest stable release, 16 Nov 2026) [read] | `v4.36.0` (elan home on `/Volumes/projects/.elan`) |
 | Mathlib | `v4.36.0`, rev `fc4f59e5…` [read] | not used (core Lean only, per handoff §6) |
 | Lake config format | `lakefile.toml` [read] | `lakefile.toml` |
 | Lean module system | 221 of 224 library files start with `module` and use `public import` [read] | not yet used |
 
-The build was **not** run. It needs the v4.36.0 toolchain and the Mathlib cache (`lake exe cache get`, several GB), which count as installing software and need approval. Moving our pin to v4.36.0 is recommended before any contribution, and is a one-line change once the toolchain is installed.
+MathEconLib's own build was **not** run. It needs the Mathlib cache (`lake exe cache get`, several GB). The v4.36.0 toolchain is now installed and our project is pinned to it.
 
 ## 2. Conventions to copy
 
@@ -47,7 +47,7 @@ Authors: Chris Paul
 
 1. **Macro is no longer empty.** The handoff says monetary/fiscal theory is "long-term scope only and empty". On `main` there is still no macro code [read], but since 5 Dec 2026 there are open design issues: Solow steady states (#416, draft PR #453 in `MathEconLibExamples/Macroeconomics/`), finite-horizon debt-to-GDP dynamics (#442), discretionary monetary policy (#547, #548), the Taylor principle (#518), and others (#508, #517, #555, #563). None covers monetary sovereignty, settlement assets, or debt-ceiling legal authority [read, via issue search]. Absence in a keyword search is not proof.
 2. **#442 is the closest neighbor.** It proposes debt-ratio accounting and states explicitly that its result "concerns the stated deterministic model, not sovereign solvency or a policy forecast" [read]. Our work would sit beside it: what a debtor *can* settle, not how the ratio evolves.
-3. **Toolchain.** `elan` 4.2.4 is installed but `~/.elan/bin` is not on `PATH` and there is no default toolchain. Only v4.34.1 is installed; MathEconLib needs v4.36.0.
+3. **Toolchain.** `elan` 4.2.4 is installed but `~/.elan/bin` is not on `PATH` and there is no default toolchain. Only v4.34.1 was installed; MathEconLib needs v4.36.0. *Update, 8 Dec:* elan now lives on `/Volumes/projects/.elan` (set in `~/.zprofile`) and v4.36.0 is installed and pinned.
 4. **Config format** is `lakefile.toml`, not `lakefile.lean`.
 
 ## 4. How a "monetary operations" contribution would fit

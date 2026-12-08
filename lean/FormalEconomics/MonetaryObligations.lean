@@ -7,7 +7,10 @@ Authors: Chris Paul
 /-!
 # Monetary obligations, settlement capacity and default causes
 
-## Verification report (8 Dec 2026, Lean 4.34.1, core Lean only, no Mathlib)
+## Verification report (8 Dec 2026, core Lean only, no Mathlib)
+
+Checked on Lean 4.36.0 (the MathEconLib toolchain) and earlier on Lean 4.34.1, with identical
+results.
 
 `lake build` succeeded with no errors and no warnings. `#print axioms` was run on every theorem
 (`lean/scripts/PrintAxioms.lean`). The file contains no `sorry`, `admit`, `native_decide` or

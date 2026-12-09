@@ -40,6 +40,12 @@ import pandas as pd
 import sympy as sp
 import z3
 
+from ..epistemology.provenance import (
+    _ENGINE_PROVENANCE_TOKEN,
+    ExecutionProvenance,
+    TrustOrigin,
+    stamp_engine_provenance,
+)
 from ..epistemology.schema import (
     AssumptionCategory,
     AssumptionStatus,
@@ -145,9 +151,10 @@ class GraphDependentCertificate:
     unverified_identification_assumptions: List[str]
     symbolic_algebraic_check: Dict[str, Any]
     unsupported_reason: Optional[str] = None
+    _engine_built: bool = field(default=False, repr=False)
 
     def to_identification_result(self) -> IdentificationResult:
-        return IdentificationResult(
+        prelim = IdentificationResult(
             certificate_id=self.certificate_id,
             graph_name=self.graph_name,
             graph_hash=self.graph_hash,
@@ -170,6 +177,47 @@ class GraphDependentCertificate:
             formal_proposition=self.formal_proposition,
             verification_method=self.verification_method,
             guarantee_scope=self.guarantee_scope,
+        )
+        if not self._engine_built:
+            return prelim
+        prov = stamp_engine_provenance(
+            procedure_name="m7.identification.certificates.build_graph_dependent_certificate",
+            result_payload=prelim.to_dict(),
+            model_or_graph_hash=self.graph_hash,
+            estimand_summary=self.causal_estimand,
+            config={
+                "design_regime": self.design_regime,
+                "treatment": self.treatment,
+                "outcome": self.outcome,
+                "adjustment_set": list(self.proposed_adjustment_set),
+                "verified_instruments": list(self.verified_instruments),
+            },
+            _token=_ENGINE_PROVENANCE_TOKEN,
+        )
+        return IdentificationResult(
+            certificate_id=prelim.certificate_id,
+            graph_name=prelim.graph_name,
+            graph_hash=prelim.graph_hash,
+            treatment=prelim.treatment,
+            outcome=prelim.outcome,
+            design_regime=prelim.design_regime,
+            identification_method=prelim.identification_method,
+            identified_conditionally=prelim.identified_conditionally,
+            graph_validity_holds=prelim.graph_validity_holds,
+            symbolic_check_graph_dependent=prelim.symbolic_check_graph_dependent,
+            symbolic_check_passed=prelim.symbolic_check_passed,
+            graph_reality_verified=False,
+            verified_instruments=prelim.verified_instruments,
+            rejected_instruments=prelim.rejected_instruments,
+            adjustment_set=prelim.adjustment_set,
+            violating_paths=prelim.violating_paths,
+            unverified_load_bearing_assumptions=prelim.unverified_load_bearing_assumptions,
+            timing_validated=prelim.timing_validated,
+            unsupported_reason=prelim.unsupported_reason,
+            formal_proposition=prelim.formal_proposition,
+            verification_method=prelim.verification_method,
+            guarantee_scope=prelim.guarantee_scope,
+            provenance=prov,
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1089,4 +1137,5 @@ def build_graph_dependent_certificate(
         unverified_identification_assumptions=unverified_assumps,
         symbolic_algebraic_check=sym_check,
         unsupported_reason=unsupported_reason,
+        _engine_built=True,
     )

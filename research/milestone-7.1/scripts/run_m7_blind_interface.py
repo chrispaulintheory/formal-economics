@@ -32,9 +32,11 @@ from m7.epistemology import (
     Assumption,
     AssumptionCategory,
     AssumptionStatus,
+    Evidence,
     KnowledgeTier,
     ScientificVerdict,
     Scope,
+    VerdictRegister,
     WarrantViolationError,
 )
 from m7.experiments import (
@@ -168,6 +170,7 @@ def main() -> int:
     p_aud.add_argument("--data", type=Path, required=True)
     p_aud.add_argument("--spec", type=Path, required=True)
     p_aud.add_argument("--out", type=Path, required=True)
+    p_aud.add_argument("--registry", type=Path, required=False)
 
     p_cert = sub.add_parser("certificate")
     p_cert.add_argument("--spec", type=Path, required=True)
@@ -194,15 +197,59 @@ def main() -> int:
     p_war = sub.add_parser("warrant-check")
     p_war.add_argument("--verdict-json", type=Path, required=True)
     p_war.add_argument("--out", type=Path, required=True)
+    p_war.add_argument("--registry", type=Path, required=False)
+    p_war.add_argument("--require-registered", action="store_true", default=False)
+
+    p_rev = sub.add_parser("revoke-verdict")
+    p_rev.add_argument("--registry", type=Path, required=True)
+    p_rev.add_argument("--verdict-id-or-digest", type=str, required=True)
+    p_rev.add_argument("--reason", type=str, required=True)
+    p_rev.add_argument("--evidence-id", type=str, required=False)
+    p_rev.add_argument("--out", type=Path, required=True)
+
+    p_ev = sub.add_parser("record-evidence")
+    p_ev.add_argument("--registry", type=Path, required=True)
+    p_ev.add_argument("--assumption-id", type=str, required=True)
+    p_ev.add_argument("--evidence-json", type=Path, required=True)
+    p_ev.add_argument("--reason", type=str, required=False)
+    p_ev.add_argument("--out", type=Path, required=True)
 
     args = ap.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
 
+    if args.mode == "revoke-verdict":
+        reg = VerdictRegister(args.registry)
+        rec = reg.revoke_verdict(
+            args.verdict_id_or_digest,
+            reason=args.reason,
+            superseding_evidence_id=args.evidence_id,
+        )
+        args.out.write_text(json.dumps(rec, indent=2, sort_keys=True), encoding="utf-8")
+        return 0
+
+    if args.mode == "record-evidence":
+        reg = VerdictRegister(args.registry)
+        ev_raw = json.loads(args.evidence_json.read_text(encoding="utf-8"))
+        rec = reg.record_contradicting_evidence(
+            args.assumption_id,
+            ev_raw,
+            reason=args.reason,
+        )
+        args.out.write_text(json.dumps(rec, indent=2, sort_keys=True), encoding="utf-8")
+        return 0
+
     if args.mode == "warrant-check":
         raw = json.loads(args.verdict_json.read_text(encoding="utf-8"))
+        reg = VerdictRegister(args.registry) if args.registry else None
         try:
-            v = ScientificVerdict.from_dict(raw)
-            res = {"valid": True, "verdict_status": v.status.value, "warrant_digest": v.warrant_digest}
+            v = ScientificVerdict.from_dict(raw, registry=reg, require_registered=bool(args.require_registered))
+            res = {
+                "valid": True,
+                "verdict_id": v.verdict_id,
+                "verdict_status": v.status.value,
+                "warrant_digest": v.warrant_digest,
+                "verdict_digest": v.verdict_digest,
+            }
             args.out.write_text(json.dumps(res, indent=2, sort_keys=True), encoding="utf-8")
             return 0
         except WarrantViolationError as exc:
@@ -238,6 +285,7 @@ def main() -> int:
         if "lag_x" in spec and "timing_spec" not in spec:
             ts = TimingSpec(treatment_lag=int(spec["lag_x"]))
         scope = Scope.from_dict(spec["scope"]) if "scope" in spec else None
+        reg = VerdictRegister(args.registry) if args.registry else None
         res = run_epistemic_causal_audit(
             df=df,
             outcome_col=spec["outcome_col"],
@@ -262,6 +310,7 @@ def main() -> int:
             scope=scope,
             causal_claim=spec.get("causal_claim"),
             interference_detected=bool(spec.get("interference_detected", False)),
+            registry=reg,
         )
         out_obj = {k: v for k, v in res.items() if k != "_objects"}
         args.out.write_text(json.dumps(out_obj, indent=2, sort_keys=True), encoding="utf-8")

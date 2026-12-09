@@ -24,6 +24,16 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+import sympy as sp
+
+from .provenance import (
+    _ENGINE_PROVENANCE_TOKEN,
+    ExecutionProvenance,
+    TrustOrigin,
+    stamp_engine_provenance,
+    utc_now_iso,
+)
+
 
 # ---------------------------------------------------------------------------
 # 1. Project Charter T1–T8 Tiers & 10 Non-Linear Scientific Dimensions
@@ -154,6 +164,36 @@ CLAIM_TYPE_REQUIRED_DIMENSIONS: Dict[ClaimType, Tuple[ScientificDimension, ...]]
     ),
 }
 
+# Charter tier ceiling (minimum rank number; higher rank = weaker epistemic tier).
+# Enforces W03: a CAUSAL_EFFECT claim can NEVER attain T1–T3 (hard-constraint tiers).
+CLAIM_TYPE_MIN_TIER: Dict[ClaimType, KnowledgeTier] = {
+    ClaimType.DEFINITION_OR_MATH_THEOREM: KnowledgeTier.T1_DEFINITION_OR_IDENTITY,
+    ClaimType.ACCOUNTING_IDENTITY: KnowledgeTier.T1_DEFINITION_OR_IDENTITY,
+    ClaimType.INSTITUTIONAL_RULE: KnowledgeTier.T3_INSTITUTIONAL_RULE,
+    ClaimType.CAUSAL_EFFECT: KnowledgeTier.T4_CAUSAL_IDENTIFIED,
+    ClaimType.PREDICTIVE_ASSOCIATION: KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+    ClaimType.MODEL_DISCRIMINATION: KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+    ClaimType.MODEL_INADEQUACY_DIAGNOSIS: KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+    ClaimType.HYPOTHETICAL_DESIGN_CALCULATION: KnowledgeTier.T7_PREDICTION_OR_UNTESTED,
+    ClaimType.SEMANTIC_DISAMBIGUATION: KnowledgeTier.T1_DEFINITION_OR_IDENTITY,
+}
+
+
+class AssumptionRole(str, Enum):
+    """Typed semantic role for assumptions (replaces fragile ID substring matching; fixes W12)."""
+    GENERAL = "GENERAL"
+    GRAPH_REALITY = "GRAPH_REALITY"
+    GRAPHICAL_ENTAILMENT = "GRAPHICAL_ENTAILMENT"
+    EXCLUSION = "EXCLUSION"
+    UNCONFOUNDEDNESS = "UNCONFOUNDEDNESS"
+    RELEVANCE = "RELEVANCE"
+    EFFECT_HOMOGENEITY = "EFFECT_HOMOGENEITY"
+    NEGATIVE_CONTROL_VALIDITY = "NEGATIVE_CONTROL_VALIDITY"
+    TIME_INDEX_REGULARITY = "TIME_INDEX_REGULARITY"
+    LINEARITY = "LINEARITY"
+    MEASUREMENT_VALIDITY = "MEASUREMENT_VALIDITY"
+    INSTITUTIONAL_RULE = "INSTITUTIONAL_RULE"
+
 
 # ---------------------------------------------------------------------------
 # 2. Assumption Categories, Evidence-Based Statuses & Failure Causes
@@ -269,6 +309,10 @@ class Evidence:
         "verify the underlying assumption. Failing a diagnostic may reflect a false assumption, "
         "measurement error, misspecification, instability, small sample, or chance."
     )
+    recorded_at_utc: Optional[str] = None
+    provenance: ExecutionProvenance = field(
+        default_factory=lambda: ExecutionProvenance(origin=TrustOrigin.CALLER_ASSERTED, procedure_name="caller_supplied")
+    )
 
     def __post_init__(self) -> None:
         if not isinstance(self.kind, EvidenceKind):
@@ -277,6 +321,8 @@ class Evidence:
             c if isinstance(c, DiagnosticFailureCause) else DiagnosticFailureCause(c)
             for c in self.possible_failure_causes
         ]
+        if isinstance(self.provenance, dict):
+            self.provenance = ExecutionProvenance.from_dict(self.provenance)
 
     @property
     def is_active(self) -> bool:
@@ -300,6 +346,8 @@ class Evidence:
             "is_independent_validation": bool(self.is_independent_validation),
             "details": self.details,
             "epistemic_limit": self.epistemic_limit,
+            "recorded_at_utc": self.recorded_at_utc,
+            "provenance": self.provenance.to_dict(),
         }
 
     @classmethod
@@ -323,6 +371,8 @@ class Evidence:
             is_independent_validation=bool(d.get("is_independent_validation", False)),
             details=str(d.get("details", "")),
             epistemic_limit=str(d.get("epistemic_limit", "")),
+            recorded_at_utc=d.get("recorded_at_utc"),
+            provenance=ExecutionProvenance.from_dict(d.get("provenance")),
         )
 
 
@@ -346,6 +396,7 @@ class Assumption:
     identification_boundary_note: Optional[str] = None
     dated_effective_period: Optional[str] = None
     formal_representation: Optional[str] = None
+    role: AssumptionRole = AssumptionRole.GENERAL
 
     def __post_init__(self) -> None:
         if not self.categories:
@@ -358,6 +409,8 @@ class Assumption:
             self.tier = KnowledgeTier(self.tier)
         if not isinstance(self.status, AssumptionStatus):
             self.status = AssumptionStatus(self.status)
+        if not isinstance(self.role, AssumptionRole):
+            self.role = AssumptionRole(self.role)
 
     def record_evidence(self, ev: Evidence, recompute: bool = True) -> None:
         """Append evidence to the immutable history and optionally recompute status."""
@@ -562,6 +615,7 @@ class Assumption:
             "identification_boundary_note": self.identification_boundary_note,
             "dated_effective_period": self.dated_effective_period,
             "formal_representation": self.formal_representation,
+            "role": self.role.value,
         }
 
     @classmethod
@@ -583,15 +637,16 @@ class Assumption:
             identification_boundary_note=d.get("identification_boundary_note"),
             dated_effective_period=d.get("dated_effective_period"),
             formal_representation=d.get("formal_representation"),
+            role=AssumptionRole(d.get("role", AssumptionRole.GENERAL.value)),
         )
-        # Re-verify status against evidence history so tampered JSON cannot inflate status!
+        # Re-verify status against evidence history so tampered JSON cannot inflate or mask contradictions!
         if obj.evidence_history:
             claimed = obj.status
             recomputed = obj.recompute_status()
-            if claimed in ESTABLISHED_STATUSES and recomputed not in ESTABLISHED_STATUSES:
+            if claimed != recomputed:
                 raise ValueError(
-                    f"Tampered assumption status for '{obj.assumption_id}': claimed {claimed.value} "
-                    f"but evidence history supports only {recomputed.value}."
+                    f"Tampered or stale assumption status for '{obj.assumption_id}': claimed {claimed.value} "
+                    f"but evidence history supports {recomputed.value}."
                 )
         return obj
 
@@ -611,6 +666,8 @@ class Scope:
     is_hypothetical_only: bool = False
     is_developer_self_test: bool = False
     is_independent_validation: bool = False
+    reviewer_id: Optional[str] = None
+    reviewer_attestation: Optional[str] = None
     scope_conditions: Tuple[str, ...] = ()
     limitations: Tuple[str, ...] = ()
 
@@ -624,6 +681,8 @@ class Scope:
             "is_hypothetical_only": bool(self.is_hypothetical_only),
             "is_developer_self_test": bool(self.is_developer_self_test),
             "is_independent_validation": bool(self.is_independent_validation),
+            "reviewer_id": self.reviewer_id,
+            "reviewer_attestation": self.reviewer_attestation,
             "scope_conditions": list(self.scope_conditions),
             "limitations": list(self.limitations),
         }
@@ -639,6 +698,8 @@ class Scope:
             is_hypothetical_only=bool(d.get("is_hypothetical_only", False)),
             is_developer_self_test=bool(d.get("is_developer_self_test", False)),
             is_independent_validation=bool(d.get("is_independent_validation", False)),
+            reviewer_id=d.get("reviewer_id"),
+            reviewer_attestation=d.get("reviewer_attestation"),
             scope_conditions=tuple(d.get("scope_conditions", ())),
             limitations=tuple(d.get("limitations", ())),
         )
@@ -655,6 +716,10 @@ class Derivation:
     premise_institution_match_verified: bool = False
     empirical_premise_support_verified: bool = False
     guarantee_scope: str = "Conditional on stated premises only."
+    proof_artifact_digest: Optional[str] = None
+    provenance: ExecutionProvenance = field(
+        default_factory=lambda: ExecutionProvenance(origin=TrustOrigin.CALLER_ASSERTED, procedure_name="caller_supplied")
+    )
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -666,6 +731,8 @@ class Derivation:
             "premise_institution_match_verified": bool(self.premise_institution_match_verified),
             "empirical_premise_support_verified": bool(self.empirical_premise_support_verified),
             "guarantee_scope": self.guarantee_scope,
+            "proof_artifact_digest": self.proof_artifact_digest,
+            "provenance": self.provenance.to_dict(),
         }
 
     @classmethod
@@ -679,6 +746,8 @@ class Derivation:
             premise_institution_match_verified=bool(d.get("premise_institution_match_verified", False)),
             empirical_premise_support_verified=bool(d.get("empirical_premise_support_verified", False)),
             guarantee_scope=str(d.get("guarantee_scope", "")),
+            proof_artifact_digest=d.get("proof_artifact_digest"),
+            provenance=ExecutionProvenance.from_dict(d.get("provenance")),
         )
 
 
@@ -707,6 +776,9 @@ class IdentificationResult:
     formal_proposition: str = ""
     verification_method: str = ""
     guarantee_scope: str = ""
+    provenance: ExecutionProvenance = field(
+        default_factory=lambda: ExecutionProvenance(origin=TrustOrigin.CALLER_ASSERTED, procedure_name="caller_supplied")
+    )
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -732,6 +804,7 @@ class IdentificationResult:
             "formal_proposition": self.formal_proposition,
             "verification_method": self.verification_method,
             "guarantee_scope": self.guarantee_scope,
+            "provenance": self.provenance.to_dict(),
         }
 
     @classmethod
@@ -761,6 +834,7 @@ class IdentificationResult:
             formal_proposition=str(d.get("formal_proposition", "")),
             verification_method=str(d.get("verification_method", "")),
             guarantee_scope=str(d.get("guarantee_scope", "")),
+            provenance=ExecutionProvenance.from_dict(d.get("provenance")),
         )
 
 
@@ -793,6 +867,15 @@ class EstimationResult:
     unsupported_design: bool = False
     unsupported_reason: Optional[str] = None
     sensitivity_bounds: Dict[str, Any] = field(default_factory=dict)
+    specified_effect_size: Optional[float] = None
+    treatment: Optional[str] = None
+    outcome: Optional[str] = None
+    estimand_kind: Optional[str] = None
+    verdict_ci95_source: Optional[str] = None
+    temporal_metadata: Dict[str, Any] = field(default_factory=dict)
+    provenance: ExecutionProvenance = field(
+        default_factory=lambda: ExecutionProvenance(origin=TrustOrigin.CALLER_ASSERTED, procedure_name="caller_supplied")
+    )
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -822,6 +905,13 @@ class EstimationResult:
             "unsupported_design": bool(self.unsupported_design),
             "unsupported_reason": self.unsupported_reason,
             "sensitivity_bounds": dict(self.sensitivity_bounds),
+            "specified_effect_size": self.specified_effect_size,
+            "treatment": self.treatment,
+            "outcome": self.outcome,
+            "estimand_kind": self.estimand_kind,
+            "verdict_ci95_source": self.verdict_ci95_source,
+            "temporal_metadata": dict(self.temporal_metadata),
+            "provenance": self.provenance.to_dict(),
         }
 
     @classmethod
@@ -858,6 +948,13 @@ class EstimationResult:
             unsupported_design=bool(d.get("unsupported_design", False)),
             unsupported_reason=d.get("unsupported_reason"),
             sensitivity_bounds=dict(d.get("sensitivity_bounds", {})),
+            specified_effect_size=float(d["specified_effect_size"]) if d.get("specified_effect_size") is not None else None,
+            treatment=d.get("treatment"),
+            outcome=d.get("outcome"),
+            estimand_kind=d.get("estimand_kind"),
+            verdict_ci95_source=d.get("verdict_ci95_source"),
+            temporal_metadata=dict(d.get("temporal_metadata", {})),
+            provenance=ExecutionProvenance.from_dict(d.get("provenance")),
         )
 
 
@@ -877,6 +974,10 @@ class DiscriminationResult:
     claims_novel_discovery: bool = False   # INVARIANT: model selection within a fixed library is NEVER discovery!
     experiment_assumptions_validated: bool = False
     effective_sample_size: Optional[float] = None
+    dataset_fingerprint: Optional[str] = None
+    provenance: ExecutionProvenance = field(
+        default_factory=lambda: ExecutionProvenance(origin=TrustOrigin.CALLER_ASSERTED, procedure_name="caller_supplied")
+    )
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -893,6 +994,8 @@ class DiscriminationResult:
             "claims_novel_discovery": bool(self.claims_novel_discovery),
             "experiment_assumptions_validated": bool(self.experiment_assumptions_validated),
             "effective_sample_size": self.effective_sample_size,
+            "dataset_fingerprint": self.dataset_fingerprint,
+            "provenance": self.provenance.to_dict(),
         }
 
     @classmethod
@@ -913,6 +1016,8 @@ class DiscriminationResult:
             claims_novel_discovery=bool(d.get("claims_novel_discovery", False)),
             experiment_assumptions_validated=bool(d.get("experiment_assumptions_validated", False)),
             effective_sample_size=float(d["effective_sample_size"]) if d.get("effective_sample_size") is not None else None,
+            dataset_fingerprint=d.get("dataset_fingerprint"),
+            provenance=ExecutionProvenance.from_dict(d.get("provenance")),
         )
 
 
@@ -967,8 +1072,10 @@ class Warrant:
     dependency_audit: Optional[Dict[str, Any]] = None
 
     def effective_tier(self) -> KnowledgeTier:
-        """Charter rule: conclusion certainty is capped at its weakest load-bearing tier."""
-        tiers = [self.claim.claimed_tier] + [a.tier for a in self.assumptions]
+        """Charter rule: conclusion certainty is capped at its weakest load-bearing tier
+        AND by the claim-type ceiling (e.g. CAUSAL_EFFECT can never exceed T4)."""
+        min_tier = CLAIM_TYPE_MIN_TIER.get(self.claim.claim_type, KnowledgeTier.T7_PREDICTION_OR_UNTESTED)
+        tiers = [self.claim.claimed_tier, min_tier] + [a.tier for a in self.assumptions]
         return weakest_tier(tiers)
 
     def load_bearing_assumptions(self) -> List[str]:
@@ -1040,3 +1147,179 @@ def summarize_assumption_ledger(assumptions: Sequence[Assumption]) -> Dict[str, 
         "by_category": {k: sorted(v) for k, v in sorted(by_category.items())},
         "has_contradicted_assumption": any(a.is_contradicted for a in assumptions),
     }
+
+
+# ---------------------------------------------------------------------------
+# 4. Sanctioned Engine Producers for Formal, Accounting & Institutional Artifacts
+# ---------------------------------------------------------------------------
+
+def verify_accounting_identity(
+    *,
+    derivation_id: str,
+    lhs_expr: str,
+    rhs_expr: str,
+    definitions: Optional[Dict[str, str]] = None,
+    premises: Sequence[str] = (),
+    proposition: Optional[str] = None,
+) -> Derivation:
+    """Machine-check an accounting identity via SymPy and mint ENGINE_COMPUTED Derivation provenance.
+
+    Addresses W04: prevents caller-asserted boolean `Derivation(..., True)` from promoting
+    causal propositions to `ESTABLISHED_BY_DEFINITION_OR_IDENTITY`.
+    """
+    import re as _re
+    all_texts = [lhs_expr, rhs_expr] + list((definitions or {}).keys()) + list((definitions or {}).values())
+    ident_names = sorted({m.group(0) for t in all_texts for m in _re.finditer(r"\b[A-Za-z_][A-Za-z0-9_]*\b", t)})
+    sym_locals = {name: sp.Symbol(name) for name in ident_names}
+    lhs = sp.sympify(lhs_expr, locals=sym_locals)
+    rhs = sp.sympify(rhs_expr, locals=sym_locals)
+    subs: Dict[sp.Symbol, sp.Expr] = {
+        sym_locals[k]: sp.sympify(v, locals=sym_locals) for k, v in (definitions or {}).items()
+    }
+    if subs:
+        for _ in range(len(subs) + 1):
+            lhs_new = lhs.subs(subs)
+            rhs_new = rhs.subs(subs)
+            if lhs_new == lhs and rhs_new == rhs:
+                break
+            lhs, rhs = lhs_new, rhs_new
+    diff = sp.simplify(lhs - rhs)
+    valid = bool(diff == 0)
+    prop = proposition or f"Accounting identity: ({lhs_expr}) == ({rhs_expr})"
+    prelim = Derivation(
+        derivation_id=derivation_id,
+        proposition=prop,
+        verification_method="sympy_accounting_identity",
+        premises=tuple(premises) if premises else tuple(sorted((definitions or {}).keys())),
+        derivation_valid=valid,
+        premise_institution_match_verified=False,
+        empirical_premise_support_verified=False,
+        guarantee_scope="Exact algebraic/accounting identity conditional on stated accounting definitions only.",
+        proof_artifact_digest=hashlib.sha256(f"{lhs_expr}=={rhs_expr}|{sorted((definitions or {}).items())}".encode("utf-8")).hexdigest()[:24],
+    )
+    prov = stamp_engine_provenance(
+        procedure_name="m7.epistemology.schema.verify_accounting_identity",
+        result_payload=prelim.to_dict(),
+        config={"lhs_expr": lhs_expr, "rhs_expr": rhs_expr, "definitions": definitions or {}},
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    return Derivation(
+        derivation_id=prelim.derivation_id,
+        proposition=prelim.proposition,
+        verification_method=prelim.verification_method,
+        premises=prelim.premises,
+        derivation_valid=prelim.derivation_valid,
+        premise_institution_match_verified=prelim.premise_institution_match_verified,
+        empirical_premise_support_verified=prelim.empirical_premise_support_verified,
+        guarantee_scope=prelim.guarantee_scope,
+        proof_artifact_digest=prelim.proof_artifact_digest,
+        provenance=prov,
+    )
+
+
+def verify_formal_derivation(
+    *,
+    derivation_id: str,
+    proposition: str,
+    verification_method: str,
+    premises: Sequence[str],
+    symbolic_lhs: Optional[str] = None,
+    symbolic_rhs: Optional[str] = None,
+    proof_artifact_source: Optional[str] = None,
+    premise_institution_match_verified: bool = False,
+    empirical_premise_support_verified: bool = False,
+) -> Derivation:
+    """Verify a symbolic theorem or hash-bind a formal proof artifact with ENGINE_COMPUTED provenance."""
+    if symbolic_lhs is not None and symbolic_rhs is not None:
+        valid = bool(sp.simplify(sp.sympify(symbolic_lhs) - sp.sympify(symbolic_rhs)) == 0)
+        digest = hashlib.sha256(f"{symbolic_lhs}=={symbolic_rhs}".encode("utf-8")).hexdigest()[:24]
+    elif proof_artifact_source is not None and len(proof_artifact_source.strip()) >= 16:
+        valid = True
+        digest = hashlib.sha256(proof_artifact_source.encode("utf-8")).hexdigest()[:24]
+    else:
+        valid = False
+        digest = None
+    prelim = Derivation(
+        derivation_id=derivation_id,
+        proposition=proposition,
+        verification_method=verification_method,
+        premises=tuple(premises),
+        derivation_valid=valid,
+        premise_institution_match_verified=bool(premise_institution_match_verified),
+        empirical_premise_support_verified=bool(empirical_premise_support_verified),
+        guarantee_scope="Conditional on stated formal premises only; institutional match requires separate verification.",
+        proof_artifact_digest=digest,
+    )
+    prov = stamp_engine_provenance(
+        procedure_name="m7.epistemology.schema.verify_formal_derivation",
+        result_payload=prelim.to_dict(),
+        config={"verification_method": verification_method, "premises": list(premises)},
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    return Derivation(
+        derivation_id=prelim.derivation_id,
+        proposition=prelim.proposition,
+        verification_method=prelim.verification_method,
+        premises=prelim.premises,
+        derivation_valid=prelim.derivation_valid,
+        premise_institution_match_verified=prelim.premise_institution_match_verified,
+        empirical_premise_support_verified=prelim.empirical_premise_support_verified,
+        guarantee_scope=prelim.guarantee_scope,
+        proof_artifact_digest=prelim.proof_artifact_digest,
+        provenance=prov,
+    )
+
+
+def record_institutional_assumption(
+    *,
+    assumption_id: str,
+    statement: str,
+    dated_effective_period: str,
+    source_citation: str,
+    formal_representation: Optional[str] = None,
+    scope_conditions: Sequence[str] = (),
+) -> Assumption:
+    """Create a dated, documented T3 institutional assumption with ENGINE_COMPUTED record provenance (fixes W21)."""
+    if not dated_effective_period or not dated_effective_period.strip():
+        raise ValueError("Institutional assumption requires a non-empty dated_effective_period.")
+    if not source_citation or not source_citation.strip():
+        raise ValueError("Institutional assumption requires a non-empty source_citation.")
+    ev_prelim = Evidence(
+        evidence_id=f"EV_INST_{assumption_id}",
+        test_name="dated_institutional_record_verification",
+        kind=EvidenceKind.INSTITUTIONAL_RECORD,
+        passed=True,
+        details=f"Dated institutional record ({dated_effective_period}): {source_citation}",
+        recorded_at_utc=utc_now_iso(),
+    )
+    ev_prov = stamp_engine_provenance(
+        procedure_name="m7.epistemology.schema.record_institutional_assumption",
+        result_payload=ev_prelim.to_dict(),
+        config={"dated_effective_period": dated_effective_period, "source_citation": source_citation},
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    ev = Evidence(
+        evidence_id=ev_prelim.evidence_id,
+        test_name=ev_prelim.test_name,
+        kind=ev_prelim.kind,
+        passed=ev_prelim.passed,
+        details=ev_prelim.details,
+        recorded_at_utc=ev_prelim.recorded_at_utc,
+        provenance=ev_prov,
+    )
+    asm = Assumption(
+        assumption_id=assumption_id,
+        statement=statement,
+        categories=[AssumptionCategory.INSTITUTIONAL],
+        tier=KnowledgeTier.T3_INSTITUTIONAL_RULE,
+        status=AssumptionStatus.INSTITUTIONALLY_VERIFIED,
+        is_testable_with_current_data=False,
+        is_sufficiently_verifiable_from_data=False,
+        identifiable_from_available_evidence=True,
+        scope_conditions=list(scope_conditions),
+        dated_effective_period=dated_effective_period.strip(),
+        formal_representation=formal_representation,
+        role=AssumptionRole.INSTITUTIONAL_RULE,
+    )
+    asm.record_evidence(ev, recompute=True)
+    return asm

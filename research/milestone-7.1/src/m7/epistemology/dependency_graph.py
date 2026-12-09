@@ -25,6 +25,7 @@ from typing import Any, Dict, FrozenSet, Iterable, List, Optional, Sequence, Set
 import networkx as nx
 import z3
 
+from .provenance import _ENGINE_PROVENANCE_TOKEN, stamp_engine_provenance
 from .schema import Assumption, AssumptionStatus, KnowledgeTier, weakest_tier
 
 
@@ -39,21 +40,40 @@ class EpistemicNodeType(str, Enum):
     SCIENTIFIC_CONCLUSION = "SCIENTIFIC_CONCLUSION"
 
 
+# Conclusions MUST have at least one incoming derivation rule (fixes P3: orphan conclusions are never established).
+_REQUIRES_DERIVATION_NODE_TYPES = frozenset({
+    EpistemicNodeType.SCIENTIFIC_CONCLUSION,
+})
+
+
 @dataclass
 class EpistemicNode:
     node_id: str
     node_type: EpistemicNodeType
     description: str
     assumption: Optional[Assumption] = None
-    can_be_directly_assumed: bool = True  # Relevant only if node is ASSUMPTION with incoming rules
+    # None = auto: leaf assumptions may be directly assumed, derived assumptions (with incoming rules)
+    # CANNOT be directly bypassed unless caller explicitly sets can_be_directly_assumed=True (fixes P4).
+    can_be_directly_assumed: Optional[bool] = None
+    retracted: bool = False
     metadata: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def is_retracted(self) -> bool:
+        if self.retracted:
+            return True
+        if bool(self.metadata.get("retracted", False)):
+            return True
+        st = str(self.metadata.get("status", "")).upper()
+        return st in ("RETRACTED", "INVALIDATED", "CONTRADICTED")
 
     def to_dict(self) -> Dict[str, Any]:
         d: Dict[str, Any] = {
             "node_id": self.node_id,
             "node_type": self.node_type.value,
             "description": self.description,
-            "can_be_directly_assumed": bool(self.can_be_directly_assumed),
+            "can_be_directly_assumed": self.can_be_directly_assumed,
+            "retracted": bool(self.is_retracted),
             "metadata": dict(self.metadata),
         }
         if self.assumption is not None:
@@ -88,7 +108,7 @@ class AssumptionDependencyGraph:
         self.nodes[node.node_id] = node
         self.nx_graph.add_node(node.node_id, node_type=node.node_type.value)
 
-    def add_assumption(self, assumption: Assumption, can_be_directly_assumed: bool = True) -> None:
+    def add_assumption(self, assumption: Assumption, can_be_directly_assumed: Optional[bool] = None) -> None:
         self.add_node(EpistemicNode(
             node_id=assumption.assumption_id,
             node_type=EpistemicNodeType.ASSUMPTION,
@@ -96,6 +116,25 @@ class AssumptionDependencyGraph:
             assumption=assumption,
             can_be_directly_assumed=can_be_directly_assumed,
         ))
+
+    def retract_node(self, node_id: str, reason: str = "") -> None:
+        """Mark any node (including non-assumption observations/estimates) as retracted (fixes P7)."""
+        if node_id not in self.nodes:
+            raise KeyError(f"Unknown node '{node_id}'.")
+        self.nodes[node_id].retracted = True
+        self.nodes[node_id].metadata["retracted"] = True
+        if reason:
+            self.nodes[node_id].metadata["retraction_reason"] = reason
+
+    def _allows_direct_assumption(self, node_id: str) -> bool:
+        node = self.nodes[node_id]
+        if node.node_type != EpistemicNodeType.ASSUMPTION or node.is_retracted:
+            return False
+        has_incoming = bool(self.rules_by_target.get(node_id))
+        if node.can_be_directly_assumed is not None:
+            return bool(node.can_be_directly_assumed)
+        # Default (None): leaf assumptions can be assumed directly; derived assumptions CANNOT bypass premises!
+        return not has_incoming
 
     def add_derivation(
         self,
@@ -139,18 +178,22 @@ class AssumptionDependencyGraph:
         if node_id in visiting:
             return []
         node = self.nodes[node_id]
+        if node.is_retracted:
+            return []
         incoming = self.rules_by_target.get(node_id, [])
 
         if node.node_type == EpistemicNodeType.ASSUMPTION and not incoming:
-            return [frozenset({node_id})]
+            return [frozenset({node_id})] if self._allows_direct_assumption(node_id) else []
         if not incoming:
+            if node.node_type in _REQUIRES_DERIVATION_NODE_TYPES:
+                return []
             return [frozenset()]
 
         next_visiting = visiting | {node_id}
         candidate_sets: List[FrozenSet[str]] = []
 
-        # Consistent semantics with ablation: only allow direct bypass if explicitly permitted!
-        if node.node_type == EpistemicNodeType.ASSUMPTION and node.can_be_directly_assumed:
+        # Consistent semantics with ablation: derived assumptions default to NO direct bypass!
+        if node.node_type == EpistemicNodeType.ASSUMPTION and self._allows_direct_assumption(node_id):
             candidate_sets.append(frozenset({node_id}))
 
         for rule in incoming:
@@ -231,6 +274,10 @@ class AssumptionDependencyGraph:
         so removing B collapses A too!
         """
         removed = set(removed_assumption_ids)
+        # Always propagate retraction of ANY node (including non-assumption estimates/observations; fixes P7).
+        for nid, node in self.nodes.items():
+            if node.is_retracted:
+                removed.add(nid)
         if treat_contradicted_as_removed:
             for nid, node in self.nodes.items():
                 if node.assumption is not None and node.assumption.is_contradicted:
@@ -242,8 +289,15 @@ class AssumptionDependencyGraph:
                 continue
             has_incoming = bool(self.rules_by_target.get(nid))
             if not has_incoming:
-                established.add(nid)
-            elif node.node_type == EpistemicNodeType.ASSUMPTION and node.can_be_directly_assumed:
+                if node.node_type in _REQUIRES_DERIVATION_NODE_TYPES:
+                    # Orphan conclusions with no incoming derivation rule are NEVER established (fixes P3).
+                    continue
+                if node.node_type == EpistemicNodeType.ASSUMPTION:
+                    if self._allows_direct_assumption(nid):
+                        established.add(nid)
+                else:
+                    established.add(nid)
+            elif node.node_type == EpistemicNodeType.ASSUMPTION and self._allows_direct_assumption(nid):
                 established.add(nid)
 
         changed = True
@@ -356,10 +410,26 @@ class AssumptionDependencyGraph:
                 "collapsed_conclusions": surv["collapsed_conclusions"],
             }
 
-        tiers = [a.tier for a in assumptions]
-        weakest = weakest_tier(tiers).value if tiers else None
+        # Compute weakest_assumption_tier over the STRONGEST INTACT consistent path (fixes P5:
+        # unused contradicted OR branches must not drag down the tier of an intact derivation!).
+        if intact_paths:
+            path_weakest_tiers: List[KnowledgeTier] = []
+            for p in intact_paths:
+                p_tiers = [
+                    self.nodes[aid].assumption.tier
+                    for aid in p
+                    if aid in self.nodes and self.nodes[aid].assumption is not None
+                ]
+                path_weakest_tiers.append(
+                    weakest_tier(p_tiers) if p_tiers else KnowledgeTier.T1_DEFINITION_OR_IDENTITY
+                )
+            weakest = min(path_weakest_tiers, key=lambda t: t.rank).value
+        else:
+            weakest = None
 
-        return {
+        retracted_nodes = sorted(nid for nid in ancestors if self.nodes[nid].is_retracted)
+
+        result: Dict[str, Any] = {
             "conclusion_id": conclusion_id,
             "conclusion_description": self.nodes[conclusion_id].description,
             "minimal_sufficient_assumption_sets": min_sets,
@@ -373,6 +443,7 @@ class AssumptionDependencyGraph:
             "not_identifiable_assumptions": not_identifiable,
             "weak_variation_assumptions": weak_variation,
             "contradicted_assumptions": contradicted,
+            "retracted_nodes": retracted_nodes,
             "weakest_assumption_tier": weakest,
             "path_consistency_checks": consistency_by_path,
             "single_assumption_ablation": ablation,
@@ -380,6 +451,36 @@ class AssumptionDependencyGraph:
             "all_intact_path_assumptions_established": (
                 len(intact_paths) > 0 and any(all(aid in established for aid in p) for p in intact_paths)
             ),
+        }
+        result["provenance"] = stamp_engine_provenance(
+            procedure_name="m7.epistemology.dependency_graph.AssumptionDependencyGraph.audit_conclusion",
+            result_payload=result,
+            config={"conclusion_id": conclusion_id, "max_sets": max_sets},
+            _token=_ENGINE_PROVENANCE_TOKEN,
+        ).to_dict()
+        return result
+
+    def derive_conclusion_support_status(self, conclusion_id: str, max_sets: int = 256) -> Dict[str, Any]:
+        """Derive structured conclusion support status directly consumed by issue_scientific_verdict() (fixes P8)."""
+        audit = self.audit_conclusion(conclusion_id, max_sets=max_sets)
+        if not audit["minimal_sufficient_assumption_sets"] and not audit["has_intact_derivation"]:
+            support_status = "NOT_DERIVABLE"
+        elif not audit["has_intact_derivation"]:
+            support_status = "BLOCKED_CONTRADICTED_OR_INCONSISTENT"
+        elif audit["all_intact_path_assumptions_established"]:
+            support_status = "INTACT_ALL_ESTABLISHED"
+        else:
+            support_status = "INTACT_CONDITIONAL_ON_UNVERIFIED"
+        return {
+            "conclusion_id": conclusion_id,
+            "support_status": support_status,
+            "has_intact_derivation": audit["has_intact_derivation"],
+            "intact_consistent_paths": audit["intact_consistent_paths"],
+            "contradicted_assumptions": audit["contradicted_assumptions"],
+            "retracted_nodes": audit["retracted_nodes"],
+            "weakest_assumption_tier": audit["weakest_assumption_tier"],
+            "essential_assumptions_all_paths": audit["essential_assumptions_all_paths"],
+            "audit": audit,
         }
 
     def to_dict(self) -> Dict[str, Any]:

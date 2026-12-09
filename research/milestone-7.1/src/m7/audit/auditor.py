@@ -32,6 +32,7 @@ from ..epistemology import (
     Assumption,
     AssumptionCategory,
     AssumptionDependencyGraph,
+    AssumptionRole,
     AssumptionStatus,
     ClaimType,
     DiagnosticFailureCause,
@@ -44,10 +45,16 @@ from ..epistemology import (
     ScientificClaim,
     ScientificVerdict,
     Scope,
+    VerdictRegister,
     VerdictStatus,
     Warrant,
     issue_scientific_verdict,
     summarize_assumption_ledger,
+)
+from ..epistemology.provenance import (
+    _ENGINE_PROVENANCE_TOKEN,
+    stamp_engine_provenance,
+    utc_now_iso,
 )
 from ..estimation import (
     estimate_backdoor_ols,
@@ -305,13 +312,14 @@ def run_epistemic_causal_audit(
     causal_claim: Optional[str] = None,
     claim_id: str = "CLAIM_CAUSAL_PRIMARY",
     interference_detected: bool = False,
+    registry: Optional[VerdictRegister] = None,
 ) -> Dict[str, Any]:
-    """Execute the full Milestone 7 epistemic causal audit pipeline:
-      1. Build genuinely graph-dependent identification certificate.
+    """Execute the full Milestone 7.1 epistemic causal audit pipeline:
+      1. Build genuinely graph-dependent identification certificate (ENGINE_COMPUTED provenance).
       2. Estimate using ONLY graph-verified instruments & explicit TimingSpec.
       3. Run evidence-based assumption diagnostics with BH-FDR control and power reporting.
       4. Build repaired AND/OR AssumptionDependencyGraph (NEVER marking supplied graph verified!).
-      5. Issue immutable ScientificVerdict strictly via `issue_scientific_verdict()`.
+      5. Issue immutable, provenance-bound ScientificVerdict strictly via `issue_scientific_verdict()`.
     """
     ts = timing_spec or TimingSpec()
     prop_ivs = list(instrument_cols or [])
@@ -322,7 +330,7 @@ def run_epistemic_causal_audit(
         time_period=f"n={len(df)}_observations",
         institutional_regime=",".join(graph_spec.institutional_assumptions) or "unspecified_institution",
         model_class="linear_structural_model",
-        data_provenance="empirical_observed",
+        data_provenance="unspecified",  # Fixes W14: never default unspecified input to 'empirical_observed'
     )
     fp = _df_fingerprint(df, [outcome_col, treatment_col] + prop_ivs + prop_adj)
 
@@ -354,6 +362,7 @@ def run_epistemic_causal_audit(
         is_sufficiently_verifiable_from_data=False,
         identifiable_from_available_evidence=False,
         identification_boundary_note="Graph correctness as a description of reality is NEVER verified by graphical certification.",
+        role=AssumptionRole.GRAPH_REALITY,
     )
     assumptions.append(a_graph_reality)
 
@@ -734,10 +743,55 @@ def run_epistemic_causal_audit(
         for a in assumptions:
             a.recompute_status()
 
+    # Stamp ENGINE_COMPUTED provenance on every finalized Evidence object produced by this audit
+    audit_ts = utc_now_iso()
+    for a in assumptions:
+        for ev in a.evidence_history:
+            ev.recorded_at_utc = ev.recorded_at_utc or audit_ts
+            ev.provenance = stamp_engine_provenance(
+                procedure_name="m7.audit.auditor.run_epistemic_causal_audit",
+                result_payload=ev.to_dict(),
+                dataset_fingerprint=fp,
+                model_or_graph_hash=cert.graph_hash,
+                estimand_summary=cert.causal_estimand,
+                config={"fdr_alpha": fdr_alpha, "alpha": alpha, "design_regime": design_regime},
+                _token=_ENGINE_PROVENANCE_TOKEN,
+            )
+
     # Strip private helper frames before serializing estimation dict
     est_clean = {k: v for k, v in est_dict.items() if not k.startswith("_")}
 
-    # 6. Build EstimationResult + TOST evaluation
+    # 6. Build finalized assumptions (including evidence-backed graphical entailment) + EstimationResult
+    ev_graph_cert = Evidence(
+        evidence_id=f"EV_CERT_{cert.certificate_id}",
+        test_name="graph_dependent_symbolic_and_dsep_certificate",
+        kind=EvidenceKind.LOGICAL_CONSISTENCY,
+        passed=bool(cert.conditional_identification),
+        dataset_fingerprint=fp,
+        details=f"Certificate '{cert.certificate_id}' (graph_hash={cert.graph_hash}): conditional_identification={cert.conditional_identification}.",
+        recorded_at_utc=audit_ts,
+    )
+    ev_graph_cert.provenance = stamp_engine_provenance(
+        procedure_name="m7.identification.certificates.build_graph_dependent_certificate",
+        result_payload=ev_graph_cert.to_dict(),
+        dataset_fingerprint=fp,
+        model_or_graph_hash=cert.graph_hash,
+        estimand_summary=cert.causal_estimand,
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    a_graph_entailment = Assumption(
+        assumption_id="A_GRAPHICAL_CRITERION_MET_CONDITIONAL_ON_DAG",
+        statement=f"Supplied DAG '{graph_spec.name}' satisfies graphical and symbolic identification criteria.",
+        categories=[AssumptionCategory.MATHEMATICAL],
+        tier=KnowledgeTier.T1_DEFINITION_OR_IDENTITY,
+        status=AssumptionStatus.FORMALLY_ESTABLISHED if cert.conditional_identification else AssumptionStatus.FORMALLY_CONTRADICTED,
+        is_testable_with_current_data=False,
+        is_sufficiently_verifiable_from_data=False,
+        role=AssumptionRole.GRAPHICAL_ENTAILMENT,
+    )
+    a_graph_entailment.record_evidence(ev_graph_cert, recompute=True)
+    all_assumptions = assumptions + [a_graph_entailment]
+
     if sesoi_raw is not None:
         delta_raw = abs(float(sesoi_raw))
         sesoi_source = "user_supplied_raw"
@@ -772,7 +826,7 @@ def run_epistemic_causal_audit(
     if "conley_hansen_rossi" in est_clean:
         sens_bounds["conley_hansen_rossi"] = est_clean["conley_hansen_rossi"]
 
-    est_res = EstimationResult(
+    est_prelim = EstimationResult(
         ok=bool(est_clean.get("ok", False)),
         estimator=str(est_clean.get("estimator", "none")),
         estimand=cert.causal_estimand,
@@ -799,6 +853,61 @@ def run_epistemic_causal_audit(
         unsupported_design=bool(est_clean.get("unsupported_design", cert.unsupported_reason is not None)),
         unsupported_reason=est_clean.get("unsupported_reason") or cert.unsupported_reason,
         sensitivity_bounds=sens_bounds,
+        specified_effect_size=float(specified_effect_size) if specified_effect_size is not None else None,
+        treatment=treatment_col,
+        outcome=outcome_col,
+        estimand_kind=ts.estimand_kind,
+    )
+    est_prov = stamp_engine_provenance(
+        procedure_name="m7.audit.auditor.run_epistemic_causal_audit",
+        result_payload=est_prelim.to_dict(),
+        dataset_fingerprint=fp,
+        model_or_graph_hash=cert.graph_hash,
+        estimand_summary=cert.causal_estimand,
+        config={
+            "design_regime": design_regime,
+            "treatment_col": treatment_col,
+            "outcome_col": outcome_col,
+            "alpha": alpha,
+            "fdr_alpha": fdr_alpha,
+            "sesoi_raw": sesoi_raw,
+            "specified_effect_size": specified_effect_size,
+        },
+        assumptions_payload=[a.to_dict() for a in all_assumptions],
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    est_res = EstimationResult(
+        ok=est_prelim.ok,
+        estimator=est_prelim.estimator,
+        estimand=est_prelim.estimand,
+        n=est_prelim.n,
+        beta=est_prelim.beta,
+        se=est_prelim.se,
+        p_value=est_prelim.p_value,
+        ci95=est_prelim.ci95,
+        ci90=est_prelim.ci90,
+        ar_ci95=est_prelim.ar_ci95,
+        ar_ci90=est_prelim.ar_ci90,
+        ar_bounded=est_prelim.ar_bounded,
+        ar_excludes_zero=est_prelim.ar_excludes_zero,
+        first_stage_f_conv=est_prelim.first_stage_f_conv,
+        first_stage_f_robust=est_prelim.first_stage_f_robust,
+        weak_identification=est_prelim.weak_identification,
+        sesoi_raw=est_prelim.sesoi_raw,
+        sesoi_source=est_prelim.sesoi_source,
+        tost_passed=est_prelim.tost_passed,
+        statistically_significant=est_prelim.statistically_significant,
+        measurement_valid_for_estimator=est_prelim.measurement_valid_for_estimator,
+        interference_detected=est_prelim.interference_detected,
+        timing_valid=est_prelim.timing_valid,
+        unsupported_design=est_prelim.unsupported_design,
+        unsupported_reason=est_prelim.unsupported_reason,
+        sensitivity_bounds=est_prelim.sensitivity_bounds,
+        specified_effect_size=est_prelim.specified_effect_size,
+        treatment=est_prelim.treatment,
+        outcome=est_prelim.outcome,
+        estimand_kind=est_prelim.estimand_kind,
+        provenance=est_prov,
     )
 
     # 7. Build Repaired AssumptionDependencyGraph (DRIVES the verdict!)
@@ -808,18 +917,6 @@ def run_epistemic_causal_audit(
     dep_g.add_node(EpistemicNode("EST_MAIN", EpistemicNodeType.EMPIRICAL_ESTIMATE, f"beta={est_res.beta}, ci95={est_res.ci95}"))
     dep_g.add_node(EpistemicNode(claim_id, EpistemicNodeType.SCIENTIFIC_CONCLUSION, claim_text))
 
-    # NOTE: Graphical entailment (conditional on assumed graph) is SEPARATE from A_GRAPH_MATCHES_REALITY!
-    a_graph_entailment = Assumption(
-        assumption_id="A_GRAPHICAL_CRITERION_MET_CONDITIONAL_ON_DAG",
-        statement=f"Supplied DAG '{graph_spec.name}' satisfies graphical and symbolic identification criteria.",
-        categories=[AssumptionCategory.MATHEMATICAL],
-        tier=KnowledgeTier.T1_DEFINITION_OR_IDENTITY,
-        status=AssumptionStatus.FORMALLY_ESTABLISHED if cert.conditional_identification else AssumptionStatus.FORMALLY_CONTRADICTED,
-        is_testable_with_current_data=False,
-        is_sufficiently_verifiable_from_data=False,
-    )
-    all_assumptions = assumptions + [a_graph_entailment]
-
     id_premises = ["OBS_DATA"]
     for a in all_assumptions:
         dep_g.add_assumption(a)
@@ -828,7 +925,8 @@ def run_epistemic_causal_audit(
     dep_g.add_derivation("R_ID", "ID_STRATEGY", id_premises, "Identification requires graphical criteria AND non-contradicted load-bearing assumptions.")
     dep_g.add_derivation("R_EST", "EST_MAIN", ["OBS_DATA", "ID_STRATEGY"], "Estimation conditional on identification.")
     dep_g.add_derivation("R_CONC", claim_id, ["EST_MAIN", "ID_STRATEGY"], "Causal conclusion derived from estimate + identification.")
-    dep_audit = dep_g.audit_conclusion(claim_id)
+    dep_support = dep_g.derive_conclusion_support_status(claim_id)
+    dep_audit = dep_support["audit"]
 
     # 8. Derive requested verdict strictly from dependency graph + certificate + estimation + TOST
     claim_obj = ScientificClaim(
@@ -906,7 +1004,13 @@ def run_epistemic_causal_audit(
         req_status = VerdictStatus.INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION
         expl = f"Insufficient precision to establish nonzero effect or practical equivalence: beta={est_res.beta:.4f}, 95% CI {list(est_res.ci95)}."
 
-    verdict: ScientificVerdict = issue_scientific_verdict(req_status, warrant, explanation=expl)
+    verdict: ScientificVerdict = issue_scientific_verdict(
+        req_status,
+        warrant,
+        explanation=expl,
+        dependency_graph=dep_g,
+        registry=registry,
+    )
 
     return {
         "claim": claim_text,
@@ -925,4 +1029,93 @@ def run_epistemic_causal_audit(
             "warrant": warrant,
             "dependency_graph": dep_g,
         },
+    }
+
+
+def run_predictive_association_audit(
+    df: pd.DataFrame,
+    outcome_col: str,
+    predictor_col: str,
+    control_cols: Optional[Sequence[str]] = None,
+    *,
+    alpha: float = 0.05,
+    scope: Optional[Scope] = None,
+    claim_id: str = "CLAIM_PREDICTIVE_PRIMARY",
+    statement: Optional[str] = None,
+    registry: Optional[VerdictRegister] = None,
+) -> Dict[str, Any]:
+    """Sanctioned ENGINE_COMPUTED predictive association audit (explicitly non-causal, T5)."""
+    controls = list(control_cols or [])
+    fp = _df_fingerprint(df, [outcome_col, predictor_col] + controls)
+    est_dict = estimate_backdoor_ols(df, outcome_col, predictor_col, controls, timing_spec=TimingSpec(), alpha=alpha)
+    eff_scope = scope or Scope(
+        population_or_economy="unspecified_sample",
+        time_period=f"n={len(df)}_observations",
+        institutional_regime="predictive_association_only",
+        data_provenance="unspecified",
+    )
+    ok = bool(est_dict.get("ok", False))
+    ci95 = tuple(est_dict["ci95"]) if ok and est_dict.get("ci95") else None
+    ci90 = tuple(est_dict["ci90"]) if ok and est_dict.get("ci90") else None
+    p_v = float(est_dict["p_value"]) if ok and est_dict.get("p_value") is not None else None
+    sig = bool(ok and ci95 is not None and (ci95[0] > 0.0 or ci95[1] < 0.0) and (p_v is None or p_v < alpha))
+    estimand = f"predictive_slope({predictor_col} -> {outcome_col} | controls={controls})"
+    est_prelim = EstimationResult(
+        ok=ok,
+        estimator=str(est_dict.get("estimator", "ols_HC3")),
+        estimand=estimand,
+        n=int(est_dict.get("n", 0)),
+        beta=float(est_dict["beta"]) if ok else None,
+        se=float(est_dict["se"]) if ok else None,
+        p_value=p_v,
+        ci95=ci95,
+        ci90=ci90,
+        statistically_significant=sig,
+        measurement_valid_for_estimator=True,
+        treatment=predictor_col,
+        outcome=outcome_col,
+    )
+    est_prov = stamp_engine_provenance(
+        procedure_name="m7.audit.auditor.run_predictive_association_audit",
+        result_payload=est_prelim.to_dict(),
+        dataset_fingerprint=fp,
+        estimand_summary=estimand,
+        config={"outcome_col": outcome_col, "predictor_col": predictor_col, "controls": controls, "alpha": alpha},
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    est_res = EstimationResult(
+        ok=est_prelim.ok,
+        estimator=est_prelim.estimator,
+        estimand=est_prelim.estimand,
+        n=est_prelim.n,
+        beta=est_prelim.beta,
+        se=est_prelim.se,
+        p_value=est_prelim.p_value,
+        ci95=est_prelim.ci95,
+        ci90=est_prelim.ci90,
+        statistically_significant=est_prelim.statistically_significant,
+        measurement_valid_for_estimator=True,
+        treatment=predictor_col,
+        outcome=outcome_col,
+        provenance=est_prov,
+    )
+    claim_obj = ScientificClaim(
+        claim_id=claim_id,
+        claim_type=ClaimType.PREDICTIVE_ASSOCIATION,
+        statement=statement or f"Predictive association between {predictor_col} and {outcome_col} (non-causal).",
+        claimed_tier=KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+        scope=eff_scope,
+        estimand_summary=estimand,
+    )
+    req_status = (
+        VerdictStatus.PREDICTIVE_ASSOCIATION_SUPPORTED
+        if sig
+        else VerdictStatus.INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION
+    )
+    warrant = Warrant(claim=claim_obj, estimation=est_res)
+    verdict = issue_scientific_verdict(req_status, warrant, registry=registry)
+    return {
+        "estimation": {k: v for k, v in est_dict.items() if not k.startswith("_")},
+        "verdict": verdict.to_dict(),
+        "_objects": {"verdict": verdict, "warrant": warrant, "estimation": est_res},
     }

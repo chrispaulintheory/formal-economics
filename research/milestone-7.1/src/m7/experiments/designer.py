@@ -55,9 +55,14 @@ from ..epistemology import (
     ScientificClaim,
     ScientificVerdict,
     Scope,
+    VerdictRegister,
     VerdictStatus,
     Warrant,
     issue_scientific_verdict,
+)
+from ..epistemology.provenance import (
+    _ENGINE_PROVENANCE_TOKEN,
+    stamp_engine_provenance,
 )
 from ..inadequacy import (
     InadequacyClassification,
@@ -653,14 +658,20 @@ def design_assumption_aware_experiments(
         rec_status = "NO_SUFFICIENTLY_INFORMATIVE_EXPERIMENT"
 
     # Issue warrant-enforced ScientificVerdict distinguishing hypothetical design from empirical comparison!
+    is_hyp = bool(is_hypothetical_parameterization or observational_data is None)
+    obs_fp = (
+        _data_fingerprint("observational_design_baseline", observational_data, curr)
+        if observational_data is not None
+        else None
+    )
     eff_scope = scope or Scope(
         population_or_economy="candidate_experiment_design_space",
         time_period="ex_ante_design",
         institutional_regime=",".join(hyps[0].actors_and_institutions) if hyps else "unspecified",
-        data_provenance="hypothetical_parameterization" if is_hypothetical_parameterization else "empirical_observed",
-        is_hypothetical_only=bool(is_hypothetical_parameterization or observational_data is None),
+        data_provenance="hypothetical_parameterization" if is_hyp else "unspecified",
+        is_hypothetical_only=is_hyp,
     )
-    disc_res = DiscriminationResult(
+    disc_prelim = DiscriminationResult(
         hypothesis_ids=tuple(h.hypothesis_id for h in hyps),
         posteriors=tuple((h.hypothesis_id, float(p)) for h, p in zip(hyps, post)),
         top_hypothesis_id=hyps[int(np.argmax(post))].hypothesis_id,
@@ -669,9 +680,32 @@ def design_assumption_aware_experiments(
         assumption_robust_eig_bits=evals[0]["assumption_robust_eig_bits"] if evals else 0.0,
         inadequacy_classification=obs_inadequacy["classification"] if obs_inadequacy else "NOT_EVALUATED",
         inadequacy_cause_resolved=bool(obs_inadequacy.get("cause_resolved", False)) if obs_inadequacy else False,
-        is_hypothetical_parameterization=bool(is_hypothetical_parameterization or observational_data is None),
+        is_hypothetical_parameterization=is_hyp,
         library_conditional_only=True,
         claims_novel_discovery=False,
+        dataset_fingerprint=obs_fp,
+    )
+    disc_prov = stamp_engine_provenance(
+        procedure_name="m7.experiments.designer.design_assumption_aware_experiments",
+        result_payload=disc_prelim.to_dict(),
+        dataset_fingerprint=obs_fp,
+        config={"is_hypothetical_parameterization": is_hyp, "n_hyps": len(hyps), "n_cands": len(evals)},
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    disc_res = DiscriminationResult(
+        hypothesis_ids=disc_prelim.hypothesis_ids,
+        posteriors=disc_prelim.posteriors,
+        top_hypothesis_id=disc_prelim.top_hypothesis_id,
+        top_posterior=disc_prelim.top_posterior,
+        nominal_eig_bits=disc_prelim.nominal_eig_bits,
+        assumption_robust_eig_bits=disc_prelim.assumption_robust_eig_bits,
+        inadequacy_classification=disc_prelim.inadequacy_classification,
+        inadequacy_cause_resolved=disc_prelim.inadequacy_cause_resolved,
+        is_hypothetical_parameterization=disc_prelim.is_hypothetical_parameterization,
+        library_conditional_only=True,
+        claims_novel_discovery=False,
+        dataset_fingerprint=obs_fp,
+        provenance=disc_prov,
     )
     claim = ScientificClaim(
         claim_id="CLAIM_EXPERIMENT_DESIGN",
@@ -835,9 +869,9 @@ def update_hypotheses_sequentially(
         population_or_economy="sequential_evidence_sample",
         time_period=f"n={n}_neff={n_eff}",
         institutional_regime=",".join(hyps[0].actors_and_institutions) if hyps else "unspecified",
-        data_provenance="empirical_observed",
+        data_provenance="unspecified",
     )
-    disc_res = DiscriminationResult(
+    disc_prelim = DiscriminationResult(
         hypothesis_ids=tuple(h.hypothesis_id for h in hyps),
         posteriors=tuple((h.hypothesis_id, float(p)) for h, p in zip(hyps, post)),
         top_hypothesis_id=top_id,
@@ -849,6 +883,29 @@ def update_hypotheses_sequentially(
         claims_novel_discovery=False,
         experiment_assumptions_validated=not assumption_failure_favored,
         effective_sample_size=n_eff,
+        dataset_fingerprint=fp,
+    )
+    disc_prov = stamp_engine_provenance(
+        procedure_name="m7.experiments.designer.update_hypotheses_sequentially",
+        result_payload=disc_prelim.to_dict(),
+        dataset_fingerprint=fp,
+        config={"experiment_id": experiment.experiment_id, "n": int(n), "n_eff": n_eff},
+        _token=_ENGINE_PROVENANCE_TOKEN,
+    )
+    disc_res = DiscriminationResult(
+        hypothesis_ids=disc_prelim.hypothesis_ids,
+        posteriors=disc_prelim.posteriors,
+        top_hypothesis_id=disc_prelim.top_hypothesis_id,
+        top_posterior=disc_prelim.top_posterior,
+        inadequacy_classification=disc_prelim.inadequacy_classification,
+        inadequacy_cause_resolved=disc_prelim.inadequacy_cause_resolved,
+        is_hypothetical_parameterization=False,
+        library_conditional_only=True,
+        claims_novel_discovery=False,
+        experiment_assumptions_validated=disc_prelim.experiment_assumptions_validated,
+        effective_sample_size=disc_prelim.effective_sample_size,
+        dataset_fingerprint=fp,
+        provenance=disc_prov,
     )
 
     if inad.get("structural_mechanism_inadequacy_suspected"):

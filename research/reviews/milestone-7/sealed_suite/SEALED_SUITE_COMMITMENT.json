@@ -1,0 +1,38 @@
+{
+ "counts": {
+  "block_A_datasets": 7000,
+  "block_A_families": 39,
+  "block_B_worlds": 320,
+  "block_C_probes": 390,
+  "block_E_datasets": 650,
+  "block_E_types": 13
+ },
+ "created_utc": "2026-12-09T14:18:41.605605Z",
+ "engine_cli_git_blob": "fe3abe73f656839600cfdcc5569336dd59cc2910",
+ "engine_commit": "56ef107",
+ "engine_src_git_tree": "c9a94e44cfd3e40a104779eeae37c657230e8178",
+ "groups": {
+  "PREREGISTRATION.md": {
+   "n_files": 1,
+   "sha256": "eafdbc30e10ca9c0fea386b8678b4e0217f3e9300248010ec98d23e409ce8ed6"
+  },
+  "data": {
+   "n_files": 1125,
+   "sha256": "e50bc1c6aebd9672e0120e4f5a7a9e795e1df6155688992f8aa132080aad115b"
+  },
+  "keys": {
+   "n_files": 762,
+   "sha256": "c993af341547d7d452bea5f9f5e68b69a16ce88264cea910098444bcdc69b058"
+  },
+  "suite_code": {
+   "n_files": 4,
+   "sha256": "1e3bec76d923066ec9480eab67c932f404c0661eebc408626edd48187b1dae1a"
+  },
+  "variants": {
+   "n_files": 95,
+   "sha256": "d29fb05998d443a5e1794d7330d7a0d0ac6e560d72440fec100130c9382bf57f"
+  }
+ },
+ "note": "Hash commitment for the M7 independent sealed suite. Data, keys, generators, runners and preregistration are held outside the public repository; this file commits to their exact bytes before the frozen engine was run on them.",
+ "root_digest": "7e4b65de919a74bf2ba976ce1464ea6fc24b7a9f5c4e98ccea262e658cdf4804"
+}

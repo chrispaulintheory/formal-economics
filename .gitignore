@@ -17,5 +17,8 @@ research/matheconlib/
 research/milestone-2/sources/private/
 research/milestone-2/sources/open/
 
-# Python caches
+# Python caches and local virtual environments
 __pycache__/
+.venv/
+*.egg-info/
+.pytest_cache/

@@ -1,0 +1,124 @@
+protocol_version: 1.0.0-frozen
+primary_evaluation_nature: retrospective_out_of_sample_evaluation (2020-2025 is historically
+  known; NOT prospective validation)
+economies:
+  US:
+    name: United States
+    currency_regime: sovereign_fiat
+    inflation_target_pct: 2.0
+  GBR:
+    name: United Kingdom
+    currency_regime: sovereign_fiat
+    inflation_target_pct: 2.0
+  EA:
+    name: Euro Area
+    currency_regime: monetary_union
+    inflation_target_pct: 2.0
+  CAN:
+    name: Canada
+    currency_regime: sovereign_fiat
+    inflation_target_pct: 2.0
+  AUS:
+    name: Australia
+    currency_regime: sovereign_fiat
+    inflation_target_pct: 2.5
+  JPN:
+    name: Japan
+    currency_regime: sovereign_fiat
+    inflation_target_pct: 2.0
+windows:
+  development_sample: 1995Q1-2019Q4 (US); dev-train 1995Q1-2013Q4, dev-val 2014Q1-2019Q4
+  primary_fixed_train_end: 2019Q4
+  primary_eval_origins: 2019Q4-2025Q3 (forecast targets spanning 2020Q1-2025Q4)
+  euro_area_start: 1999Q1 (monetary union launch)
+  japan_debt_start: 1997Q4 (BIS debt coverage)
+forecast_targets:
+  primary: Cumulative h-quarter annualized CPI inflation (400/h)*ln(P_{t+h}/P_t) at
+    h = 1, 4, 8 quarters
+  us_primary_series: CPIAUCSL (SA CPI-U)
+  cross_country_primary_series: BIS WS_LONG_CPI with strictly causal one-sided seasonal
+    adjustment
+  us_measurement_sensitivity_targets:
+  - pi_core_cpi
+  - pi_pce
+  - pi_core_pce
+  us_slack_sensitivity_measures:
+  - u_gap
+  - y_gap_hamilton
+  - cap_util_gap
+  us_alfred_realtime_check: Pseudo-real-time ALFRED vintage comparison (CPIAUCNS,
+    PCEPI, UNRATE, GDPC1)
+estimation_and_forecast_regimes:
+- fixed_pre2020_unconditional (parameters frozen at 2019Q4; strictly ex-ante inputs)
+- expanding_unconditional (recursive re-estimation through origin t; strictly ex-ante
+  inputs)
+- rolling_80q_unconditional (80-quarter rolling window; strictly ex-ante inputs)
+- "expanding_conditional (realized future oil, import/FX, primary fiscal surplus \u2014\
+  \ NEVER compared as ex-ante against SPF/RW!)"
+regularization:
+  ridge_lambda: 0.75
+  note: Fixed ex-ante across all structural models; never tuned on 2020-2025
+benchmarks:
+- B01_Random_Walk_LastQ
+- B01b_RW_AtkesonOhanian_4Q
+- B02_Historical_Mean
+- B03_AR1
+- B04_AR4
+- B05_Simple_Phillips_Curve (conventional OLS benchmark, NOT structural)
+- B06_VAR2_Macro
+- B07_SPF_Vintage_Matched (US only; strict survey_q == origin_q + 1 timing guard)
+scoring_metrics:
+- RMSE
+- MAE
+- Bias
+- Directional_Accuracy
+- Coverage_80
+- Coverage_95
+- CRPS
+- Log_Score
+- HAC_HLN_Diebold_Mariano
+primary_ablation_comparisons:
+  lomo_reference_model: H08_Full_Composite_8Mech
+  lomo_mechanisms_dropped_individually:
+  - M1_DEMAND_SLACK
+  - M2_CAPACITY_NONLINEAR
+  - M3_ENERGY_IMPORT_SUPPLY
+  - M4_WAGE_CONFLICT
+  - M5_EXPECTATIONS_ANCHORED
+  - M6_FISCAL_TRANSFER_DEMAND
+  - M7_FISCAL_VALUATION_FTPL
+  - M8_MONETARY_CREDIT
+  nested_additions_over_S01:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - M8
+  key_pairwise_tests:
+  - T02_Conventional_NK_Supply vs H02_Nonlinear_PC_Supply_Exp (value of nonlinear
+    capacity M2)
+  - T02_Conventional_NK_Supply vs H03_SFC_Fiscal_Supply_Exp (value of SFC fiscal demand
+    M6)
+  - T02_Conventional_NK_Supply vs T06_FTPL_Inspired_Sticky_Supply (value of FTPL valuation
+    M7)
+  - T02_Conventional_NK_Supply vs H09_US_Survey_Exp_NK_Supply (value of direct MICH
+    survey expectations)
+  - T02_Conventional_NK_Supply vs B05_Simple_Phillips_Curve (structural composition
+    vs single-eq OLS)
+bounded_discovery_protocol:
+  base_model: T02_Conventional_NK_Supply
+  search_sample: STRICTLY pre-2020 US development sample (1995Q1-2019Q4; dev-val 2014Q1-2019Q4)
+  candidate_interactions:
+  - oil_x_tight_capacity
+  - deficit_x_tight_capacity
+  - wage_x_tight_capacity
+  - credit_x_tight_capacity
+  - oil_x_wage_passthrough
+  - deficit_x_oil_supply
+  multiple_testing_control: Benjamini-Hochberg FDR q <= 0.15 + delta_AICc < -1.0 +
+    positive dev-val RMSE gain
+  independent_evaluation: 2020Q1-2025Q4 retrospective window evaluated ONCE after
+    Stage-1 freeze

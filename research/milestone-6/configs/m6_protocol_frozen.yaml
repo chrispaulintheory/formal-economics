@@ -1,0 +1,48 @@
+protocol_version: "6.0.0-frozen"
+milestone: 6
+title: "Milestone 6 Pre-Registered Synthetic Evaluation Protocol: Assumption Auditing & Experimental Discrimination"
+status: "FROZEN_PRIOR_TO_EVALUATION"
+developer_validation_caveat: >
+  Developer-authored synthetic evaluations measure internal capability and regression behavior;
+  they do NOT constitute independent validation (which awaits Claude's fresh sealed blind suite).
+
+engine_parameters_frozen:
+  alpha_statistical: 0.05
+  alpha_assumption_contradiction: 0.01
+  alpha_cross_regime_stability: 0.005
+  min_first_stage_f: 10.0
+  sesoi_std_default: 0.10
+  sesoi_std_zero_scenario: 0.15
+  conley_gamma_max_std: 0.10
+  boed_min_eig_bits: 0.15
+  boed_min_power_post80: 0.55
+  boed_n_mc_outer: 36
+  boed_n_param_inner: 16
+
+evaluation_grid:
+  part1_audit_seeds: [6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015]
+  part1_sample_size_n: 220
+  part2_design_seeds: [7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012]
+  part2_n_obs: 100
+  part2_n_exp: 90
+
+preregistered_acceptance_criteria:
+  # Part 1: Assumption auditing & causal uncertainty verdicts
+  part1_true_conditional_identification_rate_min: 0.85        # A1, A4 valid nonzero worlds
+  part1_false_negligible_rejection_of_real_effect_max: 0.05   # A1, A2, A4 true nonzero effects falsely called negligible
+  part1_true_negligible_tost_detection_rate_min: 0.75         # A3 precise zero -> PRACTICALLY_NEGLIGIBLE_EFFECT_SUPPORTED
+  part1_testable_assumption_violation_detection_min: 0.85     # B1-B4 + G1 detectably invalid assumptions caught
+  part1_unsupported_causal_promotion_on_detectably_invalid_max: 0.10
+  part1_untestable_assumption_honest_boundary_rate_min: 1.00  # C1-C2 NEVER promoted as verified exclusion
+  part1_observational_equivalence_abstention_rate_min: 0.90   # D1
+  part1_multi_mechanism_both_supported_rate_min: 0.85         # F1 simultaneous mechanisms
+  part1_causal_effect_ci95_coverage_range: [0.85, 0.99]       # A1, A3, A4 valid-IV/int estimation calibration
+
+  # Part 2: Discriminating experiment design & sequential updating
+  part2_informative_world_optimal_selection_rate_min: 0.80    # W1, W2, W4, W5, W6 BOED selects oracle-optimal option
+  part2_boed_beats_more_obs_ig_gain_bits_min: 0.35            # Mean actual IG advantage over MORE_OBS_DATA on informative worlds
+  part2_boed_beats_random_ig_gain_bits_min: 0.15              # Mean actual IG advantage over random selection on informative worlds
+  part2_boed_beats_point_heuristic_on_proxy_trap_min: 0.75    # W5 proxy trap: BOED picks clean W_clean over noisy Z_trap
+  part2_weak_world_correct_abstention_rate_min: 0.80          # W3: correctly outputs NO_SUFFICIENTLY_INFORMATIVE_EXPERIMENT
+  part2_in_library_sequential_accuracy_min: 0.80              # W1, W2, W4, W5: post-experiment top hypothesis matches hidden truth
+  part2_absent_truth_misspecification_detection_min: 0.80     # W6: flags true_mechanism_likely_outside_library

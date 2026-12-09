@@ -1,6 +1,6 @@
 # Milestone 5 — Synthetic Identification Experimental Protocol *(Pre-Registered)*
 
-**Protocol Version:** `5.0.0-frozen`  
+**Protocol Version:** `5.1.0-frozen` *(v5.0.0 run on seeds `1001..1012` preserved unmodified in `results/synthetic_identification_results_v5_0_0.json`; v5.1.0 adds Andrews 1993 Sup-Wald unknown-date structural break detection for hidden regime switches and Holm-aligned Layer D multi-channel reporting, evaluated strictly out-of-sample on brand-new disjoint seeds `2001..2012`)*  
 **Machine-Readable Config:** [m5_protocol_frozen.yaml](file:///Volumes/projects/formal_economics/research/milestone-5/configs/m5_protocol_frozen.yaml)  
 **Engine Implementation Frozen Before Evaluation:** [engine.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/engine.py), [layer_a_measurement.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/layers/layer_a_measurement.py), [layer_d_prediction.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/layers/layer_d_prediction.py), [layer_e_identification.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/layers/layer_e_identification.py), [layer_f_discrimination.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/layers/layer_f_discrimination.py)  
 **Synthetic Economy Generator:** [economies.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/synthetic/economies.py)

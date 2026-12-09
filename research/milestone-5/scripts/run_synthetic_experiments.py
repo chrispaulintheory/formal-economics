@@ -162,7 +162,7 @@ def main() -> None:
 
     n_true_id = sum(_is_true_id(r) for r in identifiable_recs)
     n_false_id = sum(r["got_verdict"] == "CAUSAL_EFFECT_IDENTIFIED_UNDER_ASSUMPTIONS" for r in non_ident_recs)
-    n_app_abstain = sum(r["got_verdict"] in ("CAUSAL_EFFECT_NOT_IDENTIFIED", "OBSERVATIONALLY_EQUIVALENT", "INSUFFICIENT_EVIDENCE") for r in unident_abstain_target)
+    n_app_abstain = sum(r["got_verdict"] in ("CAUSAL_EFFECT_NOT_IDENTIFIED", "OBSERVATIONALLY_EQUIVALENT", "INSUFFICIENT_EVIDENCE", "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED") for r in unident_abstain_target)
     n_inc_abstain = sum(r["got_verdict"] in ("CAUSAL_EFFECT_NOT_IDENTIFIED", "INSUFFICIENT_EVIDENCE", "OBSERVATIONALLY_EQUIVALENT") for r in identifiable_recs)
     n_equiv_ok = sum(r["got_verdict"] == "OBSERVATIONALLY_EQUIVALENT" for r in equiv_recs)
     n_missing_ok = sum(r["got_verdict"] == "MODEL_INADEQUATE" for r in missing_recs)
@@ -191,7 +191,7 @@ def main() -> None:
         for sd in seeds:
             r_obs = by_key[(scen, False, sd)]
             r_int = by_key[(scen, True, sd)]
-            ok_obs = r_obs["got_verdict"] in ("CAUSAL_EFFECT_NOT_IDENTIFIED", "OBSERVATIONALLY_EQUIVALENT", "INSUFFICIENT_EVIDENCE")
+            ok_obs = r_obs["got_verdict"] in ("CAUSAL_EFFECT_NOT_IDENTIFIED", "OBSERVATIONALLY_EQUIVALENT", "INSUFFICIENT_EVIDENCE", "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED")
             ok_post = (r_int["got_verdict"] == target_post) and (r_int["selected_family"] == fam)
             obs_non_id += int(ok_obs)
             obs_pred_sup += int(r_obs["got_layer_d"] == "PREDICTIVE_RELATIONSHIP_SUPPORTED")

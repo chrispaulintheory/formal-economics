@@ -186,7 +186,7 @@ def discriminate_mechanisms(
     ok_ar2 = np.isfinite(y_obs) & np.all(np.isfinite(X_ar2), axis=1)
     if np.sum(ok_ar2) >= 24:
         fit_ar2 = sm.OLS(y_obs[ok_ar2], X_ar2[ok_ar2]).fit()
-        ar2_resid_diag = diagnose_residual_structure(fit_ar2.resid)
+        ar2_resid_diag = diagnose_residual_structure(fit_ar2.resid, y_series=y_obs[ok_ar2], X_design=X_ar2[ok_ar2])
     else:
         ar2_resid_diag = {"structured_misspecification": False, "n": int(np.sum(ok_ar2))}
 
@@ -475,14 +475,29 @@ def discriminate_mechanisms(
         what_would_resolve=f_resolve,
     )
 
-    # Representative Layer A and Layer D verdicts for the focal/top channel
+    # Representative Layer A and Layer D verdicts (Layer D reflects Holm FWER across all K candidates!)
     rep_fam = focal_fam or top_fam
     verdict_a = per_channel[rep_fam]["_meas_obj"] if rep_fam else StructuredVerdict(
         layer="A_Measurement", verdict=IdentificationVerdict.MEASUREMENT_INADEQUATE, claim="No candidate drivers present."
     )
-    verdict_d = per_channel[top_fam]["_pred_obj"] if top_fam else StructuredVerdict(
-        layer="D_Prediction", verdict=IdentificationVerdict.INSUFFICIENT_EVIDENCE, claim="No candidate drivers present."
-    )
+    if top_fam:
+        raw_d = per_channel[top_fam]["_pred_obj"]
+        d_holm_ok = per_channel[top_fam]["predictive_supported_holm"]
+        verdict_d = StructuredVerdict(
+            layer="D_Prediction",
+            verdict=IdentificationVerdict.PREDICTIVE_RELATIONSHIP_SUPPORTED if d_holm_ok else IdentificationVerdict.PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED,
+            claim=raw_d.claim,
+            evidence={**raw_d.evidence, "cw_p_holm": per_channel[top_fam]["cw_p_holm"], "k_candidates_tested": len(present_channels)},
+            assumptions_required=raw_d.assumptions_required + ["Holm-Bonferroni FWER control across candidate mechanism library."],
+            uncertainty={**raw_d.uncertainty, "cw_p_holm": per_channel[top_fam]["cw_p_holm"]},
+            alternatives_considered=raw_d.alternatives_considered,
+            limits_of_conclusion=raw_d.limits_of_conclusion,
+            what_would_resolve=raw_d.what_would_resolve,
+        )
+    else:
+        verdict_d = StructuredVerdict(
+            layer="D_Prediction", verdict=IdentificationVerdict.INSUFFICIENT_EVIDENCE, claim="No candidate drivers present."
+        )
 
     return {
         "verdict_layer_a": verdict_a,

@@ -1,0 +1,357 @@
+{
+  "stage1_pre2020_dev": {
+    "base_model_id": "T02_Conventional_NK_Supply",
+    "dev_sample": "1995Q1-2019Q4",
+    "dev_val_window": "2013Q4-2019Q3",
+    "dev_base_rmse_1q": 0.761,
+    "dev_base_rmse_4q": 0.5631,
+    "fdr_alpha": 0.15,
+    "candidates": [
+      {
+        "candidate": "oil_x_tight_capacity",
+        "meta": {
+          "formula": "max(0, pi_oil_t / 100) * max(0, slack_{t-1})",
+          "unit": "%/yr (scaled by dimensionless capacity tightness)",
+          "sign_restriction": ">= 0",
+          "economic_hypothesis": "Energy-price pass-through into CPI is amplified when the economy is already operating above capacity.",
+          "causal_caveat": "Statistically selected interaction could proxy for global demand booms rather than pure causal supply-capacity amplification."
+        },
+        "dev_hac_beta": -0.6411,
+        "dev_hac_se": 0.3034,
+        "dev_hac_t": -2.1132,
+        "dev_p_onesided": 1.0,
+        "dev_delta_aicc": -3.332,
+        "dev_val_rmse_1q": 0.761,
+        "dev_val_rmse_4q": 0.5631,
+        "dev_val_gain_1q_pct": 0.0,
+        "dev_val_gain_4q_pct": 0.0,
+        "dev_bh_fdr_q": 1.0,
+        "survived_dev_screen": false
+      },
+      {
+        "candidate": "deficit_x_tight_capacity",
+        "meta": {
+          "formula": "max(0, d_{t-1} - d_bar) * max(0, slack_{t-1}) / 10",
+          "unit": "%/yr (deficit ratio * tightness)",
+          "sign_restriction": ">= 0",
+          "economic_hypothesis": "Primary fiscal deficits generate stronger inflation when real resources are already tight (MMT/Keynesian state-dependent fiscal multiplier).",
+          "causal_caveat": "Pro-cyclical discretionary stimulus vs automatic stabilizers can confound reduced-form interaction estimates."
+        },
+        "dev_hac_beta": -2.5576,
+        "dev_hac_se": 1.2842,
+        "dev_hac_t": -1.9916,
+        "dev_p_onesided": 1.0,
+        "dev_delta_aicc": -0.285,
+        "dev_val_rmse_1q": 0.761,
+        "dev_val_rmse_4q": 0.5631,
+        "dev_val_gain_1q_pct": 0.0,
+        "dev_val_gain_4q_pct": 0.0,
+        "dev_bh_fdr_q": 1.0,
+        "survived_dev_screen": false
+      },
+      {
+        "candidate": "wage_x_tight_capacity",
+        "meta": {
+          "formula": "max(0, pi_w_{t-1} - g_prod) * max(0, slack_{t-1}) / 10",
+          "unit": "%/yr (excess wage growth * tightness)",
+          "sign_restriction": ">= 0",
+          "economic_hypothesis": "Wage-to-price pass-through strengthens when labor markets are tight and firms have higher pricing power.",
+          "causal_caveat": "Could reflect common labor-demand shocks driving both wages and mark-ups."
+        },
+        "dev_hac_beta": 0.1782,
+        "dev_hac_se": 0.2359,
+        "dev_hac_t": 0.7553,
+        "dev_p_onesided": 0.22594,
+        "dev_delta_aicc": 1.845,
+        "dev_val_rmse_1q": 0.761,
+        "dev_val_rmse_4q": 0.5631,
+        "dev_val_gain_1q_pct": 0.0,
+        "dev_val_gain_4q_pct": 0.0,
+        "dev_bh_fdr_q": 0.65944,
+        "survived_dev_screen": false
+      },
+      {
+        "candidate": "credit_x_tight_capacity",
+        "meta": {
+          "formula": "max(0, Delta_cr_{t-1}) * max(0, slack_{t-1}) / 10",
+          "unit": "%/yr (private credit impulse * tightness)",
+          "sign_restriction": ">= 0",
+          "economic_hypothesis": "Private credit expansion is more inflationary when productive capacity is already stretched.",
+          "causal_caveat": "Credit growth responds endogenously to expected inflation and collateral valuations."
+        },
+        "dev_hac_beta": 0.2572,
+        "dev_hac_se": 1.6886,
+        "dev_hac_t": 0.1523,
+        "dev_p_onesided": 0.43962,
+        "dev_delta_aicc": 2.064,
+        "dev_val_rmse_1q": 0.7698,
+        "dev_val_rmse_4q": 0.5735,
+        "dev_val_gain_1q_pct": -1.156,
+        "dev_val_gain_4q_pct": -1.847,
+        "dev_bh_fdr_q": 0.65944,
+        "survived_dev_screen": false
+      },
+      {
+        "candidate": "oil_x_wage_passthrough",
+        "meta": {
+          "formula": "max(0, pi_oil_t / 100) * max(0, pi_w_{t-1} - g_prod)",
+          "unit": "%/yr",
+          "sign_restriction": ">= 0",
+          "economic_hypothesis": "Energy price shocks trigger larger CPI jumps when nominal wage growth is already elevated (second-round cost-push amplification).",
+          "causal_caveat": "May proxy for generalized overheating episodes."
+        },
+        "dev_hac_beta": 0.1405,
+        "dev_hac_se": 0.0586,
+        "dev_hac_t": 2.3964,
+        "dev_p_onesided": 0.00924,
+        "dev_delta_aicc": 0.927,
+        "dev_val_rmse_1q": 0.761,
+        "dev_val_rmse_4q": 0.5631,
+        "dev_val_gain_1q_pct": 0.0,
+        "dev_val_gain_4q_pct": 0.0,
+        "dev_bh_fdr_q": 0.05543,
+        "survived_dev_screen": false
+      },
+      {
+        "candidate": "deficit_x_oil_supply",
+        "meta": {
+          "formula": "max(0, pi_oil_t / 100) * max(0, d_{t-1} - d_bar)",
+          "unit": "%/yr",
+          "sign_restriction": ">= 0",
+          "economic_hypothesis": "Fiscal deficits colliding with concurrent energy supply shocks amplify inflationary pass-through.",
+          "causal_caveat": "Rare joint occurrences in pre-2020 data limit statistical power."
+        },
+        "dev_hac_beta": 0.0284,
+        "dev_hac_se": 0.094,
+        "dev_hac_t": 0.3026,
+        "dev_p_onesided": 0.3814,
+        "dev_delta_aicc": 2.04,
+        "dev_val_rmse_1q": 0.7774,
+        "dev_val_rmse_4q": 0.581,
+        "dev_val_gain_1q_pct": -2.155,
+        "dev_val_gain_4q_pct": -3.179,
+        "dev_bh_fdr_q": 0.65944,
+        "survived_dev_screen": false
+      }
+    ],
+    "surviving_candidates": []
+  },
+  "stage2_2020_2025_oos": {
+    "base_model_id": "T02_Conventional_NK_Supply",
+    "eval_window": "2019Q4-2025Q3",
+    "modes": {
+      "unconditional": {
+        "baseline": {
+          "1": {
+            "n": 24,
+            "rmse": 2.7201,
+            "mae": 1.9337,
+            "bias": -1.2875,
+            "dir_acc": 0.6667,
+            "cov80": 0.7083,
+            "cov95": 0.7083,
+            "crps": 1.5205,
+            "log_score": 2.6353,
+            "oos_r2": 0.0154
+          },
+          "4": {
+            "n": 24,
+            "rmse": 2.6568,
+            "mae": 1.8917,
+            "bias": -1.807,
+            "dir_acc": 0.6667,
+            "cov80": 0.625,
+            "cov95": 0.7083,
+            "crps": 1.5361,
+            "log_score": 3.4,
+            "oos_r2": -0.8173
+          },
+          "8": {
+            "n": 20,
+            "rmse": 2.731,
+            "mae": 2.1136,
+            "bias": -2.1136,
+            "dir_acc": 0.75,
+            "cov80": 0.55,
+            "cov95": 0.55,
+            "crps": 1.7246,
+            "log_score": 5.1511,
+            "oos_r2": -2.2702
+          }
+        },
+        "candidates": {
+          "oil_x_wage_passthrough": {
+            "survived_dev_screen": false,
+            "scores": {
+              "1": {
+                "n": 24,
+                "rmse": 2.7201,
+                "mae": 1.9337,
+                "bias": -1.2875,
+                "dir_acc": 0.6667,
+                "cov80": 0.7083,
+                "cov95": 0.7083,
+                "crps": 1.5205,
+                "log_score": 2.6353,
+                "oos_r2": 0.0154
+              },
+              "4": {
+                "n": 24,
+                "rmse": 2.6568,
+                "mae": 1.8917,
+                "bias": -1.807,
+                "dir_acc": 0.6667,
+                "cov80": 0.625,
+                "cov95": 0.7083,
+                "crps": 1.5361,
+                "log_score": 3.4,
+                "oos_r2": -0.8173
+              },
+              "8": {
+                "n": 20,
+                "rmse": 2.731,
+                "mae": 2.1136,
+                "bias": -2.1136,
+                "dir_acc": 0.75,
+                "cov80": 0.55,
+                "cov95": 0.55,
+                "crps": 1.7246,
+                "log_score": 5.1511,
+                "oos_r2": -2.2702
+              }
+            },
+            "dm_vs_baseline": {
+              "1": {
+                "dm_stat": -0.0309,
+                "p_value": 0.9756,
+                "mean_loss_diff": -0.0,
+                "n": 24,
+                "effective_n": 24.0
+              },
+              "4": {
+                "dm_stat": 0.0106,
+                "p_value": 0.9916,
+                "mean_loss_diff": 0.0,
+                "n": 24,
+                "effective_n": 6.0
+              },
+              "8": {
+                "dm_stat": 0.0164,
+                "p_value": 0.9871,
+                "mean_loss_diff": 0.0,
+                "n": 20,
+                "effective_n": 2.5
+              }
+            }
+          }
+        }
+      },
+      "conditional": {
+        "baseline": {
+          "1": {
+            "n": 24,
+            "rmse": 1.8796,
+            "mae": 1.5041,
+            "bias": -1.3869,
+            "dir_acc": 0.7083,
+            "cov80": 0.5,
+            "cov95": 0.75,
+            "crps": 1.1182,
+            "log_score": 2.3669,
+            "oos_r2": 0.5299
+          },
+          "4": {
+            "n": 24,
+            "rmse": 2.1282,
+            "mae": 1.7018,
+            "bias": -1.6691,
+            "dir_acc": 0.7083,
+            "cov80": 0.4167,
+            "cov95": 0.5833,
+            "crps": 1.3725,
+            "log_score": 6.0203,
+            "oos_r2": -0.1661
+          },
+          "8": {
+            "n": 20,
+            "rmse": 2.3304,
+            "mae": 2.0488,
+            "bias": -2.0488,
+            "dir_acc": 0.8,
+            "cov80": 0.0,
+            "cov95": 0.15,
+            "crps": 1.7514,
+            "log_score": 12.2179,
+            "oos_r2": -1.3812
+          }
+        },
+        "candidates": {
+          "oil_x_wage_passthrough": {
+            "survived_dev_screen": false,
+            "scores": {
+              "1": {
+                "n": 24,
+                "rmse": 1.8796,
+                "mae": 1.5041,
+                "bias": -1.3869,
+                "dir_acc": 0.7083,
+                "cov80": 0.5,
+                "cov95": 0.75,
+                "crps": 1.1182,
+                "log_score": 2.3669,
+                "oos_r2": 0.5299
+              },
+              "4": {
+                "n": 24,
+                "rmse": 2.1282,
+                "mae": 1.7018,
+                "bias": -1.6691,
+                "dir_acc": 0.7083,
+                "cov80": 0.4167,
+                "cov95": 0.5833,
+                "crps": 1.3725,
+                "log_score": 6.0203,
+                "oos_r2": -0.1661
+              },
+              "8": {
+                "n": 20,
+                "rmse": 2.3304,
+                "mae": 2.0488,
+                "bias": -2.0488,
+                "dir_acc": 0.8,
+                "cov80": 0.0,
+                "cov95": 0.15,
+                "crps": 1.7514,
+                "log_score": 12.2179,
+                "oos_r2": -1.3812
+              }
+            },
+            "dm_vs_baseline": {
+              "1": {
+                "dm_stat": -0.027,
+                "p_value": 0.9787,
+                "mean_loss_diff": -0.0,
+                "n": 24,
+                "effective_n": 24.0
+              },
+              "4": {
+                "dm_stat": 0.0406,
+                "p_value": 0.968,
+                "mean_loss_diff": 0.0,
+                "n": 24,
+                "effective_n": 6.0
+              },
+              "8": {
+                "dm_stat": 0.059,
+                "p_value": 0.9536,
+                "mean_loss_diff": 0.0,
+                "n": 20,
+                "effective_n": 2.5
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

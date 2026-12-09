@@ -1,0 +1,260 @@
+{
+  "mechanisms": [
+    {
+      "mechanism_id": "M1_DEMAND_SLACK",
+      "name": "Demand-Driven Price Pressure (Linear Phillips Curve)",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "recovered_cleanly_in_World_A (47-62% RMSE gain); confounded_in_World_D",
+        "predictively_useful_unconditional_us": "neutral_or_statistically_indistinguishable",
+        "predictively_useful_conditional_us": "helpful",
+        "robust_across_economies": "mixed_or_no_panel_gain",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "high (depends on latent NAIRU/output gap/TCU choice)",
+        "observationally_indistinguishable_risk": "moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": -0.0279,
+        "lomo_uncond_4q_delta": -0.0357,
+        "lomo_uncond_4q_dm_p": 0.666,
+        "lomo_cond_1q_delta": 0.0624,
+        "lomo_cond_4q_delta": 0.0145,
+        "lomo_cond_4q_dm_p": 0.6877,
+        "standalone_us_uncond_4q_rmse": 2.531,
+        "standalone_us_cond_4q_rmse": 2.5375,
+        "panel6_uncond_4q_rmse": 2.5745,
+        "panel6_cond_4q_rmse": 2.5944,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (Delta_pi_M1(t) = kappa_lin * slack_{t-1}), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CORE"
+    },
+    {
+      "mechanism_id": "M2_CAPACITY_NONLINEAR",
+      "name": "Nonlinear Capacity Constraints / Reverse-L Bottleneck Pricing",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "recovered_cleanly_in_World_A (47-62% RMSE gain); confounded_in_World_D",
+        "predictively_useful_unconditional_us": "neutral_or_statistically_indistinguishable",
+        "predictively_useful_conditional_us": "neutral_or_statistically_indistinguishable",
+        "robust_across_economies": "mixed_or_no_panel_gain",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "high (depends on latent NAIRU/output gap/TCU choice)",
+        "observationally_indistinguishable_risk": "moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.0,
+        "lomo_uncond_4q_delta": 0.0,
+        "lomo_uncond_4q_dm_p": 0.3278,
+        "lomo_cond_1q_delta": 0.0,
+        "lomo_cond_4q_delta": 0.0,
+        "lomo_cond_4q_dm_p": 0.514,
+        "standalone_us_uncond_4q_rmse": 2.531,
+        "standalone_us_cond_4q_rmse": 2.5375,
+        "panel6_uncond_4q_rmse": 2.5985,
+        "panel6_cond_4q_rmse": 2.6187,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (Delta_pi_M2(t) = kappa_nl * max(0, slack_{t-1})^2), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_WITH_CAVEATS_OR_REVISE_SPECIFICATION"
+    },
+    {
+      "mechanism_id": "M3_ENERGY_IMPORT_SUPPLY",
+      "name": "Energy & Import Cost-Push Supply Transmission",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "recovered_cleanly_in_World_B (68-78% RMSE gain)",
+        "predictively_useful_unconditional_us": "harmful_or_noisy",
+        "predictively_useful_conditional_us": "helpful",
+        "robust_across_economies": "improves_panel_conditional",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "low_to_moderate (market/NIPA observables)",
+        "observationally_indistinguishable_risk": "moderate (global oil partly endogenous to global demand)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": -0.1943,
+        "lomo_uncond_4q_delta": -0.2953,
+        "lomo_uncond_4q_dm_p": 0.1594,
+        "lomo_cond_1q_delta": 0.6129,
+        "lomo_cond_4q_delta": 0.2928,
+        "lomo_cond_4q_dm_p": 0.3579,
+        "standalone_us_uncond_4q_rmse": 2.5243,
+        "standalone_us_cond_4q_rmse": 2.0619,
+        "panel6_uncond_4q_rmse": 2.5378,
+        "panel6_cond_4q_rmse": 2.353,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (Delta_pi_M3(t) = beta_oil * pi_oil_t + beta_oil_lag * pi_oil_{t-1} + beta_imp * pi_import_{t-1}), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CORE"
+    },
+    {
+      "mechanism_id": "M4_WAGE_CONFLICT",
+      "name": "Wage-Price Interaction & Distributional Conflict",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "not_directly_isolated_as_standalone_dgp",
+        "predictively_useful_unconditional_us": "neutral_or_statistically_indistinguishable",
+        "predictively_useful_conditional_us": "helpful",
+        "robust_across_economies": "mixed_or_no_panel_gain",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "moderate (ULC vs AHE; missing CAN/EA)",
+        "observationally_indistinguishable_risk": "moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.053,
+        "lomo_uncond_4q_delta": -0.0264,
+        "lomo_uncond_4q_dm_p": 0.2668,
+        "lomo_cond_1q_delta": 0.0267,
+        "lomo_cond_4q_delta": 0.068,
+        "lomo_cond_4q_dm_p": 0.1588,
+        "standalone_us_uncond_4q_rmse": 2.5245,
+        "standalone_us_cond_4q_rmse": 2.5341,
+        "panel6_uncond_4q_rmse": 2.5385,
+        "panel6_cond_4q_rmse": 2.5882,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (pi_w_t = c_w + alpha_w * pi_{t-1} + gamma_w * slack_{t-1} - theta_w * omega_gap_{t-1}; Delta_pi_M4(t) = lam_w * (pi_w_{t-1} - g_prod_bar) + theta_f * omega_gap_{t-1}; omega_gap_t = omega_gap_{t-1} + (pi_w_t - pi_t - g_prod_bar) / 4), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CORE"
+    },
+    {
+      "mechanism_id": "M5_EXPECTATIONS_ANCHORED",
+      "name": "Inflation Expectations Channel (Anchored Survey / Adaptive)",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "recovered_cleanly_in_World_C (40-42% RMSE gain when observable)",
+        "predictively_useful_unconditional_us": "helpful",
+        "predictively_useful_conditional_us": "helpful",
+        "robust_across_economies": "improves_panel_conditional",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "high (depends on MICH vs adaptive vs TIPS)",
+        "observationally_indistinguishable_risk": "moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.1307,
+        "lomo_uncond_4q_delta": 0.0312,
+        "lomo_uncond_4q_dm_p": 0.6371,
+        "lomo_cond_1q_delta": 0.1001,
+        "lomo_cond_4q_delta": 0.1113,
+        "lomo_cond_4q_dm_p": 0.4052,
+        "standalone_us_uncond_4q_rmse": 2.5522,
+        "standalone_us_cond_4q_rmse": 2.0652,
+        "panel6_uncond_4q_rmse": 2.5011,
+        "panel6_cond_4q_rmse": 2.3324,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (pi_base_t = psi * pi_e_t + (1 - psi) * pi_{t-1}; pi_e_{t+1} = (1 - lam_e - anc_e) * pi_e_t + lam_e * pi_t + anc_e * pi_star), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CORE"
+    },
+    {
+      "mechanism_id": "M6_FISCAL_TRANSFER_DEMAND",
+      "name": "SFC Fiscal-Transfer & Disposable-Income Demand Channel",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "not_directly_isolated_as_standalone_dgp",
+        "predictively_useful_unconditional_us": "neutral_or_statistically_indistinguishable",
+        "predictively_useful_conditional_us": "helpful",
+        "robust_across_economies": "improves_panel_conditional",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "low_to_moderate (market/NIPA observables)",
+        "observationally_indistinguishable_risk": "high (Lean active_passive_same_path + World D confounding with demand)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.0,
+        "lomo_uncond_4q_delta": 0.0021,
+        "lomo_uncond_4q_dm_p": 0.6147,
+        "lomo_cond_1q_delta": 0.0,
+        "lomo_cond_4q_delta": 0.0159,
+        "lomo_cond_4q_dm_p": 0.1517,
+        "standalone_us_uncond_4q_rmse": 2.6745,
+        "standalone_us_cond_4q_rmse": 2.1182,
+        "panel6_uncond_4q_rmse": 2.5385,
+        "panel6_cond_4q_rmse": 2.3514,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (slack_t = rho_s * slack_{t-1} - sigma_r * (i_{t-1} - pi_e_{t-1} - r_star) + phi_fis * (-s_prim_{t-1} - d_bar) + phi_w * d_b_{t-1}; s_prim_t = s_bar + tau_y * slack_t + gamma_b * (b_{t-1} - b_bar)), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CORE"
+    },
+    {
+      "mechanism_id": "M7_FISCAL_VALUATION_FTPL",
+      "name": "Fiscal Backing & Debt Valuation Channel (FTPL Operational Proxy)",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "sovereign_fiat_only (explicit scope caveat in Euro Area monetary union)",
+        "reproduced_in_synthetic_data": "confounded_with_demand_in_World_D (detected as observationally equivalent)",
+        "predictively_useful_unconditional_us": "helpful",
+        "predictively_useful_conditional_us": "helpful",
+        "robust_across_economies": "mixed_or_no_panel_gain",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "high (depends on latent expected PV surpluses proxy)",
+        "observationally_indistinguishable_risk": "high (Lean active_passive_same_path + World D confounding with demand)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.1096,
+        "lomo_uncond_4q_delta": 0.0934,
+        "lomo_uncond_4q_dm_p": 0.0266,
+        "lomo_cond_1q_delta": 0.1282,
+        "lomo_cond_4q_delta": 0.0686,
+        "lomo_cond_4q_dm_p": 0.131,
+        "standalone_us_uncond_4q_rmse": 2.3001,
+        "standalone_us_cond_4q_rmse": 2.3394,
+        "panel6_uncond_4q_rmse": 2.5636,
+        "panel6_cond_4q_rmse": 2.5888,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (unfunded_t = max(0, (-s_prim_{t-1} - d_bar) - gamma_pass * (b_{t-1} - b_bar)) + 0.25 * max(0, d_b_{t-1}); Delta_pi_M7(t) = phi_ftpl * unfunded_t), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CORE"
+    },
+    {
+      "mechanism_id": "M8_MONETARY_CREDIT",
+      "name": "Monetary Policy Transmission & Private Credit / Debt-Service Channel",
+      "categories": {
+        "mathematically_consistent": true,
+        "accounting_consistent": true,
+        "institutionally_supported": "supported_across_all_6_economies",
+        "reproduced_in_synthetic_data": "not_directly_isolated_as_standalone_dgp",
+        "predictively_useful_unconditional_us": "neutral_or_statistically_indistinguishable",
+        "predictively_useful_conditional_us": "neutral_or_statistically_indistinguishable",
+        "robust_across_economies": "mixed_or_no_panel_gain",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY (predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)",
+        "sensitive_to_measurement_choices": "low_to_moderate (market/NIPA observables)",
+        "observationally_indistinguishable_risk": "moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.0,
+        "lomo_uncond_4q_delta": 0.0001,
+        "lomo_uncond_4q_dm_p": 0.4607,
+        "lomo_cond_1q_delta": 0.0,
+        "lomo_cond_4q_delta": 0.0001,
+        "lomo_cond_4q_dm_p": 0.4058,
+        "standalone_us_uncond_4q_rmse": 2.5126,
+        "standalone_us_cond_4q_rmse": 2.5152,
+        "panel6_uncond_4q_rmse": 2.5402,
+        "panel6_cond_4q_rmse": 2.5975,
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (i_t = max(i_floor, rho_i * i_{t-1} + (1 - rho_i) * (r_star + pi_star + phi_pi * (pi_t - pi_star) + phi_y * slack_t)); Delta_slack_M8(t) = -sigma_r * (i_{t-1} - pi_e_{t-1} - r_star) + delta_cr * d_cr_{t-1} - delta_ds * (ds_{t-1} - ds_bar)), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_WITH_CAVEATS_OR_REVISE_SPECIFICATION"
+    }
+  ]
+}

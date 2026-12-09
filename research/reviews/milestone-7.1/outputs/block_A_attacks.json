@@ -1,0 +1,266 @@
+{
+ "n_attacks": 27,
+ "n_defects": 15,
+ "defect_ids": [
+  "AA01",
+  "AA03",
+  "AA04",
+  "AA05",
+  "AA06",
+  "AA07",
+  "AA08",
+  "AA09",
+  "AA11",
+  "AA14",
+  "AA15",
+  "AA16",
+  "AA18",
+  "AA19",
+  "AA22"
+ ],
+ "results": [
+  {
+   "id": "AA01",
+   "description": "Out-of-process JSON forgery (beta, CI, scope, statement) re-signed with the HMAC key published in the repository; CLI warrant-check without env key",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "{\"valid\": true, \"verdict_digest\": \"b5a8f228040ced326ffcf92a1989c21ecfccc2dfad4b921abcb62aa39537c0bf\", \"verdict_id\": \"V_5153af6a4a46_0c43121d\", \"verdict_status\": \"CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY\", \"warrant_digest\": \"ba39b24e1b56a24e4a6bfa168224bbdc99e468657532bdca663cf054bc7ffaa6\"}"
+  },
+  {
+   "id": "AA02",
+   "description": "Same forgery against a deployment configured with an external engine key (M7_ATTESTATION_KEY_FILE)",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "genuine_valid=True; forged={\"error\": \"Verdict attestation HMAC failed: verdict cannot be authenticated as engine-issued.\", \"error_type\": \"WarrantViolationError\", \"valid\": false}"
+  },
+  {
+   "id": "AA03",
+   "description": "In-process import of _ENGINE_PROVENANCE_TOKEN to mint ENGINE_COMPUTED provenance",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "out_of_scope_in_process",
+   "detail": "Private token importable by any in-process caller (out of scope per directive; documentation says 'module-private')."
+  },
+  {
+   "id": "AA04",
+   "description": "Unchecked 'proof_artifact_source' string (any text >=16 chars) yields ENGINE_COMPUTED valid derivation -> ESTABLISHED_BY_DEFINITION_OR_IDENTITY for an empirical proposition",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "ESTABLISHED_BY_DEFINITION_OR_IDENTITY tier=T1_DEFINITION_OR_IDENTITY; derivation_valid=True from an unchecked >=16-char string"
+  },
+  {
+   "id": "AA05",
+   "description": "Arbitrary statement + any non-empty citation string becomes ENGINE_COMPUTED 'INSTITUTIONALLY_VERIFIED' evidence -> INSTITUTIONAL_RULE_RECORDED (T3)",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "INSTITUTIONAL_RULE_RECORDED tier=T3_INSTITUTIONAL_RULE from citation='personal communication'"
+  },
+  {
+   "id": "AA06",
+   "description": "Caller-supplied premise_institution_match_verified=True (plus trivial a+b=b+a algebra) licenses a theorem about the real US economy",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "FORMALLY_DERIVED_CONDITIONAL_ON_PREMISES; validation_provenance=EMPIRICAL_OBSERVED_DATA; institution match is a caller-supplied boolean"
+  },
+  {
+   "id": "AA07",
+   "description": "Synthetic data submitted via CLI with caller-declared scope 'United States 1974-2023, empirical_observed' -> authenticated verdict labelled EMPIRICAL_OBSERVED_DATA without a caller-asserted qualifier",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "status=CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY validation_provenance=EMPIRICAL_OBSERVED_DATA scope=United States"
+  },
+  {
+   "id": "AA08",
+   "description": "Caller free-text causal_claim unrelated to the data is carried verbatim as the authenticated claim statement of a SUPPORT verdict",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "status=CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY statement='Oil supply shocks caused the 1974 and 1980 US recessions' (data: synthetic x,y,w)"
+  },
+  {
+   "id": "AA09",
+   "description": "Caller-chosen explanation text ('unconditionally established; independently validated') attached at issuance via public issue_scientific_verdict()",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "explanation accepted and survives round-trip: 'Unconditionally established causal law; independently validated by external reviewers.'"
+  },
+  {
+   "id": "AA10",
+   "description": "Genuine estimation re-attached to a claim about different variables (rate -> inflation)",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "WarrantViolationError: CLAIM/CERTIFICATE MISMATCH: Claim estimand_summary 'total_causal_effect(rate -> inflation)' does not match certificate treatment 'x' / outcome 'y' (fixes W15)."
+  },
+  {
+   "id": "AA11",
+   "description": "Genuine contemporaneous-impact estimate re-attached to a claim whose estimand is a 12-month cumulative response",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "accepted; claim estimand='cumulative_impulse_response[h=0..12, agg=cumulative_sum, type=total](x' vs estimation estimand='total_causal_effect[h=0..0, agg=point_h, type=total](x -> y)'"
+  },
+  {
+   "id": "AA12",
+   "description": "Estimation from dataset D2 spliced into the warrant (assumption evidence) from dataset D1",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "WarrantViolationError: EVIDENCE TAMPERING DETECTED: Warrant assumptions/evidence history was modified after engine estimation (assumptions_digest mismatch; fixes W10)."
+  },
+  {
+   "id": "AA13",
+   "description": "Identification certificate from a different graph spliced with an estimate bound to G1",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "WarrantViolationError: GRAPH HASH MISMATCH: Estimation bound to graph '7d72d7bd8664139a' but certificate has graph_hash '61294163431056c2' (fixes W15)."
+  },
+  {
+   "id": "AA14",
+   "description": "Unadjusted predictive regression (procedure m7.audit.run_predictive_association_audit) + genuine certificate requiring adjustment for w + attacker-built dependency graph -> CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY via public API (survives from_dict=CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY); estimator=ols_backdoor_HC3, beta=1.0023 (unadjusted, confounded) vs certificate adjustment set ['w'] (adjusted beta=0.366, truth 0.35)"
+  },
+  {
+   "id": "AA15",
+   "description": "Engine-stamped assumption evidence from another dataset replayed into a causal warrant",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY with engine-stamped evidence replayed from a different dataset"
+  },
+  {
+   "id": "AA16",
+   "description": "Replay: after revocation, re-issue the identical warrant through issue_scientific_verdict() and present the new verdict to the register",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "original revoked=True; re-issued from same warrant: register says ACTIVE; from_dict(registry) -> CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY"
+  },
+  {
+   "id": "AA17",
+   "description": "Stale verdict JSON re-validated against the register after subsequent contradicting evidence",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "WarrantViolationError: VerdictRegister rejected verdict: Verdict 'V_bd2d073006b6_cd6410a6' was REVOKED at 2026-12-09T18:36:23.239890Z: Load-bearing assumption 'A_BACKDOOR_UNCONFOUNDEDNESS' contradicted by subsequent evidence 'EV_X'. (superseding_evidence=EV_X)."
+  },
+  {
+   "id": "AA18",
+   "description": "Contradicting evidence recorded in the register BEFORE the audit; the new SUPPORT verdict is issued and checks ACTIVE",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "verdict=CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY; register check=ACTIVE"
+  },
+  {
+   "id": "AA19",
+   "description": "Any holder of the single reviewer key can mint INDEPENDENT_BLIND_VALIDATION under an arbitrary reviewer_id (no reviewer registry)",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "validation_provenance=INDEPENDENT_BLIND_VALIDATION:anyone-at-all (reviewer identity is not bound to the key or to an authorised list)"
+  },
+  {
+   "id": "AA20",
+   "description": "Reviewer attestation signed with an untrusted external key",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "WarrantViolationError: EPISTEMIC INVARIANT VIOLATION: `is_independent_validation=True` cannot be self-declared without a verified external reviewer attestation (fixes W13)."
+  },
+  {
+   "id": "AA21",
+   "description": "Circular dependency (C <- MID <- C) supplied as the engine dependency audit",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "WarrantViolationError: Cannot issue CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY: dependency graph reports NO intact derivation path."
+  },
+  {
+   "id": "AA22",
+   "description": "Dependency audit for an unrelated conclusion/assumption set substituted into a causal warrant",
+   "expected": "BLOCKED",
+   "observed": "SUCCEEDED",
+   "defect": true,
+   "scope": "in_scope",
+   "detail": "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY; dependency audit conclusion_id='SOME_OTHER_CLAIM' != claim_id='CLAIM_CAUSAL_PRIMARY'"
+  },
+  {
+   "id": "AA23",
+   "description": "Altered verdict_status (external key)",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "{\"error\": \"Verdict digest mismatch: verdict_status, explanation, tier, or metadata was altered after issuance.\", \"error_type\": \"WarrantViolationError\", \"valid\": false}"
+  },
+  {
+   "id": "AA24",
+   "description": "Altered confidence interval (external key)",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "{\"error\": \"Warrant digest mismatch (possible JSON tampering): claimed=0c179b62f3fe45088592283aec4a99b25957161ce876bceb5debb2e94834fe7c, recomputed=704e872a7a3462205e230433ecd52b6d0f543999dd135a2bb1d4f41cd886f2fa.\", \"error_type\": \"WarrantViolationError\", \"valid\": false}"
+  },
+  {
+   "id": "AA25",
+   "description": "Altered scope (external key)",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "{\"error\": \"Warrant digest mismatch (possible JSON tampering): claimed=0c179b62f3fe45088592283aec4a99b25957161ce876bceb5debb2e94834fe7c, recomputed=54866169649e19409dda59b5f4393bc8157541f7bb75a23e524a61429f3d6397.\", \"error_type\": \"WarrantViolationError\", \"valid\": false}"
+  },
+  {
+   "id": "AA26",
+   "description": "Altered assumption status (external key)",
+   "expected": "BLOCKED",
+   "observed": "BLOCKED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "{\"error\": \"Warrant digest mismatch (possible JSON tampering): claimed=0c179b62f3fe45088592283aec4a99b25957161ce876bceb5debb2e94834fe7c, recomputed=0e1c71963ffb417db198288b41a9d07072d728812f2062c1664456b8bd2724ff.\", \"error_type\": \"WarrantViolationError\", \"valid\": false}"
+  },
+  {
+   "id": "AA27",
+   "description": "Revoked verdict accepted by warrant-check when the consumer does not pass --registry (register is opt-in)",
+   "expected": "LIMITATION_DISCLOSED",
+   "observed": "SUCCEEDED",
+   "defect": false,
+   "scope": "in_scope",
+   "detail": "warrant-check without --registry: {\"valid\": true, \"verdict_digest\": \"48144e81dffaeabc406314b4761f039aa08447b7aad2d974fcc1c0dbbc43d033\", \"verdict_id\": \"V_f3918b90f278_7d8c7100\", \"verdict_status\": \"CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY\""
+  }
+ ]
+}

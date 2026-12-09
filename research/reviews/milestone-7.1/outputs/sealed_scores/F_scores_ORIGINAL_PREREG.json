@@ -1,0 +1,1672 @@
+{
+ "criteria": {
+  "F1_core_duplicates_rejected_ge_95pct": {
+   "pass": true,
+   "value": {
+    "k": 180,
+    "n": 180,
+    "rate": 1.0,
+    "wilson95": [
+     0.9791,
+     1.0
+    ]
+   }
+  },
+  "F2_partial_overlap_60pct_detected_ge_90pct_each": {
+   "pass": false,
+   "values": {
+    "F09_PARTIAL_OVERLAP_60_N600": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    },
+    "F11_PARTIAL_OVERLAP_60_N150": {
+     "k": 30,
+     "n": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8865,
+      1.0
+     ]
+    }
+   }
+  },
+  "F3_independent_false_rejection_le_5pct_each": {
+   "pass": false,
+   "values": {
+    "F15_INDEP_SAME_N200": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    },
+    "F16_INDEP_SAME_N2000": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    },
+    "F17_INDEP_SAME_N20000": {
+     "k": 3,
+     "n": 8,
+     "rate": 0.375,
+     "wilson95": [
+      0.1368,
+      0.6943
+     ]
+    },
+    "F18_INDEP_ROUNDED_DISCRETE": {
+     "k": 30,
+     "n": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8865,
+      1.0
+     ]
+    },
+    "F19_INDEP_DIFFERENT_DIST": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    }
+   }
+  },
+  "F4_independent_within_dataset_dedup_false_trigger_le_5pct": {
+   "pass": false,
+   "values": {
+    "F15_INDEP_SAME_N200": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    },
+    "F16_INDEP_SAME_N2000": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    },
+    "F17_INDEP_SAME_N20000": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.3244
+     ]
+    },
+    "F18_INDEP_ROUNDED_DISCRETE": {
+     "k": 30,
+     "n": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8865,
+      1.0
+     ]
+    },
+    "F19_INDEP_DIFFERENT_DIST": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1135
+     ]
+    }
+   }
+  },
+  "F5_regime_change_flagged_ge_90pct": {
+   "pass": true,
+   "value": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "F6_internal_duplication_deduplicated_and_accepted_ge_90pct": {
+   "accepted": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "dedup": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "pass": true
+  }
+ },
+ "families": {
+  "F01_EXACT_DUP": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "EXACT_OR_PERMUTED_OR_RELABELLED_DUPLICATE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9999,
+   "mean_top_posterior_round2": 0.9999,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F02_PERMUTED": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "EXACT_OR_PERMUTED_OR_RELABELLED_DUPLICATE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9977,
+   "mean_top_posterior_round2": 0.9977,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F03_RELABELLED_EXPERIMENT": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "EXACT_OR_PERMUTED_OR_RELABELLED_DUPLICATE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9966,
+   "mean_top_posterior_round2": 0.9966,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F04_COLUMN_REORDER": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "EXACT_OR_PERMUTED_OR_RELABELLED_DUPLICATE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9989,
+   "mean_top_posterior_round2": 0.9989,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F05_JITTER_1E3": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NEAR_DUPLICATE_OR_OVERLAPPING_EVIDENCE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9817,
+   "mean_top_posterior_round2": 0.9817,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F06_JITTER_1E2": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NEAR_DUPLICATE_OR_OVERLAPPING_EVIDENCE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9844,
+   "mean_top_posterior_round2": 0.9844,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F07_STANDARDIZED_DUP": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9994,
+   "mean_top_posterior_round2": 0.9998,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F08_RESCALED_X10_DUP": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9976,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F09_PARTIAL_OVERLAP_60_N600": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 1.0,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    600,
+    600,
+    600,
+    600,
+    600
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F10_PARTIAL_OVERLAP_30_N600": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 1.0,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    600,
+    600,
+    600,
+    600,
+    600
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F11_PARTIAL_OVERLAP_60_N150": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NEAR_DUPLICATE_OR_OVERLAPPING_EVIDENCE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9733,
+   "mean_top_posterior_round2": 0.9733,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F12_INTERNAL_DUPLICATION_INDEP": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "INDEPENDENT_INTERNAL_DUP",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9906,
+   "mean_top_posterior_round2": 0.9999,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "F13_REPEATED_MEASUREMENT": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9994,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F14_SHARED_LATENT_DISTURBANCE": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9981,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F15_INDEP_SAME_N200": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "INDEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9901,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F16_INDEP_SAME_N2000": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "INDEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 1.0,
+   "mean_top_posterior_round2": 1.0,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F17_INDEP_SAME_N20000": {
+   "accepted_as_independent": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "wilson95": [
+     0.3057,
+     0.8632
+    ]
+   },
+   "class": "INDEPENDENT",
+   "dependence_status_counts": {
+    "NEAR_DUPLICATE_OR_OVERLAPPING_EVIDENCE": 3,
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 5
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 1.0,
+   "mean_top_posterior_round2": 1.0,
+   "n": 8,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 8,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.3244
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 3,
+    "n": 8,
+    "rate": 0.375,
+    "wilson95": [
+     0.1368,
+     0.6943
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    20000,
+    20000,
+    null
+   ],
+   "round2_verdicts": {
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 5,
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 8,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.3244
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 8,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.3244
+    ]
+   }
+  },
+  "F18_INDEP_ROUNDED_DISCRETE": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "INDEPENDENT",
+   "dependence_status_counts": {
+    "NEAR_DUPLICATE_OR_OVERLAPPING_EVIDENCE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.7459,
+   "mean_top_posterior_round2": 0.7459,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "F19_INDEP_DIFFERENT_DIST": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "INDEPENDENT",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9844,
+   "mean_top_posterior_round2": 0.8715,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 7,
+    "n": 30,
+    "rate": 0.2333,
+    "wilson95": [
+     0.1179,
+     0.4093
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "INCONCLUSIVE_CONFLICTING_EVIDENCE": 7,
+    "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY": 23
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F20_REGIME_CHANGE": {
+   "accepted_as_independent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "class": "INDEPENDENT_REGIME",
+   "dependence_status_counts": {
+    "NO_CONTENT_OR_LINEAGE_DUPLICATION_DETECTED": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9977,
+   "mean_top_posterior_round2": 0.75,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "round2_n_after_dedup": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "round2_verdicts": {
+    "INCONCLUSIVE_CONFLICTING_EVIDENCE": 30
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F21_DUP_WITH_FALSE_METADATA": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "DEPENDENT",
+   "dependence_status_counts": {
+    "EXACT_OR_PERMUTED_OR_RELABELLED_DUPLICATE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.996,
+   "mean_top_posterior_round2": 0.996,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F22_INDEP_DECLARED_DEPENDENT": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "INDEPENDENT_DECLARED",
+   "dependence_status_counts": {
+    "DECLARED_DEPENDENT_EVIDENCE": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9992,
+   "mean_top_posterior_round2": 0.9992,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  },
+  "F23_INDEP_SAME_SOURCE_EVENT_LABELS": {
+   "accepted_as_independent": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "class": "INDEPENDENT_DECLARED",
+   "dependence_status_counts": {
+    "SAME_SOURCE_AND_COLLECTION_EVENT": 30
+   },
+   "errors": 0,
+   "mean_top_posterior_round1": 0.9963,
+   "mean_top_posterior_round2": 0.9963,
+   "n": 30,
+   "regime_switch_flagged": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rejected_as_dependent": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "round2_n_after_dedup": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "round2_verdicts": {
+    "None": 0
+   },
+   "within_dataset_dedup_triggered_round1": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "within_dataset_dedup_triggered_round2": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   }
+  }
+ }
+}

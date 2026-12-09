@@ -1,0 +1,126 @@
+{
+ "summary": {
+  "n": 3000,
+  "ref_unbounded": 1891,
+  "engine_bounded_when_ref_unbounded": 0,
+  "engine_excludes0_when_ref_contains0": 0,
+  "ref_empty": 195,
+  "engine_empty": 202,
+  "engine_empty_flagged_bounded_and_excludes0": 202,
+  "ref_disjoint_bounded(transitions>2)": 0,
+  "engine_disjoint": 0
+ },
+ "examples_disagreement": [],
+ "examples_empty": [
+  {
+   "i": 24,
+   "pi": [
+    -0.145,
+    0.072
+   ],
+   "direct_Z2": 0.8,
+   "beta": 0.743,
+   "eng_bounded": true,
+   "eng_empty": true,
+   "eng_disjoint": false,
+   "eng_ci": null,
+   "eng_excl0": true,
+   "ref": {
+    "unbounded": "False",
+    "empty": "True",
+    "transitions": 0,
+    "lo": null,
+    "hi": null,
+    "contains0": "False"
+   }
+  },
+  {
+   "i": 50,
+   "pi": [
+    -0.058,
+    0.005
+   ],
+   "direct_Z2": 0.8,
+   "beta": -0.632,
+   "eng_bounded": true,
+   "eng_empty": true,
+   "eng_disjoint": false,
+   "eng_ci": null,
+   "eng_excl0": true,
+   "ref": {
+    "unbounded": "False",
+    "empty": "True",
+    "transitions": 0,
+    "lo": null,
+    "hi": null,
+    "contains0": "False"
+   }
+  },
+  {
+   "i": 62,
+   "pi": [
+    0.11,
+    -0.06
+   ],
+   "direct_Z2": 0.8,
+   "beta": 0.53,
+   "eng_bounded": true,
+   "eng_empty": true,
+   "eng_disjoint": false,
+   "eng_ci": null,
+   "eng_excl0": true,
+   "ref": {
+    "unbounded": "False",
+    "empty": "True",
+    "transitions": 0,
+    "lo": null,
+    "hi": null,
+    "contains0": "False"
+   }
+  },
+  {
+   "i": 66,
+   "pi": [
+    -0.12,
+    -0.075
+   ],
+   "direct_Z2": 0.8,
+   "beta": -0.079,
+   "eng_bounded": true,
+   "eng_empty": true,
+   "eng_disjoint": false,
+   "eng_ci": null,
+   "eng_excl0": true,
+   "ref": {
+    "unbounded": "False",
+    "empty": "True",
+    "transitions": 0,
+    "lo": null,
+    "hi": null,
+    "contains0": "False"
+   }
+  },
+  {
+   "i": 94,
+   "pi": [
+    0.068,
+    0.133
+   ],
+   "direct_Z2": 0.8,
+   "beta": 0.568,
+   "eng_bounded": true,
+   "eng_empty": true,
+   "eng_disjoint": false,
+   "eng_ci": null,
+   "eng_excl0": true,
+   "ref": {
+    "unbounded": "False",
+    "empty": "True",
+    "transitions": 0,
+    "lo": null,
+    "hi": null,
+    "contains0": "False"
+   }
+  }
+ ]
+}

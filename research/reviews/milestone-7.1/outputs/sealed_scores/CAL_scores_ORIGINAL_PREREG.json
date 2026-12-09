@@ -1,0 +1,225 @@
+{
+ "criteria": {
+  "CAL1_independent_matches_exact_bayes_mean_abs_le_005": {
+   "pass": false,
+   "value": 0.098
+  },
+  "CAL2_dependent_not_more_confidently_wrong_than_reference_plus_005": {
+   "pass": true,
+   "values": {
+    "CAL2_OVERLAP50": [
+     0.0,
+     0.0067
+    ],
+    "CAL3_AR06_WITHIN_ROUND": [
+     0.0,
+     0.0067
+    ],
+    "CAL4_SHARED_LATENT_ACROSS_ROUNDS": [
+     0.0033,
+     0.0133
+    ]
+   }
+  }
+ },
+ "families": {
+  "CAL1_INDEPENDENT": {
+   "brier_engine": 0.155,
+   "brier_reference": 0.1348,
+   "confident_wrong_engine": {
+    "k": 1,
+    "n": 300,
+    "rate": 0.0033,
+    "wilson95": [
+     0.0006,
+     0.0186
+    ]
+   },
+   "confident_wrong_reference": {
+    "k": 3,
+    "n": 300,
+    "rate": 0.01,
+    "wilson95": [
+     0.0034,
+     0.029
+    ]
+   },
+   "ece_engine": 0.1093,
+   "ece_reference": 0.0645,
+   "engine_more_extreme_than_reference": {
+    "k": 51,
+    "n": 300,
+    "rate": 0.17,
+    "wilson95": [
+     0.1317,
+     0.2166
+    ]
+   },
+   "mean_abs_engine_minus_reference": 0.098,
+   "n": 300,
+   "round2_rejected_as_dependent": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "update_status_counts": {
+    "CONDITIONAL_LIBRARY_UPDATE:H1": 32,
+    "CONDITIONAL_LIBRARY_UPDATE:H2": 25,
+    "MODEL_INADEQUACY:STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 1,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 46,
+    "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 196
+   }
+  },
+  "CAL2_OVERLAP50": {
+   "brier_engine": 0.2128,
+   "brier_reference": 0.1781,
+   "confident_wrong_engine": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "confident_wrong_reference": {
+    "k": 2,
+    "n": 300,
+    "rate": 0.0067,
+    "wilson95": [
+     0.0018,
+     0.024
+    ]
+   },
+   "ece_engine": 0.0593,
+   "ece_reference": 0.0705,
+   "engine_more_extreme_than_reference": {
+    "k": 61,
+    "n": 300,
+    "rate": 0.2033,
+    "wilson95": [
+     0.1617,
+     0.2525
+    ]
+   },
+   "mean_abs_engine_minus_reference": 0.1483,
+   "n": 300,
+   "round2_rejected_as_dependent": {
+    "k": 300,
+    "n": 300,
+    "rate": 1.0,
+    "wilson95": [
+     0.9874,
+     1.0
+    ]
+   },
+   "update_status_counts": {
+    "DUPLICATE_OR_DEPENDENT_EVIDENCE_IGNORED:NEAR_DUPLICATE_OR_OVERLAPPING_EVIDENCE": 300
+   }
+  },
+  "CAL3_AR06_WITHIN_ROUND": {
+   "brier_engine": 0.1995,
+   "brier_reference": 0.142,
+   "confident_wrong_engine": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "confident_wrong_reference": {
+    "k": 2,
+    "n": 300,
+    "rate": 0.0067,
+    "wilson95": [
+     0.0018,
+     0.024
+    ]
+   },
+   "ece_engine": 0.1309,
+   "ece_reference": 0.0651,
+   "engine_more_extreme_than_reference": {
+    "k": 35,
+    "n": 300,
+    "rate": 0.1167,
+    "wilson95": [
+     0.0851,
+     0.1579
+    ]
+   },
+   "mean_abs_engine_minus_reference": 0.1975,
+   "n": 300,
+   "round2_rejected_as_dependent": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "update_status_counts": {
+    "CONDITIONAL_LIBRARY_UPDATE:H1": 1,
+    "CROSS_ROUND_REGIME_SWITCH_DETECTED_UNCERTAINTY_PRESERVED": 3,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 83,
+    "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 213
+   }
+  },
+  "CAL4_SHARED_LATENT_ACROSS_ROUNDS": {
+   "brier_engine": 0.1983,
+   "brier_reference": 0.1756,
+   "confident_wrong_engine": {
+    "k": 1,
+    "n": 300,
+    "rate": 0.0033,
+    "wilson95": [
+     0.0006,
+     0.0186
+    ]
+   },
+   "confident_wrong_reference": {
+    "k": 4,
+    "n": 300,
+    "rate": 0.0133,
+    "wilson95": [
+     0.0052,
+     0.0338
+    ]
+   },
+   "ece_engine": 0.0417,
+   "ece_reference": 0.0429,
+   "engine_more_extreme_than_reference": {
+    "k": 100,
+    "n": 300,
+    "rate": 0.3333,
+    "wilson95": [
+     0.2824,
+     0.3885
+    ]
+   },
+   "mean_abs_engine_minus_reference": 0.1416,
+   "n": 300,
+   "round2_rejected_as_dependent": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "update_status_counts": {
+    "CONDITIONAL_LIBRARY_UPDATE:H1": 42,
+    "CONDITIONAL_LIBRARY_UPDATE:H2": 31,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 41,
+    "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 186
+   }
+  }
+ }
+}

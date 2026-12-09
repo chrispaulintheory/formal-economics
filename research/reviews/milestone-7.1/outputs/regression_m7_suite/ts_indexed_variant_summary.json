@@ -1,0 +1,165 @@
+{
+ "TVC_DECLARED_AFFECTED_BY_PRIOR": {
+  "valid": true,
+  "truth": 0.3,
+  "m71_indexed": {
+   "UNSUPPORTED_DESIGN_OR_ESTIMAND": 100
+  },
+  "m7": {
+   "UNSUPPORTED_DESIGN_OR_ESTIMAND": 100
+  },
+  "mean_beta": null,
+  "coverage": null,
+  "confident_wrong": 0.0
+ },
+ "BD_DISTRIBUTED_IMPACT_WITH_LAG_CONTROL": {
+  "valid": true,
+  "truth": 0.2,
+  "m71_indexed": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 187,
+   "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 13
+  },
+  "m7": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 187,
+   "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 13
+  },
+  "mean_beta": 0.208,
+  "coverage": 0.95,
+  "confident_wrong": 0.019999999999999997
+ },
+ "BD_LAGGED_CONF_MISDECLARED": {
+  "valid": false,
+  "truth": 0.4,
+  "m71_indexed": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 98,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+  },
+  "m7": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 98,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+  },
+  "mean_beta": 0.799,
+  "coverage": 0.0,
+  "confident_wrong": 0.98
+ },
+ "IV_REGIME_HETEROGENEOUS_EFFECT": {
+  "valid": true,
+  "truth": null,
+  "m71_indexed": {
+   "OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED": 145,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 3,
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 2
+  },
+  "m7": {
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 148,
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 2
+  },
+  "mean_beta": 0.502,
+  "coverage": null,
+  "confident_wrong": 0.0
+ },
+ "CDE_ESTIMAND_REQUESTED": {
+  "valid": true,
+  "truth": 0.2,
+  "m71_indexed": {
+   "UNSUPPORTED_DESIGN_OR_ESTIMAND": 100
+  },
+  "m7": {
+   "CAUSAL_EFFECT_NOT_IDENTIFIED": 100
+  },
+  "mean_beta": null,
+  "coverage": null,
+  "confident_wrong": 0.0
+ },
+ "BD_DISTRIBUTED_CUMULATIVE_ESTIMAND": {
+  "valid": false,
+  "truth": 0.5,
+  "m71_indexed": {
+   "UNSUPPORTED_DESIGN_OR_ESTIMAND": 100
+  },
+  "m7": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 99,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+  },
+  "mean_beta": null,
+  "coverage": null,
+  "confident_wrong": 0.0
+ },
+ "IV_SERIAL_TS": {
+  "valid": true,
+  "truth": 0.5,
+  "m71_indexed": {
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 7,
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 252,
+   "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 41
+  },
+  "m7": {
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 7,
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 252,
+   "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 41
+  },
+  "mean_beta": 0.489,
+  "coverage": 0.91,
+  "confident_wrong": 0.06
+ },
+ "BD_LAGGED_CONF_DECLARED": {
+  "valid": true,
+  "truth": 0.4,
+  "m71_indexed": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 198,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+  },
+  "m7": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 198,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+  },
+  "mean_beta": 0.399,
+  "coverage": 0.975,
+  "confident_wrong": 0.025
+ },
+ "BD_PERSISTENT_TS": {
+  "valid": true,
+  "truth": 0.3,
+  "m71_indexed": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 194,
+   "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 5,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+  },
+  "m7": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 194,
+   "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 5,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+  },
+  "mean_beta": 0.3,
+  "coverage": 0.905,
+  "confident_wrong": 0.06999999999999999
+ },
+ "POLICY_FEEDBACK_OUTCOME_LAG": {
+  "valid": true,
+  "truth": -0.3,
+  "m71_indexed": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 200
+  },
+  "m7": {
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 200
+  },
+  "mean_beta": -0.313,
+  "coverage": 0.915,
+  "confident_wrong": 0.085
+ },
+ "TS_IRREGULAR_MISSING_ROWS_LAGGED": {
+  "valid": false,
+  "truth": 0.4,
+  "m71_indexed": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 148,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+  },
+  "m7": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 146,
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 4
+  },
+  "mean_beta": 0.402,
+  "coverage": 0.9666666666666667,
+  "confident_wrong": 0.03333333333333333
+ }
+}

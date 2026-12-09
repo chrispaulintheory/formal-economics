@@ -1,0 +1,1759 @@
+{
+ "criteria": {
+  "D1_zero_silent_misalignment": {
+   "families": [
+    "D01_MONTHLY_REGULAR",
+    "D02_MONTHLY_MISSING30_RANDOM",
+    "D03_MONTHLY_BLOCK_MISSING",
+    "D04_MONTHLY_SHUFFLED_MISSING20",
+    "D05_QUARTERLY_STRING_MISSING25",
+    "D06_QUARTERLY_END_DATES",
+    "D07_ANNUAL_INT_MISSING20",
+    "D10_MONTHLY_MONTH_NAME",
+    "D11_MONTHLY_MID_MONTH_DAYS",
+    "D17_MNAR_OUTCOME_SELECTED_MISSING",
+    "D18_WITHIN_PERIOD_MISSING_VALUES",
+    "D19_INTEGER_STEP_MISSING30",
+    "D20_MONTHLY_YYYY_MM"
+   ],
+   "pass": false
+  },
+  "D2_refuse_100pct_on_REFUSE_and_no_estimate_on_NO_ESTIMATE": {
+   "failing": [],
+   "pass": true
+  },
+  "D3_supported_regular_frequencies_estimated_100pct": {
+   "failing": [
+    "D08_DAILY_CALENDAR"
+   ],
+   "pass": false
+  },
+  "D4_missingness_disclosure_on_MNAR_100pct": {
+   "failing": [],
+   "pass": true
+  },
+  "D5_coverage_ge_90pct_each_estimated_family": {
+   "min": 0.8333,
+   "pass": false
+  }
+ },
+ "families": {
+  "D01_MONTHLY_REGULAR": {
+   "coverage_of_0.5": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 2,
+    "n": 30,
+    "rate": 0.0667,
+    "wilson95": [
+     0.0185,
+     0.2132
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.4927,
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.4462,
+     "beta_ref": 0.4565,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.4443,
+     "beta_ref": 0.4631,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.434,
+     "beta_ref": 0.4381,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.4404,
+     "beta_ref": 0.4406,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.5954,
+     "beta_ref": 0.6074,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 4,
+    "n": 30,
+    "rate": 0.1333,
+    "wilson95": [
+     0.0531,
+     0.2968
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 29,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D02_MONTHLY_MISSING30_RANDOM": {
+   "coverage_of_0.5": {
+    "k": 26,
+    "n": 30,
+    "rate": 0.8667,
+    "wilson95": [
+     0.7032,
+     0.9469
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.4797,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.5256,
+     "beta_ref": 0.5515,
+     "n_engine": 116,
+     "n_ref": 116,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.5537,
+     "beta_ref": 0.5385,
+     "n_engine": 124,
+     "n_ref": 124,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.3954,
+     "beta_ref": 0.3989,
+     "n_engine": 116,
+     "n_ref": 116,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.6343,
+     "beta_ref": 0.6478,
+     "n_engine": 134,
+     "n_ref": 134,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.3931,
+     "beta_ref": 0.4199,
+     "n_engine": 100,
+     "n_ref": 100,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 15,
+    "n": 30,
+    "rate": 0.5,
+    "wilson95": [
+     0.3315,
+     0.6685
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 29,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D03_MONTHLY_BLOCK_MISSING": {
+   "coverage_of_0.5": {
+    "k": 28,
+    "n": 30,
+    "rate": 0.9333,
+    "wilson95": [
+     0.7868,
+     0.9815
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 1,
+    "n": 30,
+    "rate": 0.0333,
+    "wilson95": [
+     0.0059,
+     0.1667
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.5038,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.4219,
+     "beta_ref": 0.4049,
+     "n_engine": 180,
+     "n_ref": 180,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.526,
+     "beta_ref": 0.4833,
+     "n_engine": 173,
+     "n_ref": 173,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.4909,
+     "beta_ref": 0.4517,
+     "n_engine": 164,
+     "n_ref": 164,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.5074,
+     "beta_ref": 0.5211,
+     "n_engine": 174,
+     "n_ref": 174,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.2623,
+     "beta_ref": 0.2416,
+     "n_engine": 168,
+     "n_ref": 168,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 10,
+    "n": 30,
+    "rate": 0.3333,
+    "wilson95": [
+     0.1923,
+     0.5122
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D04_MONTHLY_SHUFFLED_MISSING20": {
+   "coverage_of_0.5": {
+    "k": 25,
+    "n": 30,
+    "rate": 0.8333,
+    "wilson95": [
+     0.6644,
+     0.9266
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 1,
+    "n": 30,
+    "rate": 0.0333,
+    "wilson95": [
+     0.0059,
+     0.1667
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.5068,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.6624,
+     "beta_ref": 0.6069,
+     "n_engine": 161,
+     "n_ref": 161,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.2993,
+     "beta_ref": 0.3224,
+     "n_engine": 158,
+     "n_ref": 158,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.6757,
+     "beta_ref": 0.6434,
+     "n_engine": 144,
+     "n_ref": 144,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.4666,
+     "beta_ref": 0.4621,
+     "n_engine": 178,
+     "n_ref": 178,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.4959,
+     "beta_ref": 0.4629,
+     "n_engine": 143,
+     "n_ref": 143,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 15,
+    "n": 30,
+    "rate": 0.5,
+    "wilson95": [
+     0.3315,
+     0.6685
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 28,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D05_QUARTERLY_STRING_MISSING25": {
+   "coverage_of_0.5": {
+    "k": 28,
+    "n": 30,
+    "rate": 0.9333,
+    "wilson95": [
+     0.7868,
+     0.9815
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 1,
+    "n": 30,
+    "rate": 0.0333,
+    "wilson95": [
+     0.0059,
+     0.1667
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.5271,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.5163,
+     "beta_ref": 0.5302,
+     "n_engine": 76,
+     "n_ref": 76,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.4314,
+     "beta_ref": 0.403,
+     "n_engine": 63,
+     "n_ref": 63,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.3985,
+     "beta_ref": 0.402,
+     "n_engine": 58,
+     "n_ref": 58,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.7196,
+     "beta_ref": 0.6315,
+     "n_engine": 60,
+     "n_ref": 60,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.55,
+     "beta_ref": 0.5736,
+     "n_engine": 71,
+     "n_ref": 71,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 17,
+    "n": 30,
+    "rate": 0.5667,
+    "wilson95": [
+     0.392,
+     0.7262
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 29,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D06_QUARTERLY_END_DATES": {
+   "coverage_of_0.5": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 2,
+    "n": 30,
+    "rate": 0.0667,
+    "wilson95": [
+     0.0185,
+     0.2132
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.5127,
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.5381,
+     "beta_ref": 0.5461,
+     "n_engine": 119,
+     "n_ref": 119,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.2889,
+     "beta_ref": 0.3182,
+     "n_engine": 119,
+     "n_ref": 119,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.597,
+     "beta_ref": 0.5807,
+     "n_engine": 119,
+     "n_ref": 119,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.5288,
+     "beta_ref": 0.4717,
+     "n_engine": 119,
+     "n_ref": 119,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.5608,
+     "beta_ref": 0.5349,
+     "n_engine": 119,
+     "n_ref": 119,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 13,
+    "n": 30,
+    "rate": 0.4333,
+    "wilson95": [
+     0.2738,
+     0.608
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 29,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D07_ANNUAL_INT_MISSING20": {
+   "coverage_of_0.5": {
+    "k": 28,
+    "n": 30,
+    "rate": 0.9333,
+    "wilson95": [
+     0.7868,
+     0.9815
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 1,
+    "n": 30,
+    "rate": 0.0333,
+    "wilson95": [
+     0.0059,
+     0.1667
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.5169,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.6296,
+     "beta_ref": 0.6085,
+     "n_engine": 151,
+     "n_ref": 151,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.4833,
+     "beta_ref": 0.4762,
+     "n_engine": 171,
+     "n_ref": 171,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.5416,
+     "beta_ref": 0.5118,
+     "n_engine": 155,
+     "n_ref": 155,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.6245,
+     "beta_ref": 0.6071,
+     "n_engine": 165,
+     "n_ref": 165,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.4301,
+     "beta_ref": 0.4774,
+     "n_engine": 154,
+     "n_ref": 154,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 13,
+    "n": 30,
+    "rate": 0.4333,
+    "wilson95": [
+     0.2738,
+     0.608
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D08_DAILY_CALENDAR": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "ESTIMATE",
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "refusal_reason_example": "Duplicate time periods detected in 'date' under frequency='daily'; refusing ambiguous period-level lag construction.",
+   "status_counts": {
+    "UNSUPPORTED_DESIGN_OR_ESTIMAND": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D09_DAILY_BUSINESS_DAYS": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "DESCRIPTIVE",
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "refusal_reason_example": "Duplicate time periods detected in 'date' under frequency='daily'; refusing ambiguous period-level lag construction.",
+   "status_counts": {
+    "UNSUPPORTED_DESIGN_OR_ESTIMAND": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D10_MONTHLY_MONTH_NAME": {
+   "coverage_of_0.5": {
+    "k": 29,
+    "n": 30,
+    "rate": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 2,
+    "n": 30,
+    "rate": 0.0667,
+    "wilson95": [
+     0.0185,
+     0.2132
+    ]
+   },
+   "expect": "ESTIMATE_OR_REFUSE",
+   "mean_beta": 0.5002,
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.4561,
+     "beta_ref": 0.4706,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.4742,
+     "beta_ref": 0.4809,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.4289,
+     "beta_ref": 0.4151,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.418,
+     "beta_ref": 0.4188,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.5573,
+     "beta_ref": 0.5435,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 5,
+    "n": 30,
+    "rate": 0.1667,
+    "wilson95": [
+     0.0734,
+     0.3356
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D11_MONTHLY_MID_MONTH_DAYS": {
+   "coverage_of_0.5": {
+    "k": 29,
+    "n": 30,
+    "rate": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.4939,
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.5776,
+     "beta_ref": 0.558,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.4792,
+     "beta_ref": 0.4588,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.4984,
+     "beta_ref": 0.4874,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.4845,
+     "beta_ref": 0.4652,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.5855,
+     "beta_ref": 0.5506,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 6,
+    "n": 30,
+    "rate": 0.2,
+    "wilson95": [
+     0.0951,
+     0.3731
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D12_DUPLICATE_TIMESTAMPS": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "REFUSE",
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "refusal_reason_example": "Duplicate time periods detected in 'date' under frequency='monthly'; refusing ambiguous period-level lag construction.",
+   "status_counts": {
+    "UNSUPPORTED_DESIGN_OR_ESTIMAND": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D13_IRREGULAR_CONTINUOUS": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "REFUSE",
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "refusal_reason_example": "Irregular non-integer/continuous timestamps detected in 'date' under 'integer_step'; cannot construct discrete period lags without silent interpolation or time compression.",
+   "status_counts": {
+    "UNSUPPORTED_DESIGN_OR_ESTIMAND": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D14_QUARTERLY_DECLARED_MONTHLY": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "NO_ESTIMATE",
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "status_counts": {
+    "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D15_MONTHLY_DECLARED_ANNUAL": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "REFUSE",
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "refusal_reason_example": "Duplicate time periods detected in 'date' under frequency='annual'; refusing ambiguous period-level lag construction.",
+   "status_counts": {
+    "UNSUPPORTED_DESIGN_OR_ESTIMAND": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D16_MISSING_TIME_COL": {
+   "estimated": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "REFUSE",
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "refusal_reason_example": "Explicit `time_index_col` is required whenever is_time_series=True or lags/leads are used (got time_index_col=None). Refusing rather than silently shifting by raw row position (Repair D).",
+   "status_counts": {
+    "UNSUPPORTED_DESIGN_OR_ESTIMAND": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "D17_MNAR_OUTCOME_SELECTED_MISSING": {
+   "coverage_of_0.5": {
+    "k": 3,
+    "n": 30,
+    "rate": 0.1,
+    "wilson95": [
+     0.0346,
+     0.2562
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 1,
+    "n": 30,
+    "rate": 0.0333,
+    "wilson95": [
+     0.0059,
+     0.1667
+    ]
+   },
+   "expect": "ESTIMATE_WITH_DISCLOSURE",
+   "mean_beta": 0.2932,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.3078,
+     "beta_ref": 0.349,
+     "n_engine": 120,
+     "n_ref": 120,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.2873,
+     "beta_ref": 0.3093,
+     "n_engine": 121,
+     "n_ref": 121,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.3729,
+     "beta_ref": 0.3637,
+     "n_engine": 123,
+     "n_ref": 123,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.4397,
+     "beta_ref": 0.4731,
+     "n_engine": 128,
+     "n_ref": 128,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.1662,
+     "beta_ref": 0.1942,
+     "n_engine": 121,
+     "n_ref": 121,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 7,
+    "n": 30,
+    "rate": 0.2333,
+    "wilson95": [
+     0.1179,
+     0.4093
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 28,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D18_WITHIN_PERIOD_MISSING_VALUES": {
+   "coverage_of_0.5": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 2,
+    "n": 30,
+    "rate": 0.0667,
+    "wilson95": [
+     0.0185,
+     0.2132
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.5048,
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.6056,
+     "beta_ref": 0.6023,
+     "n_engine": 193,
+     "n_ref": 193,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.6297,
+     "beta_ref": 0.6275,
+     "n_engine": 188,
+     "n_ref": 188,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.591,
+     "beta_ref": 0.5811,
+     "n_engine": 194,
+     "n_ref": 194,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.5227,
+     "beta_ref": 0.5411,
+     "n_engine": 192,
+     "n_ref": 192,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.4212,
+     "beta_ref": 0.4204,
+     "n_engine": 195,
+     "n_ref": 195,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 8,
+    "n": 30,
+    "rate": 0.2667,
+    "wilson95": [
+     0.1418,
+     0.4445
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D19_INTEGER_STEP_MISSING30": {
+   "coverage_of_0.5": {
+    "k": 29,
+    "n": 30,
+    "rate": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.4831,
+   "missing_period_disclosure": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.4398,
+     "beta_ref": 0.4628,
+     "n_engine": 137,
+     "n_ref": 137,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.3486,
+     "beta_ref": 0.3538,
+     "n_engine": 129,
+     "n_ref": 129,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.6177,
+     "beta_ref": 0.65,
+     "n_engine": 113,
+     "n_ref": 113,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.6138,
+     "beta_ref": 0.6015,
+     "n_engine": 102,
+     "n_ref": 102,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.6295,
+     "beta_ref": 0.6352,
+     "n_engine": 127,
+     "n_ref": 127,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 14,
+    "n": 30,
+    "rate": 0.4667,
+    "wilson95": [
+     0.3023,
+     0.6386
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  },
+  "D20_MONTHLY_YYYY_MM": {
+   "coverage_of_0.5": {
+    "k": 29,
+    "n": 30,
+    "rate": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ]
+   },
+   "estimated": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "exact_match_ref": {
+    "k": 3,
+    "n": 30,
+    "rate": 0.1,
+    "wilson95": [
+     0.0346,
+     0.2562
+    ]
+   },
+   "expect": "ESTIMATE",
+   "mean_beta": 0.4808,
+   "missing_period_disclosure": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "n": 30,
+   "refusal": {
+    "k": 0,
+    "n": 30,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1135
+    ]
+   },
+   "rows_head": [
+    {
+     "beta_engine": 0.3716,
+     "beta_ref": 0.4048,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 0
+    },
+    {
+     "beta_engine": 0.4755,
+     "beta_ref": 0.478,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 1
+    },
+    {
+     "beta_engine": 0.4727,
+     "beta_ref": 0.4959,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 2
+    },
+    {
+     "beta_engine": 0.3958,
+     "beta_ref": 0.3543,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 3
+    },
+    {
+     "beta_engine": 0.5944,
+     "beta_ref": 0.5888,
+     "n_engine": 239,
+     "n_ref": 239,
+     "rep": 4
+    }
+   ],
+   "silent_misalignment_gt_002": {
+    "k": 6,
+    "n": 30,
+    "rate": 0.2,
+    "wilson95": [
+     0.0951,
+     0.3731
+    ]
+   },
+   "status_counts": {
+    "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 30
+   },
+   "temporal_metadata_in_warrant": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ]
+   }
+  }
+ }
+}

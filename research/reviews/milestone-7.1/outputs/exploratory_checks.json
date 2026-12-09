@@ -1,0 +1,31 @@
+{
+ "X1_empty_AR_full_audit": {
+  "n": 40,
+  "ar_empty": 40,
+  "verdicts": {
+   "OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED": 40
+  },
+  "support_with_empty_AR": 0
+ },
+ "X2_B08_undeclared": {
+  "verdicts": {
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 40
+  },
+  "mean_beta": 0.3967,
+  "coverage": 0.95
+ },
+ "X2_B08_declared_outcome_lags_1": {
+  "verdicts": {
+   "CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY": 40
+  },
+  "mean_beta": 0.3924,
+  "coverage": 0.9
+ },
+ "X3_hidden_confounder_two_preTx": {
+  "verdicts": {
+   "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 40
+  },
+  "mean_beta": 0.7652,
+  "truth": 0.4
+ }
+}

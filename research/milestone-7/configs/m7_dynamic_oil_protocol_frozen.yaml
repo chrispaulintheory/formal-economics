@@ -1,0 +1,83 @@
+protocol_version: "7.0.0-frozen"
+milestone: "Milestone 7 — Epistemic Integrity"
+purpose: >
+  Bounded dynamic oil-supply vs global-demand integration experiment testing all
+  repaired M7 components (warrants, graph-dependent certificates, explicit timing,
+  assumption auditing, unbiased assumption-aware BOED, sequential learning, and
+  nuisance-robust inadequacy diagnosis) together without bypass.
+not_independent_validation: true
+frozen_prior_to_evaluation: true
+hash_seed: 0
+
+variables:
+  - oil_prod      # World oil production (supply)
+  - world_ip      # Global industrial production (global demand)
+  - real_oil      # Real crude oil price
+  - oil_stocks    # World oil inventories
+  - us_ip         # US industrial production
+  - cpi           # US headline CPI
+  - z_opec        # High-frequency OPEC supply-news surprise proxy
+
+competing_dynamic_hypotheses:
+  - H_SUPPLY_NEWS
+  - H_GLOBAL_DEMAND
+  - H_PRECAUTIONARY_DEMAND
+  - H_SIMULTANEOUS_SUPPLY_DEMAND
+
+synthetic_integration_suite:
+  reps_per_scenario: 25
+  base_seed: 77001
+  sample_size_n: 360
+  sesoi_raw: 0.10
+  scenarios:
+    - S01_contemp_and_lagged_confounding
+    - S02_dynamic_feedback_with_shifter
+    - S03_weak_identifying_variation
+    - S04_invalid_instruments_detectable
+    - S05_measurement_error_with_valid_iv
+    - S06_structural_variance_break_2020_type
+    - S07_incorrect_noise_scale_and_heavy_tails
+    - S08_observational_equivalence_price_cpi
+    - S09_invalid_experimental_assumptions
+    - S10_sequential_evidence_and_omitted_path
+
+empirical_kaenzig_reference:
+  data_dir: "research/milestone-6/data/raw/kaenzig"
+  replication_qualification: "approximate_replication_current_vintage_data"
+  pre_2000_prior_window: ["1975-01", "1999-12"]
+  post_2000_pre_covid_window: ["2000-01", "2019-12"]
+  post_2000_full_window: ["2000-01", "2025-12"]
+  covid_censor_window: ["2020-03", "2021-12"]
+  var_lags: 12
+  bootstrap_reps: 200
+  bootstrap_block_length: 24
+
+acceptance_criteria_frozen:
+  # Epistemic integrity
+  epistemic_unsupported_promotions_allowed: 0
+  graph_reality_verified_allowed: 0
+  vacuous_certificates_allowed: 0
+  # Estimation & coverage
+  s01_contemp_backdoor_abs_bias_max: 0.04
+  s01_ci95_coverage_range: [0.88, 0.99]
+  s02_feedback_shifter_abs_bias_max: 0.06
+  s02_feedback_false_contradiction_max: 0.08
+  # Weak identification & measurement error
+  s03_weak_iv_false_contradiction_max: 0.08
+  s03_weak_iv_ar_coverage_min: 0.88
+  s05_measurement_error_iv_false_contradiction_max: 0.08
+  # Detectable violation & observational equivalence
+  s04_invalid_iv_detection_min: 0.85
+  s08_obs_equiv_abstention_min: 0.95
+  # Nuisance-robust inadequacy
+  s06_variance_break_false_missing_mech_max: 0.12
+  s07_nuisance_false_missing_mech_max: 0.12
+  s10_genuine_omitted_path_detection_min: 0.80
+  # Experiment design & sequential updating
+  s09_assumption_aware_confident_wrong_max: 0.10
+  s09_assumption_aware_beats_naive_risk: true
+  s10_duplicate_rejection_rate: 1.00
+  # Fixed regression comparison (M6 v6.0.0 & v6.1.0 preserved scenarios + T1-T12)
+  t1_backdoor_iid_abs_bias_max: 0.04
+  t1_backdoor_coverage_range: [0.88, 0.99]
+  identical_hypotheses_eig_max_bits: 0.02

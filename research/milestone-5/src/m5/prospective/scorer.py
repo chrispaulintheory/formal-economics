@@ -51,18 +51,102 @@ def verify_immutable_register(repo_root: Path) -> Dict[str, Any]:
     }
 
 
-def load_us_cpi_monthly_vintage(path: Path) -> pd.Series:
-    """Build annualized quarterly log CPI inflation strictly from complete 3-month quarters."""
-    c = pd.read_csv(path)
-    c.columns = ["d", "v"]
-    c["v"] = pd.to_numeric(c["v"], errors="coerce")
-    c = c.dropna()
-    s = pd.Series(c["v"].astype(float).values, index=pd.to_datetime(c["d"]))
+def load_us_cpi_monthly_vintage_with_meta(
+    path: Path,
+    vintage_col: Optional[str] = None,
+    release_date: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Build annualized quarterly log CPI inflation strictly from complete 3-month quarters.
+
+    Supports both standard 2-column FRED CSVs and multi-column ALFRED vintage CSVs.
+    Checks release_date vs. maximum observation date consistency when `release_date` is provided
+    (YYYY-MM-DD), and explicitly identifies elapsed quarters with missing months (e.g., skipped BLS release).
+    """
+    raw = pd.read_csv(path)
+    if raw.shape[1] < 2:
+        raise ValueError(f"Expected at least 2 columns in CPI CSV {path}, got {raw.shape[1]}.")
+
+    # Identify date column (standard FRED/ALFRED names or first column)
+    date_candidates = [col for col in raw.columns if str(col).strip().lower() in ("observation_date", "date", "d")]
+    date_col = date_candidates[0] if date_candidates else raw.columns[0]
+    val_cols = [col for col in raw.columns if col != date_col]
+
+    if vintage_col is not None:
+        if vintage_col not in val_cols:
+            raise ValueError(f"Requested vintage_col='{vintage_col}' not in columns {val_cols}.")
+        chosen_col = vintage_col
+    elif len(val_cols) == 1:
+        chosen_col = val_cols[0]
+    else:
+        # Multi-column ALFRED vintage CSV: pick the latest vintage column <= release_date if column names embed YYYYMMDD,
+        # otherwise use the rightmost value column (latest vintage in ALFRED export).
+        chosen_col = val_cols[-1]
+        if release_date and release_date != "unspecified":
+            rel_digits = release_date.replace("-", "")
+            dated_cols = []
+            for col in val_cols:
+                digits = "".join(ch for ch in str(col) if ch.isdigit())
+                if len(digits) == 8 and digits <= rel_digits:
+                    dated_cols.append((digits, col))
+            if dated_cols:
+                dated_cols.sort()
+                chosen_col = dated_cols[-1][1]
+
+    c = pd.DataFrame({
+        "d": pd.to_datetime(raw[date_col], errors="coerce"),
+        "v": pd.to_numeric(raw[chosen_col], errors="coerce"),
+    }).dropna()
+    if c.empty:
+        raise ValueError(f"No valid (date, value) observations found in {path} (column '{chosen_col}').")
+
+    max_obs_date = c["d"].max()
+    if release_date and release_date != "unspecified":
+        try:
+            rel_ts = pd.Timestamp(release_date)
+        except Exception as exc:
+            raise ValueError(f"Invalid release_date '{release_date}'; expected YYYY-MM-DD.") from exc
+        if max_obs_date > rel_ts:
+            raise ValueError(
+                f"Release-date consistency error: CSV '{path}' contains observation date "
+                f"{max_obs_date.strftime('%Y-%m-%d')} which is AFTER stated release_date '{release_date}'."
+            )
+
+    s = pd.Series(c["v"].astype(float).values, index=c["d"]).sort_index()
+    s = s[~s.index.duplicated(keep="last")]
     counts = s.resample("QE").count()
+    max_q_with_data = counts[counts > 0].index.max() if (counts > 0).any() else None
+
+    # Identify elapsed quarters that have 1 or 2 months (missing-month gap, e.g. skipped CPI release)
+    incomplete_elapsed_quarters: List[str] = []
+    if max_q_with_data is not None:
+        for qe, cnt in counts.items():
+            if 0 < int(cnt) < 3 and qe < max_q_with_data:
+                incomplete_elapsed_quarters.append(str(qe.to_period("Q")))
+            elif int(cnt) == 0 and qe < max_q_with_data and qe > counts[counts > 0].index.min():
+                incomplete_elapsed_quarters.append(str(qe.to_period("Q")))
+
     q = s.resample("QE").mean()[counts == 3]
     q.index = q.index.to_period("Q")
     q = q.asfreq("Q")
-    return 400.0 * np.log(q / q.shift(1))
+    pi_q = 400.0 * np.log(q / q.shift(1))
+    return {
+        "series": pi_q,
+        "selected_value_column": str(chosen_col),
+        "n_columns_in_csv": int(raw.shape[1]),
+        "max_observation_date": max_obs_date.strftime("%Y-%m-%d"),
+        "incomplete_elapsed_quarters": sorted(set(incomplete_elapsed_quarters)),
+    }
+
+
+def load_us_cpi_monthly_vintage(
+    path: Path,
+    vintage_col: Optional[str] = None,
+    release_date: Optional[str] = None,
+) -> pd.Series:
+    """Build annualized quarterly log CPI inflation strictly from complete 3-month quarters."""
+    return load_us_cpi_monthly_vintage_with_meta(
+        path, vintage_col=vintage_col, release_date=release_date
+    )["series"]
 
 
 def load_other_quarterly_vintage(path: Path) -> Dict[str, pd.Series]:
@@ -87,9 +171,11 @@ def score_register_against_vintage(
     vintage_label: str,
     vintage_type: str,
     release_date: str,
+    incomplete_elapsed_quarters_by_economy: Optional[Dict[str, List[str]]] = None,
 ) -> Dict[str, Any]:
     """Score all 84 registered predictions, explicitly tracking completed vs pending outcomes."""
     assert vintage_type in ("first_release", "revised", "synthetic_self_test"), f"Invalid vintage_type: {vintage_type}"
+    inc_map = {k: set(v) for k, v in (incomplete_elapsed_quarters_by_economy or {}).items()}
     scored_rows: List[Dict[str, Any]] = []
     pending_rows: List[Dict[str, Any]] = []
 
@@ -113,10 +199,19 @@ def score_register_against_vintage(
         vals = [s.get(q, np.nan) for q in window]
         missing_qs = [str(q) for q, v in zip(window, vals) if not np.isfinite(v)]
         if missing_qs:
+            eco_inc = inc_map.get(eco, set())
+            # Also check if the missing quarter precedes the maximum observed quarter in `s`
+            valid_qs = s.dropna().index
+            max_valid_q = valid_qs.max() if len(valid_qs) > 0 else None
+            has_missing_month_gap = any(
+                (mq in eco_inc) or (max_valid_q is not None and pd.Period(mq, freq="Q") < max_valid_q)
+                for mq in missing_qs
+            )
+            status = "PENDING_MISSING_MONTH_IN_QUARTER" if has_missing_month_gap else "PENDING_FUTURE_RELEASE"
             pending_rows.append({
                 "economy": eco, "model_id": r["model_id"], "forecast_type": r["forecast_type"],
                 "origin": str(origin), "h": h, "target_end_quarter": r["target_end_quarter"],
-                "status": "PENDING_FUTURE_RELEASE",
+                "status": status,
                 "missing_quarters": missing_qs,
                 "scheduled_evaluation_date": r.get("scheduled_evaluation_date"),
             })
@@ -133,8 +228,9 @@ def score_register_against_vintage(
         log_score = -0.5 * math.log(2.0 * math.pi * sd * sd) - 0.5 * z * z
         crps = gaussian_crps(y_cum, mu, sd)
 
-        # Unscoreable conditional scenario guard
-        score_caveat = "HYPOTHETICAL_CONDITIONAL_SCENARIO_NOT_EX_ANTE_SCOREABLE" if r["forecast_type"] != "unconditional" else None
+        # Unscoreable conditional scenario guard (case-insensitive check fixes M5-R11!)
+        is_unconditional = str(r["forecast_type"]).strip().lower() == "unconditional"
+        score_caveat = None if is_unconditional else "HYPOTHETICAL_CONDITIONAL_SCENARIO_NOT_EX_ANTE_SCOREABLE"
 
         scored_rows.append({
             "economy": eco,
@@ -196,8 +292,43 @@ def score_register_against_vintage(
     }
 
 
-def append_to_ledger(ledger_path: Path, entry: Dict[str, Any]) -> None:
-    """Append-only historical evaluation log (never overwrites prior entries)."""
+def _ledger_entry_key(entry: Dict[str, Any]) -> str:
+    """Deterministic idempotency key for a scored vintage ledger entry."""
+    input_files = entry.get("input_files") or {}
+    key_obj = {
+        "vintage_label": entry.get("vintage_label"),
+        "vintage_type": entry.get("vintage_type"),
+        "official_release_date": entry.get("official_release_date"),
+        "us_cpi_sha256": input_files.get("us_cpi_sha256"),
+        "other_quarterly_sha256": input_files.get("other_quarterly_sha256"),
+        "register_sha256": entry.get("register_sha256"),
+    }
+    return hashlib.sha256(json.dumps(key_obj, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def append_to_ledger(ledger_path: Path, entry: Dict[str, Any], allow_duplicate: bool = False) -> bool:
+    """Idempotent append-only historical evaluation log (never overwrites prior entries).
+
+    Returns True if a new entry was appended, or False if an identical vintage entry already exists.
+    """
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    new_key = _ledger_entry_key(entry)
+    entry["idempotency_key"] = new_key
+
+    if not allow_duplicate and ledger_path.exists():
+        with open(ledger_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    existing = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                existing_key = existing.get("idempotency_key") or _ledger_entry_key(existing)
+                if existing_key == new_key:
+                    return False
+
     with open(ledger_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry) + "\n")
+    return True

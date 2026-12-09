@@ -1,5 +1,17 @@
 # Milestone 5 — Synthetic Identification & Intervention Results
 
+> [!WARNING]
+> **Independent Review Correction & Scoring Reconciliation (`2026-12-08`, Milestone 5 Review Verdict: `REVISE`)**  
+> All original Milestone 5 `v5.0.0` and `v5.1.0` results below are **preserved unmodified** for auditability, subject to four mandatory corrections documented in [MILESTONE_5_REVIEW_RESOLUTION.md](file:///Volumes/projects/formal_economics/research/milestone-6/MILESTONE_5_REVIEW_RESOLUTION.md) and Claude's independent review (`research/reviews/milestone-5/`):
+> 1. **Post-evaluation scoring change (`v5.0.0` $\to$ `v5.1.0`):** Independent crossover testing (`protocol_crossover.json`) proved that adding Andrews Sup-Wald changed **zero** engine verdicts. The claimed improvement from `6/11` to `8/11` resulted **entirely** from changing the scoring rule post-hoc (`PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED` newly counted as appropriate abstention and intervention resolution). Under the **original frozen `v5.0.0` scoring rule**, `v5.1.0` on seeds `2001..2012` passes **`6 / 11`** criteria — NOT `8 / 11`:
+>    - Appropriate abstention: **`83/108 = 76.9%` FAIL** (original rule) vs `107/108 = 99.1%` (revised rule); `v5.0.0` rescored with revised rule gives the exact same `107/108`.
+>    - Intervention resolution: **`43/60 = 71.7%` FAIL** (original rule) vs `51/60 = 85.0%` (revised rule); `v5.0.0` rescored with revised rule gives the exact same `51/60` on `2001..2012` (`53/60` on `1001..1012`).
+>    - Causal-effect 95% CI coverage: **`56/66 = 84.85%` FAIL** (strictly outside the frozen `[85%, 99%]` band; not merely "borderline").
+>    - Missing-mechanism detection (`9/24 = 37.5%` FAIL) and null false discovery (`2/24 = 8.3%` FAIL) failed under both rules.
+> 2. **Sealed independent blind-suite failure (`800` runs across `60` fresh scenarios, `SEALED_BLIND_IDENTIFICATION_RESULTS.md`):** On unseen structures, functional forms, noise processes, and measurement failures, the frozen `v5.1.0` engine passed only **`4 / 11`** pre-registered criteria and **failed `7 / 11`**: true causal ID `72.1%`, lenient false ID `10.5%` (scenario-cluster 95% CI `3.8–18.5%`), strict false ID `26.1%`, false ID when handed a false assumption **`60.5%`** (`121/200`), false refutation of genuine non-zero effects **`11.8%`** (`53/450`), equivalence detection `55%`, missing-mechanism `40%`, null FD `6.7%`, measurement detection `12.9%`, intervention resolution `61.5%`.
+> 3. **Input leakage / scope:** Seeds `2001..2012` test only unseen random draws of identical developer DGPs, and inputs (`--instruments-json`, `--intervened-family`, `--closed-backdoor-families`, `--secondary-proxies-json`) supply the identifying design rather than requiring the engine to test assumptions or discover structures.
+> 4. **Uncertainty intervals:** Wilson intervals below assume independent runs and understate scenario-clustered uncertainty by 2–3×.
+
 **Protocol Reference:** [SYNTHETIC_IDENTIFICATION_PROTOCOL.md](file:///Volumes/projects/formal_economics/research/milestone-5/SYNTHETIC_IDENTIFICATION_PROTOCOL.md) (`v5.1.0-frozen`, committed at `82dbe7d` *before* evaluating disjoint seeds `2001..2012`)  
 **Machine-Readable Results:**
 - Primary `v5.1.0` disjoint-seed evaluation (`2001..2012`, 288 primary runs + sensitivity sweeps): [synthetic_identification_results.json](file:///Volumes/projects/formal_economics/research/milestone-5/results/synthetic_identification_results.json)

@@ -1,5 +1,13 @@
 # Milestone 5 — Empirical Measurement Repairs & Discovery Power Calibration
 
+> [!WARNING]
+> **Independent Review Correction & Power-Gate Disclosure (`2026-12-08`, Milestone 5 Review Verdict: `REVISE`)**  
+> All original numbers below are preserved unmodified, subject to four mandatory corrections (`DISCOVERY_POWER_AND_STRUCTURAL_AUDIT.md`, `EMPIRICAL_MEASUREMENT_AND_OIL_IV_AUDIT.md`, [MILESTONE_5_REVIEW_RESOLUTION.md](file:///Volumes/projects/formal_economics/research/milestone-6/MILESTONE_5_REVIEW_RESOLUTION.md)):
+> 1. **Pre-empirical power gate FAILED:** In `results/discovery_power_results.json`, `power_gate_passed` is **`false`** (`oil_x_tight_capacity` power was `65% < 75%` at $k = 1\sigma$), so `run_discovery_power.py` intentionally set `empirical_us_pre2020_screen: null`. The pre-2020 empirical screen reported in §3 below came from `run_empirical_repairs.py`, which had no power gate.
+> 2. **Empirical-sample power is low and FDR under alternatives exceeds target:** At the empirical sample size (`T=100`), power at $k = 0.75\sigma$ is **`41%`** (falling to `26%` under a 1-quarter lag shift and `22%` under a smooth logistic form), and empirical FDR when a true interaction exists is **`17–29%`** against the `10%` target. The claim that the pre-2020 null proves "no large ($k \ge 0.75\sigma$) nonlinear interaction" is **withdrawn**.
+> 3. **Fiscal timing-placebo battery (`n=24` OOS quarters):** Because `n=24` provides minimal statistical power, §2 is an **underpowered non-result**, not affirmative evidence against fiscal effects.
+> 4. **Consolidated private-sector debt for FTPL:** While `FYGFDPUN` removes the ~25.5% GDP intragovernmental trust-fund wedge, it still includes Federal Reserve holdings (`FDHBFRBN`); consolidated Treasury + Fed liabilities to the private sector require `FYGFDPUN - FDHBFRBN` plus maturity structure. Also, Layer A's secondary-proxy reliability check (e.g., Brent vs WTI, `r=0.976`) checks inter-proxy correlation only, not construct validity.
+
 **Executable Code:** [fetch_m5_empirical_data.py](file:///Volumes/projects/formal_economics/research/milestone-5/scripts/fetch_m5_empirical_data.py), [measurement_repairs.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/empirical/measurement_repairs.py), [power_discovery.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/discovery/power_discovery.py)  
 **Machine-Readable Results:**
 - Repaired US empirical audit, benchmarks & fiscal placebo battery: [empirical_repairs_results.json](file:///Volumes/projects/formal_economics/research/milestone-5/results/empirical_repairs_results.json)

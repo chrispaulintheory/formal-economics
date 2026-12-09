@@ -1,5 +1,12 @@
 # Milestone 5 — Economic Disagreement and Identification: Returning to the Economic Language Problem
 
+> [!WARNING]
+> **Independent Review Correction — String Comparator & Templated Recommendations (`2026-12-08`, Verdict: `REVISE`)**  
+> Independent audit (`ECONOMIC_DISAGREEMENT_AND_EXPERIMENT_DESIGN_AUDIT.md`) established that:
+> 1. `compare_estimands` uses byte-equality on 8 string fields (ignoring `conditioning_or_state_set`, mechanism, and concept semantics), getting only `1 / 5` adversarial pairs right (`P1`–`P4` failed). The `0 / 21` non-interchangeability result reflects hand-authored string differences rather than graphical/semantic equivalence checking.
+> 2. Milestone 5 does **not** possess experiment-design capability: all `1,124` `what_would_resolve` outputs across the 800 sealed runs come from 15 fixed template strings.
+> Structured semantic estimand equivalence and quantitative discriminating-experiment design are built in Milestone 6 (`research/milestone-6/`).
+
 **Executable Analysis:** [spec.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/mechanisms/spec.py), [run_economic_disagreement_analysis.py](file:///Volumes/projects/formal_economics/research/milestone-5/scripts/run_economic_disagreement_analysis.py)  
 **Machine-Readable Output:** [economic_disagreement_analysis.json](file:///Volumes/projects/formal_economics/research/milestone-5/results/economic_disagreement_analysis.json)
 

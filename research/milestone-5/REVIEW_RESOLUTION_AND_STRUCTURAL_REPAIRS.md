@@ -1,5 +1,13 @@
 # Milestone 5 — Review Resolution & Structural Verification Repairs
 
+> [!WARNING]
+> **Independent Review Correction — Dynamic Stability & Pole-Folding Defects (`2026-12-08`, Verdict: `REVISE`)**  
+> Independent audit (`DISCOVERY_POWER_AND_STRUCTURAL_AUDIT.md` §2) confirmed that the algebraic repairs (`C1`, `C2`, `C4`, `C5`, and the 12 M3 solver cases) work as reported, but uncovered three **dynamic/solver defects** in `research/milestone-5/src/m5/formal/structural_compiler.py`:
+> 1. **Hard-coded Jacobian (S1):** `verify_unified_model` §7 computes `spectral_radius_at_default` from a fixed hard-coded 4×4 numeric matrix rather than differentiating `eqs`, so an explosive inflation equation ($\pi = 1.5 \pi_{t-1}$) passes with spectral radius `0.8122`, and `passed` ignores stability.
+> 2. **Equations vs. stability matrix mismatch (S2):** Without `M8_MONETARY_CREDIT`, `BEH_slack` has no interest-rate demand channel (`slack = rho_s * slack_l`), whereas the stability block references `sigma_r` independently.
+> 3. **SymPy identity pole folding (V5):** `Eq(1/(x-1), 1/(x-1))` with `x=1` folds in SymPy before denominator extraction unless `raw_relation_strings` (or `evaluate=False`) is passed.
+> The claim of an "exact symbolic linearized Jacobian" is **withdrawn** for Milestone 5 and repaired structurally in Milestone 6 (`research/milestone-6/src/m6/formal/structural_compiler.py`).
+
 **Machine-Readable Audit Artifact:** [structural_verification_audit.json](file:///Volumes/projects/formal_economics/research/milestone-5/results/structural_verification_audit.json)  
 **Repaired Compiler & Exact Z3 Solver:** [structural_compiler.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/formal/structural_compiler.py)  
 **Regression Test Suite:** [test_m5_core_and_compiler.py](file:///Volumes/projects/formal_economics/research/milestone-5/tests/test_m5_core_and_compiler.py)

@@ -1,5 +1,9 @@
 # Milestone 5 — Independent Review Handoff: "The Economic Identification Engine"
 
+> [!WARNING]
+> **Post-Review Status (`2026-12-08`): Independent Review Verdict = `REVISE`**  
+> Claude's independent review (`research/reviews/milestone-5/MILESTONE_5_INDEPENDENT_REVIEW.md`, merged at `231ebea`) found that Milestone 5 reproduces identically but **fails** its central identification-engine claims (4/11 passed on the 800-run sealed blind suite; 6/11 under the original `v5.0.0` scoring rule on `2001..2012`; 60.5% false ID under false assumptions; 11.8% false refutation; vacuous `PROVEN` certificates; failed discovery power gate; hard-coded Jacobian; overclaimed oil-study OLS bias / Core CPI zero / INDPRO control). See [MILESTONE_5_REVIEW_RESOLUTION.md](file:///Volumes/projects/formal_economics/research/milestone-6/MILESTONE_5_REVIEW_RESOLUTION.md) for the complete 18-item resolution register and individual report correction notices.
+
 **Branch:** `claude/project-thread-enw0vd` (local commits only; **NOT pushed** to GitHub)  
 **Independent Reviewer:** Claude  
 **Frozen Engine Version:** `5.1.0-frozen` ([m5_protocol_frozen.yaml](file:///Volumes/projects/formal_economics/research/milestone-5/configs/m5_protocol_frozen.yaml))  

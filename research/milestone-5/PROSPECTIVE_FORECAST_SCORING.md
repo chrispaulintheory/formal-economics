@@ -1,5 +1,9 @@
 # Milestone 5 — Automated Prospective Forecast Scoring Workflow
 
+> [!NOTE]
+> **Operational Repairs Applied (`2026-12-08`, resolving `PROSPECTIVE_FORECAST_SCORER_AUDIT.md` ahead of 2027-02-14):**  
+> Following Claude's audit, five operational defects in `scorer.py` and `score_prospective_cli.py` were repaired without touching the immutable `0210958` register or existing ledger entry #1: (1) case-insensitive unconditional check (`forecast_type.lower() != "unconditional"`) fixing the 48/48 mislabeling bug; (2) idempotent duplicate-run detection in `append_to_ledger`; (3) ALFRED multi-vintage CSV loader support; (4) release-date vs. max-observation-date consistency guard; and (5) explicit `PENDING_MISSING_MONTH_IN_QUARTER` status when a single month is omitted from an otherwise elapsed quarter. Verified by `research/milestone-5/tests/test_prospective_scorer_fixes.py`.
+
 **Immutable Register Preserved Byte-for-Byte:** `research/milestone-4/results/prospective_forecasts.json` (Git commit `0210958`, SHA-256 `f5913c51b958729f...`)  
 **Executable Scorer & CLI:** [scorer.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/prospective/scorer.py), [score_prospective_cli.py](file:///Volumes/projects/formal_economics/research/milestone-5/scripts/score_prospective_cli.py)  
 **Append-Only Historical Ledger:** [prospective_evaluation_ledger.jsonl](file:///Volumes/projects/formal_economics/research/milestone-5/results/prospective_evaluation_ledger.jsonl)

@@ -33,7 +33,7 @@ sys.path.insert(0, str(M5_DIR / "src"))
 from m5.prospective.scorer import (
     append_to_ledger,
     load_other_quarterly_vintage,
-    load_us_cpi_monthly_vintage,
+    load_us_cpi_monthly_vintage_with_meta,
     score_register_against_vintage,
     verify_immutable_register,
 )
@@ -43,7 +43,8 @@ DEFAULT_LEDGER = M5_DIR / "results" / "prospective_evaluation_ledger.jsonl"
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Score immutable Milestone 4 prospective forecasts (commit 0210958).")
-    ap.add_argument("--us-cpi", type=Path, help="Path to official monthly US CPIAUCSL CSV vintage.")
+    ap.add_argument("--us-cpi", type=Path, help="Path to official monthly US CPIAUCSL CSV vintage (FRED 2-col or ALFRED multi-vintage).")
+    ap.add_argument("--vintage-col", default=None, help="Optional explicit value column name for ALFRED multi-vintage CSVs.")
     ap.add_argument("--other-quarterly", type=Path, help="Optional CSV with columns economy,quarter,pi_q.")
     ap.add_argument("--vintage-label", default="unspecified_vintage", help="Human-readable vintage label.")
     ap.add_argument("--vintage-type", choices=["first_release", "revised"], default="first_release")
@@ -67,6 +68,8 @@ def main() -> int:
             vintage_label="self_test_complete_2028Q4", vintage_type="synthetic_self_test", release_date="2029-01-15",
         )
         assert res_full["n_scored"] == reg["n_records"] and res_full["n_pending_or_unavailable"] == 0
+        uncond = [r for r in res_full["scored_records"] if str(r["forecast_type"]).upper() == "UNCONDITIONAL"]
+        assert all(r["score_caveat"] is None for r in uncond), "Unconditional forecasts must NOT be flagged as conditional!"
         res_partial = score_register_against_vintage(
             reg, {"US": fake.loc[:"2027Q3"]},
             vintage_label="self_test_partial_2027Q3", vintage_type="synthetic_self_test", release_date="2027-11-15",
@@ -80,16 +83,34 @@ def main() -> int:
 
     realised = {}
     file_hashes = {}
+    incomplete_by_eco = {}
     if args.us_cpi:
-        realised["US"] = load_us_cpi_monthly_vintage(args.us_cpi)
+        try:
+            us_meta = load_us_cpi_monthly_vintage_with_meta(
+                args.us_cpi,
+                vintage_col=args.vintage_col,
+                release_date=args.release_date,
+            )
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 3
+        realised["US"] = us_meta["series"]
+        incomplete_by_eco["US"] = us_meta["incomplete_elapsed_quarters"]
         file_hashes["us_cpi_sha256"] = hashlib.sha256(args.us_cpi.read_bytes()).hexdigest()
         file_hashes["us_cpi_path"] = str(args.us_cpi)
+        file_hashes["us_cpi_selected_col"] = us_meta["selected_value_column"]
+        file_hashes["us_cpi_max_obs_date"] = us_meta["max_observation_date"]
     if args.other_quarterly:
         realised.update(load_other_quarterly_vintage(args.other_quarterly))
         file_hashes["other_quarterly_sha256"] = hashlib.sha256(args.other_quarterly.read_bytes()).hexdigest()
 
     entry = score_register_against_vintage(
-        reg, realised, vintage_label=args.vintage_label, vintage_type=args.vintage_type, release_date=args.release_date
+        reg,
+        realised,
+        vintage_label=args.vintage_label,
+        vintage_type=args.vintage_type,
+        release_date=args.release_date,
+        incomplete_elapsed_quarters_by_economy=incomplete_by_eco,
     )
     entry["register_commit"] = ver["register_commit"]
     entry["register_git_blob"] = ver["git_blob_committed"]
@@ -97,8 +118,11 @@ def main() -> int:
     entry["input_files"] = file_hashes
 
     if not args.dry_run:
-        append_to_ledger(args.ledger, entry)
-        print(f"[Prospective Scorer] Appended ledger entry ({entry['n_scored']} scored, {entry['n_pending_or_unavailable']} pending) -> {args.ledger}")
+        appended = append_to_ledger(args.ledger, entry)
+        if appended:
+            print(f"[Prospective Scorer] Appended ledger entry ({entry['n_scored']} scored, {entry['n_pending_or_unavailable']} pending) -> {args.ledger}")
+        else:
+            print(f"[Prospective Scorer] IDEMPOTENT SKIP: identical vintage already logged in {args.ledger}")
     else:
         print(f"[Prospective Scorer] DRY RUN: {entry['n_scored']} scored, {entry['n_pending_or_unavailable']} pending.")
     return 0

@@ -1,5 +1,12 @@
 # Milestone 5 — The Economic Identification Framework
 
+> [!WARNING]
+> **Independent Review Correction — Certificate & Refutation Scope (`2026-12-08`, Verdict: `REVISE`)**  
+> Independent audit (`PROTOCOL_AND_IDENTIFICATION_AUDIT.md` §4 & §6) showed that Milestone 5's `certify_identification()` and Layer E `REFUTED` rules overstate their guarantees:
+> 1. **Vacuous certificates withdrawn:** `PROVEN_UNIQUE_UNDER_ASSUMPTIONS` and `PROVEN_OBSERVATIONALLY_EQUIVALENT` are **withdrawn** as proof claims. In M5, the IV, intervention, and ICP branches set `identified = True` without checking graph exclusion, graph membership, or treatment observability; the Z3 witnesses were constant hardcoded formulas; NetworkX backdoor search used `cutoff=6`; and `PROVEN_OBSERVATIONALLY_EQUIVALENT` holds only within linear-Gaussian second-moment models.
+> 2. **Unsupported `REFUTED` rule withdrawn:** Calling `p >= 0.10` (and AR `p >= 0.10`) `CAUSAL_EFFECT_REFUTED_UNDER_ASSUMPTIONS` without an equivalence test (TOST) caused an `11.8%` false-refutation rate on genuine non-zero effects in the sealed blind suite.
+> 3. **Assumption acceptance:** M5 applies supplied identifying designs (`--instruments-json`, `--intervened-family`, `--closed-backdoor-families`) without testing them (`60.5%` false ID under false assumptions). Substantive certificates, assumption auditing, and TOST uncertainty verdicts replace these in Milestone 6 (`research/milestone-6/`).
+
 **Version:** `5.1.0-frozen`  
 **Core Implementation:** [ontology.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/ontology.py), [spec.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/mechanisms/spec.py), [identification_verifier.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/formal/identification_verifier.py), [engine.py](file:///Volumes/projects/formal_economics/research/milestone-5/src/m5/engine.py)
 

@@ -1,0 +1,27 @@
+{
+  "name": "formal-economics-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Formal Economics — The Economic Discovery Lab: Interactive Educational Website",
+  "scripts": {
+    "sync-data": "python3 scripts/sync_research_data.py",
+    "dev:ui": "vite",
+    "dev": "bash launch.sh",
+    "build": "python3 scripts/sync_research_data.py && tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

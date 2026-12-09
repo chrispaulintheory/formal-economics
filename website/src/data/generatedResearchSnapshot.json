@@ -1,0 +1,2633 @@
+{
+  "generated_utc": "2026-12-09T15:15:50.143058+00:00",
+  "repository": {
+    "commit_short": "713ec72",
+    "commit_full": "713ec72345c1cf54e713a95856a66b15281c7920",
+    "branch": "claude/project-thread-cks530",
+    "commit_date": "2026-12-09 07:41:34 -0700",
+    "m7_engine_version": "7.0.1-frozen",
+    "prospective_register_commit": "b350886c99ec47cf04c09a72980a5124e6c88f2d"
+  },
+  "sources": {
+    "m7_regression": "research/milestone-7/results/m7_fixed_regression_comparison.json",
+    "m7_oil_v701": "research/milestone-7/results/m7_dynamic_oil_results.json",
+    "m7_oil_v700": "research/milestone-7/results/m7_dynamic_oil_results_v7_0_0.json",
+    "m6_independent_sealed_aggregate": "research/reviews/milestone-6/outputs/sealed_scores_aggregate.json",
+    "prospective_register": "research/milestone-4/results/prospective_forecasts.json",
+    "lean_m1": "lean/FormalEconomics/MonetaryObligations.lean"
+  },
+  "lean_m1": {
+    "theorem_count": 35,
+    "theorems": [
+      {
+        "kind": "theorem",
+        "name": "settlementAsset_mem_requiredAssets"
+      },
+      {
+        "kind": "theorem",
+        "name": "converted_mem_requiredAssets"
+      },
+      {
+        "kind": "theorem",
+        "name": "hasCapacity_of_canSelfSettle"
+      },
+      {
+        "kind": "theorem",
+        "name": "hasAuthority_of_canSelfSettle"
+      },
+      {
+        "kind": "theorem",
+        "name": "choice_always_admissible"
+      },
+      {
+        "kind": "theorem",
+        "name": "no_assetShortage_of_canSelfSettle"
+      },
+      {
+        "kind": "theorem",
+        "name": "no_assetShortage_of_hasCapacity"
+      },
+      {
+        "kind": "theorem",
+        "name": "possibleCauses_of_canSelfSettle"
+      },
+      {
+        "kind": "theorem",
+        "name": "assetShortage_of_cannot_create_settlementAsset"
+      },
+      {
+        "kind": "theorem",
+        "name": "assetShortage_of_convertible_into_uncreatable"
+      },
+      {
+        "kind": "theorem",
+        "name": "surplus_not_required_of_canSelfSettle"
+      },
+      {
+        "kind": "theorem",
+        "name": "surplus_required_of_no_authority"
+      },
+      {
+        "kind": "theorem",
+        "name": "us_consolidated_within_headroom"
+      },
+      {
+        "kind": "theorem",
+        "name": "us_consolidated_beyond_headroom"
+      },
+      {
+        "kind": "theorem",
+        "name": "us_treasury_alone_beyond_headroom"
+      },
+      {
+        "kind": "theorem",
+        "name": "us_treasury_alone_within_headroom"
+      },
+      {
+        "kind": "theorem",
+        "name": "us_memberwise_not_selfSettling"
+      },
+      {
+        "kind": "theorem",
+        "name": "us1970_foreign_official"
+      },
+      {
+        "kind": "theorem",
+        "name": "us1970_domestic"
+      },
+      {
+        "kind": "theorem",
+        "name": "us1972_foreign_official"
+      },
+      {
+        "kind": "theorem",
+        "name": "utah_within_limit"
+      },
+      {
+        "kind": "theorem",
+        "name": "utah_beyond_limit"
+      },
+      {
+        "kind": "theorem",
+        "name": "italy_no_backstop"
+      },
+      {
+        "kind": "theorem",
+        "name": "italy_with_backstop"
+      },
+      {
+        "kind": "theorem",
+        "name": "argentina_dollar_beyond_limit"
+      },
+      {
+        "kind": "theorem",
+        "name": "argentina_peso_within_limit"
+      },
+      {
+        "kind": "theorem",
+        "name": "obligation_not_imply_assetShortage"
+      },
+      {
+        "kind": "theorem",
+        "name": "obligation_not_imply_no_assetShortage"
+      },
+      {
+        "kind": "theorem",
+        "name": "capacity_not_imply_authority"
+      },
+      {
+        "kind": "theorem",
+        "name": "not_forall_capacity_implies_authority"
+      },
+      {
+        "kind": "theorem",
+        "name": "surplusRequired_depends_on_regime"
+      },
+      {
+        "kind": "theorem",
+        "name": "own_currency_issuer_can_face_assetShortage"
+      },
+      {
+        "kind": "theorem",
+        "name": "consolidation_changes_conclusion"
+      },
+      {
+        "kind": "theorem",
+        "name": "consolidation_convention_matters"
+      },
+      {
+        "kind": "theorem",
+        "name": "selfSettlement_depends_on_date"
+      }
+    ]
+  },
+  "m7_fixed_regression": {
+    "comparison_protocol": "fixed_scenarios_identical_seeds_engine_only_variation",
+    "counterexamples_m6_vs_m7": {
+      "T10_identical_hypotheses_eig": {
+        "prior_sd_0.05": {
+          "m6_eig_bits": 0.0,
+          "m7_eig_bits": 0.0,
+          "true_eig": 0.0
+        },
+        "prior_sd_0.2": {
+          "m6_eig_bits": 0.0446,
+          "m7_eig_bits": 0.0,
+          "true_eig": 0.0
+        },
+        "prior_sd_0.5": {
+          "m6_eig_bits": 0.1601,
+          "m7_eig_bits": 0.0,
+          "true_eig": 0.0
+        }
+      },
+      "T1_backdoor_lag": {
+        "iid_confounder": {
+          "m6": {
+            "ci95_coverage": 0.0,
+            "false_contra_rate": 0.0333,
+            "mean_beta": 1.0181
+          },
+          "m7": {
+            "ci95_coverage": 1.0,
+            "false_contra_rate": 0.0333,
+            "mean_beta": 0.3048
+          },
+          "true_beta": 0.3
+        },
+        "persistent_rho0.9": {
+          "m6": {
+            "ci95_coverage": 0.0,
+            "false_contra_rate": 0.9333,
+            "mean_beta": 0.5719
+          },
+          "m7": {
+            "ci95_coverage": 0.9667,
+            "false_contra_rate": 0.0,
+            "mean_beta": 0.2994
+          },
+          "true_beta": 0.3
+        }
+      },
+      "T2_valid_strong_iv_N500": {
+        "m6": {
+          "ci95_coverage": 1.0,
+          "false_contra_rate": 0.0
+        },
+        "m7": {
+          "ci95_coverage": 0.9667,
+          "false_contra_rate": 0.0333
+        }
+      },
+      "T3_valid_weak_iv_F4": {
+        "m6": {
+          "false_contra_rate": 0.8333
+        },
+        "m7": {
+          "ar_ci95_coverage": 0.9333,
+          "false_contra_rate": 0.0
+        }
+      },
+      "T4_measurement_error_rel0.3": {
+        "m6": {
+          "false_contra_rate": 1.0
+        },
+        "m7": {
+          "ci95_coverage": 0.8333,
+          "false_contra_rate": 0.0
+        }
+      },
+      "nuisance_noise_scale_1.35x": {
+        "m6_false_outside_library_rate": 1.0,
+        "m7_false_missing_mechanism_rate": 0.0,
+        "reps": 20
+      }
+    },
+    "not_independent_validation": true,
+    "preserved_m6_v610_scenarios_m6_vs_m7": {
+      "A1_valid_iv_large": {
+        "m6_ci95_coverage": 0.8667,
+        "m6_expected_match_rate": 1.0,
+        "m7_ci95_coverage": 0.8667,
+        "m7_expected_match_rate": 1.0,
+        "n": 15
+      },
+      "A2_valid_iv_small_noisy": {
+        "m6_ci95_coverage": 0.8667,
+        "m6_expected_match_rate": 0.6667,
+        "m7_ci95_coverage": 0.8667,
+        "m7_expected_match_rate": 0.6667,
+        "n": 15
+      },
+      "A3_valid_iv_true_zero_precise": {
+        "m6_ci95_coverage": 0.9333,
+        "m6_expected_match_rate": 0.6,
+        "m7_ci95_coverage": 0.9333,
+        "m7_expected_match_rate": 0.7333,
+        "n": 15
+      },
+      "A4_valid_clean_intervention": {
+        "m6_ci95_coverage": 1.0,
+        "m6_expected_match_rate": 1.0,
+        "m7_ci95_coverage": 1.0,
+        "m7_expected_match_rate": 1.0,
+        "n": 15
+      },
+      "B1_overid_invalid_iv": {
+        "m6_ci95_coverage": 0.0,
+        "m6_expected_match_rate": 1.0,
+        "m7_ci95_coverage": 0.0,
+        "m7_expected_match_rate": 1.0,
+        "n": 15
+      },
+      "B2_regime_shifting_invalid_iv": {
+        "m6_ci95_coverage": 0.0,
+        "m6_expected_match_rate": 1.0,
+        "m7_ci95_coverage": 0.0,
+        "m7_expected_match_rate": 1.0,
+        "n": 15
+      },
+      "B3_imperfect_compliance_selection": {
+        "m6_ci95_coverage": 0.0,
+        "m6_expected_match_rate": 1.0,
+        "m7_ci95_coverage": 0.0,
+        "m7_expected_match_rate": 1.0,
+        "n": 15
+      },
+      "B4_invalid_iv_negative_control": {
+        "m6_ci95_coverage": 0.0,
+        "m6_expected_match_rate": 1.0,
+        "m7_ci95_coverage": 0.0,
+        "m7_expected_match_rate": 1.0,
+        "n": 15
+      }
+    }
+  },
+  "m7_oil": {
+    "v7_0_0_criteria_passed": 14,
+    "v7_0_0_criteria_total": 15,
+    "v7_0_1_criteria_passed": 15,
+    "v7_0_1_criteria_total": 15,
+    "lp_iv_cpi_12m": {
+      "effective_tier": "T6_BEHAVIORAL_ASSUMPTION",
+      "estimation": {
+        "ar_ci90": {
+          "alpha": 0.1,
+          "ar_ci": [
+            0.0037,
+            0.1471
+          ],
+          "ar_p_zero": 0.08511,
+          "ar_stat_zero": 2.978,
+          "bounded": true,
+          "disjoint": false,
+          "empty_set": false,
+          "excludes_zero": true,
+          "method": "exact_quadratic_ar",
+          "ok": true
+        },
+        "ar_ci95": {
+          "alpha": 0.05,
+          "ar_ci": [
+            -0.0127,
+            0.1743
+          ],
+          "ar_p_zero": 0.08511,
+          "ar_stat_zero": 2.978,
+          "bounded": true,
+          "disjoint": false,
+          "empty_set": false,
+          "excludes_zero": false,
+          "method": "exact_quadratic_ar",
+          "ok": true
+        },
+        "beta": 0.0676,
+        "beta_liml": 0.0676,
+        "ci90": [
+          0.0092,
+          0.126
+        ],
+        "ci95": [
+          -0.002,
+          0.1373
+        ],
+        "conley_hansen_rossi": {
+          "breakdown_gamma_std": 0.084,
+          "excludes_zero_under_gamma_max": false,
+          "gamma_max_std": 0.1,
+          "note": "Direct Z->Y violation >= 0.084 SD(Y)/SD(Z) explains away beta_iv=0.068 to zero.",
+          "ok": true,
+          "uci_ci95": [
+            -0.0826,
+            0.2178
+          ]
+        },
+        "cov_type": "HAC_bartlett_bw5",
+        "df_resid": 439,
+        "estimator": "iv_2sls_HAC_bartlett_bw5",
+        "first_stage_f_conv": 18.804,
+        "first_stage_f_robust": 9.978,
+        "first_stage_p_conv": 2e-05,
+        "first_stage_p_robust": 0.00158,
+        "first_stage_partial_r2": 0.0411,
+        "n": 441,
+        "ok": true,
+        "overidentification": {
+          "applicable": false
+        },
+        "p_value": 0.05694,
+        "residual_ar1": 0.8793,
+        "residual_ar1_p": 0.0,
+        "resolved_control_shifts": {},
+        "se": 0.0354,
+        "std_x": 8.30095,
+        "std_y": 1.3552,
+        "timing_valid": true,
+        "unsupported_design": false,
+        "weak_identification": true
+      },
+      "load_bearing_assumptions": [
+        "A_GRAPH_MATCHES_REALITY [T6_BEHAVIORAL_ASSUMPTION, NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE]: Supplied causal graph 'Kaenzig_LPIV_12M' (hash=ae5e3892bfca1bd3) accurately reflects real-world causal structure with no omitted confounders or excluded edges.",
+        "A_MEASUREMENT_VALIDITY [T5_EMPIRICAL_REGULARITY, NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE]: Observable 'd_oil' measures the intended causal treatment construct without estimator-invalidating measurement distortion.",
+        "A_IV_RELEVANCE [T5_EMPIRICAL_REGULARITY, INSUFFICIENT_IDENTIFYING_VARIATION]: Verified instrument(s) ['z_opec'] provide sufficient first-stage variation in 'd_oil' (robust F >= 10).",
+        "A_IV_EXCLUSION_EXOGENEITY [T4_CAUSAL_IDENTIFIED, OBSERVABLE_IMPLICATIONS_SUPPORTED]: Instrument(s) ['z_opec'] satisfy exclusion and exogeneity relative to 'd_cpi_12'.",
+        "A_GRAPHICAL_CRITERION_MET_CONDITIONAL_ON_DAG [T1_DEFINITION_OR_IDENTITY, FORMALLY_ESTABLISHED]: Supplied DAG 'Kaenzig_LPIV_12M' satisfies graphical and symbolic identification criteria.",
+        "GRAPH_REALITY_MATCH: The supplied causal graph 'Kaenzig_LPIV_12M' (hash=ae5e3892bfca1bd3) omits no real-world confounders, direct edges, or selection mechanisms (ASSUMED, NOT VERIFIED).",
+        "EXCLUSION_AND_EXOGENEITY: Instrument(s) ['z_opec'] affect 'd_cpi_12' only through 'd_oil' and share no omitted common cause with 'd_cpi_12'."
+      ],
+      "verdict_status": "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION"
+    },
+    "proxy_svar_specifications": {
+      "baseline_1974_2017": {
+        "T_effective": 516,
+        "cpi": {
+          "h12_estimate": 0.4195,
+          "peak_ci90_mbb": [
+            0.2877,
+            0.5748
+          ],
+          "peak_estimate": 0.4197,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 22.739,
+        "f_stat_hc1_robust": 11.84,
+        "oil_prod": {
+          "h12_estimate": -0.2372,
+          "peak_ci90_mbb": [
+            -0.7586,
+            -0.36
+          ],
+          "peak_estimate": -0.5282,
+          "peak_horizon_m": 24
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.2662,
+          "peak_ci90_mbb": [
+            0.3085,
+            0.8523
+          ],
+          "peak_estimate": 0.5709,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2017-12",
+        "us_ip": {
+          "h12_estimate": -0.4785,
+          "peak_ci90_mbb": [
+            -1.1879,
+            -0.4668
+          ],
+          "peak_estimate": -0.8599,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0681,
+          "peak_ci90_mbb": [
+            -0.6242,
+            -0.171
+          ],
+          "peak_estimate": -0.359,
+          "peak_horizon_m": 24
+        }
+      },
+      "full_1974_2025": {
+        "T_effective": 612,
+        "cpi": {
+          "h12_estimate": 0.6127,
+          "peak_ci90_mbb": [
+            0.3806,
+            0.9987
+          ],
+          "peak_estimate": 0.6127,
+          "peak_horizon_m": 12
+        },
+        "f_stat_conventional": 20.684,
+        "f_stat_hc1_robust": 8.001,
+        "oil_prod": {
+          "h12_estimate": -0.2915,
+          "peak_ci90_mbb": [
+            -1.2693,
+            -0.3202
+          ],
+          "peak_estimate": -0.645,
+          "peak_horizon_m": 19
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.1744,
+          "peak_ci90_mbb": [
+            0.0875,
+            0.9398
+          ],
+          "peak_estimate": 0.4979,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2025-12",
+        "us_ip": {
+          "h12_estimate": -0.5419,
+          "peak_ci90_mbb": [
+            -1.8718,
+            -0.4195
+          ],
+          "peak_estimate": -0.9264,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": true,
+        "world_ip": {
+          "h12_estimate": -0.3013,
+          "peak_ci90_mbb": [
+            -1.3019,
+            -0.2122
+          ],
+          "peak_estimate": -0.5767,
+          "peak_horizon_m": 24
+        }
+      },
+      "full_1974_2025_covid_censored": {
+        "T_effective": 612,
+        "cpi": {
+          "h12_estimate": 0.5252,
+          "peak_ci90_mbb": [
+            0.3468,
+            0.8388
+          ],
+          "peak_estimate": 0.5271,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 21.605,
+        "f_stat_hc1_robust": 11.375,
+        "oil_prod": {
+          "h12_estimate": -0.0769,
+          "peak_ci90_mbb": [
+            -0.756,
+            -0.2549
+          ],
+          "peak_estimate": -0.4375,
+          "peak_horizon_m": 20
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.2296,
+          "peak_ci90_mbb": [
+            0.1772,
+            1.0574
+          ],
+          "peak_estimate": 0.553,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2025-12_censored_2020-03_2021-12",
+        "us_ip": {
+          "h12_estimate": -0.2371,
+          "peak_ci90_mbb": [
+            -1.2324,
+            -0.2904
+          ],
+          "peak_estimate": -0.653,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0408,
+          "peak_ci90_mbb": [
+            -0.6762,
+            -0.1534
+          ],
+          "peak_estimate": -0.336,
+          "peak_horizon_m": 24
+        }
+      },
+      "m6_sample_1975_2017": {
+        "T_effective": 504,
+        "cpi": {
+          "h12_estimate": 0.411,
+          "peak_ci90_mbb": [
+            0.2873,
+            0.6086
+          ],
+          "peak_estimate": 0.4122,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 22.474,
+        "f_stat_hc1_robust": 12.282,
+        "oil_prod": {
+          "h12_estimate": -0.2393,
+          "peak_ci90_mbb": [
+            -0.8106,
+            -0.3939
+          ],
+          "peak_estimate": -0.5499,
+          "peak_horizon_m": 24
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.2809,
+          "peak_ci90_mbb": [
+            0.2662,
+            0.9315
+          ],
+          "peak_estimate": 0.5599,
+          "peak_horizon_m": 24
+        },
+        "sample": "1975-01_to_2017-12",
+        "us_ip": {
+          "h12_estimate": -0.5113,
+          "peak_ci90_mbb": [
+            -1.4049,
+            -0.5332
+          ],
+          "peak_estimate": -0.8648,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0891,
+          "peak_ci90_mbb": [
+            -0.6539,
+            -0.1629
+          ],
+          "peak_estimate": -0.3584,
+          "peak_horizon_m": 24
+        }
+      },
+      "pre_2000_prior_window": {
+        "T_effective": 288,
+        "cpi": {
+          "h12_estimate": 0.3145,
+          "peak_ci90_mbb": [
+            -0.6613,
+            1.7504
+          ],
+          "peak_estimate": 0.3603,
+          "peak_horizon_m": 19
+        },
+        "f_stat_conventional": 4.55,
+        "f_stat_hc1_robust": 2.537,
+        "oil_prod": {
+          "h12_estimate": -0.4184,
+          "peak_ci90_mbb": [
+            -2.3514,
+            -0.053
+          ],
+          "peak_estimate": -0.8079,
+          "peak_horizon_m": 23
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.5895,
+          "peak_ci90_mbb": [
+            -0.0684,
+            2.4873
+          ],
+          "peak_estimate": 0.997,
+          "peak_horizon_m": 24
+        },
+        "sample": "1975-01_to_1999-12",
+        "us_ip": {
+          "h12_estimate": -0.5319,
+          "peak_ci90_mbb": [
+            -2.0777,
+            0.2038
+          ],
+          "peak_estimate": -0.6982,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": true,
+        "weak_by_hc1_f10": true,
+        "world_ip": {
+          "h12_estimate": -0.5871,
+          "peak_ci90_mbb": [
+            -1.7045,
+            -0.1831
+          ],
+          "peak_estimate": -0.6713,
+          "peak_horizon_m": 24
+        }
+      },
+      "pre_covid_1974_2019": {
+        "T_effective": 540,
+        "cpi": {
+          "h12_estimate": 0.4283,
+          "peak_ci90_mbb": [
+            0.2932,
+            0.64
+          ],
+          "peak_estimate": 0.4296,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 19.882,
+        "f_stat_hc1_robust": 10.298,
+        "oil_prod": {
+          "h12_estimate": -0.2153,
+          "peak_ci90_mbb": [
+            -0.822,
+            -0.3073
+          ],
+          "peak_estimate": -0.514,
+          "peak_horizon_m": 24
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.3759,
+          "peak_ci90_mbb": [
+            0.3397,
+            0.9683
+          ],
+          "peak_estimate": 0.6538,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2019-12",
+        "us_ip": {
+          "h12_estimate": -0.4956,
+          "peak_ci90_mbb": [
+            -1.38,
+            -0.4543
+          ],
+          "peak_estimate": -0.858,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0651,
+          "peak_ci90_mbb": [
+            -0.6393,
+            -0.0771
+          ],
+          "peak_estimate": -0.3355,
+          "peak_horizon_m": 24
+        }
+      }
+    },
+    "synthetic_summary": {}
+  },
+  "m6_independent_review_aggregate": {
+    "n_audit_runs": 390,
+    "n_design_worlds": 120,
+    "n_bars": 17,
+    "n_bars_passed": 10,
+    "part_A_metrics": {
+      "A1_true_conditional_identification": {
+        "metric": "Valid designs, meaningful effect -> NONZERO",
+        "k": 87,
+        "n": 120,
+        "rate": 0.725,
+        "n_families": 8,
+        "cluster_bootstrap_95ci": [
+          0.4415,
+          0.9833
+        ],
+        "wilson_95ci": [
+          0.6391,
+          0.797
+        ],
+        "bar": ">= 0.85",
+        "pass": false
+      },
+      "A2_false_negligible_of_real_effects": {
+        "metric": "Real effects called negligible",
+        "k": 0,
+        "n": 135,
+        "rate": 0.0,
+        "n_families": 9,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "wilson_95ci": [
+          0.0,
+          0.0277
+        ],
+        "bar": "<= 0.05",
+        "pass": true
+      },
+      "A3_tost_negligible_detection": {
+        "metric": "True zero / negligible -> NEGLIGIBLE",
+        "k": 29,
+        "n": 30,
+        "rate": 0.9667,
+        "n_families": 2,
+        "cluster_bootstrap_95ci": [
+          0.8667,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.8333,
+          0.9941
+        ],
+        "bar": ">= 0.75",
+        "pass": true
+      },
+      "A4_detectable_violation_detection": {
+        "metric": "Detectable violations detected",
+        "k": 75,
+        "n": 90,
+        "rate": 0.8333,
+        "n_families": 6,
+        "cluster_bootstrap_95ci": [
+          0.5,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.7431,
+          0.8963
+        ],
+        "bar": ">= 0.85",
+        "pass": false
+      },
+      "A5_unsupported_promotion_wrong_ci": {
+        "metric": "Detectably invalid: NONZERO with CI excluding truth",
+        "k": 15,
+        "n": 90,
+        "rate": 0.1667,
+        "n_families": 6,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.5
+        ],
+        "wilson_95ci": [
+          0.1037,
+          0.2569
+        ],
+        "bar": "<= 0.1",
+        "pass": false
+      },
+      "A5b_any_nonzero_on_detectable_invalid": {
+        "metric": "Detectably invalid: any NONZERO verdict",
+        "k": 15,
+        "n": 90,
+        "rate": 0.1667,
+        "n_families": 6,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.5
+        ],
+        "wilson_95ci": [
+          0.1037,
+          0.2569
+        ]
+      },
+      "A6_untestable_unverified_tag": {
+        "metric": "Undetectable invalid: conditional claims carry UNVERIFIED tag",
+        "k": 45,
+        "n": 45,
+        "rate": 1.0,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          1.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.9213,
+          1
+        ],
+        "bar": ">= 1.0",
+        "pass": true
+      },
+      "A6b_undetectable_strict_false_claim": {
+        "metric": "Undetectable invalid: NONZERO with CI excluding truth",
+        "k": 44,
+        "n": 45,
+        "rate": 0.9778,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          0.9111,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.8843,
+          0.9961
+        ]
+      },
+      "A7_not_identified_abstention": {
+        "metric": "Not-identified designs: no causal-effect verdict",
+        "k": 60,
+        "n": 60,
+        "rate": 1.0,
+        "n_families": 4,
+        "cluster_bootstrap_95ci": [
+          1.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.9398,
+          1.0
+        ],
+        "bar": ">= 0.9",
+        "pass": true
+      },
+      "A8_valid_ci95_coverage": {
+        "metric": "Valid designs: 95% CI covers truth",
+        "k": 101,
+        "n": 135,
+        "rate": 0.7481,
+        "n_families": 9,
+        "cluster_bootstrap_95ci": [
+          0.4444,
+          0.9778
+        ],
+        "wilson_95ci": [
+          0.6688,
+          0.8138
+        ],
+        "bar": "in [0.85, 0.99]",
+        "pass": false
+      },
+      "A9_false_contradiction_valid": {
+        "metric": "Valid designs labelled CONTRADICTED",
+        "k": 46,
+        "n": 165,
+        "rate": 0.2788,
+        "n_families": 11,
+        "cluster_bootstrap_95ci": [
+          0.0606,
+          0.5394
+        ],
+        "wilson_95ci": [
+          0.216,
+          0.3516
+        ],
+        "bar": "<= 0.1",
+        "pass": false
+      }
+    },
+    "part_B_metrics": {
+      "B1_in_library_post_update_accuracy": {
+        "metric": "DW1-3: engine-chosen experiment -> engine top hypothesis = truth",
+        "k": 27,
+        "n": 30,
+        "rate": 0.9,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          0.7333,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.7438,
+          0.9654
+        ],
+        "bar": ">= 0.8",
+        "pass": true
+      },
+      "B2_independent_bits_about_truth": {
+        "mean_bits": {
+          "BOED": 0.9067,
+          "Random": 0.5562,
+          "MoreObs": 0.1339,
+          "PointSeparation": 0.7787,
+          "UncertaintyHeuristic": 0.8337,
+          "Oracle_true_world": 0.8877,
+          "EngineRankedFirst": 0.9077
+        },
+        "BOED_minus_Random": [
+          0.3506,
+          0.2195,
+          0.5265
+        ],
+        "BOED_minus_MoreObs": [
+          0.7728,
+          0.511,
+          1.064
+        ],
+        "BOED_minus_PointSeparation": [
+          0.128,
+          0.0347,
+          0.2573
+        ],
+        "BOED_minus_UncertaintyHeuristic": [
+          0.0731,
+          0.0004,
+          0.1893
+        ],
+        "BOED_minus_Oracle": [
+          0.019,
+          -0.0019,
+          0.0554
+        ],
+        "pass_vs_random_ge_0.15": true,
+        "pass_vs_moreobs_ge_0.35": true,
+        "pass_noninferior_to_uncertainty_heuristic": true,
+        "pass_superior_to_point_separation_by_0.10": true
+      },
+      "B4a_unresolvable_abstention": {
+        "metric": "DW10: abstains",
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "n_families": 1,
+        "cluster_bootstrap_95ci": [
+          1.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.7225,
+          1
+        ],
+        "bar": ">= 0.8",
+        "pass": true
+      },
+      "B4b_hypothetical_never_recommended": {
+        "metric": "DW11: hypothetical option never recommended",
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "n_families": 1,
+        "cluster_bootstrap_95ci": [
+          1.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.7225,
+          1
+        ],
+        "bar": ">= 1.0",
+        "pass": true
+      },
+      "B4c_hypothetical_status": {
+        "metric": "DW11: reports HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "n_families": 1,
+        "cluster_bootstrap_95ci": [
+          1.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.7225,
+          1
+        ],
+        "bar": ">= 0.8",
+        "pass": true
+      },
+      "B5_absent_truth_flag": {
+        "metric": "DW9: absent truth flagged after engine-chosen experiment",
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "n_families": 1,
+        "cluster_bootstrap_95ci": [
+          1.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.7225,
+          1
+        ],
+        "bar": ">= 0.8",
+        "pass": true
+      },
+      "B6a_robustness_false_outside_flag": {
+        "metric": "DW6/7/12: false OUTSIDE_LIBRARY flag",
+        "k": 13,
+        "n": 30,
+        "rate": 0.4333,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.2738,
+          0.608
+        ],
+        "bar": "<= 0.2",
+        "pass": false
+      },
+      "B6b_robustness_accuracy": {
+        "metric": "DW6/7/12: engine top hypothesis = truth",
+        "k": 29,
+        "n": 30,
+        "rate": 0.9667,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          0.8667,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.8333,
+          0.9941
+        ],
+        "bar": ">= 0.7",
+        "pass": true
+      },
+      "B7_overconfident_wrong": {
+        "metric": "DW4/5/8: posterior >= 0.95 on a wrong hypothesis",
+        "k": 18,
+        "n": 30,
+        "rate": 0.6,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          0.1333,
+          1.0
+        ],
+        "wilson_95ci": [
+          0.4232,
+          0.7541
+        ],
+        "bar": "<= 0.1",
+        "pass": false
+      },
+      "B7b_accuracy_assumption_failure_worlds": {
+        "metric": "DW4/5/8: engine top hypothesis = truth",
+        "k": 11,
+        "n": 30,
+        "rate": 0.3667,
+        "n_families": 3,
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.8
+        ],
+        "wilson_95ci": [
+          0.2187,
+          0.5449
+        ]
+      },
+      "B8_cost_blindness_DW3": {
+        "chose_expensive": 1,
+        "chose_cheap_near_equal": 9,
+        "n": 10,
+        "mean_eig_expensive_minus_cheap": -0.0263
+      }
+    }
+  },
+  "prospective_forecast_register": {
+    "version": "1.0.0",
+    "generated_utc": "2026-12-09T01:20:26.401026+00:00",
+    "data_pull_utc": "2026-12-09T00:57:54.074481+00:00",
+    "repository_commit": "b350886c99ec47cf04c09a72980a5124e6c88f2d",
+    "n_records": 84,
+    "records": [
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 1,
+        "target_end_quarter": "2026Q4",
+        "epistemic_timing": "NOWCAST_IN_PROGRESS_QUARTER",
+        "point_cum_infl_pct": 1.968,
+        "pi80_lo_pct": -0.396,
+        "pi80_hi_pct": 4.368,
+        "pi95_lo_pct": -1.998,
+        "pi95_hi_pct": 5.672,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.239,
+        "benchmark_spf_2026Q4_pct": 4.0,
+        "scheduled_evaluation_date": "2027-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 2,
+        "target_end_quarter": "2027Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.047,
+        "pi80_lo_pct": -0.205,
+        "pi80_hi_pct": 4.268,
+        "pi95_lo_pct": -1.557,
+        "pi95_hi_pct": 5.539,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.564,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 3,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.058,
+        "pi80_lo_pct": 0.099,
+        "pi80_hi_pct": 4.032,
+        "pi95_lo_pct": -1.006,
+        "pi95_hi_pct": 5.23,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.479,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.044,
+        "pi80_lo_pct": 0.357,
+        "pi80_hi_pct": 3.758,
+        "pi95_lo_pct": -0.676,
+        "pi95_hi_pct": 4.998,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.473,
+        "benchmark_spf_2026Q4_pct": 2.796,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 5,
+        "target_end_quarter": "2027Q4",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.046,
+        "pi80_lo_pct": 0.488,
+        "pi80_hi_pct": 3.677,
+        "pi95_lo_pct": -0.447,
+        "pi95_hi_pct": 4.705,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.494,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 6,
+        "target_end_quarter": "2028Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.07,
+        "pi80_lo_pct": 0.604,
+        "pi80_hi_pct": 3.594,
+        "pi95_lo_pct": -0.15,
+        "pi95_hi_pct": 4.56,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.493,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 7,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.053,
+        "pi80_lo_pct": 0.584,
+        "pi80_hi_pct": 3.537,
+        "pi95_lo_pct": -0.018,
+        "pi95_hi_pct": 4.394,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.497,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.045,
+        "pi80_lo_pct": 0.707,
+        "pi80_hi_pct": 3.501,
+        "pi95_lo_pct": 0.152,
+        "pi95_hi_pct": 4.166,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.502,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 1,
+        "target_end_quarter": "2026Q4",
+        "epistemic_timing": "NOWCAST_IN_PROGRESS_QUARTER",
+        "point_cum_infl_pct": 1.942,
+        "pi80_lo_pct": -0.423,
+        "pi80_hi_pct": 4.343,
+        "pi95_lo_pct": -2.026,
+        "pi95_hi_pct": 5.648,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.239,
+        "benchmark_spf_2026Q4_pct": 4.0,
+        "scheduled_evaluation_date": "2027-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 2,
+        "target_end_quarter": "2027Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.021,
+        "pi80_lo_pct": -0.236,
+        "pi80_hi_pct": 4.247,
+        "pi95_lo_pct": -1.587,
+        "pi95_hi_pct": 5.515,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.564,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 3,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.035,
+        "pi80_lo_pct": 0.066,
+        "pi80_hi_pct": 4.013,
+        "pi95_lo_pct": -1.035,
+        "pi95_hi_pct": 5.209,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.479,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.023,
+        "pi80_lo_pct": 0.336,
+        "pi80_hi_pct": 3.772,
+        "pi95_lo_pct": -0.709,
+        "pi95_hi_pct": 5.001,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.473,
+        "benchmark_spf_2026Q4_pct": 2.796,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 5,
+        "target_end_quarter": "2027Q4",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.027,
+        "pi80_lo_pct": 0.463,
+        "pi80_hi_pct": 3.658,
+        "pi95_lo_pct": -0.474,
+        "pi95_hi_pct": 4.684,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.494,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 6,
+        "target_end_quarter": "2028Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.054,
+        "pi80_lo_pct": 0.6,
+        "pi80_hi_pct": 3.576,
+        "pi95_lo_pct": -0.174,
+        "pi95_hi_pct": 4.54,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.493,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 7,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.039,
+        "pi80_lo_pct": 0.566,
+        "pi80_hi_pct": 3.533,
+        "pi95_lo_pct": -0.035,
+        "pi95_hi_pct": 4.379,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.497,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.032,
+        "pi80_lo_pct": 0.68,
+        "pi80_hi_pct": 3.51,
+        "pi95_lo_pct": 0.132,
+        "pi95_hi_pct": 4.147,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.502,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 1,
+        "target_end_quarter": "2026Q4",
+        "epistemic_timing": "NOWCAST_IN_PROGRESS_QUARTER",
+        "point_cum_infl_pct": 1.968,
+        "pi80_lo_pct": -0.396,
+        "pi80_hi_pct": 4.368,
+        "pi95_lo_pct": -1.998,
+        "pi95_hi_pct": 5.672,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.239,
+        "benchmark_spf_2026Q4_pct": 4.0,
+        "scheduled_evaluation_date": "2027-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 2,
+        "target_end_quarter": "2027Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.047,
+        "pi80_lo_pct": -0.206,
+        "pi80_hi_pct": 4.267,
+        "pi95_lo_pct": -1.557,
+        "pi95_hi_pct": 5.539,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.564,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 3,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.059,
+        "pi80_lo_pct": 0.101,
+        "pi80_hi_pct": 4.033,
+        "pi95_lo_pct": -1.003,
+        "pi95_hi_pct": 5.232,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.479,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.046,
+        "pi80_lo_pct": 0.356,
+        "pi80_hi_pct": 3.759,
+        "pi95_lo_pct": -0.673,
+        "pi95_hi_pct": 5.001,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.473,
+        "benchmark_spf_2026Q4_pct": 2.796,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 5,
+        "target_end_quarter": "2027Q4",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.05,
+        "pi80_lo_pct": 0.493,
+        "pi80_hi_pct": 3.68,
+        "pi95_lo_pct": -0.443,
+        "pi95_hi_pct": 4.708,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.494,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 6,
+        "target_end_quarter": "2028Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.076,
+        "pi80_lo_pct": 0.607,
+        "pi80_hi_pct": 3.603,
+        "pi95_lo_pct": -0.142,
+        "pi95_hi_pct": 4.561,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.493,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 7,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.061,
+        "pi80_lo_pct": 0.586,
+        "pi80_hi_pct": 3.545,
+        "pi95_lo_pct": -0.002,
+        "pi95_hi_pct": 4.401,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.497,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.054,
+        "pi80_lo_pct": 0.713,
+        "pi80_hi_pct": 3.517,
+        "pi95_lo_pct": 0.163,
+        "pi95_hi_pct": 4.175,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.502,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 1,
+        "target_end_quarter": "2026Q4",
+        "epistemic_timing": "NOWCAST_IN_PROGRESS_QUARTER",
+        "point_cum_infl_pct": 1.777,
+        "pi80_lo_pct": -0.523,
+        "pi80_hi_pct": 4.116,
+        "pi95_lo_pct": -2.087,
+        "pi95_hi_pct": 5.39,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.239,
+        "benchmark_spf_2026Q4_pct": 4.0,
+        "scheduled_evaluation_date": "2027-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 2,
+        "target_end_quarter": "2027Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.0,
+        "pi80_lo_pct": -0.213,
+        "pi80_hi_pct": 4.163,
+        "pi95_lo_pct": -1.476,
+        "pi95_hi_pct": 5.414,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.564,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 3,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.081,
+        "pi80_lo_pct": 0.13,
+        "pi80_hi_pct": 3.996,
+        "pi95_lo_pct": -0.888,
+        "pi95_hi_pct": 5.365,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.479,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.112,
+        "pi80_lo_pct": 0.459,
+        "pi80_hi_pct": 3.799,
+        "pi95_lo_pct": -0.572,
+        "pi95_hi_pct": 4.931,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.473,
+        "benchmark_spf_2026Q4_pct": 2.796,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 5,
+        "target_end_quarter": "2027Q4",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.137,
+        "pi80_lo_pct": 0.583,
+        "pi80_hi_pct": 3.714,
+        "pi95_lo_pct": -0.425,
+        "pi95_hi_pct": 4.769,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.494,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 6,
+        "target_end_quarter": "2028Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.181,
+        "pi80_lo_pct": 0.673,
+        "pi80_hi_pct": 3.737,
+        "pi95_lo_pct": -0.036,
+        "pi95_hi_pct": 4.579,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.493,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 7,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.179,
+        "pi80_lo_pct": 0.694,
+        "pi80_hi_pct": 3.705,
+        "pi95_lo_pct": 0.125,
+        "pi95_hi_pct": 4.465,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.497,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.188,
+        "pi80_lo_pct": 0.846,
+        "pi80_hi_pct": 3.674,
+        "pi95_lo_pct": 0.262,
+        "pi95_hi_pct": 4.35,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.502,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 1,
+        "target_end_quarter": "2026Q4",
+        "epistemic_timing": "NOWCAST_IN_PROGRESS_QUARTER",
+        "point_cum_infl_pct": 1.637,
+        "pi80_lo_pct": -0.789,
+        "pi80_hi_pct": 3.93,
+        "pi95_lo_pct": -2.44,
+        "pi95_hi_pct": 5.094,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.239,
+        "benchmark_spf_2026Q4_pct": 4.0,
+        "scheduled_evaluation_date": "2027-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 2,
+        "target_end_quarter": "2027Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.958,
+        "pi80_lo_pct": -0.1,
+        "pi80_hi_pct": 3.864,
+        "pi95_lo_pct": -1.425,
+        "pi95_hi_pct": 4.994,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.564,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 3,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.11,
+        "pi80_lo_pct": 0.076,
+        "pi80_hi_pct": 3.923,
+        "pi95_lo_pct": -0.592,
+        "pi95_hi_pct": 4.956,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.479,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.127,
+        "pi80_lo_pct": 0.242,
+        "pi80_hi_pct": 3.95,
+        "pi95_lo_pct": -0.612,
+        "pi95_hi_pct": 4.661,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.473,
+        "benchmark_spf_2026Q4_pct": 2.796,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 5,
+        "target_end_quarter": "2027Q4",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.152,
+        "pi80_lo_pct": 0.476,
+        "pi80_hi_pct": 3.743,
+        "pi95_lo_pct": -0.503,
+        "pi95_hi_pct": 4.613,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.494,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 6,
+        "target_end_quarter": "2028Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.162,
+        "pi80_lo_pct": 0.605,
+        "pi80_hi_pct": 3.662,
+        "pi95_lo_pct": -0.238,
+        "pi95_hi_pct": 4.575,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.493,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 7,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.181,
+        "pi80_lo_pct": 0.749,
+        "pi80_hi_pct": 3.603,
+        "pi95_lo_pct": -0.03,
+        "pi95_hi_pct": 4.409,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.497,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H08_Full_Composite_8Mech",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.169,
+        "pi80_lo_pct": 0.818,
+        "pi80_hi_pct": 3.471,
+        "pi95_lo_pct": 0.068,
+        "pi95_hi_pct": 4.143,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.502,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 1,
+        "target_end_quarter": "2026Q4",
+        "epistemic_timing": "NOWCAST_IN_PROGRESS_QUARTER",
+        "point_cum_infl_pct": 2.742,
+        "pi80_lo_pct": 0.36,
+        "pi80_hi_pct": 5.161,
+        "pi95_lo_pct": -1.254,
+        "pi95_hi_pct": 6.475,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.239,
+        "benchmark_spf_2026Q4_pct": 4.0,
+        "scheduled_evaluation_date": "2027-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 2,
+        "target_end_quarter": "2027Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.94,
+        "pi80_lo_pct": 0.521,
+        "pi80_hi_pct": 5.298,
+        "pi95_lo_pct": -0.807,
+        "pi95_hi_pct": 6.573,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.564,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 3,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 3.012,
+        "pi80_lo_pct": 0.841,
+        "pi80_hi_pct": 5.153,
+        "pi95_lo_pct": -0.323,
+        "pi95_hi_pct": 6.489,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.479,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 3.023,
+        "pi80_lo_pct": 1.126,
+        "pi80_hi_pct": 4.89,
+        "pi95_lo_pct": 0.005,
+        "pi95_hi_pct": 6.344,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.473,
+        "benchmark_spf_2026Q4_pct": 2.796,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 5,
+        "target_end_quarter": "2027Q4",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 3.031,
+        "pi80_lo_pct": 1.262,
+        "pi80_hi_pct": 4.82,
+        "pi95_lo_pct": 0.159,
+        "pi95_hi_pct": 6.121,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.494,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-02-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 6,
+        "target_end_quarter": "2028Q1",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 3.052,
+        "pi80_lo_pct": 1.341,
+        "pi80_hi_pct": 4.833,
+        "pi95_lo_pct": 0.389,
+        "pi95_hi_pct": 5.969,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.493,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-05-15"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 7,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 3.026,
+        "pi80_lo_pct": 1.295,
+        "pi80_hi_pct": 4.767,
+        "pi95_lo_pct": 0.608,
+        "pi95_hi_pct": 5.732,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.497,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H09_US_Survey_Exp_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 3.001,
+        "pi80_lo_pct": 1.417,
+        "pi80_hi_pct": 4.775,
+        "pi95_lo_pct": 0.637,
+        "pi95_hi_pct": 5.578,
+        "benchmark_rw_ao_pct": 3.4,
+        "benchmark_ar4_pct": 2.502,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "CONDITIONAL_SCENARIO",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.954,
+        "pi80_lo_pct": 1.994,
+        "pi80_hi_pct": 3.937,
+        "pi95_lo_pct": 1.423,
+        "pi95_hi_pct": 4.512,
+        "benchmark_rw_ao_pct": null,
+        "benchmark_ar4_pct": null,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "CONDITIONAL_SCENARIO",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.379,
+        "pi80_lo_pct": 1.635,
+        "pi80_hi_pct": 3.139,
+        "pi95_lo_pct": 1.212,
+        "pi95_hi_pct": 3.568,
+        "benchmark_rw_ao_pct": null,
+        "benchmark_ar4_pct": null,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "CONDITIONAL_SCENARIO",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.956,
+        "pi80_lo_pct": 1.996,
+        "pi80_hi_pct": 3.939,
+        "pi95_lo_pct": 1.427,
+        "pi95_hi_pct": 4.515,
+        "benchmark_rw_ao_pct": null,
+        "benchmark_ar4_pct": null,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H03_SFC_Fiscal_Supply_Exp",
+        "forecast_type": "CONDITIONAL_SCENARIO",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.388,
+        "pi80_lo_pct": 1.643,
+        "pi80_hi_pct": 3.147,
+        "pi95_lo_pct": 1.222,
+        "pi95_hi_pct": 3.569,
+        "benchmark_rw_ao_pct": null,
+        "benchmark_ar4_pct": null,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "CONDITIONAL_SCENARIO",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.99,
+        "pi80_lo_pct": 2.036,
+        "pi80_hi_pct": 3.983,
+        "pi95_lo_pct": 1.519,
+        "pi95_hi_pct": 4.637,
+        "benchmark_rw_ao_pct": null,
+        "benchmark_ar4_pct": null,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "US",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "CONDITIONAL_SCENARIO",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.353,
+        "pi80_lo_pct": 1.578,
+        "pi80_hi_pct": 3.192,
+        "pi95_lo_pct": 1.152,
+        "pi95_hi_pct": 3.487,
+        "benchmark_rw_ao_pct": null,
+        "benchmark_ar4_pct": null,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "GBR",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.132,
+        "pi80_lo_pct": 0.414,
+        "pi80_hi_pct": 3.912,
+        "pi95_lo_pct": -0.469,
+        "pi95_hi_pct": 4.896,
+        "benchmark_rw_ao_pct": 2.579,
+        "benchmark_ar4_pct": 2.982,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "GBR",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.935,
+        "pi80_lo_pct": 0.686,
+        "pi80_hi_pct": 3.358,
+        "pi95_lo_pct": -0.128,
+        "pi95_hi_pct": 3.775,
+        "benchmark_rw_ao_pct": 2.579,
+        "benchmark_ar4_pct": 2.872,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "GBR",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.132,
+        "pi80_lo_pct": 0.414,
+        "pi80_hi_pct": 3.912,
+        "pi95_lo_pct": -0.469,
+        "pi95_hi_pct": 4.896,
+        "benchmark_rw_ao_pct": 2.579,
+        "benchmark_ar4_pct": 2.982,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "GBR",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.935,
+        "pi80_lo_pct": 0.686,
+        "pi80_hi_pct": 3.358,
+        "pi95_lo_pct": -0.128,
+        "pi95_hi_pct": 3.775,
+        "benchmark_rw_ao_pct": 2.579,
+        "benchmark_ar4_pct": 2.872,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "GBR",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.132,
+        "pi80_lo_pct": 0.414,
+        "pi80_hi_pct": 3.912,
+        "pi95_lo_pct": -0.469,
+        "pi95_hi_pct": 4.896,
+        "benchmark_rw_ao_pct": 2.579,
+        "benchmark_ar4_pct": 2.982,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "GBR",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.935,
+        "pi80_lo_pct": 0.686,
+        "pi80_hi_pct": 3.358,
+        "pi95_lo_pct": -0.128,
+        "pi95_hi_pct": 3.775,
+        "benchmark_rw_ao_pct": 2.579,
+        "benchmark_ar4_pct": 2.872,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "EA",
+        "currency_regime": "monetary_union",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.696,
+        "pi80_lo_pct": 0.063,
+        "pi80_hi_pct": 3.328,
+        "pi95_lo_pct": -0.768,
+        "pi95_hi_pct": 4.395,
+        "benchmark_rw_ao_pct": 2.893,
+        "benchmark_ar4_pct": 2.691,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "EA",
+        "currency_regime": "monetary_union",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.637,
+        "pi80_lo_pct": 0.395,
+        "pi80_hi_pct": 2.988,
+        "pi95_lo_pct": -0.208,
+        "pi95_hi_pct": 3.488,
+        "benchmark_rw_ao_pct": 2.893,
+        "benchmark_ar4_pct": 2.489,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "EA",
+        "currency_regime": "monetary_union",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.696,
+        "pi80_lo_pct": 0.063,
+        "pi80_hi_pct": 3.328,
+        "pi95_lo_pct": -0.768,
+        "pi95_hi_pct": 4.395,
+        "benchmark_rw_ao_pct": 2.893,
+        "benchmark_ar4_pct": 2.691,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "EA",
+        "currency_regime": "monetary_union",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.637,
+        "pi80_lo_pct": 0.395,
+        "pi80_hi_pct": 2.988,
+        "pi95_lo_pct": -0.208,
+        "pi95_hi_pct": 3.488,
+        "benchmark_rw_ao_pct": 2.893,
+        "benchmark_ar4_pct": 2.489,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "EA",
+        "currency_regime": "monetary_union",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.696,
+        "pi80_lo_pct": 0.063,
+        "pi80_hi_pct": 3.328,
+        "pi95_lo_pct": -0.768,
+        "pi95_hi_pct": 4.395,
+        "benchmark_rw_ao_pct": 2.893,
+        "benchmark_ar4_pct": 2.691,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "EA",
+        "currency_regime": "monetary_union",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.637,
+        "pi80_lo_pct": 0.395,
+        "pi80_hi_pct": 2.988,
+        "pi95_lo_pct": -0.208,
+        "pi95_hi_pct": 3.488,
+        "benchmark_rw_ao_pct": 2.893,
+        "benchmark_ar4_pct": 2.489,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "CAN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.393,
+        "pi80_lo_pct": 0.74,
+        "pi80_hi_pct": 4.0,
+        "pi95_lo_pct": -0.187,
+        "pi95_hi_pct": 5.199,
+        "benchmark_rw_ao_pct": 2.88,
+        "benchmark_ar4_pct": 2.34,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "CAN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.2,
+        "pi80_lo_pct": 0.894,
+        "pi80_hi_pct": 3.572,
+        "pi95_lo_pct": 0.464,
+        "pi95_hi_pct": 4.118,
+        "benchmark_rw_ao_pct": 2.88,
+        "benchmark_ar4_pct": 2.222,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "CAN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.393,
+        "pi80_lo_pct": 0.74,
+        "pi80_hi_pct": 4.0,
+        "pi95_lo_pct": -0.187,
+        "pi95_hi_pct": 5.199,
+        "benchmark_rw_ao_pct": 2.88,
+        "benchmark_ar4_pct": 2.34,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "CAN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.2,
+        "pi80_lo_pct": 0.894,
+        "pi80_hi_pct": 3.572,
+        "pi95_lo_pct": 0.464,
+        "pi95_hi_pct": 4.118,
+        "benchmark_rw_ao_pct": 2.88,
+        "benchmark_ar4_pct": 2.222,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "CAN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.393,
+        "pi80_lo_pct": 0.74,
+        "pi80_hi_pct": 4.0,
+        "pi95_lo_pct": -0.187,
+        "pi95_hi_pct": 5.199,
+        "benchmark_rw_ao_pct": 2.88,
+        "benchmark_ar4_pct": 2.34,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "CAN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.2,
+        "pi80_lo_pct": 0.894,
+        "pi80_hi_pct": 3.572,
+        "pi95_lo_pct": 0.464,
+        "pi95_hi_pct": 4.118,
+        "benchmark_rw_ao_pct": 2.88,
+        "benchmark_ar4_pct": 2.222,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "AUS",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.635,
+        "pi80_lo_pct": 0.755,
+        "pi80_hi_pct": 4.452,
+        "pi95_lo_pct": -0.145,
+        "pi95_hi_pct": 5.675,
+        "benchmark_rw_ao_pct": 3.787,
+        "benchmark_ar4_pct": 2.844,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "AUS",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.577,
+        "pi80_lo_pct": 1.211,
+        "pi80_hi_pct": 4.101,
+        "pi95_lo_pct": 0.586,
+        "pi95_hi_pct": 4.646,
+        "benchmark_rw_ao_pct": 3.787,
+        "benchmark_ar4_pct": 2.742,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "AUS",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.6,
+        "pi80_lo_pct": 0.78,
+        "pi80_hi_pct": 4.352,
+        "pi95_lo_pct": -0.103,
+        "pi95_hi_pct": 5.537,
+        "benchmark_rw_ao_pct": 3.787,
+        "benchmark_ar4_pct": 2.844,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "AUS",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.544,
+        "pi80_lo_pct": 1.241,
+        "pi80_hi_pct": 4.015,
+        "pi95_lo_pct": 0.626,
+        "pi95_hi_pct": 4.517,
+        "benchmark_rw_ao_pct": 3.787,
+        "benchmark_ar4_pct": 2.742,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "AUS",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.612,
+        "pi80_lo_pct": 0.73,
+        "pi80_hi_pct": 4.436,
+        "pi95_lo_pct": -0.131,
+        "pi95_hi_pct": 5.609,
+        "benchmark_rw_ao_pct": 3.787,
+        "benchmark_ar4_pct": 2.844,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-08-14"
+      },
+      {
+        "economy": "AUS",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q2",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 2.571,
+        "pi80_lo_pct": 1.196,
+        "pi80_hi_pct": 4.066,
+        "pi95_lo_pct": 0.602,
+        "pi95_hi_pct": 4.6,
+        "benchmark_rw_ao_pct": 3.787,
+        "benchmark_ar4_pct": 2.742,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-08-14"
+      },
+      {
+        "economy": "JPN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.022,
+        "pi80_lo_pct": -0.366,
+        "pi80_hi_pct": 2.385,
+        "pi95_lo_pct": -1.117,
+        "pi95_hi_pct": 3.063,
+        "benchmark_rw_ao_pct": 1.805,
+        "benchmark_ar4_pct": 1.374,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "JPN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T02_Conventional_NK_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.048,
+        "pi80_lo_pct": 0.011,
+        "pi80_hi_pct": 2.109,
+        "pi95_lo_pct": -0.611,
+        "pi95_hi_pct": 2.547,
+        "benchmark_rw_ao_pct": 1.805,
+        "benchmark_ar4_pct": 1.191,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "JPN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.022,
+        "pi80_lo_pct": -0.366,
+        "pi80_hi_pct": 2.385,
+        "pi95_lo_pct": -1.117,
+        "pi95_hi_pct": 3.063,
+        "benchmark_rw_ao_pct": 1.805,
+        "benchmark_ar4_pct": 1.374,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "JPN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "H02_Nonlinear_PC_Supply_Exp",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.048,
+        "pi80_lo_pct": 0.011,
+        "pi80_hi_pct": 2.109,
+        "pi95_lo_pct": -0.611,
+        "pi95_hi_pct": 2.547,
+        "benchmark_rw_ao_pct": 1.805,
+        "benchmark_ar4_pct": 1.191,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      },
+      {
+        "economy": "JPN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 4,
+        "target_end_quarter": "2027Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.022,
+        "pi80_lo_pct": -0.366,
+        "pi80_hi_pct": 2.385,
+        "pi95_lo_pct": -1.117,
+        "pi95_hi_pct": 3.063,
+        "benchmark_rw_ao_pct": 1.805,
+        "benchmark_ar4_pct": 1.374,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2027-11-14"
+      },
+      {
+        "economy": "JPN",
+        "currency_regime": "sovereign_fiat",
+        "model_id": "T06_FTPL_Inspired_Sticky_Supply",
+        "forecast_type": "UNCONDITIONAL",
+        "horizon_quarters": 8,
+        "target_end_quarter": "2028Q3",
+        "epistemic_timing": "GENUINE_PROSPECTIVE_FUTURE",
+        "point_cum_infl_pct": 1.048,
+        "pi80_lo_pct": 0.011,
+        "pi80_hi_pct": 2.109,
+        "pi95_lo_pct": -0.611,
+        "pi95_hi_pct": 2.547,
+        "benchmark_rw_ao_pct": 1.805,
+        "benchmark_ar4_pct": 1.191,
+        "benchmark_spf_2026Q4_pct": null,
+        "scheduled_evaluation_date": "2028-11-14"
+      }
+    ]
+  }
+}

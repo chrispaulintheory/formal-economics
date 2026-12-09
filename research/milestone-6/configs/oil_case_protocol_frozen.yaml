@@ -1,0 +1,68 @@
+protocol_version: "6.0.0-oil-frozen"
+title: "Pre-Registered Empirical Discrimination Protocol: Oil Supply News vs Global Demand (Känzig 2021 Replication & Audit)"
+status: "FROZEN_PRIOR_TO_ESTIMATION"
+
+data_sources:
+  kaenzig_repository: "https://github.com/dkaenzig/oilsupplynews"
+  kaenzig_citation: "Känzig, Diego R. (2021). The Macroeconomic Effects of Oil Supply News: Evidence from OPEC Announcements. American Economic Review, 111(4), 1092-1125."
+  license: "CC BY 4.0"
+  files:
+    - "research/milestone-6/data/raw/kaenzig/VARdata.xlsx"
+    - "research/milestone-6/data/raw/kaenzig/oilSupplyNewsShocks_2017M12.xlsx"
+    - "research/milestone-6/data/raw/kaenzig/oilSupplyNewsShocks_2025M12.xlsx"
+  us_quarterly_supplement: "research/milestone-5/data/processed/US_repaired_quarterly.csv"
+
+competing_hypotheses:
+  H_A_OIL_SUPPLY_CONTRACTION:
+    description: "External contractionary oil-supply news raises real oil prices, raises headline CPI, and lowers US/world industrial production while inventories rise on precautionary expectations."
+    key_observable_implications:
+      real_oil_price_h0: "> 0 (+10% normalized)"
+      headline_cpi_h12: "> 0 (approx +0.2% to +0.5% per +10% oil)"
+      us_ip_h12: "< 0 (contractionary activity response)"
+      world_ip_h12: "<= 0 (global slowdown or flat)"
+      oil_stocks_h6_12: ">= 0 (precautionary inventory accumulation per Känzig 2021)"
+  H_B_GLOBAL_AGGREGATE_DEMAND:
+    description: "Global aggregate demand expansion raises real oil prices, raises CPI, AND raises US/world industrial production simultaneously."
+    key_observable_implications:
+      real_oil_price_h0: "> 0"
+      headline_cpi_h12: "> 0"
+      us_ip_h12: "> 0 (expansionary activity response)"
+      world_ip_h12: "> 0 (global boom)"
+  H_C_OIL_SPECIFIC_PRECAUTIONARY_DEMAND:
+    description: "Oil-specific precautionary/expectations demand shifts raise real oil prices and inventories independently of contemporaneous physical supply cuts."
+    key_observable_implications:
+      real_oil_price_h0: "> 0"
+      oil_stocks_h3_12: "> 0 (sharp inventory build)"
+      oil_prod_h0_3: ">= 0 (supply responds positively or flat to higher price)"
+
+estimation_design:
+  primary_monthly_samples:
+    aer2021_futures_window: ["1983M04", "2017M12"]
+    aer2021_full_var_window: ["1975M01", "2017M12"]
+    precovid_2025_vintage: ["1983M04", "2019M12"]
+    full_2025_vintage: ["1983M04", "2025M12"]
+  quarterly_us_sample: ["1990Q1", "2025Q4"]
+  instrument_variable: "Oil supply surprise series (raw high-frequency PC1 of OPEC announcement WTI futures log changes, NOT the VAR-extracted shock)"
+  shock_normalization: "+10% impact rise in real oil price (100 * ln(POIL/CPI)) at h = 0"
+  monthly_lag_structure: 6
+  monthly_horizons: [0, 3, 6, 12, 18, 24]
+  focal_monthly_horizon: 12
+  quarterly_horizons: [0, 1, 2, 4, 6]
+  inference:
+    standard_errors: "Newey-West Bartlett HAC with debiased=True, bandwidth = max(4, h + 1)"
+    weak_iv_robust: "Anderson-Rubin 95% and 90% confidence sets via HAC test inversion"
+    equivalence_testing: "TOST at alpha = 0.05 against SESOI = 0.15% (CPI/Core CPI per +10% oil) and 0.25% (IP per +10% oil)"
+    multiple_testing: "Holm-Bonferroni FWER across the 3 primary monthly macro outcomes (CPI, IP, WORLDIP) at focal horizon h = 12"
+  primary_outcomes_monthly: ["cpi", "ip", "world_ip"]
+  secondary_outcomes_monthly: ["real_oil_price", "oil_prod", "oil_stocks"]
+  quarterly_outcomes: ["headline_cpi", "core_cpi", "ppi_energy", "mich_1y", "indpro"]
+
+success_and_failure_criteria:
+  reproduction_success:
+    - "First-stage F on real oil price >= 10 in AER 2021 futures sample (1983M04-2017M12)."
+    - "Headline CPI response at h=12 is positive with 95% AR set excluding zero and comparable to Känzig (2021) (~+0.2 to +0.5% per +10% oil)."
+    - "US IP response at h=12 is negative (distinguishing oil-supply news from global-demand expansion, where LP-OLS is positive/confounded)."
+  honest_failure_or_inconclusive_criteria:
+    - "If 95% AR set for IP or Core CPI spans zero and crosses +/-SESOI, report INSUFFICIENT_PRECISION (NEVER zero/refuted)."
+    - "If first-stage F < 10 in extended post-2020 or quarterly sample, report weak-IV AR sets and explicitly flag reduced precision."
+    - "Report any failed pre-announcement predictability, lead-placebo, cross-regime stability, or Hansen J overidentification test transparently."

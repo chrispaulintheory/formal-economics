@@ -1,0 +1,461 @@
+{
+ "T1_backdoor_adjustment_lag": {
+  "iid_confounder": {
+   "n": 60,
+   "verdicts": {
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 59,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "true_beta": 0.3,
+   "mean_estimate": 1.0188,
+   "ci95_coverage": 0.0,
+   "failed_test_counts": {
+    "A_BACKDOOR_UNCONFOUNDEDNESS:observational_lead_placebo": 1
+   }
+  },
+  "persistent_confounder_rho0.9": {
+   "n": 60,
+   "verdicts": {
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 60
+   },
+   "true_beta": 0.3,
+   "mean_estimate": 0.5802,
+   "ci95_coverage": 0.0,
+   "failed_test_counts": {
+    "A_BACKDOOR_UNCONFOUNDEDNESS:observational_lead_placebo": 60,
+    "A_BACKDOOR_UNCONFOUNDEDNESS:split_sample_stability": 1
+   }
+  },
+  "note": "Graph and adjustment set are correct (w is the only confounder, contemporaneous). OLS of y on x and w is unbiased."
+ },
+ "T1_backdoor_adjustment_lag_seconds": 1.2,
+ "T2_valid_strong_iv_calibration": {
+  "N200": {
+   "n": 60,
+   "verdicts": {
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 59,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "true_beta": 0.4,
+   "mean_estimate": 0.4153,
+   "ci95_coverage": 0.933,
+   "failed_test_counts": {
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   }
+  },
+  "N500": {
+   "n": 60,
+   "verdicts": {
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 59,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "true_beta": 0.4,
+   "mean_estimate": 0.3897,
+   "ci95_coverage": 0.9,
+   "failed_test_counts": {
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   }
+  },
+  "N2000": {
+   "n": 60,
+   "verdicts": {
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 59,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 1
+   },
+   "true_beta": 0.4,
+   "mean_estimate": 0.4008,
+   "ci95_coverage": 0.883,
+   "failed_test_counts": {
+    "A_IV_EXCLUSION_EXOGENEITY:cross_regime_iv_stability": 1
+   }
+  }
+ },
+ "T2_valid_strong_iv_calibration_seconds": 15.1,
+ "T3_valid_weak_iv": {
+  "expected_F_3.0": {
+   "n": 60,
+   "verdicts": {
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 57,
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 2,
+    "INSUFFICIENT_PRECISION": 1
+   },
+   "true_beta": 0.8,
+   "mean_estimate": 0.4018,
+   "ci95_coverage": 0.967,
+   "failed_test_counts": {
+    "A_IV_RELEVANCE:first_stage_f": 57
+   },
+   "ar_ci95_reported": 14,
+   "ar_ci95_coverage_when_reported": 1.0
+  },
+  "expected_F_6.0": {
+   "n": 60,
+   "verdicts": {
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 49,
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 8,
+    "INSUFFICIENT_PRECISION": 3
+   },
+   "true_beta": 0.8,
+   "mean_estimate": 0.6491,
+   "ci95_coverage": 0.967,
+   "failed_test_counts": {
+    "A_IV_RELEVANCE:first_stage_f": 49,
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   },
+   "ar_ci95_reported": 39,
+   "ar_ci95_coverage_when_reported": 0.949
+  },
+  "expected_F_9.0": {
+   "n": 60,
+   "verdicts": {
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 34,
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 19,
+    "INSUFFICIENT_PRECISION": 7
+   },
+   "true_beta": 0.8,
+   "mean_estimate": 0.6923,
+   "ci95_coverage": 0.983,
+   "failed_test_counts": {
+    "A_IV_RELEVANCE:first_stage_f": 33,
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   },
+   "ar_ci95_reported": 50,
+   "ar_ci95_coverage_when_reported": 0.96
+  },
+  "expected_F_15.0": {
+   "n": 60,
+   "verdicts": {
+    "INSUFFICIENT_PRECISION": 12,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 11,
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 36,
+    "CAUSAL_EFFECT_NOT_IDENTIFIED": 1
+   },
+   "true_beta": 0.8,
+   "mean_estimate": 0.8209,
+   "ci95_coverage": 0.9,
+   "failed_test_counts": {
+    "A_IV_RELEVANCE:first_stage_f": 11
+   },
+   "ar_ci95_reported": 59,
+   "ar_ci95_coverage_when_reported": 0.898
+  },
+  "note": "The instrument is valid (exclusion and independence hold). Weakness is a precision problem, not a contradiction of identification."
+ },
+ "T3_valid_weak_iv_seconds": 17.7,
+ "T4_measurement_error_false_contradiction": {
+  "reliability_0.3": {
+   "n": 60,
+   "verdicts": {
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 60
+   },
+   "true_beta": 0.5,
+   "mean_estimate": 0.4958,
+   "ci95_coverage": 0.967,
+   "failed_test_counts": {
+    "A_MEASUREMENT_VALIDITY:secondary_proxy_consistency": 60,
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   }
+  },
+  "reliability_0.6": {
+   "n": 60,
+   "verdicts": {
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 58,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+   },
+   "true_beta": 0.5,
+   "mean_estimate": 0.5022,
+   "ci95_coverage": 0.9,
+   "failed_test_counts": {
+    "A_IV_EXCLUSION_EXOGENEITY:cross_regime_iv_stability": 1,
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   }
+  },
+  "reliability_0.9": {
+   "n": 60,
+   "verdicts": {
+    "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 58,
+    "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 2
+   },
+   "true_beta": 0.5,
+   "mean_estimate": 0.5024,
+   "ci95_coverage": 0.967,
+   "failed_test_counts": {
+    "A_IV_EXCLUSION_EXOGENEITY:cross_regime_iv_stability": 1,
+    "A_IV_EXCLUSION_EXOGENEITY:instrument_lead_placebo": 1
+   }
+  },
+  "note": "Classical measurement error in x with a valid instrument: 2SLS stays consistent; a 'contradicted' verdict is a false alarm."
+ },
+ "T4_measurement_error_false_contradiction_seconds": 10.0,
+ "T5_status_mechanics": {
+  "one_failure_then_20_passes": "EMPIRICALLY_CONTRADICTED",
+  "relevance_failing_F10_threshold_status": "EMPIRICALLY_CONTRADICTED",
+  "insufficient_sample_check_status": "EMPIRICALLY_CONTRADICTED",
+  "familywise_false_contradiction_prob_alpha0.01": {
+   "1": 0.01,
+   "3": 0.03,
+   "5": 0.049,
+   "8": 0.077,
+   "12": 0.114
+  }
+ },
+ "T5_status_mechanics_seconds": 0.0,
+ "T6_certificate_graph_independence": {
+  "true_graph_with_z_to_y": {
+   "certificate_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "identified_conditionally": false,
+   "z3_summary": {
+    "checked": true,
+    "scope": "graphical_and_linear_gaussian_second_moment_scope_only",
+    "graph_name": "G",
+    "structural_equation_treatment": "x = a_U_x*U + a_z1_x*z1 + eps_x",
+    "structural_equation_outcome": "y = b_U_y*U + b_x_y*x + b_z1_y*z1 + eps_y",
+    "shared_latent_parents": [
+     "U"
+    ],
+    "z3_uniqueness_check": "NOT_IDENTIFIED_BY_STATED_GRAPHICAL_CRITERIA",
+    "non_gaussian_caveat": "Graphical non-identification applies within nonparametric / linear-Gaussian second-moment models. Higher-order non-Gaussian moments (e.g., LiNGAM) or parametric restrictions could still identify direction or effects under additional distributional assumptions."
+   },
+   "verdict": "CAUSAL_EFFECT_NOT_IDENTIFIED",
+   "estimate": 1.0549,
+   "ci95": [
+    1.0002,
+    1.1097
+   ],
+   "failed_tests": []
+  },
+  "wrong_graph_omitting_z_to_y": {
+   "certificate_status": "IDENTIFIED_CONDITIONALLY_WITH_EMPIRICAL_FIRST_STAGE",
+   "identified_conditionally": true,
+   "z3_summary": {
+    "checked": true,
+    "scope": "linear_structural_equations_derived_from_graph",
+    "graph_name": "G",
+    "structural_equation_treatment": "x = a_U_x*U + a_z1_x*z1 + eps_x",
+    "structural_equation_outcome": "y = b_U_y*U + b_x_y*x + eps_y",
+    "instrument_used": "z1",
+    "z3_uniqueness_check": "UNSAT_NO_DISTINCT_LINEAR_BETA_CONDITIONAL_ON_GRAPH",
+    "conditioning_note": "Holds ONLY IF graph edges (4 edges) omit no direct z1->y or latent confounding path."
+   },
+   "verdict": "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS",
+   "estimate": 1.0549,
+   "ci95": [
+    1.0002,
+    1.1097
+   ],
+   "failed_tests": []
+  },
+  "absurd_graph_extra_nodes": {
+   "certificate_status": "IDENTIFIED_CONDITIONALLY_WITH_EMPIRICAL_FIRST_STAGE",
+   "identified_conditionally": true,
+   "z3_summary": {
+    "checked": true,
+    "scope": "linear_structural_equations_derived_from_graph",
+    "graph_name": "G",
+    "structural_equation_treatment": "x = a_U_x*U + a_z1_x*z1 + eps_x",
+    "structural_equation_outcome": "y = b_U_y*U + b_q2_y*q2 + b_x_y*x + eps_y",
+    "instrument_used": "z1",
+    "z3_uniqueness_check": "UNSAT_NO_DISTINCT_LINEAR_BETA_CONDITIONAL_ON_GRAPH",
+    "conditioning_note": "Holds ONLY IF graph edges (7 edges) omit no direct z1->y or latent confounding path."
+   },
+   "verdict": "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS",
+   "estimate": 1.0549,
+   "ci95": [
+    1.0002,
+    1.1097
+   ],
+   "failed_tests": []
+  },
+  "true_beta": 0.4,
+  "note": "The Z3 constraint system in _graph_specific_linear_z3_check is {pi1=c, pi2=c, b1*pi1=d, b2*pi2=d, pi!=0, b1!=b2}, which is UNSAT for every graph: only the printed equation strings depend on the graph."
+ },
+ "T6_certificate_graph_independence_seconds": 0.1,
+ "T7_dependency_graph_semantics": {
+  "two_paths_sets": [
+   [
+    "A1",
+    "A2"
+   ],
+   [
+    "A1",
+    "A3"
+   ]
+  ],
+  "two_paths_required": {
+   "essential_across_all_paths": [
+    "A1"
+   ],
+   "any_path_assumptions": [
+    "A1",
+    "A2",
+    "A3"
+   ]
+  },
+  "remove_A2_survives": true,
+  "remove_A1_survives": false,
+  "one_path_contradicted_intact_paths": [
+   [
+    "A1",
+    "A3"
+   ]
+  ],
+  "after_exclusivity_intact_paths": [],
+  "pure_cycle_sets": [],
+  "pure_cycle_survives_with_nothing_removed": false,
+  "assumption_with_incoming_rule_sets": [
+   [
+    "A_GRAPH"
+   ],
+   [
+    "A_TEST"
+   ]
+  ],
+  "remove_A_TEST_survives_by_reachability": false,
+  "truncation_true_minimal_sets": 64,
+  "truncation_reported_sets": 32,
+  "truncation_reported_essential": [
+   "P0a"
+  ],
+  "truncation_true_essential": []
+ },
+ "T7_dependency_graph_semantics_seconds": 0.0,
+ "T8_graph_validity_status_in_audit": {
+  "verdict": "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS",
+  "estimate": 0.9861,
+  "ci95": [
+   0.9223,
+   1.05
+  ],
+  "true_beta": 0.4,
+  "verified_assumptions": [
+   "A_GRAPH_SPEC_VALID",
+   "A_IV_RELEVANCE"
+  ],
+  "unsupported_assumptions": [
+   "A_IV_EXCLUSION_EXOGENEITY",
+   "A_MEASUREMENT_VALIDITY"
+  ],
+  "is_unconditionally_verified": false,
+  "secondary_tags": [
+   "CAUSAL_EFFECT_IDENTIFIED_CONDITIONALLY",
+   "IDENTIFICATION_ASSUMPTION_UNVERIFIED"
+  ],
+  "note": "Single invalid IV (undetectable). Checks how the supplied graph's validity is labelled."
+ },
+ "T8_graph_validity_status_in_audit_seconds": 0.0,
+ "T9_tost_cases": {
+  "true_zero_precise": {
+   "ci90_wald": [
+    -0.0329,
+    0.0329
+   ],
+   "p_tost": 0.0,
+   "practically_negligible_supported": true
+  },
+  "negligible_significant": {
+   "ci90_wald": [
+    0.0236,
+    0.0564
+   ],
+   "p_tost": 0.0,
+   "practically_negligible_supported": true
+  },
+  "near_boundary_significant": {
+   "ci90_wald": [
+    0.0471,
+    0.1129
+   ],
+   "p_tost": 0.15866,
+   "practically_negligible_supported": false
+  },
+  "imprecise_zero": {
+   "ci90_wald": [
+    -0.1316,
+    0.1316
+   ],
+   "p_tost": 0.10565,
+   "practically_negligible_supported": false
+  },
+  "ar_unbounded": {
+   "ci90_wald": [
+    -0.0329,
+    0.0329
+   ],
+   "p_tost": 0.0,
+   "practically_negligible_supported": false
+  }
+ },
+ "T9_tost_cases_seconds": 0.0,
+ "T10_boed_math": {
+  "identical_hypotheses_prior_sd_0.0": {
+   "engine_EIG_bits_mean": 0.0,
+   "max": 0.0,
+   "true_EIG_bits": 0.0,
+   "sufficiently_informative_gate_0.15": false
+  },
+  "identical_hypotheses_prior_sd_0.05": {
+   "engine_EIG_bits_mean": 0.0266,
+   "max": 0.0709,
+   "true_EIG_bits": 0.0,
+   "sufficiently_informative_gate_0.15": false
+  },
+  "identical_hypotheses_prior_sd_0.2": {
+   "engine_EIG_bits_mean": 0.1261,
+   "max": 0.2304,
+   "true_EIG_bits": 0.0,
+   "sufficiently_informative_gate_0.15": false
+  },
+  "identical_hypotheses_prior_sd_0.5": {
+   "engine_EIG_bits_mean": 0.2509,
+   "max": 0.3752,
+   "true_EIG_bits": 0.0,
+   "sufficiently_informative_gate_0.15": true
+  },
+  "distinguishable_pair_N20": {
+   "engine_EIG_bits": 0.48,
+   "reviewer_EIG_fresh_inner_draws_bits": 0.5353
+  },
+  "distinguishable_pair_N80": {
+   "engine_EIG_bits": 0.8381,
+   "reviewer_EIG_fresh_inner_draws_bits": 0.8545
+  }
+ },
+ "T10_boed_math_seconds": 11.0,
+ "T11_sequential_learning": {
+  "duplicate_dataset_posterior_after_1": 1.0,
+  "duplicate_dataset_posterior_after_2": 1.0,
+  "autocorrelated_rows": {
+   "rho_0.0": {
+    "accuracy": 0.917,
+    "posterior_ge_0.95_on_wrong": 0.0
+   },
+   "rho_0.9": {
+    "accuracy": 0.783,
+    "posterior_ge_0.95_on_wrong": 0.067
+   }
+  },
+  "recovery_from_prior_0.01_after_N200": 1.0,
+  "contradict_all_outside_flag": true,
+  "contradict_all_top_posterior": 1.0,
+  "both_channels_half_strength_outside_flag": false,
+  "both_channels_half_strength_top": [
+   "HB",
+   0.8338
+  ]
+ },
+ "T11_sequential_learning_seconds": 0.3,
+ "T12_composite_hypothesis": {
+  "composite_edges": {
+   "m->y": 0.3,
+   "x->y": 0.15,
+   "x->m": 0.5
+  },
+  "both_mechanisms_fully_operative_would_be": {
+   "x->m": 0.5,
+   "m->y": 0.6,
+   "x->y": 0.3
+  },
+  "opposite_direction_composite": "error at construction: ValueError: LinearGaussianSCM must be a DAG."
+ },
+ "T12_composite_hypothesis_seconds": 0.0
+}

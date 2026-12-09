@@ -1,0 +1,400 @@
+{
+  "results/m6_synthetic_evaluation_results.json": {
+    "n_leaf_values": 6239,
+    "n_differing": 122,
+    "first_differences": [
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/BOED",
+        "committed": 0.8886,
+        "regenerated": 0.8926
+      },
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/BOED_minus_MoreObs_bits",
+        "committed": 0.8198,
+        "regenerated": 0.8229
+      },
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/BOED_minus_Random_bits",
+        "committed": 0.5075,
+        "regenerated": 0.5085
+      },
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/More_Obs_Data",
+        "committed": 0.0687,
+        "regenerated": 0.0697
+      },
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/Oracle",
+        "committed": 0.8886,
+        "regenerated": 0.8926
+      },
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/PointGap_Heuristic",
+        "committed": 0.7264,
+        "regenerated": 0.7305
+      },
+      {
+        "path": "/part2_experiment_design/metrics/strategy_comparison_in_library_mean_ig_bits/Random_Uniform",
+        "committed": 0.3811,
+        "regenerated": 0.3841
+      },
+      {
+        "path": "/part2_experiment_design/per_world/W4_multiple_interacting_mechanisms/mean_boed_ig",
+        "committed": 0.9058,
+        "regenerated": 0.922
+      },
+      {
+        "path": "/part2_experiment_design/per_world/W4_multiple_interacting_mechanisms/mean_heuristic_ig",
+        "committed": 0.9058,
+        "regenerated": 0.922
+      },
+      {
+        "path": "/part2_experiment_design/per_world/W4_multiple_interacting_mechanisms/mean_more_obs_ig",
+        "committed": 0.2581,
+        "regenerated": 0.2621
+      },
+      {
+        "path": "/part2_experiment_design/per_world/W4_multiple_interacting_mechanisms/mean_oracle_ig",
+        "committed": 0.9058,
+        "regenerated": 0.922
+      },
+      {
+        "path": "/part2_experiment_design/per_world/W4_multiple_interacting_mechanisms/mean_random_ig",
+        "committed": 0.6899,
+        "regenerated": 0.7021
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/boed_actual_ig_bits",
+        "committed": 0.9285,
+        "regenerated": 0.9966
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/eig_ranking[0]/eig_bits",
+        "committed": 0.9285,
+        "regenerated": 0.9966
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/eig_ranking[1]/eig_bits",
+        "committed": 0.9285,
+        "regenerated": 0.9966
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/eig_ranking[2]/eig_bits",
+        "committed": 0.2296,
+        "regenerated": 0.2786
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/eig_ranking[2]/power80",
+        "committed": 0.4129,
+        "regenerated": 0.3313
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/heuristic_actual_ig_bits",
+        "committed": 0.9285,
+        "regenerated": 0.9966
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/more_obs_actual_ig_bits",
+        "committed": 0.5591,
+        "regenerated": 0.5992
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/oracle_actual_ig_bits",
+        "committed": 0.9285,
+        "regenerated": 0.9966
+      },
+      {
+        "path": "/part2_experiment_design/trials[36]/random_mean_actual_ig_bits",
+        "committed": 0.8054,
+        "regenerated": 0.8642
+      },
+      {
+        "path": "/part2_experiment_design/trials[37]/boed_actual_ig_bits",
+        "committed": 1.0499,
+        "regenerated": 1.0928
+      },
+      {
+        "path": "/part2_experiment_design/trials[37]/eig_ranking[0]/eig_bits",
+        "committed": 1.0499,
+        "regenerated": 1.0928
+      },
+      {
+        "path": "/part2_experiment_design/trials[37]/eig_ranking[1]/eig_bits",
+        "committed": 1.0499,
+        "regenerated": 1.0927
+      },
+      {
+        "path": "/part2_experiment_design/trials[37]/eig_ranking[2]/eig_bits",
+        "committed": 0.28,
+        "regenerated": 0.3632
+      }
+    ]
+  },
+  "results/m6_oil_discrimination_results.json": {
+    "n_leaf_values": 7446,
+    "n_differing": 44,
+    "first_differences": [
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[0]/interpretation_of_outcomes[3]",
+        "committed": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4278 (prior SD=0.0644), outcome SD=0.8766.",
+        "regenerated": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4153 (prior SD=0.0661), outcome SD=0.8766."
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[0]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/mean_regression_slope_y_on_x",
+        "committed": 0.4278,
+        "regenerated": 0.4153
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[0]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/sd_regression_slope_across_param_prior",
+        "committed": 0.0644,
+        "regenerated": 0.0661
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/discrimination_power_post80",
+        "committed": 0.9583,
+        "regenerated": 0.9375
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/expected_information_gain_bits",
+        "committed": 1.9182,
+        "regenerated": 1.9044
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/feasibility_adjusted_score",
+        "committed": 1.7504,
+        "regenerated": 1.7377
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/interpretation_of_outcomes[3]",
+        "committed": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4017 (prior SD=0.0878), outcome SD=0.8766.",
+        "regenerated": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4252 (prior SD=0.0473), outcome SD=0.8766."
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/normalized_eig_fraction_of_entropy",
+        "committed": 0.9591,
+        "regenerated": 0.9522
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/mean_regression_slope_y_on_x",
+        "committed": 0.4017,
+        "regenerated": 0.4252
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/sd_regression_slope_across_param_prior",
+        "committed": 0.0878,
+        "regenerated": 0.0473
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[1]/robustness_under_proxy_degradation_eig",
+        "committed": 0.5884,
+        "regenerated": 0.5842
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[2]/interpretation_of_outcomes[3]",
+        "committed": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4319 (prior SD=0.0582), outcome SD=0.8766.",
+        "regenerated": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4197 (prior SD=0.0566), outcome SD=0.8766."
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[2]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/mean_regression_slope_y_on_x",
+        "committed": 0.4319,
+        "regenerated": 0.4197
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[2]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/sd_regression_slope_across_param_prior",
+        "committed": 0.0582,
+        "regenerated": 0.0566
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/expected_information_gain_bits",
+        "committed": 1.7759,
+        "regenerated": 1.7596
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/feasibility_adjusted_score",
+        "committed": 1.6516,
+        "regenerated": 1.6364
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/interpretation_of_outcomes[3]",
+        "committed": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4139 (prior SD=0.0688), outcome SD=0.8766.",
+        "regenerated": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4198 (prior SD=0.0717), outcome SD=0.8766."
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/normalized_eig_fraction_of_entropy",
+        "committed": 0.888,
+        "regenerated": 0.8798
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/mean_regression_slope_y_on_x",
+        "committed": 0.4139,
+        "regenerated": 0.4198
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/predicted_outcomes_by_hypothesis/H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND/sd_regression_slope_across_param_prior",
+        "committed": 0.0688,
+        "regenerated": 0.0717
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[3]/robustness_under_proxy_degradation_eig",
+        "committed": 0.4901,
+        "regenerated": 0.4856
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[4]/expected_information_gain_bits",
+        "committed": 1.5976,
+        "regenerated": 1.5994
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[4]/feasibility_adjusted_score",
+        "committed": 1.4019,
+        "regenerated": 1.4034
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[4]/interpretation_of_outcomes[3]",
+        "committed": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4145 (prior SD=0.058), outcome SD=0.8766.",
+        "regenerated": "If H_AB_SIMULTANEOUS_SUPPLY_AND_DEMAND holds: expected slope(Y~X)=0.4068 (prior SD=0.0671), outcome SD=0.8766."
+      },
+      {
+        "path": "/experiment_designer_oil_application/evaluated_experiments[4]/normalized_eig_fraction_of_entropy",
+        "committed": 0.7988,
+        "regenerated": 0.7997
+      }
+    ]
+  },
+  "results/m6_language_and_fiscal_design.json": {
+    "n_leaf_values": 737,
+    "n_differing": 105,
+    "first_differences": [
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[0]/interpretation_of_outcomes[2]",
+        "committed": "If H_FISCAL_BOTH_ACTIVE holds: expected slope(Y~X)=0.5468 (prior SD=0.0835), outcome SD=1.3373.",
+        "regenerated": "If H_FISCAL_BOTH_ACTIVE holds: expected slope(Y~X)=0.5833 (prior SD=0.1266), outcome SD=1.3373."
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[0]/predicted_outcomes_by_hypothesis/H_FISCAL_BOTH_ACTIVE/mean_regression_slope_y_on_x",
+        "committed": 0.5468,
+        "regenerated": 0.5833
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[0]/predicted_outcomes_by_hypothesis/H_FISCAL_BOTH_ACTIVE/sd_regression_slope_across_param_prior",
+        "committed": 0.0835,
+        "regenerated": 0.1266
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/expected_information_gain_bits",
+        "committed": 0.0977,
+        "regenerated": 0.116
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/contamination_sd",
+        "committed": "<missing>",
+        "regenerated": null
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/contamination_sd/cpi_q",
+        "committed": 1.4,
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/contamination_sd/tips_breakeven_1d",
+        "committed": 0.85,
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/cost_score",
+        "committed": 0.35,
+        "regenerated": 0.1
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/description",
+        "committed": "Use ~30 discrete CBO projection revisions (current-law convention, low reliability for private expectations) + aggregate quarterly CPI and breakevens.",
+        "regenerated": "Collect more quarterly aggregate deficit and CPI observations without exogenous fiscal news or maturity/sectoral splits."
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/experiment_id",
+        "committed": "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY",
+        "regenerated": "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/failure_modes[0]",
+        "committed": "Low event count (N~30) + noisy quarterly CPI -> low power.",
+        "regenerated": "Both FTPL and capacity demand predict higher CPI after deficit shocks; observational equivalence (Cochrane 2011)."
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/failure_modes[1]",
+        "committed": "Both FTPL and capacity predict higher aggregate breakevens and CPI -> cannot discriminate!",
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/kind",
+        "committed": "NATURAL_EXPERIMENT_IV",
+        "regenerated": "MORE_OBSERVATIONAL_DATA"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/measurement_reliability",
+        "committed": "<missing>",
+        "regenerated": null
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/measurement_reliability/tips_breakeven_1d",
+        "committed": 0.45,
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/measurement_reliability/z_cbo_news",
+        "committed": 0.25,
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/name",
+        "committed": "M5-proposed CBO baseline + quarterly CPI & aggregate breakeven event study (N=30, bundled shocks)",
+        "regenerated": "Existing quarterly observational deficit + CPI (M4/M5 baseline)"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/observed_variables_after[2]",
+        "committed": "z_cbo_news",
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/observed_variables_after[3]",
+        "committed": "tips_breakeven_1d",
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/required_assumptions[0]",
+        "committed": "CBO current-law projections equal private expectations (FALSE per Claude M5 review).",
+        "regenerated": "No crisis confounding (violated in 2020-2022)."
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/required_assumptions[1]",
+        "committed": "Legislative events do not bundle spending, growth, and expected Fed reactions (FALSE).",
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/required_assumptions[2]",
+        "committed": "TIPS breakevens are uncontaminated by liquidity & inflation-risk premia (FALSE in 2008/2020).",
+        "regenerated": "<missing>"
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/experiment/sample_size_n",
+        "committed": 30,
+        "regenerated": 40
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/feasibility_adjusted_score",
+        "committed": 0.0857,
+        "regenerated": 0.1119
+      },
+      {
+        "path": "/deferred_fiscal_experiment_design_exercise/evaluated_experiments[1]/interpretation_of_outcomes[0]",
+        "committed": "If H_FTPL_VALUATION holds: expected slope(Y~X)=0.6237 (prior SD=0.0706), outcome SD=1.9675.",
+        "regenerated": "If H_FTPL_VALUATION holds: expected slope(Y~X)=0.5874 (prior SD=0.1131), outcome SD=1.3824."
+      }
+    ]
+  },
+  "data/m6_oil_data_manifest.json": {
+    "n_leaf_values": 28,
+    "n_differing": 0,
+    "first_differences": []
+  }
+}

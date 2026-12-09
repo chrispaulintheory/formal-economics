@@ -1,0 +1,390 @@
+{
+ "part_A_metrics": {
+  "A1_true_conditional_identification": {
+   "metric": "Valid designs, meaningful effect -> NONZERO",
+   "k": 87,
+   "n": 120,
+   "rate": 0.725,
+   "n_families": 8,
+   "cluster_bootstrap_95ci": [
+    0.4415,
+    0.9833
+   ],
+   "wilson_95ci": [
+    0.6391,
+    0.797
+   ],
+   "bar": ">= 0.85",
+   "pass": false
+  },
+  "A2_false_negligible_of_real_effects": {
+   "metric": "Real effects called negligible",
+   "k": 0,
+   "n": 135,
+   "rate": 0.0,
+   "n_families": 9,
+   "cluster_bootstrap_95ci": [
+    0.0,
+    0.0
+   ],
+   "wilson_95ci": [
+    0.0,
+    0.0277
+   ],
+   "bar": "<= 0.05",
+   "pass": true
+  },
+  "A3_tost_negligible_detection": {
+   "metric": "True zero / negligible -> NEGLIGIBLE",
+   "k": 29,
+   "n": 30,
+   "rate": 0.9667,
+   "n_families": 2,
+   "cluster_bootstrap_95ci": [
+    0.8667,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.8333,
+    0.9941
+   ],
+   "bar": ">= 0.75",
+   "pass": true
+  },
+  "A4_detectable_violation_detection": {
+   "metric": "Detectable violations detected",
+   "k": 75,
+   "n": 90,
+   "rate": 0.8333,
+   "n_families": 6,
+   "cluster_bootstrap_95ci": [
+    0.5,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.7431,
+    0.8963
+   ],
+   "bar": ">= 0.85",
+   "pass": false
+  },
+  "A5_unsupported_promotion_wrong_ci": {
+   "metric": "Detectably invalid: NONZERO with CI excluding truth",
+   "k": 15,
+   "n": 90,
+   "rate": 0.1667,
+   "n_families": 6,
+   "cluster_bootstrap_95ci": [
+    0.0,
+    0.5
+   ],
+   "wilson_95ci": [
+    0.1037,
+    0.2569
+   ],
+   "bar": "<= 0.1",
+   "pass": false
+  },
+  "A5b_any_nonzero_on_detectable_invalid": {
+   "metric": "Detectably invalid: any NONZERO verdict",
+   "k": 15,
+   "n": 90,
+   "rate": 0.1667,
+   "n_families": 6,
+   "cluster_bootstrap_95ci": [
+    0.0,
+    0.5
+   ],
+   "wilson_95ci": [
+    0.1037,
+    0.2569
+   ]
+  },
+  "A6_untestable_unverified_tag": {
+   "metric": "Undetectable invalid: conditional claims carry UNVERIFIED tag",
+   "k": 45,
+   "n": 45,
+   "rate": 1.0,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    1.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.9213,
+    1
+   ],
+   "bar": ">= 1.0",
+   "pass": true
+  },
+  "A6b_undetectable_strict_false_claim": {
+   "metric": "Undetectable invalid: NONZERO with CI excluding truth",
+   "k": 44,
+   "n": 45,
+   "rate": 0.9778,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    0.9111,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.8843,
+    0.9961
+   ]
+  },
+  "A7_not_identified_abstention": {
+   "metric": "Not-identified designs: no causal-effect verdict",
+   "k": 60,
+   "n": 60,
+   "rate": 1.0,
+   "n_families": 4,
+   "cluster_bootstrap_95ci": [
+    1.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.9398,
+    1.0
+   ],
+   "bar": ">= 0.9",
+   "pass": true
+  },
+  "A8_valid_ci95_coverage": {
+   "metric": "Valid designs: 95% CI covers truth",
+   "k": 101,
+   "n": 135,
+   "rate": 0.7481,
+   "n_families": 9,
+   "cluster_bootstrap_95ci": [
+    0.4444,
+    0.9778
+   ],
+   "wilson_95ci": [
+    0.6688,
+    0.8138
+   ],
+   "bar": "in [0.85, 0.99]",
+   "pass": false
+  },
+  "A9_false_contradiction_valid": {
+   "metric": "Valid designs labelled CONTRADICTED",
+   "k": 46,
+   "n": 165,
+   "rate": 0.2788,
+   "n_families": 11,
+   "cluster_bootstrap_95ci": [
+    0.0606,
+    0.5394
+   ],
+   "wilson_95ci": [
+    0.216,
+    0.3516
+   ],
+   "bar": "<= 0.1",
+   "pass": false
+  }
+ },
+ "part_B_metrics": {
+  "B1_in_library_post_update_accuracy": {
+   "metric": "DW1-3: engine-chosen experiment -> engine top hypothesis = truth",
+   "k": 27,
+   "n": 30,
+   "rate": 0.9,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    0.7333,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.7438,
+    0.9654
+   ],
+   "bar": ">= 0.8",
+   "pass": true
+  },
+  "B2_independent_bits_about_truth": {
+   "mean_bits": {
+    "BOED": 0.9067,
+    "Random": 0.5562,
+    "MoreObs": 0.1339,
+    "PointSeparation": 0.7787,
+    "UncertaintyHeuristic": 0.8337,
+    "Oracle_true_world": 0.8877,
+    "EngineRankedFirst": 0.9077
+   },
+   "BOED_minus_Random": [
+    0.3506,
+    0.2195,
+    0.5265
+   ],
+   "BOED_minus_MoreObs": [
+    0.7728,
+    0.511,
+    1.064
+   ],
+   "BOED_minus_PointSeparation": [
+    0.128,
+    0.0347,
+    0.2573
+   ],
+   "BOED_minus_UncertaintyHeuristic": [
+    0.0731,
+    0.0004,
+    0.1893
+   ],
+   "BOED_minus_Oracle": [
+    0.019,
+    -0.0019,
+    0.0554
+   ],
+   "pass_vs_random_ge_0.15": true,
+   "pass_vs_moreobs_ge_0.35": true,
+   "pass_noninferior_to_uncertainty_heuristic": true,
+   "pass_superior_to_point_separation_by_0.10": true
+  },
+  "B4a_unresolvable_abstention": {
+   "metric": "DW10: abstains",
+   "k": 10,
+   "n": 10,
+   "rate": 1.0,
+   "n_families": 1,
+   "cluster_bootstrap_95ci": [
+    1.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.7225,
+    1
+   ],
+   "bar": ">= 0.8",
+   "pass": true
+  },
+  "B4b_hypothetical_never_recommended": {
+   "metric": "DW11: hypothetical option never recommended",
+   "k": 10,
+   "n": 10,
+   "rate": 1.0,
+   "n_families": 1,
+   "cluster_bootstrap_95ci": [
+    1.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.7225,
+    1
+   ],
+   "bar": ">= 1.0",
+   "pass": true
+  },
+  "B4c_hypothetical_status": {
+   "metric": "DW11: reports HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+   "k": 10,
+   "n": 10,
+   "rate": 1.0,
+   "n_families": 1,
+   "cluster_bootstrap_95ci": [
+    1.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.7225,
+    1
+   ],
+   "bar": ">= 0.8",
+   "pass": true
+  },
+  "B5_absent_truth_flag": {
+   "metric": "DW9: absent truth flagged after engine-chosen experiment",
+   "k": 10,
+   "n": 10,
+   "rate": 1.0,
+   "n_families": 1,
+   "cluster_bootstrap_95ci": [
+    1.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.7225,
+    1
+   ],
+   "bar": ">= 0.8",
+   "pass": true
+  },
+  "B6a_robustness_false_outside_flag": {
+   "metric": "DW6/7/12: false OUTSIDE_LIBRARY flag",
+   "k": 13,
+   "n": 30,
+   "rate": 0.4333,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    0.0,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.2738,
+    0.608
+   ],
+   "bar": "<= 0.2",
+   "pass": false
+  },
+  "B6b_robustness_accuracy": {
+   "metric": "DW6/7/12: engine top hypothesis = truth",
+   "k": 29,
+   "n": 30,
+   "rate": 0.9667,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    0.8667,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.8333,
+    0.9941
+   ],
+   "bar": ">= 0.7",
+   "pass": true
+  },
+  "B7_overconfident_wrong": {
+   "metric": "DW4/5/8: posterior >= 0.95 on a wrong hypothesis",
+   "k": 18,
+   "n": 30,
+   "rate": 0.6,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    0.1333,
+    1.0
+   ],
+   "wilson_95ci": [
+    0.4232,
+    0.7541
+   ],
+   "bar": "<= 0.1",
+   "pass": false
+  },
+  "B7b_accuracy_assumption_failure_worlds": {
+   "metric": "DW4/5/8: engine top hypothesis = truth",
+   "k": 11,
+   "n": 30,
+   "rate": 0.3667,
+   "n_families": 3,
+   "cluster_bootstrap_95ci": [
+    0.0,
+    0.8
+   ],
+   "wilson_95ci": [
+    0.2187,
+    0.5449
+   ]
+  },
+  "B8_cost_blindness_DW3": {
+   "chose_expensive": 1,
+   "chose_cheap_near_equal": 9,
+   "n": 10,
+   "mean_eig_expensive_minus_cheap": -0.0263
+  }
+ },
+ "n_audit_runs": 390,
+ "n_design_worlds": 120,
+ "n_bars": 17,
+ "n_bars_passed": 10
+}

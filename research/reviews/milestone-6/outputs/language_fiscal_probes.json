@@ -1,0 +1,124 @@
+{
+ "language": {
+  "synonym_node_names_interchangeable": false,
+  "same_estimand_different_mechanism_label_interchangeable": false,
+  "unit_text_variant_interchangeable": {
+   "estimand_1": "F",
+   "estimand_2": "G",
+   "interchangeable": true,
+   "linearly_rescalable_only": false,
+   "divergences": {}
+  },
+  "horizon_format_variant_interchangeable": true,
+  "new_statement_reading_generation_available": false,
+  "note": "disambiguate_economic_statement(statement, claims) takes caller-authored claims; it neither parses the statement nor proposes readings. Equivalence is exact equality of 13 normalised fields."
+ },
+ "fiscal": {
+  "baseline": {
+   "status": "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+   "recommended": null,
+   "eig": {
+    "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL": [
+     1.585,
+     1.0,
+     true
+    ],
+    "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY": [
+     0.1125,
+     0.0,
+     false
+    ],
+    "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI": [
+     0.0961,
+     0.0,
+     false
+    ]
+   }
+  },
+  "CBO_design_reliability_0.6_contam_0.6_N30": {
+   "status": "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+   "recommended": null,
+   "eig": {
+    "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL": [
+     1.585,
+     1.0,
+     true
+    ],
+    "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY": [
+     0.1311,
+     0.0,
+     false
+    ],
+    "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI": [
+     0.0961,
+     0.0,
+     false
+    ]
+   }
+  },
+  "CBO_design_reliability_0.9_contam_0.2_N30": {
+   "status": "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+   "recommended": null,
+   "eig": {
+    "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL": [
+     1.585,
+     1.0,
+     true
+    ],
+    "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY": [
+     0.165,
+     0.0,
+     false
+    ],
+    "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI": [
+     0.0961,
+     0.0,
+     false
+    ]
+   }
+  },
+  "CBO_design_reliability_0.9_contam_0.2_N120": {
+   "status": "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+   "recommended": null,
+   "eig": {
+    "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL": [
+     1.585,
+     1.0,
+     true
+    ],
+    "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY": [
+     0.1587,
+     0.0833,
+     false
+    ],
+    "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI": [
+     0.0961,
+     0.0,
+     false
+    ]
+   }
+  },
+  "CBO_design_reliability_0.25_contam_1.4_N120": {
+   "status": "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+   "recommended": null,
+   "eig": {
+    "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL": [
+     1.585,
+     1.0,
+     true
+    ],
+    "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI": [
+     0.0961,
+     0.0,
+     false
+    ],
+    "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY": [
+     0.0622,
+     0.0,
+     false
+    ]
+   }
+  },
+  "note": "All SCM coefficients and the CBO design's reliability (0.25), contamination (1.4/0.85) and N (30) are author-assigned; the exercise uses no data (observational_data=None). Gates were raised to EIG>=0.30, power>=0.65 for this exercise."
+ }
+}

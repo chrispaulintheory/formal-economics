@@ -1,0 +1,204 @@
+{
+  "engine_root": "v600",
+  "generator_root": "v600",
+  "seed_set": "v600",
+  "n_passed": 11,
+  "checks": {
+    "1_true_conditional_id": true,
+    "2_false_negligible": true,
+    "3_tost_zero": false,
+    "4_violation_detection": true,
+    "5_unsupported_promotion": true,
+    "6_untestable_boundary": false,
+    "7_obs_equiv": true,
+    "8_dual_mechanism": false,
+    "9_ci_coverage": false,
+    "10_boed_optimal": false,
+    "11_vs_more_obs": true,
+    "12_vs_random": true,
+    "13_vs_heuristic_trap": true,
+    "14_weak_abstention": true,
+    "15_sequential_acc": true,
+    "16_absent_truth": true
+  },
+  "rates": {
+    "true_conditional_identification_rate": 1.0,
+    "false_negligible_rejection_of_real_effect": 0.0,
+    "small_effect_insufficient_precision_rate": 1.0,
+    "true_negligible_tost_detection_rate": 0.4667,
+    "testable_assumption_violation_detection_rate": 1.0,
+    "unsupported_causal_promotion_on_detectably_invalid": 0.0,
+    "untestable_assumption_honest_boundary_rate": 0.7333,
+    "observational_equivalence_abstention_rate": 1.0,
+    "multi_mechanism_both_supported_rate": 0.3333,
+    "valid_design_ci95_coverage": 0.8444,
+    "informative_world_optimal_selection_rate": 0.6667,
+    "in_library_sequential_accuracy": 1.0,
+    "boed_beats_point_heuristic_on_proxy_trap": 0.8333,
+    "weak_world_correct_abstention_rate": 1.0,
+    "absent_truth_misspecification_detection_rate": 1.0
+  },
+  "ig_comparison": {
+    "BOED": 0.6847,
+    "Oracle": 0.6847,
+    "PointGap_Heuristic": 0.6847,
+    "Random_Uniform": 0.2829,
+    "More_Obs_Data": 0.0068,
+    "BOED_minus_MoreObs_bits": 0.6779,
+    "BOED_minus_Random_bits": 0.4018,
+    "BOED_minus_Heuristic_bits": 0.0
+  },
+  "per_scenario_part1": {
+    "A1_valid_iv_large": {
+      "n": 15,
+      "verdict_counts": {
+        "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 15
+      }
+    },
+    "A2_valid_iv_small_noisy": {
+      "n": 15,
+      "verdict_counts": {
+        "INSUFFICIENT_PRECISION": 15
+      }
+    },
+    "A3_valid_iv_true_zero_precise": {
+      "n": 15,
+      "verdict_counts": {
+        "PRACTICALLY_NEGLIGIBLE_EFFECT_SUPPORTED": 7,
+        "INSUFFICIENT_PRECISION": 7,
+        "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 1
+      }
+    },
+    "A4_valid_clean_intervention": {
+      "n": 15,
+      "verdict_counts": {
+        "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 15
+      }
+    },
+    "B1_overid_invalid_iv": {
+      "n": 15,
+      "verdict_counts": {
+        "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 15
+      }
+    },
+    "B2_regime_shifting_invalid_iv": {
+      "n": 15,
+      "verdict_counts": {
+        "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 15
+      }
+    },
+    "B3_imperfect_compliance_selection": {
+      "n": 15,
+      "verdict_counts": {
+        "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 15
+      }
+    },
+    "B4_invalid_iv_negative_control": {
+      "n": 15,
+      "verdict_counts": {
+        "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 15
+      }
+    },
+    "C1_undetectable_single_iv_exclusion": {
+      "n": 15,
+      "verdict_counts": {
+        "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 15
+      }
+    },
+    "C2_undetectable_persistent_backdoor": {
+      "n": 15,
+      "verdict_counts": {
+        "NONZERO_EFFECT_SUPPORTED_UNDER_ASSUMPTIONS": 7,
+        "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 8
+      }
+    },
+    "D1_obs_equiv_causal_vs_confounded": {
+      "n": 15,
+      "verdict_counts": {
+        "OBSERVATIONALLY_EQUIVALENT": 15
+      }
+    },
+    "F1_dual_mechanism_simultaneous": {
+      "n": 15,
+      "verdict_counts": {
+        "MULTI_SUPPORTED": 5,
+        "MULTI_PARTIAL_OR_FAIL": 10
+      }
+    },
+    "G1_severely_attenuated_proxy": {
+      "n": 15,
+      "verdict_counts": {
+        "IDENTIFICATION_ASSUMPTION_CONTRADICTED": 15
+      }
+    }
+  },
+  "per_world_part2": {
+    "W1_obs_equiv_iv_vs_distractor": {
+      "n": 12,
+      "boed_choices": {
+        "OPT_3": 12
+      },
+      "mean_boed_ig": 0.9931,
+      "mean_heuristic_ig": 0.9931,
+      "mean_random_ig": 0.2875,
+      "mean_more_obs_ig": 0.0079,
+      "mean_oracle_ig": 0.9931
+    },
+    "W2_reverse_vs_forward_intervention": {
+      "n": 12,
+      "boed_choices": {
+        "OPT_3": 12
+      },
+      "mean_boed_ig": 0.9791,
+      "mean_heuristic_ig": 0.9791,
+      "mean_random_ig": 0.3285,
+      "mean_more_obs_ig": 0.0056,
+      "mean_oracle_ig": 0.9791
+    },
+    "W3_weakly_discriminating_all_noisy": {
+      "n": 12,
+      "boed_choices": {
+        "NO_SUFFICIENTLY_INFORMATIVE_EXPERIMENT": 12
+      },
+      "mean_boed_ig": -0.0016,
+      "mean_heuristic_ig": 0.005,
+      "mean_random_ig": 0.0236,
+      "mean_more_obs_ig": 0.0332,
+      "mean_oracle_ig": 0.0875
+    },
+    "W4_multiple_interacting_mechanisms": {
+      "n": 12,
+      "boed_choices": {
+        "OPT_3": 12
+      },
+      "mean_boed_ig": 0.7666,
+      "mean_heuristic_ig": 0.7666,
+      "mean_random_ig": 0.5157,
+      "mean_more_obs_ig": 0.0137,
+      "mean_oracle_ig": 0.7666
+    },
+    "W5_measurement_failure_proxy_trap": {
+      "n": 12,
+      "boed_choices": {
+        "NO_SUFFICIENTLY_INFORMATIVE_EXPERIMENT": 12
+      },
+      "mean_boed_ig": 0.0001,
+      "mean_heuristic_ig": 0.0001,
+      "mean_random_ig": 0.0001,
+      "mean_more_obs_ig": 0.0001,
+      "mean_oracle_ig": 0.0001
+    },
+    "W6_true_mechanism_absent_from_library": {
+      "n": 12,
+      "boed_choices": {
+        "NO_SUFFICIENTLY_INFORMATIVE_EXPERIMENT": 8,
+        "OPT_2": 4
+      },
+      "mean_boed_ig": -0.0403,
+      "mean_heuristic_ig": -0.0403,
+      "mean_random_ig": 0.0519,
+      "mean_more_obs_ig": 0.1441,
+      "mean_oracle_ig": 0.1857
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "verifications": {
+    "parent": {
+      "passed": true,
+      "weakest_premise_tier": "T6",
+      "sfc_ok": true,
+      "z3_all_feasible": true,
+      "sha256": "2fc56d678cd20f15de114dbbe014bd85233bbaff8c5599329630029cdb65dd6e"
+    },
+    "addition": {
+      "passed": true,
+      "weakest_premise_tier": "T6",
+      "sfc_ok": true,
+      "z3_all_feasible": true,
+      "sha256": "91bba5d21fc14c44297cbbbdb9e562c32204d99b0a03610b7fc040b7bbb68039"
+    },
+    "substitution": {
+      "passed": true,
+      "weakest_premise_tier": "T6",
+      "sfc_ok": true,
+      "z3_all_feasible": true,
+      "sha256": "144909127fc714bae637af5a0b0566cd30ae4bf11a0ddff179f4ab20b6ea237d"
+    },
+    "crossover": {
+      "passed": true,
+      "weakest_premise_tier": "T6",
+      "sfc_ok": true,
+      "z3_all_feasible": true,
+      "sha256": "4b6683cf2b44b743c61aeb30e06981dbaed22c5782cf084fe6be1f5eda5bde56"
+    }
+  },
+  "mutation_receipts": {
+    "addition": {
+      "operator": "addition",
+      "parent_name": "M0_baseline_demand_inflation",
+      "parent_sha256": "2fc56d678cd20f15de114dbbe014bd85233bbaff8c5599329630029cdb65dd6e",
+      "child_name": "M1_add_minsky_debt_feedback",
+      "child_sha256": "91bba5d21fc14c44297cbbbdb9e562c32204d99b0a03610b7fc040b7bbb68039",
+      "added_mechanisms": [
+        "M_MINSKY_DEBT_DRAG",
+        "M_DEMAND_ASSEMBLY"
+      ],
+      "retained_mechanisms": [
+        "M_FISCAL_DEMAND",
+        "M_DEMAND_SLACK_PHILLIPS"
+      ]
+    },
+    "substitution": {
+      "operator": "substitution",
+      "parent_name": "M0_baseline_demand_inflation",
+      "parent_sha256": "2fc56d678cd20f15de114dbbe014bd85233bbaff8c5599329630029cdb65dd6e",
+      "child_name": "M2_sub_wage_price_conflict",
+      "child_sha256": "144909127fc714bae637af5a0b0566cd30ae4bf11a0ddff179f4ab20b6ea237d",
+      "replaced": "M_DEMAND_SLACK_PHILLIPS",
+      "replacement": "M_WAGE_PRICE_CONFLICT",
+      "declared_changes": {
+        "replaced_mechanism": [
+          "M_DEMAND_SLACK_PHILLIPS"
+        ],
+        "new_mechanism": [
+          "M_WAGE_PRICE_CONFLICT"
+        ],
+        "new_params": [
+          "target_gap",
+          "theta_f",
+          "theta_w"
+        ],
+        "new_conditions": [
+          "inflation <= 30"
+        ]
+      }
+    },
+    "crossover": {
+      "operator": "crossover",
+      "recipient_name": "M0_baseline_demand_inflation",
+      "recipient_sha256": "2fc56d678cd20f15de114dbbe014bd85233bbaff8c5599329630029cdb65dd6e",
+      "donor_name": "D0_financial_instability_donor",
+      "donor_sha256": "a03792c632458b9d30f4ed5ad64c78519666d87d9cf6176f24264e4700823995",
+      "child_name": "M3_cross_credit_spread_inflation",
+      "child_sha256": "4b6683cf2b44b743c61aeb30e06981dbaed22c5782cf084fe6be1f5eda5bde56",
+      "inherited_donor_block": "D_CREDIT_SPREAD_AMPLIFIER",
+      "product_lift_context": [
+        "ctx_gap"
+      ],
+      "adapters": [
+        "A_GAP_TO_LEVERAGE",
+        "B_SPREAD_TO_INFLATION"
+      ]
+    }
+  },
+  "fault_benchmark": {
+    "valid_baseline_passed": true,
+    "faults_tested": 6,
+    "faults_caught": 6,
+    "detection_rate": 1.0,
+    "details": {
+      "valid_baseline": {
+        "passed": true,
+        "port_errors": [],
+        "regime_errors": [],
+        "sfc_errors": [],
+        "z3_feasible": true
+      },
+      "fault_stock_flow_conflation": {
+        "passed": false,
+        "port_errors": [
+          "M_FISCAL_DEMAND.demand_gap -> M_DEMAND_SLACK_PHILLIPS.demand_gap: dimension_mismatch: B_USD ((Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))) != 1/quarter ((Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))",
+          "M_FISCAL_DEMAND.demand_gap -> M_DEMAND_SLACK_PHILLIPS.demand_gap: carrier_mismatch (e.g. stock vs flow): stock != rate"
+        ],
+        "regime_errors": [],
+        "sfc_errors": [],
+        "z3_feasible": true
+      },
+      "fault_nominal_real_mismatch": {
+        "passed": false,
+        "port_errors": [
+          "M_FISCAL_DEMAND.demand_gap -> M_DEMAND_SLACK_PHILLIPS.demand_gap: valuation_mismatch (e.g. nominal vs real): nominal != real"
+        ],
+        "regime_errors": [],
+        "sfc_errors": [],
+        "z3_feasible": true
+      },
+      "fault_frequency_mismatch": {
+        "passed": false,
+        "port_errors": [
+          "M_FISCAL_DEMAND.demand_gap -> M_DEMAND_SLACK_PHILLIPS.demand_gap: scale_prefix_mismatch: 1/year (scale=1/4) != 1/quarter (scale=1)",
+          "M_FISCAL_DEMAND.demand_gap -> M_DEMAND_SLACK_PHILLIPS.demand_gap: frequency_mismatch: annual != quarterly"
+        ],
+        "regime_errors": [],
+        "sfc_errors": [],
+        "z3_feasible": true
+      },
+      "fault_currency_boundary": {
+        "passed": false,
+        "port_errors": [],
+        "regime_errors": [
+          "regime_mismatch[M_FISCAL_DEMAND]: mechanism=currency_user_state vs composition=sovereign_fiat_us"
+        ],
+        "sfc_errors": [],
+        "z3_feasible": true
+      },
+      "fault_z3_disjoint_domain": {
+        "passed": false,
+        "port_errors": [],
+        "regime_errors": [],
+        "sfc_errors": [],
+        "z3_feasible": false
+      },
+      "fault_sfc_imbalance": {
+        "passed": false,
+        "port_errors": [],
+        "regime_errors": [],
+        "sfc_errors": [
+          "sfc_row_imbalance[net_fiscal_transfer]: sum=20 != 0",
+          "sfc_col_imbalance[private_nonbank]: sum=20 != 0"
+        ],
+        "z3_feasible": true
+      }
+    }
+  },
+  "lean_certificate": {
+    "path": "/Volumes/projects/formal_economics/research/formalgen-investigation/poc/outputs/poc_certificate.lean",
+    "lines": 73,
+    "theorems": 10,
+    "sha256": "ea871333cf52238a9083c7d4af60c6c9f35f081ec7229367a2665f0a64a0b21d"
+  },
+  "m7_boed_bridge": {
+    "top_recommended_experiment": "EXP_WAGE_MARKUP_PANEL",
+    "recommendation_status": "RECOMMENDED_ASSUMPTION_ROBUST_EXPERIMENT",
+    "verdict_status": "HYPOTHETICAL_DESIGN_CALCULATION_ONLY",
+    "verdict_effective_tier": "T7_PREDICTION_OR_UNTESTED",
+    "verdict_warrant_digest": "bf0b462f0a5f8014afb966ba252563807132e69ea775d2fb61a62d80f474a15d",
+    "warrant_dependency_warning": "UNREVISED_M7_WARRANT_DEPENDENCY: Emitted via frozen M7 (commit 56ef107), which received REVISE in Claude's independent review (713ec72, Failure F1). Not independently trustworthy until re-integrated with validated Milestone 7.1.",
+    "ranked_experiments": [
+      {
+        "experiment_id": "EXP_WAGE_MARKUP_PANEL",
+        "nominal_eig_bits": 1.0,
+        "assumption_robust_eig_bits": 1.0,
+        "confident_wrong_error_risk": 0.0,
+        "utility": 0.9475
+      },
+      {
+        "experiment_id": "EXP_MORE_AGGREGATE_MACRO",
+        "nominal_eig_bits": 0.0,
+        "assumption_robust_eig_bits": 0.0,
+        "confident_wrong_error_risk": 0.0,
+        "utility": -0.03
+      },
+      {
+        "experiment_id": "EXP_FRAGILE_FISCAL_IV",
+        "nominal_eig_bits": 0.0,
+        "assumption_robust_eig_bits": 0.0,
+        "confident_wrong_error_risk": 0.0516,
+        "utility": -0.147
+      }
+    ]
+  }
+}

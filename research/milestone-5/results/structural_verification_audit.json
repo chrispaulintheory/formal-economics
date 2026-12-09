@@ -1,0 +1,310 @@
+{
+  "compiler_repairs_c1_to_c5": {
+    "clean_full_unified": {
+      "model_id": "M5_Unified_M1_M2_M3_M5_M7",
+      "passed": true,
+      "dimensional_ok": true,
+      "accounting_ok": true,
+      "closure_ok": true,
+      "z3_params_sat": true,
+      "denominator_safe": true,
+      "accounting_reaches_inflation": true,
+      "accounting_paths_to_inflation": [
+        [
+          "b",
+          "pi"
+        ],
+        [
+          "s_prim",
+          "pi"
+        ]
+      ],
+      "spectral_radius_at_default": 0.8122,
+      "dynamically_stable_at_default": true,
+      "errors": [],
+      "warnings": [],
+      "equations_symbolic": {
+        "ACC_debt_law": "b = b_l*(i_eff_l/q_scale_rate + 1)/((g/q_scale_rate + 1)*(pi/q_scale_rate + 1)) - s_prim/q_per_yr   [pct_gdp]",
+        "ACC_fiscal_decomp": "s_tot = -b_l*i_eff_l/q_scale_pct + s_prim   [pct_gdp * per_yr]",
+        "ACC_nominal_gdp": "g_nom = g + pi   [pct_per_yr]",
+        "ACC_okun_u": "u = -theta_u*(g - g_bar) + u_l   [pp]",
+        "BEH_output_growth": "g = g_bar + (slack - slack_l)/theta_u   [pct_per_yr]",
+        "M5_expectations": "pi_e = anc_e*pi_star + lam_e*pi_l + pi_e_l*(-anc_e - lam_e + 1)   [pct_per_yr]",
+        "BEH_inflation": "pi = beta_imp*pi_imp_l + beta_oil*pi_oil + beta_oil_lag*pi_oil_l + c_pi + kappa_lin*slack_l + kappa_nl*Max(0, slack_l)**2 + phi_ftpl*Max(0, -d_bar - gamma_pass*(-b_bar + b_l) - s_prim_l) + pi_e_l*psi + pi_l*rho_pi   [pct_per_yr]",
+        "BEH_slack": "slack = rho_s*slack_l   [pp]",
+        "POL_fiscal_rule": "s_prim = gamma_b*(-b_bar + b_l) + s_bar + slack*tau_y   [pct_gdp * per_yr]",
+        "POL_monetary_rule": "i_rate = i_l*rho_i + (1 - rho_i)*(phi_pi*(pi - pi_star) + phi_y*slack + pi_star + r_star)   [pct_per_yr]"
+      }
+    },
+    "C1_phi_pi_minus_1_caught": {
+      "model_id": "C1_phi_pi_minus_1",
+      "passed": false,
+      "dimensional_ok": true,
+      "accounting_ok": true,
+      "closure_ok": true,
+      "z3_params_sat": true,
+      "denominator_safe": false,
+      "accounting_reaches_inflation": false,
+      "accounting_paths_to_inflation": [],
+      "spectral_radius_at_default": 0.78,
+      "dynamically_stable_at_default": true,
+      "errors": [
+        "Z3 denominator vanishes in BEH_inflation: factor (phi_pi - 1) == 0 at {'phi_pi': '1'}"
+      ],
+      "warnings": [
+        "Accounting reachability (C4): Neither government debt (b) nor primary surplus (s_prim) has a directed causal path to inflation (pi) in this mechanism subset."
+      ],
+      "equations_symbolic": {
+        "ACC_debt_law": "b = b_l*(i_eff_l/q_scale_rate + 1)/((g/q_scale_rate + 1)*(pi/q_scale_rate + 1)) - s_prim/q_per_yr   [pct_gdp]",
+        "ACC_fiscal_decomp": "s_tot = -b_l*i_eff_l/q_scale_pct + s_prim   [pct_gdp * per_yr]",
+        "ACC_nominal_gdp": "g_nom = g + pi   [pct_per_yr]",
+        "ACC_okun_u": "u = -theta_u*(g - g_bar) + u_l   [pp]",
+        "BEH_output_growth": "g = g_bar + (slack - slack_l)/theta_u   [pct_per_yr]",
+        "BEH_inflation": "pi = c_pi + c_pi/(phi_pi - 1) + kappa_lin*slack_l + pi_l*rho_pi   [pct_per_yr]",
+        "BEH_slack": "slack = rho_s*slack_l   [pp]",
+        "POL_fiscal_rule": "s_prim = gamma_b*(-b_bar + b_l) + s_bar + slack*tau_y   [pct_gdp * per_yr]",
+        "POL_monetary_rule": "i_rate = i_l*rho_i + (1 - rho_i)*(phi_pi*(pi - pi_star) + phi_y*slack + pi_star + r_star)   [pct_per_yr]"
+      }
+    },
+    "C1_debt_gap_denom_caught": {
+      "model_id": "C1_debt_gap_denom",
+      "passed": false,
+      "dimensional_ok": true,
+      "accounting_ok": true,
+      "closure_ok": true,
+      "z3_params_sat": true,
+      "denominator_safe": false,
+      "accounting_reaches_inflation": true,
+      "accounting_paths_to_inflation": [
+        [
+          "b",
+          "pi"
+        ],
+        [
+          "s_prim",
+          "b",
+          "pi"
+        ]
+      ],
+      "spectral_radius_at_default": 0.78,
+      "dynamically_stable_at_default": true,
+      "errors": [
+        "Z3 denominator vanishes in BEH_inflation: factor (b_bar - b_l) == 0 at {'b_l': '10', 'b_bar': '10'}"
+      ],
+      "warnings": [],
+      "equations_symbolic": {
+        "ACC_debt_law": "b = b_l*(i_eff_l/q_scale_rate + 1)/((g/q_scale_rate + 1)*(pi/q_scale_rate + 1)) - s_prim/q_per_yr   [pct_gdp]",
+        "ACC_fiscal_decomp": "s_tot = -b_l*i_eff_l/q_scale_pct + s_prim   [pct_gdp * per_yr]",
+        "ACC_nominal_gdp": "g_nom = g + pi   [pct_per_yr]",
+        "ACC_okun_u": "u = -theta_u*(g - g_bar) + u_l   [pp]",
+        "BEH_output_growth": "g = g_bar + (slack - slack_l)/theta_u   [pct_per_yr]",
+        "BEH_inflation": "pi = b_bar*c_pi/(-b_bar + b_l) + c_pi + kappa_lin*slack_l + pi_l*rho_pi   [pct_per_yr]",
+        "BEH_slack": "slack = rho_s*slack_l   [pp]",
+        "POL_fiscal_rule": "s_prim = gamma_b*(-b_bar + b_l) + s_bar + slack*tau_y   [pct_gdp * per_yr]",
+        "POL_monetary_rule": "i_rate = i_l*rho_i + (1 - rho_i)*(phi_pi*(pi - pi_star) + phi_y*slack + pi_star + r_star)   [pct_per_yr]"
+      }
+    },
+    "C2_real_units_mismatch_no_flag": {
+      "model_id": "C2_real_units_mismatch",
+      "passed": false,
+      "dimensional_ok": false,
+      "accounting_ok": true,
+      "closure_ok": true,
+      "z3_params_sat": true,
+      "denominator_safe": true,
+      "accounting_reaches_inflation": true,
+      "accounting_paths_to_inflation": [
+        [
+          "b",
+          "pi"
+        ],
+        [
+          "s_prim",
+          "b",
+          "pi"
+        ]
+      ],
+      "spectral_radius_at_default": 0.78,
+      "dynamically_stable_at_default": true,
+      "errors": [
+        "BEH_inflation: Dimensional mismatch in addition (b_l + c_pi + kappa_lin*slack_l + pi_l*rho_pi): term 'b_l' has [pct_gdp] but term 'c_pi' has [pct_per_yr]."
+      ],
+      "warnings": [],
+      "equations_symbolic": {
+        "ACC_debt_law": "b = b_l*(i_eff_l/q_scale_rate + 1)/((g/q_scale_rate + 1)*(pi/q_scale_rate + 1)) - s_prim/q_per_yr   [pct_gdp]",
+        "ACC_fiscal_decomp": "s_tot = -b_l*i_eff_l/q_scale_pct + s_prim   [pct_gdp * per_yr]",
+        "ACC_nominal_gdp": "g_nom = g + pi   [pct_per_yr]",
+        "ACC_okun_u": "u = -theta_u*(g - g_bar) + u_l   [pp]",
+        "BEH_output_growth": "g = g_bar + (slack - slack_l)/theta_u   [pct_per_yr]",
+        "BEH_inflation": "pi = b_l + c_pi + kappa_lin*slack_l + pi_l*rho_pi   [pct_per_yr]",
+        "BEH_slack": "slack = rho_s*slack_l   [pp]",
+        "POL_fiscal_rule": "s_prim = gamma_b*(-b_bar + b_l) + s_bar + slack*tau_y   [pct_gdp * per_yr]",
+        "POL_monetary_rule": "i_rate = i_l*rho_i + (1 - rho_i)*(phi_pi*(pi - pi_star) + phi_y*slack + pi_star + r_star)   [pct_per_yr]"
+      }
+    },
+    "C4_no_fiscal_accounting_reachability": {
+      "model_id": "C4_NoFiscal_M1_M3",
+      "passed": true,
+      "dimensional_ok": true,
+      "accounting_ok": true,
+      "closure_ok": true,
+      "z3_params_sat": true,
+      "denominator_safe": true,
+      "accounting_reaches_inflation": false,
+      "accounting_paths_to_inflation": [],
+      "spectral_radius_at_default": 0.78,
+      "dynamically_stable_at_default": true,
+      "errors": [],
+      "warnings": [
+        "Accounting reachability (C4): Neither government debt (b) nor primary surplus (s_prim) has a directed causal path to inflation (pi) in this mechanism subset."
+      ],
+      "equations_symbolic": {
+        "ACC_debt_law": "b = b_l*(i_eff_l/q_scale_rate + 1)/((g/q_scale_rate + 1)*(pi/q_scale_rate + 1)) - s_prim/q_per_yr   [pct_gdp]",
+        "ACC_fiscal_decomp": "s_tot = -b_l*i_eff_l/q_scale_pct + s_prim   [pct_gdp * per_yr]",
+        "ACC_nominal_gdp": "g_nom = g + pi   [pct_per_yr]",
+        "ACC_okun_u": "u = -theta_u*(g - g_bar) + u_l   [pp]",
+        "BEH_output_growth": "g = g_bar + (slack - slack_l)/theta_u   [pct_per_yr]",
+        "BEH_inflation": "pi = beta_imp*pi_imp_l + beta_oil*pi_oil + beta_oil_lag*pi_oil_l + c_pi + kappa_lin*slack_l + pi_l*rho_pi   [pct_per_yr]",
+        "BEH_slack": "slack = rho_s*slack_l   [pp]",
+        "POL_fiscal_rule": "s_prim = gamma_b*(-b_bar + b_l) + s_bar + slack*tau_y   [pct_gdp * per_yr]",
+        "POL_monetary_rule": "i_rate = i_l*rho_i + (1 - rho_i)*(phi_pi*(pi - pi_star) + phi_y*slack + pi_star + r_star)   [pct_per_yr]"
+      }
+    },
+    "C5_inert_mechanism_detector": {
+      "kappa_nl": {
+        "estimate": 0.0,
+        "bounds": [
+          0.0,
+          1.5
+        ],
+        "at_lower_bound": true,
+        "at_upper_bound": false,
+        "contribution_sd": 0.0,
+        "status": "MECHANISM_NOT_TESTED_INERT"
+      },
+      "phi_fis": {
+        "estimate": 0.0001,
+        "bounds": [
+          0.0,
+          0.5
+        ],
+        "at_lower_bound": true,
+        "at_upper_bound": false,
+        "contribution_sd": 0.0002,
+        "status": "MECHANISM_NOT_TESTED_INERT"
+      },
+      "beta_oil": {
+        "estimate": 0.032,
+        "bounds": [
+          0.0,
+          0.2
+        ],
+        "at_lower_bound": false,
+        "at_upper_bound": false,
+        "contribution_sd": 0.8,
+        "status": "ACTIVE"
+      }
+    }
+  },
+  "m3_adversarial_solver_12_cases": {
+    "1_nested_inner_denom_zero": {
+      "status": "unsat",
+      "n_solutions_found": 0,
+      "witnesses": []
+    },
+    "2_nested_three_level_unique": {
+      "status": "unique",
+      "n_solutions_found": 1,
+      "witnesses": [
+        {
+          "x": "2"
+        }
+      ]
+    },
+    "3_denom_complex_only_repeated_root": {
+      "status": "unique",
+      "n_solutions_found": 1,
+      "witnesses": [
+        {
+          "x": "1"
+        }
+      ]
+    },
+    "4_autocancel_hidden_denom_via_raw_ast": {
+      "status": "unsat",
+      "n_solutions_found": 0,
+      "witnesses": []
+    },
+    "5_removable_singularity": {
+      "status": "unsat",
+      "n_solutions_found": 0,
+      "witnesses": []
+    },
+    "6_ratio_conflict_free_dim": {
+      "status": "unsat",
+      "n_solutions_found": 0,
+      "witnesses": []
+    },
+    "7_denom_in_inequality_no_zoo_crash": {
+      "status": "unsat",
+      "n_solutions_found": 0,
+      "witnesses": []
+    },
+    "8_max_in_equality": {
+      "status": "unique",
+      "n_solutions_found": 1,
+      "witnesses": [
+        {
+          "x": "1"
+        }
+      ]
+    },
+    "9_sqrt_denominator": {
+      "status": "unique",
+      "n_solutions_found": 1,
+      "witnesses": [
+        {
+          "xp": "4",
+          "yp": "1/2"
+        }
+      ]
+    },
+    "10_positivity_infeasible": {
+      "status": "unsat",
+      "n_solutions_found": 0,
+      "witnesses": [],
+      "note": "Folded to False by symbol assumptions."
+    },
+    "10b_double_root_unique": {
+      "status": "unique",
+      "n_solutions_found": 1,
+      "witnesses": [
+        {
+          "x": "1",
+          "y": "2"
+        }
+      ]
+    },
+    "11_near_degenerate_distinct_1e_30": {
+      "status": "finite_multiple",
+      "n_solutions_found": 2,
+      "witnesses": [
+        {
+          "x": "-1/1000000000000000000000000000000",
+          "y": "-1000000000000000000000000000000"
+        },
+        {
+          "x": "1/1000000000000000000000000000000",
+          "y": "1000000000000000000000000000000"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "c1_phi_pi_caught": true,
+    "c1_debt_gap_caught": true,
+    "c2_units_mismatch_caught_without_flag": true,
+    "c4_accounting_reachability_explicit": true,
+    "m3_adversarial_passed_count": 12
+  }
+}

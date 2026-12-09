@@ -1,0 +1,298 @@
+[
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_all"
+   ],
+   [
+    "horizon",
+    "output_returns"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 12
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_all"
+   ],
+   [
+    "households",
+    "sfc"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 14
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_all"
+   ],
+   [
+    "prices",
+    "conflict_predet"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 8
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule_terminal"
+   ],
+   [
+    "horizon",
+    "output_returns"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 12
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule_terminal"
+   ],
+   [
+    "households",
+    "sfc"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 14
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule_terminal"
+   ],
+   [
+    "prices",
+    "flex_endowment"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 4
+ },
+ {
+  "conditions": [
+   [
+    "horizon",
+    "output_returns"
+   ],
+   [
+    "households",
+    "sfc"
+   ]
+  ],
+  "cls": "overdetermined",
+  "support": 24
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_all"
+   ],
+   [
+    "households",
+    "euler"
+   ],
+   [
+    "prices",
+    "flex_endowment"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 2
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_early_passive_late"
+   ],
+   [
+    "horizon",
+    "open"
+   ],
+   [
+    "households",
+    "euler"
+   ]
+  ],
+  "cls": "underdetermined",
+  "support": 8
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_early_passive_late"
+   ],
+   [
+    "horizon",
+    "open"
+   ],
+   [
+    "households",
+    "sfc"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 8
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_early_passive_late"
+   ],
+   [
+    "horizon",
+    "output_returns"
+   ],
+   [
+    "households",
+    "euler"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 6
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_early_passive_late"
+   ],
+   [
+    "households",
+    "euler"
+   ],
+   [
+    "prices",
+    "flex_endowment"
+   ]
+  ],
+  "cls": "underdetermined",
+  "support": 2
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "active_early_passive_late"
+   ],
+   [
+    "households",
+    "sfc"
+   ],
+   [
+    "prices",
+    "flex_endowment"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 2
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule"
+   ],
+   [
+    "horizon",
+    "open"
+   ],
+   [
+    "households",
+    "euler"
+   ]
+  ],
+  "cls": "underdetermined",
+  "support": 8
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule"
+   ],
+   [
+    "horizon",
+    "open"
+   ],
+   [
+    "households",
+    "sfc"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 8
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule"
+   ],
+   [
+    "horizon",
+    "output_returns"
+   ],
+   [
+    "households",
+    "euler"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 6
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule"
+   ],
+   [
+    "households",
+    "euler"
+   ],
+   [
+    "prices",
+    "flex_endowment"
+   ]
+  ],
+  "cls": "underdetermined",
+  "support": 2
+ },
+ {
+  "conditions": [
+   [
+    "fiscal",
+    "tax_rule"
+   ],
+   [
+    "households",
+    "sfc"
+   ],
+   [
+    "prices",
+    "flex_endowment"
+   ]
+  ],
+  "cls": "determinate",
+  "support": 2
+ }
+]

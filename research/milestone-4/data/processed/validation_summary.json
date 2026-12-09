@@ -1,0 +1,179 @@
+{
+  "US_rich": {
+    "country": "US",
+    "start_quarter": "1995Q1",
+    "end_quarter": "2026Q3",
+    "n_quarters": 127,
+    "gdp_identity_max_rel_err": 1.1e-05,
+    "fiscal_identity_max_abs_err": 0.0,
+    "nom_gdp_growth_identity_max_err_pp": 0.0066,
+    "bis_cpi_vs_fred_cpi_yoy_corr": 1.0,
+    "missing_counts_1995_2025": {
+      "pi_cpi": 0,
+      "pi_core_cpi": 0,
+      "pi_pce": 0,
+      "pi_core_pce": 0,
+      "real_gdp_g": 0,
+      "unrate": 0,
+      "u_gap": 0,
+      "y_gap_hamilton": 0,
+      "cap_util_gap": 0,
+      "pi_oil": 0,
+      "pi_import": 0,
+      "pi_wage_ulc": 0,
+      "labor_share_gap": 0,
+      "policy_rate": 0,
+      "yield_10y": 0,
+      "gov_debt_gdp": 0,
+      "primary_surplus_gdp": 0,
+      "priv_credit_gdp": 0,
+      "pi_exp_survey": 0
+    }
+  },
+  "cross_country": {
+    "US": {
+      "country": "US",
+      "currency_regime": "sovereign_fiat",
+      "start_quarter": "1995Q1",
+      "end_quarter": "2026Q3",
+      "n_quarters": 127,
+      "ea_unemp_splice_max_diff_pp": null,
+      "missing_counts_to_2025Q4": {
+        "pi_cpi": 0,
+        "real_gdp_g": 0,
+        "unrate": 0,
+        "u_gap": 0,
+        "pi_oil": 0,
+        "neer_depr": 0,
+        "policy_rate": 0,
+        "yield_10y": 0,
+        "gov_debt_gdp": 0,
+        "priv_credit_gdp": 0,
+        "primary_surplus_gdp": 0
+      },
+      "has_wage_series": true
+    },
+    "GBR": {
+      "country": "GBR",
+      "currency_regime": "sovereign_fiat",
+      "start_quarter": "1995Q1",
+      "end_quarter": "2026Q2",
+      "n_quarters": 126,
+      "ea_unemp_splice_max_diff_pp": null,
+      "missing_counts_to_2025Q4": {
+        "pi_cpi": 0,
+        "real_gdp_g": 0,
+        "unrate": 0,
+        "u_gap": 0,
+        "pi_oil": 0,
+        "neer_depr": 0,
+        "policy_rate": 0,
+        "yield_10y": 0,
+        "gov_debt_gdp": 0,
+        "priv_credit_gdp": 0,
+        "primary_surplus_gdp": 0
+      },
+      "has_wage_series": true
+    },
+    "EA": {
+      "country": "EA",
+      "currency_regime": "monetary_union",
+      "start_quarter": "1999Q1",
+      "end_quarter": "2026Q3",
+      "n_quarters": 111,
+      "ea_unemp_splice_max_diff_pp": 0.1,
+      "missing_counts_to_2025Q4": {
+        "pi_cpi": 0,
+        "real_gdp_g": 0,
+        "unrate": 0,
+        "u_gap": 0,
+        "pi_oil": 0,
+        "neer_depr": 0,
+        "policy_rate": 0,
+        "yield_10y": 0,
+        "gov_debt_gdp": 0,
+        "priv_credit_gdp": 0,
+        "primary_surplus_gdp": 1
+      },
+      "has_wage_series": false
+    },
+    "CAN": {
+      "country": "CAN",
+      "currency_regime": "sovereign_fiat",
+      "start_quarter": "1995Q1",
+      "end_quarter": "2026Q2",
+      "n_quarters": 126,
+      "ea_unemp_splice_max_diff_pp": null,
+      "missing_counts_to_2025Q4": {
+        "pi_cpi": 0,
+        "real_gdp_g": 0,
+        "unrate": 0,
+        "u_gap": 0,
+        "pi_oil": 0,
+        "neer_depr": 0,
+        "policy_rate": 0,
+        "yield_10y": 0,
+        "gov_debt_gdp": 0,
+        "priv_credit_gdp": 0,
+        "primary_surplus_gdp": 0
+      },
+      "has_wage_series": false
+    },
+    "AUS": {
+      "country": "AUS",
+      "currency_regime": "sovereign_fiat",
+      "start_quarter": "1995Q1",
+      "end_quarter": "2026Q2",
+      "n_quarters": 126,
+      "ea_unemp_splice_max_diff_pp": null,
+      "missing_counts_to_2025Q4": {
+        "pi_cpi": 0,
+        "real_gdp_g": 0,
+        "unrate": 0,
+        "u_gap": 0,
+        "pi_oil": 0,
+        "neer_depr": 0,
+        "policy_rate": 0,
+        "yield_10y": 0,
+        "gov_debt_gdp": 0,
+        "priv_credit_gdp": 0,
+        "primary_surplus_gdp": 0
+      },
+      "has_wage_series": true
+    },
+    "JPN": {
+      "country": "JPN",
+      "currency_regime": "sovereign_fiat",
+      "start_quarter": "1995Q1",
+      "end_quarter": "2026Q3",
+      "n_quarters": 127,
+      "ea_unemp_splice_max_diff_pp": null,
+      "missing_counts_to_2025Q4": {
+        "pi_cpi": 0,
+        "real_gdp_g": 0,
+        "unrate": 0,
+        "u_gap": 0,
+        "pi_oil": 0,
+        "neer_depr": 0,
+        "policy_rate": 0,
+        "yield_10y": 0,
+        "gov_debt_gdp": 11,
+        "priv_credit_gdp": 0,
+        "primary_surplus_gdp": 12
+      },
+      "has_wage_series": true
+    }
+  },
+  "US_spf": {
+    "first_origin": "1993Q4",
+    "last_origin": "2026Q3",
+    "n_origins": 132
+  },
+  "US_alfred": {
+    "CPIAUCNS": 52,
+    "PCEPI": 52,
+    "PCEPILFE": 52,
+    "UNRATE": 52,
+    "GDPC1": 52
+  }
+}

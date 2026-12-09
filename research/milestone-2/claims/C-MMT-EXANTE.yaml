@@ -1,0 +1,70 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
+id: C-MMT-EXANTE
+kind: claim
+school_label: MMT
+title: February 2021 forecast that the relief checks could be absorbed without inflation
+timing: {label: ex_ante, date: '2021-02-17 (before March 2021 CPI was published)'}
+sources: [MMT-17, MMT-18]
+depends_on: [C-MMT-GEN]
+
+readings:
+  - id: R1
+    basis: stated
+    text: >-
+      Because recipients would mostly save or repay debt, and global production had
+      recovered, the extra consumption from the checks could be met by output
+      without inflation.
+
+explanandum:
+  phenomenon: inflationary effect of the proposed 2021 relief package (checks)
+  sense_of_inflation: unclear
+  jurisdiction: United States
+  horizon: unspecified (implicitly 2021)
+
+abstraction_level: episode_forecast
+question_type: [initiating_cause]
+
+premises:
+  - id: P1
+    role: behavioural_assumption
+    status: assumed
+    text: The propensity to consume out of the checks will not be high.
+    quote: MMT-17
+  - id: P2
+    role: empirical_claim
+    status: asserted
+    text: Production around the world has rebounded sufficiently.
+    quote: MMT-18
+  - id: P3
+    role: causal_claim
+    status: asserted
+    inference_from: [P1, P2]
+    inference: non_deductive
+    missing_premises:
+      - spending capacity is not binding in the sectors where the extra consumption falls
+      - prices are set by mark-up on normal costs and do not respond to demand below capacity (C-MMT-GEN P2)
+      - no conflict-inflation propagation from other sources over the horizon
+    revision_note: M3 (review SA-6) - was 'derived'; P1 and P2 do not entail P3 without the missing premises.
+    text: The consumption boost can be handled without inflation.
+    quote: MMT-18
+
+predictions:
+  - id: PR1
+    under: enactment of checks as proposed
+    outcome: no (material) inflation from the checks
+    horizon: unspecified
+    falsifier: >-
+      A material inflation attributable to check-financed consumption; requires
+      separating check-driven spending from other spending and from supply shocks.
+
+unobservables: [counterfactual inflation without the checks]
+ambiguities:
+  - '"without inflation" is not quantified and the sense of inflation is unstated.'
+  - The forecast is conditional on P1 and P2; an adverse outcome cannot by itself say which failed.
+
+mechanism:   # added in M3 (review SA-3)
+  inherits: C-MMT-GEN
+  episode_specific_edges:
+    - {from: checks, to: consumption, relation: 'low propensity to consume', premise: P1}
+    - {from: consumption, to: price level, relation: 'absorbed by output while capacity is not binding', premise: P2}
+  model_counterpart: research/milestone-3/models/blocks.py MMT_SFC with a date-1 transfer shock

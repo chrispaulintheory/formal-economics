@@ -1,0 +1,673 @@
+# Verbatim quotations used in the Milestone 2 case study.
+#
+# Machine-checked by tools/locate_corpus.py against the pdftotext output of
+# each source (sources/ is git-ignored: the PDFs are not redistributed).
+# `quote` must occur in the extracted text, ignoring only whitespace.
+# Context, interpretation and dating live in INFLATION_PRIMARY_SOURCE_CORPUS.md,
+# keyed by the same id. Nothing here is a paraphrase.
+#
+# timing: general = statement of theory, not about the 2021-23 episode
+#         ex_ante = about the episode, written before the main surge was known
+#                   (US CPI 12-month inflation passed 4% in April 2021 data,
+#                   released May 2021; see corpus note on timing)
+#         during  = written while the episode was under way
+#         retro   = written after the peak (June 2022) was known
+
+# ---------------- FTPL ----------------
+
+- id: FTPL-01
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level (Princeton UP), author-hosted manuscript, sec. 1.1'
+  printed_page: '4'
+  date: 'manuscript preface dated December 2021; published 2023'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "Debt B0 is predetermined. The price level P1 adjusts to satisfy (1.1). We just determined the price level. This is the fiscal theory."
+
+- id: FTPL-02
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, sec. 1.2'
+  printed_page: '5'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "Equation (1.1) is one equilibrium condition of a model, not a full model on its own, just as price = present value of dividends is one equilibrium condition of a full model."
+
+- id: FTPL-03
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, sec. 1.2'
+  printed_page: '5'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "The “government” here unites treasury and central bank balance sheets. All debt B is debt in private hands, cancelling out central bank holdings of treasury debt."
+
+- id: FTPL-04
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, sec. 1.8'
+  printed_page: '15'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "B0 /P1 = s1 is an equilibrium condition, not a government budget constraint. The government could leave cash M1 outstanding overnight. People who don’t want to hold cash overnight drive the equilibrium condition."
+
+- id: FTPL-05
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, sec. 1.8'
+  printed_page: '17'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "Both active and passive fiscal regimes include the valuation equation (1.14) as an equilibrium condition. They di↵er on the direction of its causality, the mechanism by which it comes to hold, and how governments behave for a price level away from the equilibrium which we observe."
+  note: 'The extracted "di↵er" stands for "differ" (ligature in the PDF).'
+
+- id: FTPL-06
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, sec. 1.8'
+  printed_page: '17'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "All we see in the data is B0 /P1 = s1 . The two views are observationally equivalent, at least before we add identification or other restrictions."
+
+- id: FTPL-07
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, sec. 2.3 "Equilibrium Formation"'
+  printed_page: '27'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "The basic intuition is “aggregate demand,” just as in the one-period model. If government bonds are worth more than the present value of surpluses, people try to get rid of government bonds. The only way to do so, in the end, is to try to buy more goods and services, thereby bidding up their prices."
+
+- id: FTPL-08
+  author: 'John H. Cochrane'
+  source: 'The Fiscal Theory of the Price Level, manuscript, Part I Introduction'
+  printed_page: '3'
+  date: 'December 2021 manuscript'
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: "As one simple story, the fiscal theory of the price level answers: Money is valued because the government accepts money for tax payments."
+
+- id: FTPL-09
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview" (dated December 13, 2021; prepared for the Journal of Economic Perspectives), sec. 2'
+  printed_page: '3'
+  date: '2021-12-13'
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "That the present value of surpluses matters, not the immediate surplus or deficit, is important. Fiscal theory does not tie inflation tightly to current deficits and debts, which is fortunate because there is little immediate correlation between debt, deficits and inflation."
+
+- id: FTPL-10
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 10 "Recent history"'
+  printed_page: '19'
+  date: '2021-12-13'
+  timing: during
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "As I write in December 2021, inflation has suddenly surged."
+
+- id: FTPL-11
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 10'
+  printed_page: '19'
+  date: '2021-12-13'
+  timing: during
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "If people do not expect that any of that new debt will be repaid, it suggests a 38% price-level rise. If people expect Treasury debt to be repaid by surpluses but not reserves, then we still expect $2,506 / $16,924 = 15% cumulative inflation."
+
+- id: FTPL-12
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 10'
+  printed_page: '19-20'
+  date: '2021-12-13'
+  timing: during
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "This is speculation, and I include it only as an indication of how a fiscal theory"
+  note: 'The sentence continues on p. 20 "analysis can, and I hope will, proceed." after a footnote table.'
+
+- id: FTPL-13
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 7 "Observational equivalence"'
+  printed_page: '12'
+  date: '2021-12-13'
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "Whether inflation causes surpluses to change or surpluses cause inflation to change leaves no trace in equilibrium dynamics."
+
+- id: FTPL-14
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 5'
+  printed_page: '9'
+  date: '2021-12-13'
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "This is an identity, not a theory, and holds in all models."
+
+- id: FTPL-15
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Roots of Inflation", draft dated September 14, 2020, abstract'
+  printed_page: 'title page'
+  date: '2020-09-14'
+  timing: general
+  text_file: open/cochrane_fiscal_roots_2020sep.raw.txt
+  quote: "Discount rates, rather than deficits, account for most inflation variation, and discount rates explain why large deficits often do not cause inflation."
+
+- id: FTPL-16
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Roots of Inflation", revision submitted to Review of Economic Dynamics (PDF created 2021-05-27), abstract'
+  printed_page: 'title page'
+  date: '2021-05-27'
+  timing: general
+  text_file: open/cochrane_fiscal_roots_2021_rev.raw.txt
+  quote: "Discount rates account for much inflation variation, for the cyclical pattern of inflation, and why persistent deficits often do not cause inflation."
+
+- id: FTPL-17
+  author: 'John H. Cochrane and Kevin A. Hassett'
+  source: '"Inflation: The Ingredients Are in the Pot, and the Fire Is On. (But will it boil?)", National Review Online essay, as reposted on The Grumpy Economist blog'
+  printed_page: 'n/a (web page)'
+  date: 'blog repost 2021-04-27; NRO original publication date not independently verified'
+  timing: ex_ante
+  text_file: open/cochrane_blog_2021-04-27.txt
+  quote: "When demand soars and supply is constrained, inflation will rise. When people question policy and find it feckless, they expect more inflation, and inflation grows more and becomes entrenched."
+
+- id: FTPL-18
+  author: 'John H. Cochrane and Kevin A. Hassett'
+  source: 'same essay'
+  printed_page: 'n/a (web page)'
+  date: '2021-04-27 (repost)'
+  timing: ex_ante
+  text_file: open/cochrane_blog_2021-04-27.txt
+  quote: "Inflation comes when people don’t want to hold government bonds, or Fed reserves backed by government bonds, because they don’t trust the government to repay its debts."
+
+- id: FTPL-19
+  author: 'John H. Cochrane'
+  source: '"Inflation Past, Present and Future: Fiscal Shocks and Fiscal Limits", Hoover Institution Monetary Policy Conference paper, sec. 2'
+  printed_page: '3'
+  date: '2022-04-29'
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: "Our government printed up about $3 trillion in extra money, and sent it out as checks. It borrowed another $2 trillion and sent more checks."
+
+- id: FTPL-20
+  author: 'John H. Cochrane'
+  source: '"Inflation Past, Present and Future", sec. 2'
+  printed_page: '5'
+  date: '2022-04-29'
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: "A supply shock can raise the price of affected goods relative to others, and relative to wages. It does not raise all prices and wages together."
+
+- id: FTPL-21
+  author: 'John H. Cochrane'
+  source: '"Inflation Past, Present and Future", sec. 2'
+  printed_page: '5'
+  date: '2022-04-29'
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: "(At least not directly. One has to work the supply shock into a Phillips curve. It has to become part of the wage and price stickiness part of a model."
+
+# ---------------- MMT ----------------
+
+- id: MMT-01
+  author: 'William Mitchell, L. Randall Wray and Martin Watts'
+  source: 'Modern Monetary Theory and Practice: An Introductory Text (CofFEE, 2016), sec. 11.2 "What is Inflation?"'
+  printed_page: 'not printed in PDF; see pdf page in corpus'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "Inflation is the continuous rise in the price level, so, the price level has to be rising for a number of time periods. A once-off price rise is not an inflationary episode."
+
+- id: MMT-02
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 11.8 "Demand-Pull and Cost-Push Inflation"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "Demand-pull inflation refers to the situation where prices start accelerating continuously because nominal aggregate demand growth outstrips the capacity of the economy to respond by expanding real output."
+
+- id: MMT-03
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 11.8'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "We have learned from the National Accounts, that aggregate demand is always equal to GDP or PY. It is clear that if there is growth in nominal spending that cannot be met by an increase in real output (Y) then the general price level (P) has to rise."
+
+- id: MMT-04
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 11.9 "The Conflict Theory of Inflation"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "The problem arises when the sum of the distributional claims (expressed in nominal terms – money wage demands and mark-ups) are greater than the real output available measured at current prices and neither bargaining party desires to concede to the other in real terms."
+
+- id: MMT-05
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 11.11 "Cost-Push and Demand-Pull Inflation Summary"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "A cost-push inflation requires certain aggregate demand conditions for it to be sustained. In this regard, it is hard to differentiate between an inflationary process which was initiated from supply-side pressure from one that was initiated by demand pressures."
+
+- id: MMT-06
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 8.4 "The General Aggregate Supply Function"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "Firms in aggregate will supply as much real Y* output (goods and services) as is demanded at the current price level set according to the mark-up rule described above."
+
+- id: MMT-07
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 8.4'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "In reality, bottlenecks in production are likely to occur in some sectors before others and so cost pressures will begin to mount before overall full capacity output is reached."
+
+- id: MMT-08
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, chapter on money, subsection "Taxes drive the demand for money"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "We can conclude that taxes drive money."
+
+- id: MMT-09
+  author: 'Mitchell, Wray and Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 12.4 "Employment Buffer Stocks and Price Stability"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "The currency’s value is determined by what must be done to obtain it. The currency will be worth the amount of labour it can buy on the margin, which is the wage paid in the JG program."
+
+- id: MMT-10
+  author: 'Stephanie Kelton'
+  source: 'The Deficit Myth (PublicAffairs, 2020), ch. 2 "Think of Inflation", section "Inflation: Common Ways of Thinking"'
+  printed_page: 'ebook PDF, no printed pages'
+  date: '2020 (ebook file created 2020-07-12)'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: "Inflation means a continuous rise in the price level."
+
+- id: MMT-11
+  author: 'Stephanie Kelton'
+  source: 'The Deficit Myth, ch. 2'
+  printed_page: 'ebook PDF, no printed pages'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: "But as an economy moves closer to its full employment limit, real resources become increasingly scarce. Rising demand can begin to put pressure on prices, and bottlenecks can develop in industries that are experiencing the greatest strain on capacity. Inflation can heat up. Once the economy hits this full employment wall, any additional spending (not just government spending) will be inflationary."
+
+- id: MMT-12
+  author: 'Stephanie Kelton'
+  source: 'The Deficit Myth, ch. 2'
+  printed_page: 'ebook PDF, no printed pages'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: "That bidding process pushes prices higher, giving rise to inflationary pressures. To mitigate that risk, the tax needs to offset enough current spending to free up the real resources the government is trying to hire."
+
+- id: MMT-13
+  author: 'Stephanie Kelton'
+  source: 'The Deficit Myth, ch. 2'
+  printed_page: 'ebook PDF, no printed pages'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: "At its core, MMT is about replacing an artificial (revenue) constraint with a real (inflation) constraint."
+
+- id: MMT-14
+  author: 'Stephanie Kelton'
+  source: 'The Deficit Myth, notes to ch. 2, note 32'
+  printed_page: 'ebook PDF, no printed pages'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: "MMT recognizes that inflation can increase for reasons that have little or nothing to do with excess demand pressures."
+
+- id: MMT-15
+  author: 'Stephanie Kelton'
+  source: 'The Deficit Myth, ch. 3 "The National Debt (That Isn’t)"'
+  printed_page: 'ebook PDF, no printed pages'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: "MMT has emphasized that rising interest income can serve as a potential form of fiscal stimulus."
+
+- id: MMT-16
+  author: 'Éric Tymoigne and L. Randall Wray'
+  source: '"Modern Money Theory 101: A Reply to Critics", Levy Economics Institute Working Paper No. 778, note 8'
+  printed_page: '18'
+  date: '2013 (PDF created 2013-12-04)'
+  timing: general
+  text_file: open/levy_wp778_tymoigne_wray_2013.raw.txt
+  quote: "We recognize that inflation can result before full employment, and that government’s spending (or taxing) policies can contribute to inflation through, for example, creating full employment."
+
+- id: MMT-17
+  author: 'Yeva Nersisyan and L. Randall Wray'
+  source: '"COVID Relief and the Inflation Warriors", Levy Economics Institute One-Pager No. 65'
+  printed_page: '1'
+  date: '2021-02-17'
+  timing: ex_ante
+  text_file: open/levy_op65.raw.txt
+  quote: "The propensity to consume out of these checks will not be high, as most people will use them to pay down debts or replenish savings"
+
+- id: MMT-18
+  author: 'Yeva Nersisyan and L. Randall Wray'
+  source: 'Levy One-Pager No. 65'
+  printed_page: '1'
+  date: '2021-02-17'
+  timing: ex_ante
+  text_file: open/levy_op65.raw.txt
+  quote: "What little boost to consumption they will provide can be handled without inflation, as production around the world has rebounded sufficiently."
+
+- id: MMT-19
+  author: 'L. Randall Wray'
+  source: '"The Causes of Pandemic Inflation", Levy Economics Institute One-Pager No. 70'
+  printed_page: '1'
+  date: '2022-12-06'
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: "While demand has largely recovered, supply has not. The continuing inflation pressures still come mostly from the supply side—which is typical, at least for the United States."
+
+- id: MMT-20
+  author: 'L. Randall Wray'
+  source: 'Levy One-Pager No. 70'
+  printed_page: '1'
+  date: '2022-12-06'
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: "The important point is that relief should have been focused on restoring and improving the supply side of the economy rather than on restoring demand in the face of supply-side shortages."
+
+- id: MMT-21
+  author: 'L. Randall Wray'
+  source: 'Levy One-Pager No. 70'
+  printed_page: '1'
+  date: '2022-12-06'
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: "The evidence in the United States now is that inflation is not accelerating and is likely to gradually fall."
+
+
+# ---------------- Added for the language and "explanation" analysis ----------------
+
+- id: FTPL-22
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 2'
+  printed_page: 3
+  date: '2021-12-13'
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "This is an economic model, not just a story. Stories are often wrong, especially in monetary affairs. To believe that this is a coherent story, you should check that objectives, budget constraints and equilibrium conditions are written down and solved correctly."
+
+- id: FTPL-23
+  author: 'John H. Cochrane'
+  source: '"The Fiscal Theory of the Price Level: An Introduction and Overview", sec. 1 (Introduction)'
+  printed_page: 1
+  date: '2021-12-13'
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: "The government must tighten fiscal policy by $1 trillion per year, or borrow against credible future tightening. If it does not do so, even higher inflation must result."
+
+- id: MMT-22
+  author: 'William Mitchell, L. Randall Wray and Martin Watts'
+  source: 'Modern Monetary Theory and Practice, sec. 2.1 "Introduction"'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "All disciplines have their own language and way of thinking."
+
+- id: MMT-23
+  author: 'William Mitchell, L. Randall Wray and Martin Watts'
+  source: 'Modern Monetary Theory and Practice, ch. 2 learning objectives'
+  printed_page: 'not printed in PDF'
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: "Note the importance of referring to the stylised facts in analysing theory and policy prescription."
+
+# ---------------- Milestone 3 additions (8 Dec 2026) ----------------
+# Added in response to the Milestone 2 review (findings PS-1..PS-7) and to close the
+# March 2021 - November 2022 MMT timing gap. Same rules: verbatim, machine-checked.
+# Context and interpretation: research/milestone-3/CORPUS_ADDITIONS.md.
+
+- id: FTPL-24
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 1.2
+  printed_page: '5'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: That we pay taxes in dollars is not essential. The government could accept goods or foreign currency for tax payments and then sell those to soak up dollars.
+  added: milestone-3
+
+- id: FTPL-25
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 1.4 (summary after eq. 1.9)
+  printed_page: '10'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: determine expected inflation. Fiscal policy sets unexpected inflation.
+  added: milestone-3
+
+- id: FTPL-26
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 9.6 (on a federal jobs guarantee as a price-level peg)
+  printed_page: '285'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: But unskilled labor is also a small part of the economy, not well linked to the general level of prices and wages.
+  added: milestone-3
+
+- id: FTPL-27
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 23.2 Precursors (on Kelton 2020 and MMT)
+  printed_page: '520'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: they mix one good idea—money can be soaked up by taxes to prevent inflation—with a great number of wrong ideas
+  added: milestone-3
+
+- id: FTPL-28
+  author: John H. Cochrane
+  source: The Fiscal Theory of the Price Level, manuscript, sec. 23.2 Precursors (on Lerner 1943)
+  printed_page: '520'
+  date: December 2021 manuscript
+  timing: general
+  text_file: open/cochrane_ftpl_book_2023.raw.txt
+  quote: His view is basically a static L-shaped aggregate supply curve.
+  added: milestone-3
+
+- id: FTPL-29
+  author: John H. Cochrane
+  source: '"The Fiscal Theory of the Price Level" (JEP draft), sec. 4 long-term debt'
+  printed_page: '7'
+  date: 13 December 2021 draft
+  timing: general
+  text_file: open/cochrane_jep_fiscal_theory.raw.txt
+  quote: protracted periods of inflation. Long-term debt is a first ingredient that can describe that result. (Sticky prices also draw out dynamics.)
+  added: milestone-3
+
+- id: FTPL-30
+  author: John H. Cochrane
+  source: '"Inflation Past, Present and Future" (Hoover essay), sec. 1'
+  printed_page: '3'
+  date: 29 April 2022
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: I show that with sticky prices, inflation has considerable persistence.
+  added: milestone-3
+
+- id: FTPL-31
+  author: John H. Cochrane
+  source: '"Inflation Past, Present and Future" (Hoover essay), sec. 1'
+  printed_page: '3'
+  date: 29 April 2022
+  timing: during
+  text_file: open/cochrane_hoover_inflation_ppp.raw.txt
+  quote: Thus, even with no additional fiscal or monetary stimulus, we should expect inflation to be relatively persistent.
+  added: milestone-3
+
+- id: FTPL-32
+  author: John H. Cochrane
+  source: Remarks prepared for the Reserve Bank of Australia (2023)
+  printed_page: '2-3 (PDF p. 3)'
+  date: 25 July 2023
+  timing: retro
+  text_file: open/cochrane_rba_2023.raw.txt
+  quote: The hoped-for negative effect may not be there, and experience may have reflected fiscal policy movements.
+  added: milestone-3
+
+- id: MMT-24
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2 "Think Inflation"
+  printed_page: '45'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: Since prices weren’t accelerating, the deficit couldn’t possibly be too big.
+  added: milestone-3
+
+- id: MMT-25
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2
+  printed_page: 46-47
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: You might find yourself paying more for your morning coffee, a gallon of gas, or your monthly cable, but that doesn’t mean that the overall price level is accelerating.
+  added: milestone-3
+
+- id: MMT-35
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2
+  printed_page: '47'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: What matters is how the overall price of the basket changes from month to month and year to year, and whether average earnings are rising fast enough to keep up with rising prices.
+  added: milestone-3
+
+- id: MMT-26
+  author: William Mitchell, L. Randall Wray, Martin Watts
+  source: Modern Monetary Theory and Practice (2016 CofFEE ed.), sec. 11.8 (catalogue pricing)
+  printed_page: PDF p. 238
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: firms will forecast their expected costs over some future period and set prices according to their desired return.
+  added: milestone-3
+
+- id: MMT-27
+  author: William Mitchell, L. Randall Wray, Martin Watts
+  source: Modern Monetary Theory and Practice (2016 CofFEE ed.), sec. 8.5 (firm responses to demand)
+  printed_page: PDF p. 178
+  date: '2016'
+  timing: general
+  text_file: private/mitchell_wray_watts_mmt_practice_2016.raw.txt
+  quote: If the rise in demand is not expected to be permanent (or the firm is not sure of its durability) then it will use overtime as the cheapest means of increasing output.
+  added: milestone-3
+
+- id: MMT-28
+  author: L. Randall Wray
+  source: Levy Institute One-Pager No. 70, "The Causes of Pandemic Inflation"
+  printed_page: '1'
+  date: 6 December 2022
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: Some falsely claim that Modern Money Theory (MMT) policy guided the Covid relief spending in the US and elsewhere—and that this is what has caused high inflation.
+  added: milestone-3
+
+- id: MMT-29
+  author: L. Randall Wray
+  source: Levy Institute One-Pager No. 70, "The Causes of Pandemic Inflation"
+  printed_page: '1'
+  date: 6 December 2022
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: Pandemic relief in the United States and some other countries helped to restore demand, although spending patterns were unusual—more goods, fewer services (as consumers avoided contact).
+  added: milestone-3
+
+- id: MMT-30
+  author: Yeva Nersisyan and L. Randall Wray
+  source: 'Levy Institute Working Paper No. 1003, "What''s Causing Accelerating Inflation: Pandemic or Policy Response?", abstract'
+  printed_page: abstract page (unnumbered)
+  date: March 2022
+  timing: during
+  text_file: open/wray_nersisyan_wp1003_2022.raw.txt
+  quote: We conclude that there is little evidence that excess demand is the problem, although we agree that in the absence of the relief checks, recovery would have been sufficiently slow to minimize inflation
+    pressure.
+  added: milestone-3
+
+- id: MMT-31
+  author: Yeva Nersisyan and L. Randall Wray
+  source: Levy Institute Working Paper No. 1003, abstract
+  printed_page: abstract page (unnumbered)
+  date: March 2022
+  timing: during
+  text_file: open/wray_nersisyan_wp1003_2022.raw.txt
+  quote: We present evidence that suggests there is currently little danger that higher inflation will become entrenched.
+  added: milestone-3
+
+- id: MMT-32
+  author: William Mitchell
+  source: billy blog, "The current inflation trajectory still looks to be transitory" (billmitchell.org/blog/?p=48729); discusses BIS Bulletin 48, mostly global/euro-area evidence
+  printed_page: n/a (web page)
+  date: 22 November 2021
+  timing: during
+  text_file: open/mitchell_blog_48729.txt
+  quote: the current inflation trajectory still looks to be transitory and the forces that led to the supply bottlenecks will also likely unwind in the other direction to depress price rises.
+  added: milestone-3
+
+- id: MMT-33
+  author: William Mitchell
+  source: billy blog post of 10 February 2022 (billmitchell.org/blog/?p=49191), "Covid-specific inflationary pressures are dominant and are transitory"
+  printed_page: n/a (web page)
+  date: 10 February 2022
+  timing: during
+  text_file: open/mitchell_blog_49191.txt
+  quote: Transitory means as long as the special circumstances are present.
+  added: milestone-3
+
+- id: MMT-34
+  author: Stephanie Kelton
+  source: The Lens (Substack), "How Do You Solve A Problem Like Inflation?"
+  printed_page: n/a (web page)
+  date: 18 January 2022
+  timing: during
+  text_file: open/kelton_substack_solve_inflation.txt
+  quote: There was, however, a big move up in inflation following the passage of the March 2021 fiscal package.
+  added: milestone-3
+- id: MMT-36
+  author: L. Randall Wray
+  source: Levy Institute One-Pager No. 70, "The Causes of Pandemic Inflation"
+  printed_page: '1'
+  date: 6 December 2022
+  timing: retro
+  text_file: open/levy_op70.raw.txt
+  quote: "However, it will take more time for inflation to come down to the Fed’s 2 percent target. I expect we will (again) suffer stagflation (rising unemployment with inflation), as we did when Chairman Volcker sharply increased rates in the early 1980s."
+  added: milestone-3
+
+
+- id: MMT-37
+  author: Stephanie Kelton
+  source: The Deficit Myth (2020), ch. 2 "Think Inflation" (context - she quotes William Dudley that the NAIRU is not directly observed but inferred from wage and price responses)
+  printed_page: '53'
+  date: '2020'
+  timing: general
+  text_file: private/kelton_deficit_myth_2020.raw.txt
+  quote: In other words, the Fed watches the labor market for evidence that wages might be accelerating and interprets rising pay as a prelude to higher inflation.
+  added: milestone-3

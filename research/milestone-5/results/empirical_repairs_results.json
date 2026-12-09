@@ -1,0 +1,325 @@
+{
+  "version": "m5_empirical_repairs_v1",
+  "runtime_seconds": 0.23,
+  "us_panel_audit": {
+    "sample_range": "1985Q1..2026Q3",
+    "n_quarters": 167,
+    "nominal_gdp_identity_max_err_pp": 0.0054,
+    "debt_public_vs_gross_wedge_mean_pct_gdp": 25.46,
+    "debt_public_vs_gross_wedge_2025_pct_gdp": 24.29,
+    "transfers_share_of_2020Q2_primary_deficit": 1.149,
+    "mich_corr_next_1q": 0.2827,
+    "mich_corr_next_4q_aligned": 0.2153,
+    "cross_country_fiscal_decision": "NARROWED TO US DIRECT NIPA CASH-FLOW ACCOUNTS: Harmonized quarterly OECD/IMF cash-flow primary balances are not uniformly available on unauthenticated FRED endpoints across GBR/CAN/AUS/JPN, and EA lacks a single sovereign fiscal authority. Rather than using M4's inflation-leaking BIS debt-implied surplus proxy, Milestone 5 narrows direct fiscal testing to the US and explicitly marks non-US fiscal & CAN/EA wage channels as MEASUREMENT_INADEQUATE."
+  },
+  "spf_repaired": {
+    "h1_nowcast": {
+      "epistemic_label": "MID_QUARTER_NOWCAST_INFO_ADVANTAGE",
+      "n": 24,
+      "rmse": 1.7006,
+      "mean_recursive_sd": 1.3906,
+      "m4_hardcoded_sd_replaced": 1.2,
+      "cov80_recursive_sd": 0.7917
+    },
+    "h4_ex_ante": {
+      "epistemic_label": "GENUINE_4Q_EX_ANTE_BENCHMARK",
+      "n": 24,
+      "rmse": 2.3056,
+      "mean_recursive_sd": 1.3802,
+      "m4_hardcoded_sd_replaced": 0.9,
+      "cov80_recursive_sd": 0.7083
+    }
+  },
+  "fixed_regime_repaired_benchmarks": {
+    "AR1_fixed_repaired": {
+      "rmse_1q": 2.8028,
+      "rmse_4q": 2.7834,
+      "n_4q": 21
+    },
+    "AR4_fixed_repaired": {
+      "rmse_1q": 3.066,
+      "rmse_4q": 3.0461,
+      "n_4q": 21
+    },
+    "VAR2_fixed_repaired": {
+      "rmse_1q": 4.9165,
+      "rmse_4q": 3.5367,
+      "n_4q": 21
+    },
+    "m4_bug_repaired_note": "In M4 fixed_pre2020, VAR2 scored 3.200 because lags froze at 2019Q4; updating lags at each origin t while freezing 2019Q4 parameters fixes the benchmark cleanly."
+  },
+  "us_fiscal_placebo_battery_2020_2025": {
+    "primary_deficit_gdp_NIPA": {
+      "true_lag_t_minus_1": {
+        "cw_stat": 0.3475,
+        "p_onesided": 0.36411,
+        "n": 24,
+        "rmse_base": 2.7357,
+        "rmse_cand": 2.7279,
+        "gain_pct": 0.283
+      },
+      "placebo_lag_t_minus_5": {
+        "cw_stat": 1.2244,
+        "p_onesided": 0.1104,
+        "n": 24,
+        "rmse_base": 2.7362,
+        "rmse_cand": 2.6355,
+        "gain_pct": 3.68
+      },
+      "placebo_lag_t_minus_9": {
+        "cw_stat": -1.5189,
+        "p_onesided": 0.9356,
+        "n": 24,
+        "rmse_base": 2.7489,
+        "rmse_cand": 2.7725,
+        "gain_pct": -0.859
+      },
+      "passes_timing_placebo_bar": false
+    },
+    "gov_transfers_gdp_BEA": {
+      "true_lag_t_minus_1": {
+        "cw_stat": 0.0044,
+        "p_onesided": 0.49823,
+        "n": 24,
+        "rmse_base": 2.7357,
+        "rmse_cand": 2.8413,
+        "gain_pct": -3.859
+      },
+      "placebo_lag_t_minus_5": {
+        "cw_stat": 0.4666,
+        "p_onesided": 0.32039,
+        "n": 24,
+        "rmse_base": 2.7362,
+        "rmse_cand": 2.7228,
+        "gain_pct": 0.49
+      },
+      "placebo_lag_t_minus_9": {
+        "cw_stat": -1.4647,
+        "p_onesided": 0.9285,
+        "n": 24,
+        "rmse_base": 2.7489,
+        "rmse_cand": 2.8292,
+        "gain_pct": -2.922
+      },
+      "passes_timing_placebo_bar": false
+    },
+    "gov_fed_consumption_gdp_BEA": {
+      "true_lag_t_minus_1": {
+        "cw_stat": 0.5792,
+        "p_onesided": 0.28123,
+        "n": 24,
+        "rmse_base": 2.7357,
+        "rmse_cand": 2.7167,
+        "gain_pct": 0.693
+      },
+      "placebo_lag_t_minus_5": {
+        "cw_stat": 0.6028,
+        "p_onesided": 0.27334,
+        "n": 24,
+        "rmse_base": 2.7362,
+        "rmse_cand": 2.7048,
+        "gain_pct": 1.148
+      },
+      "placebo_lag_t_minus_9": {
+        "cw_stat": -2.4008,
+        "p_onesided": 0.99182,
+        "n": 24,
+        "rmse_base": 2.7489,
+        "rmse_cand": 2.7921,
+        "gain_pct": -1.572
+      },
+      "passes_timing_placebo_bar": false
+    },
+    "d_debt_public_gdp_FYGFDPUN": {
+      "true_lag_t_minus_1": {
+        "cw_stat": -0.9408,
+        "p_onesided": 0.82659,
+        "n": 24,
+        "rmse_base": 2.7357,
+        "rmse_cand": 3.8085,
+        "gain_pct": -39.216
+      },
+      "placebo_lag_t_minus_5": {
+        "cw_stat": -1.5384,
+        "p_onesided": 0.93803,
+        "n": 24,
+        "rmse_base": 2.7362,
+        "rmse_cand": 2.9139,
+        "gain_pct": -6.495
+      },
+      "placebo_lag_t_minus_9": {
+        "cw_stat": -0.698,
+        "p_onesided": 0.75741,
+        "n": 24,
+        "rmse_base": 2.7489,
+        "rmse_cand": 2.7637,
+        "gain_pct": -0.538
+      },
+      "passes_timing_placebo_bar": false
+    },
+    "cap_util_gap_TCU": {
+      "true_lag_t_minus_1": {
+        "cw_stat": -1.5476,
+        "p_onesided": 0.93914,
+        "n": 24,
+        "rmse_base": 2.7357,
+        "rmse_cand": 2.7784,
+        "gain_pct": -1.561
+      },
+      "placebo_lag_t_minus_5": {
+        "cw_stat": 0.865,
+        "p_onesided": 0.19353,
+        "n": 24,
+        "rmse_base": 2.7362,
+        "rmse_cand": 2.7224,
+        "gain_pct": 0.504
+      },
+      "placebo_lag_t_minus_9": {
+        "cw_stat": -1.708,
+        "p_onesided": 0.95618,
+        "n": 24,
+        "rmse_base": 2.7489,
+        "rmse_cand": 2.8021,
+        "gain_pct": -1.935
+      },
+      "passes_timing_placebo_bar": false
+    }
+  },
+  "pre2020_power_calibrated_discovery": {
+    "n_obs": 100,
+    "fdr_alpha": 0.1,
+    "cw_alpha": 0.05,
+    "min_oos_gain_pct": 1.0,
+    "candidates": [
+      {
+        "candidate": "oil_x_tight_capacity",
+        "feature_sd": 0.39643,
+        "beta_std": 0.0113,
+        "beta_raw_implied": 0.0286,
+        "se_std": 0.1363,
+        "t_hac": 0.0831,
+        "p_onesided": 0.467,
+        "oos_cw_stat": -0.2522,
+        "oos_cw_p": 0.59954,
+        "oos_gain_pct": -0.013,
+        "oos_rmse_base": 0.8854,
+        "oos_rmse_cand": 0.8856,
+        "bh_fdr_q": 0.56039,
+        "oos_cw_bh_q": 0.71945,
+        "discovered": false
+      },
+      {
+        "candidate": "deficit_x_tight_capacity",
+        "feature_sd": 2.2258,
+        "beta_std": -0.2144,
+        "beta_raw_implied": -0.0963,
+        "se_std": 0.1258,
+        "t_hac": -1.7047,
+        "p_onesided": 1.0,
+        "oos_cw_stat": 0.0,
+        "oos_cw_p": 0.5,
+        "oos_gain_pct": 0.0,
+        "oos_rmse_base": 0.8854,
+        "oos_rmse_cand": 0.8854,
+        "bh_fdr_q": 1.0,
+        "oos_cw_bh_q": 0.71945,
+        "discovered": false
+      },
+      {
+        "candidate": "wage_x_tight_capacity",
+        "feature_sd": 3.09019,
+        "beta_std": 0.0458,
+        "beta_raw_implied": 0.0148,
+        "se_std": 0.0865,
+        "t_hac": 0.5294,
+        "p_onesided": 0.29892,
+        "oos_cw_stat": -1.535,
+        "oos_cw_p": 0.93761,
+        "oos_gain_pct": -4.079,
+        "oos_rmse_base": 0.8854,
+        "oos_rmse_cand": 0.9216,
+        "bh_fdr_q": 0.56039,
+        "oos_cw_bh_q": 0.93761,
+        "discovered": false
+      },
+      {
+        "candidate": "credit_x_tight_capacity",
+        "feature_sd": 1.45226,
+        "beta_std": 0.046,
+        "beta_raw_implied": 0.0317,
+        "se_std": 0.1027,
+        "t_hac": 0.4476,
+        "p_onesided": 0.32774,
+        "oos_cw_stat": 0.9342,
+        "oos_cw_p": 0.1751,
+        "oos_gain_pct": 0.183,
+        "oos_rmse_base": 0.8854,
+        "oos_rmse_cand": 0.8838,
+        "bh_fdr_q": 0.56039,
+        "oos_cw_bh_q": 0.5253,
+        "discovered": false
+      },
+      {
+        "candidate": "oil_x_wage_passthrough",
+        "feature_sd": 0.79022,
+        "beta_std": 0.1556,
+        "beta_raw_implied": 0.1969,
+        "se_std": 0.0818,
+        "t_hac": 1.9017,
+        "p_onesided": 0.03021,
+        "oos_cw_stat": 2.0035,
+        "oos_cw_p": 0.02256,
+        "oos_gain_pct": 2.375,
+        "oos_rmse_base": 0.8854,
+        "oos_rmse_cand": 0.8644,
+        "bh_fdr_q": 0.18124,
+        "oos_cw_bh_q": 0.13536,
+        "discovered": false
+      },
+      {
+        "candidate": "deficit_x_oil_supply",
+        "feature_sd": 1.17306,
+        "beta_std": 0.0379,
+        "beta_raw_implied": 0.0323,
+        "se_std": 0.193,
+        "t_hac": 0.1964,
+        "p_onesided": 0.42236,
+        "oos_cw_stat": -0.1753,
+        "oos_cw_p": 0.56957,
+        "oos_gain_pct": -0.025,
+        "oos_rmse_base": 0.8854,
+        "oos_rmse_cand": 0.8857,
+        "bh_fdr_q": 0.56039,
+        "oos_cw_bh_q": 0.71945,
+        "discovered": false
+      }
+    ],
+    "discovered_candidates": []
+  },
+  "cross_country_measurement_audit": {
+    "US": {
+      "direct_cash_flow_fiscal": "ADEQUATE (BEA NIPA + FYGFDPUN)",
+      "wages": "ADEQUATE (ULCNFB, AHETPI)"
+    },
+    "GBR": {
+      "direct_cash_flow_fiscal": "MEASUREMENT_INADEQUATE (no unauth FRED quarterly cash-flow primary balance)",
+      "wages": "ADEQUATE (LCEAMN01GBQ661S)"
+    },
+    "EA": {
+      "direct_cash_flow_fiscal": "MEASUREMENT_INADEQUATE & INSTITUTIONALLY_INAPPLICABLE (monetary union, no single sovereign treasury)",
+      "wages": "MEASUREMENT_INADEQUATE (missing harmonized series)"
+    },
+    "CAN": {
+      "direct_cash_flow_fiscal": "MEASUREMENT_INADEQUATE (no unauth FRED quarterly cash-flow primary balance)",
+      "wages": "MEASUREMENT_INADEQUATE (missing harmonized series)"
+    },
+    "AUS": {
+      "direct_cash_flow_fiscal": "MEASUREMENT_INADEQUATE (no unauth FRED quarterly cash-flow primary balance)",
+      "wages": "ADEQUATE (LCEAMN01AUQ661S)"
+    },
+    "JPN": {
+      "direct_cash_flow_fiscal": "MEASUREMENT_INADEQUATE (no unauth FRED quarterly cash-flow primary balance)",
+      "wages": "ADEQUATE (LCEAMN01JPQ661S)"
+    }
+  }
+}

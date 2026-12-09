@@ -1,0 +1,168 @@
+[
+  {
+    "case": "nested_inner_denominator_zero",
+    "relations_as_seen_by_solver": [
+      "Eq(1/(1 + 1/x), y)",
+      "Eq(x, -1)"
+    ],
+    "expected_check": "unsat",
+    "got_check": "unsat",
+    "expected_eq_consistent": false,
+    "got_eq_consistent": false,
+    "sound": true,
+    "seconds": 0.02,
+    "why": "At x=-1 the inner expression 1+1/x is 0, so 1/(1+1/x) is undefined; no admissible y exists."
+  },
+  {
+    "case": "nested_three_level_unique",
+    "relations_as_seen_by_solver": [
+      "Eq(1/(1 + 1/(1 + 1/x)), 3/5)"
+    ],
+    "expected_check": "unique",
+    "got_check": "unique",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": true,
+    "sound": true,
+    "seconds": 0.01,
+    "why": "1/(1+1/(1+1/x)) = 3/5  =>  x = 2 (check: 1+1/2=3/2; 1+2/3=5/3; 3/5). Must not be lost."
+  },
+  {
+    "case": "denominator_vanishes_only_complex",
+    "relations_as_seen_by_solver": [
+      "Eq(x/(x**2 + 1), 1/2)"
+    ],
+    "expected_check": "unique",
+    "got_check": "finite_multiple",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": true,
+    "sound": false,
+    "seconds": 0.01,
+    "why": "x/(x^2+1)=1/2 => (x-1)^2=0 => x=1; x^2+1 never 0 on reals."
+  },
+  {
+    "case": "autocancel_hidden_denominator",
+    "relations_as_seen_by_solver": [
+      "Eq(x, 2)",
+      "Eq(y, 0)"
+    ],
+    "expected_check": "unsat",
+    "got_check": "unique",
+    "expected_eq_consistent": false,
+    "got_eq_consistent": true,
+    "sound": false,
+    "seconds": 0.0,
+    "why": "As written, x*y/y is undefined at y=0. SymPy auto-cancels x*y/y -> x before the solver sees it, so the written denominator is lost (construction-time, not solver, unsoundness)."
+  },
+  {
+    "case": "removable_singularity_not_autocancelled",
+    "relations_as_seen_by_solver": [
+      "Eq((x**2 - 1)/(x - 1), 2)"
+    ],
+    "expected_check": "unsat",
+    "got_check": "unsat",
+    "expected_eq_consistent": false,
+    "got_eq_consistent": false,
+    "sound": true,
+    "seconds": 0.0,
+    "why": "(x^2-1)/(x-1)=2 => x+1=2 => x=1, but x=1 makes the written denominator 0: no admissible solution."
+  },
+  {
+    "case": "ratio_conflict_with_free_dimension",
+    "relations_as_seen_by_solver": [
+      "Eq(x/y, z)",
+      "Eq(x/y, z + 1)",
+      "True"
+    ],
+    "expected_check": "unsat",
+    "got_check": "unsat",
+    "expected_eq_consistent": false,
+    "got_eq_consistent": false,
+    "sound": true,
+    "seconds": 0.0,
+    "why": "x/y=z and x/y=z+1 contradict wherever defined (w free)."
+  },
+  {
+    "case": "denominator_in_inequality",
+    "relations_as_seen_by_solver": [
+      "Eq(y, 0)",
+      "Eq(x, 1)",
+      "x/y > 0"
+    ],
+    "expected_check": "unsat",
+    "got_check": "CRASH: TypeError: Invalid comparison of non-real zoo",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": true,
+    "sound": false,
+    "seconds": 0.0,
+    "why": "x/y > 0 is undefined at y=0. Equalities alone are consistent (eq_consistent ignores inequalities)."
+  },
+  {
+    "case": "max_in_equality",
+    "relations_as_seen_by_solver": [
+      "Eq(Max(0, x), 1)",
+      "Eq(x, 1)"
+    ],
+    "expected_check": "unique",
+    "got_check": "CRASH: PolynomialError: Max(0, x) contains an element of the set of generators.",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": "CRASH: PolynomialError: Max(0, x) contains an element of the set of generators.",
+    "sound": false,
+    "seconds": 0.0,
+    "why": "Max(x,0)=1 with x=1 has the unique solution x=1. Groebner bases cannot represent Max."
+  },
+  {
+    "case": "sqrt_denominator",
+    "relations_as_seen_by_solver": [
+      "Eq(1/sqrt(xp), yp)",
+      "Eq(xp, 4)"
+    ],
+    "expected_check": "unique",
+    "got_check": "CRASH: PolificationFailed: Cannot construct a polynomial from 1",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": "CRASH: PolificationFailed: Cannot construct a polynomial from 1",
+    "sound": false,
+    "seconds": 0.0,
+    "why": "1/sqrt(4)=1/2, unique positive solution."
+  },
+  {
+    "case": "positive_dimension_positivity_infeasible",
+    "relations_as_seen_by_solver": [
+      "False"
+    ],
+    "expected_check": "unsat_or_unsat_sampled",
+    "got_check": "unsat",
+    "expected_eq_consistent": false,
+    "got_eq_consistent": false,
+    "sound": true,
+    "seconds": 0.0,
+    "why": "xp+yp=0 has no solution with xp,yp>0. SymPy's assumption system folds Eq(xp+yp,0) to False at construction, so both entry points answer correctly (although eq_consistent's docstring says positivity is ignored)."
+  },
+  {
+    "case": "double_root_counted_twice",
+    "relations_as_seen_by_solver": [
+      "Eq(x**2 - 2*x + 1, 0)",
+      "Eq(y, 2*x)"
+    ],
+    "expected_check": "unique",
+    "got_check": "finite_multiple",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": true,
+    "sound": false,
+    "seconds": 0.0,
+    "why": "(x-1)^2=0 has exactly one solution x=1, y=2. all_roots() returns roots with multiplicity, so the zero-dimensional branch counts it twice (determinacy misclassification; present since e4b3983)."
+  },
+  {
+    "case": "near_degenerate_roots",
+    "relations_as_seen_by_solver": [
+      "Eq((x - 1/1000000000000000000000000000000)*(x + 1/1000000000000000000000000000000), 0)",
+      "Eq(x*y, 1)"
+    ],
+    "expected_check": "finite_multiple",
+    "got_check": "finite_multiple",
+    "expected_eq_consistent": true,
+    "got_eq_consistent": true,
+    "sound": true,
+    "seconds": 0.01,
+    "why": "x = +/-1e-30 are distinct admissible roots; y=1/x is defined at both."
+  }
+]

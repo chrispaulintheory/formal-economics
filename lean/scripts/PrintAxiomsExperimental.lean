@@ -1,0 +1,33 @@
+import FormalEconomics.Experimental.Disagreement
+import FormalEconomics.Experimental.JointModel
+
+-- Axiom audit for the experimental modules (Milestone 2 revised in Milestone 3, and Milestone 3).
+-- Regenerate the list with research/milestone-3/tools/verify_all.sh.
+#print axioms FormalEconomics.Experimental.Disagreement.Determinacy.active_exists_unique
+#print axioms FormalEconomics.Experimental.Disagreement.Determinacy.active_unique
+#print axioms FormalEconomics.Experimental.Disagreement.Determinacy.passive_every_price
+#print axioms FormalEconomics.Experimental.Disagreement.Determinacy.passive_indeterminate
+#print axioms FormalEconomics.Experimental.Disagreement.Determinacy.same_equation_different_rule
+#print axioms FormalEconomics.Experimental.Disagreement.Residual.both_closures_fit
+#print axioms FormalEconomics.Experimental.Disagreement.Residual.residual_backing_always_fits
+#print axioms FormalEconomics.Experimental.Disagreement.Residual.residual_capacity_always_fits
+#print axioms FormalEconomics.Experimental.Disagreement.Residual.backing_measure_can_refute
+#print axioms FormalEconomics.Experimental.Disagreement.Residual.separation_example
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Definitions.same_word_different_truth
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Definitions.continuous_implies_some
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Definitions.continuous_but_not_accelerating
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Accounting.wordings_equivalent
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Accounting.wordings_differ_with_revaluation
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Closures.closures_incompatible
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Closures.each_closure_satisfiable
+#print axioms FormalEconomics.Experimental.Disagreement.Controls.Closures.compatible_with_cost_shock
+#print axioms FormalEconomics.Experimental.JointModel.ftpl_exists_unique
+#print axioms FormalEconomics.Experimental.JointModel.fiscal_core_iff
+#print axioms FormalEconomics.Experimental.JointModel.fiscal_core_unsat
+#print axioms FormalEconomics.Experimental.JointModel.fiscal_core_minimal
+#print axioms FormalEconomics.Experimental.JointModel.euler_core_unsat
+#print axioms FormalEconomics.Experimental.JointModel.euler_core_minimal
+#print axioms FormalEconomics.Experimental.JointModel.active_passive_same_path
+#print axioms FormalEconomics.Experimental.JointModel.rules_differ_off_path
+#print axioms FormalEconomics.Experimental.JointModel.conflict_steady_state
+#print axioms FormalEconomics.Experimental.JointModel.conflict_inflation_positive_iff

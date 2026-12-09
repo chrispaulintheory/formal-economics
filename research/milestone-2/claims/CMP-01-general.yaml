@@ -1,0 +1,149 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
+id: CMP-01
+kind: comparison
+title: General theories - FTPL price-level determination vs MMT demand/capacity/conflict inflation
+left: C-FTPL-GEN
+right: C-MMT-GEN
+
+# Question alignment comes first: are they answering the same question?
+question_alignment:
+  left_question_type: [equilibrium_determinant, initiating_cause, transmission_mechanism]
+  right_question_type: [initiating_cause, transmission_mechanism, policy_lever, equilibrium_determinant]
+  revision_note: M3 - both sides re-encoded symmetrically (review SA-3).
+  same_explanandum: false
+  note: >-
+    FTPL explains the equilibrium level of prices (and unexpected inflation) given
+    policy rules; MMT explains a continuing rise in prices through spending,
+    capacity and conflict. Under MMT-01 a once-off level jump is not inflation at
+    all. They overlap only where an FTPL level shock propagates into a multi-period
+    rise (long debt, sticky prices) or where MMT names a level anchor (JG, MMT-09).
+
+shared:
+  - {kind: partial_agreement, text: 'Tax receivability is one reason fiat money is valued.', left: FTPL-08, right: MMT-08,
+     qualification: 'M3 (review PS-2, SA-7) - for Cochrane it is sufficient but not essential (FTPL-24) and he separates it from price-level determination (FTPL-27); for MWW it is the foundation of money. Not a shared premise; see D8.'}
+  - {kind: boundary, text: 'Government treated as consolidated currency issuer.', left: P7, right: none (implicit in Kelton "Uncle Sam")}
+  - {kind: accounting_identity, text: 'Budget/flow identities: government deficit = non-government surplus; nominal spending = P*Y.', left: P1, right: P1, lean: Controls.Accounting.wordings_equivalent}
+  - {kind: mechanism_stage, text: 'Excess spending attempts bid up prices.', left: FTPL-07, right: MMT-12}
+  - {kind: methodological, text: 'Each author concedes their own data underidentify the initiating cause.', left: FTPL-06, right: MMT-05}
+
+disagreements:
+  - id: D1
+    aspect: semantic
+    types: [1]
+    left: {claim: C-FTPL-GEN, term: inflation.period_change}
+    right: {claim: C-MMT-GEN, premise: P9}
+    summary: '"Inflation" = any period change in P (FTPL) vs continuous rise only, excluding once-off jumps (MMT).'
+    resolvable_by: definition
+    status: open_after_relabelling
+    revision_note: >-
+      M3 (review SA-5) - relabelling removes the verbal clash but not the substantive one: the
+      two theories still explain different explananda (a level vs a continuing rise), and FTPL
+      with long debt and sticky prices (FTPL-29) does predict a multi-period rise, so the
+      explananda overlap empirically.
+    lean: Controls.Definitions.same_word_different_truth
+  - id: D2
+    aspect: semantic
+    types: [1, 7]
+    left: {claim: C-FTPL-GEN, term: taxes via surplus.real_primary (expected future)}
+    right: {claim: C-MMT-GEN, term: taxes.reduce_current_private_spending}
+    summary: Both say taxes matter for inflation; FTPL via expected future surpluses backing debt, MMT via current withdrawal of spending power.
+    resolvable_by: definition_then_data
+    status: open
+    revision_note: M3 (review SA-5) - not resolved; the dynamic models give the two tax channels different signs of effect on date-1 prices (research/milestone-3/DYNAMIC_MODEL_COMPARISON.md).
+  - id: D3
+    aspect: ontological
+    types: [3, 8]
+    left: {claim: C-FTPL-GEN, premise: P6}
+    right: {claim: C-MMT-GEN, premise: P3}
+    summary: >-
+      Productive capacity is a constant endowment (not a variable) in the FTPL base
+      model; it is MMT's central state variable. Conversely, expected PV of surpluses
+      has no counterpart in MMT's mechanism.
+    resolvable_by: model_extension
+    status: open
+  - id: D4
+    aspect: mathematical
+    types: [5]
+    left: {claim: C-FTPL-GEN, premise: P6}
+    right: {claim: C-MMT-GEN, premise: P2}
+    summary: Flexible prices vs mark-up pricing with output absorbing demand below capacity.
+    resolvable_by: data
+    status: open
+    lean: Controls.Closures.closures_incompatible
+  - id: D5
+    aspect: causal
+    types: [7, 11]
+    left: {claim: C-FTPL-GEN, premise: P8}
+    right: {claim: C-MMT-GEN, premise: P4}
+    summary: >-
+      Each derives a price movement from an equation that also holds under the
+      opposite causal reading: B/P = S (FTPL-05, FTPL-06) and nominal spending = P*Y
+      (MMT-03). Causal direction in both comes from behavioural or policy premises
+      (FTPL P4 active rule; MMT P2/P4 mark-up and capacity), not the identity.
+    resolvable_by: identification
+    status: open
+    lean: Determinacy.same_equation_different_rule
+  - id: D6
+    aspect: institutional
+    types: [4, 6]
+    left: {claim: C-FTPL-GEN, premise: P4}
+    right: {claim: C-MMT-GEN, premise: none}
+    summary: >-
+      FTPL needs a claim about fiscal behaviour off equilibrium (active rule); MMT's
+      inflation account is silent on it, and its own price-level anchor (MMT-09)
+      needs a Job Guarantee that did not exist in 2021-23 US.
+    resolvable_by: institutional_research
+    status: open
+  - id: D7
+    aspect: behavioural
+    types: [6, 10]
+    left: {claim: C-FTPL-GEN, premise: P2}
+    right: {claim: C-MMT-GEN, premise: P5}
+    summary: >-
+      FTPL propagation via bond-wealth spending; MMT propagation via wage/mark-up
+      conflict. Not contradictory: different stages (trigger vs propagation) of a
+      possible common process.
+    resolvable_by: data
+    status: open
+    evidence_m3: >-
+      Coexistence is NOT automatic. With prices predetermined by conflict, the joint model is
+      inconsistent (unique 7-block minimal conflict; Lean JointModel.fiscal_core_unsat and
+      fiscal_core_minimal). With a same-period demand-pull term and no terminal output
+      condition it is consistent, and admissible (output at or below capacity) only for a
+      large enough final surplus (s3 >= about 76 in the calibration).
+    lean: [JointModel.fiscal_core_unsat, JointModel.fiscal_core_minimal]
+  - id: D8
+    aspect: institutional
+    types: [3, 5]
+    left: {claim: C-FTPL-GEN, term: money value.tax_receivability}
+    right: {claim: C-MMT-GEN, premise: none}
+    summary: >-
+      Added in M3 (review PS-2). Tax receivability is sufficient but not essential for
+      Cochrane (FTPL-24) and is kept separate from price-level determination (FTPL-27);
+      it is foundational for MWW (MMT-08). Previously listed as shared.
+    resolvable_by: definition
+    status: open
+
+compatibility:
+  verdict: conditionally_compatible
+  verdict_basis_m3: >-
+    M3 (review SA-4): the M2 verdict was asserted without a joint model. It is now supported
+    by one: research/milestone-3/models (exact algebra) shows a joint model that is consistent
+    under stated conditions and inconsistent under others. Conditions below are revised to
+    match. The consistent case is computed in Python with exact arithmetic; only the
+    inconsistent case is proved in Lean.
+  conditions:
+    - Read FTPL as a theory of the level/trigger and MMT as a theory of transmission and propagation.
+    - Replace FTPL's constant endowment with a capacity-constrained supply side (Cochrane's sticky-price versions move in this direction).
+  incompatible_if:
+    - Both closures are applied to the same impact period with flexible prices (FTPL) and horizontal supply below capacity (MMT) - see D4 and Lean Controls.Closures.
+  not_established:
+    - (M2 text, superseded) That combining the mechanisms yields a coherent model. No such joint model was built here.
+  established_m3:
+    - Prices predetermined by conflict + active fiscal policy at every date + peg + Euler + terminal condition is inconsistent (Lean, JointModel).
+    - Prices responding to current demand + the same fiscal and monetary blocks is consistent; the fiscal valuation equation then pins the output path, and output stays within capacity only for a large enough final surplus (Python, exact).
+empirical_distinguishability: partly; see EMPIRICAL_DISCRIMINATION.md sections 3-4
+observational_equivalence_note: Within FTPL vs passive-fiscal models, the author asserts equivalence on equilibrium time series (FTPL-06). No such theorem relates FTPL to MMT as a whole.
+unresolved:
+  - Can expected backing (FTPL) and slack/bottlenecks (MMT) be measured independently of the inflation outcome?
+  - Is the US fiscal regime active or passive in 2021? Not readable from equilibrium data.

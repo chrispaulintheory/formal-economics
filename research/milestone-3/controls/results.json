@@ -1,0 +1,46 @@
+{
+ "C1_equivalent_wording": {
+  "expected": "equivalent (type 2)",
+  "observed": "identical unique solutions",
+  "passed": true
+ },
+ "C4_observationally_equivalent": {
+  "expected": "same baseline path (type 11); differ under an intervention",
+  "observed": "baseline identical=True; after transfer P1: active 1.0822 vs passive 1.0244",
+  "passed": true,
+  "finding": "The debugger reports equivalence only for the scenarios it is asked to compare; it has no general equivalence test. Lean active_passive_same_path proves the general statement for the two-period core."
+ },
+ "C5_genuine_contradiction": {
+  "expected": "unsat with a MUS (type 9)",
+  "observed": "MUS=['BUDGET', 'FISCAL_ACTIVE_EARLY', 'FISCAL_ACTIVE_LATE', 'PEG', 'PRICES_CONFLICT', 'TERMINAL', 'WAGES_CONFLICT']; unique=True",
+  "passed": true
+ },
+ "C6_compatible_but_unsupported": {
+  "expected": "consistent, AND flagged as lacking empirical support",
+  "observed": "debugger status=unique; no evidence check in the debugger",
+  "passed": false,
+  "finding": "FAILURE (documented): satisfiability is reported without any evidence status. Mitigation: verdicts must be joined with mechanism-library evidence fields; not automated."
+ },
+ "C8_accounting_consistent_poor_prediction": {
+  "expected": "accounting check passes; predictive check fails; reported on separate axes",
+  "observed": "MMT_SFC contains BUDGET and GOODS and closes; its conflict-shock implication (stagflation) corresponds to F3, whose primary cell failed (forecast/results.json)",
+  "passed": true,
+  "finding": "Separation holds only because the two checks live in different tools; no single report joins them (see standards table)."
+ },
+ "C2_similar_wording_incompatible": {
+  "expected": "type 1",
+  "lean": "Controls.Definitions.same_word_different_truth, continuous_but_not_accelerating",
+  "passed": true
+ },
+ "C3_same_math_different_causal": {
+  "expected": "type 7",
+  "lean": "Determinacy.same_equation_different_rule; JointModel.rules_differ_off_path",
+  "passed": true
+ },
+ "C7_correct_proof_false_premise": {
+  "expected": "logically valid, empirically rejected; flagged on separate axes",
+  "observed": "MMT_CONFLICT (Euler + passive late surplus) proves transfer neutrality exactly (models/results/statics.json); both schools' sources reject neutrality for 2021",
+  "passed": false,
+  "finding": "FAILURE (documented): neither Lean nor the debugger marks a valid result whose premise is contested; only the mechanism library's contradicting_evidence field (M-RICARDIAN) records it, by hand."
+ }
+}

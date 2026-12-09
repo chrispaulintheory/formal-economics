@@ -1,0 +1,100 @@
+{
+  "fetched_at_utc": "2026-12-09T03:01:41.455050+00:00",
+  "required_series": {
+    "FYGFDPUN": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYGFDPUN",
+      "sha256": "829270267f4e348319fded79083c78543b4607fcd6863a52e651edd15c044f3d",
+      "rows": 226,
+      "first_obs": "1970-01-01",
+      "last_obs": "2026-04-01"
+    },
+    "GCE": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GCE",
+      "sha256": "4c1066d18a03767c7412ebb2cb998a5bf441d1ee3bdc77c6e16ac70e01b5420f",
+      "rows": 319,
+      "first_obs": "1947-01-01",
+      "last_obs": "2026-07-01"
+    },
+    "W019RCQ027SBEA": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=W019RCQ027SBEA",
+      "sha256": "65e3c5d0e6454e3d5d027afaeaaa9defe230ccf1e999fa3f295402afae923b19",
+      "rows": 269,
+      "first_obs": "1959-07-01",
+      "last_obs": "2026-07-01"
+    },
+    "IGREA": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IGREA",
+      "sha256": "c21997caf4bf1f5a9670c424f44ea90558e9dbf953610274f26e3fc9b65bdeb0",
+      "rows": 705,
+      "first_obs": "1968-01-01",
+      "last_obs": "2026-09-01"
+    },
+    "INDPRO": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+      "sha256": "a21151ab655b27472b4f1d0a0ff5d6f72d85f99334ca2b9527cc4d6629465554",
+      "rows": 1294,
+      "first_obs": "1919-01-01",
+      "last_obs": "2026-10-01"
+    },
+    "PPIENG": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PPIENG",
+      "sha256": "5cd0cc1d3fc147701a5a31b396fb013a5de04b766e73bd76fc5d72a0ae0ef5b8",
+      "rows": 1210,
+      "first_obs": "1926-01-01",
+      "last_obs": "2026-10-01"
+    },
+    "MCOILWTICO": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILWTICO",
+      "sha256": "af337e7ccdbfac34dc100f2d13e9b9af38635c30d00cf159758a20204bf293f5",
+      "rows": 491,
+      "first_obs": "1986-01-01",
+      "last_obs": "2026-11-01"
+    }
+  },
+  "cross_country_fiscal_probes": {
+    "US_GG_NLB_IMF": {
+      "series_id": "GGXONLB_G01_GDP_PT",
+      "available": true,
+      "rows": 319,
+      "first_obs": "1947-01-01",
+      "last_obs": "2026-07-01",
+      "sha256": "4d486572ad2e9611d2739aa0d9cd0a2f146bcf78b74a8f7fc2eef6fdd2400be7"
+    },
+    "GBR_GG_NLB_OECD": {
+      "series_id": "GBRGGNLB",
+      "available": false,
+      "error": "FRED fetch failed for GBRGGNLB: HTTP Error 404: Not Found"
+    },
+    "CAN_GG_NLB_OECD": {
+      "series_id": "CANGGNLB",
+      "available": false,
+      "error": "FRED fetch failed for CANGGNLB: HTTP Error 404: Not Found"
+    },
+    "AUS_GG_NLB_OECD": {
+      "series_id": "AUSGGNLB",
+      "available": false,
+      "error": "FRED fetch failed for AUSGGNLB: HTTP Error 404: Not Found"
+    },
+    "JPN_GG_NLB_OECD": {
+      "series_id": "JPNGGNLB",
+      "available": false,
+      "error": "FRED fetch failed for JPNGGNLB: HTTP Error 404: Not Found"
+    },
+    "US_FED_SURPLUS_NIPA": {
+      "series_id": "M318501Q027NBEA",
+      "available": true,
+      "rows": 266,
+      "first_obs": "1959-07-01",
+      "last_obs": "2025-10-01",
+      "sha256": "93eb5918875b94d8c20742c47511d1b2ac3180d7860aa7e8cc84835433241a53"
+    },
+    "US_GG_NET_LEND": {
+      "series_id": "AD01RC1Q027SBEA",
+      "available": true,
+      "rows": 267,
+      "first_obs": "1960-01-01",
+      "last_obs": "2026-07-01",
+      "sha256": "759e853876924eb56edbd04d4d5006a517c0741d6c28e0caccd89579f4957f79"
+    }
+  }
+}

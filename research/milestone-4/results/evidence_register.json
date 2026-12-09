@@ -1,0 +1,271 @@
+{
+  "revision_status": "POST_M4_REVIEW_RELABELED_NOT_RETUNED",
+  "multiple_testing_note": "0 / 583 US DM tests survive Holm or Benjamini-Hochberg adjustment at q < 0.10 (see results/multiple_testing_summary.json).",
+  "cross_country_conditional_status": "WITHDRAWN (debt-implied primary surplus mathematically embeds realized CPI inflation, GDP growth, and market-value bond swings).",
+  "mechanisms": [
+    {
+      "mechanism_id": "M1_DEMAND_SLACK",
+      "name": "Demand-Driven Price Pressure (Linear Phillips Curve)",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "Developer World A recovered, but failed independent blind World A (3/8 strong, 0/8 weak when lag structure differs); false-identified 2/8 in D1",
+        "predictively_useful_unconditional_us": "no_measurable_gain (not significant after Holm/BH)",
+        "predictively_useful_conditional_us": "no_measurable_gain (not significant after Holm/BH)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "unconditional spread within MC noise (~0.02); cross-country conditional WITHDRAWN (fiscal leak)",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "high (uses u_gap^2 not TCU; latent NAIRU)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": -0.0279,
+        "lomo_uncond_4q_delta": -0.0357,
+        "lomo_uncond_4q_raw_dm_p": 0.666,
+        "lomo_cond_1q_delta": 0.0624,
+        "lomo_cond_4q_delta": 0.0145,
+        "lomo_cond_4q_raw_dm_p": 0.6877,
+        "standalone_us_uncond_4q_rmse": 2.531,
+        "standalone_us_cond_4q_rmse": 2.5375,
+        "panel6_uncond_4q_rmse": 2.5745,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "No measurable contribution in 2020-2025 with lagged u_gap; observable TCU performed better in US CPI sensitivity.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (Delta_pi_M1(t) = kappa_lin * slack_{t-1}), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "REVISE_MEASUREMENT_AND_LAGS"
+    },
+    {
+      "mechanism_id": "M2_CAPACITY_NONLINEAR",
+      "name": "Nonlinear Capacity Constraints / Reverse-L Bottleneck Pricing",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "Not isolated cleanly; blind World A recovery only 3/8 strong",
+        "predictively_useful_unconditional_us": "INERT_NOT_TESTED (kappa_nl pinned near 0 by bounds/penalties; H02 vs T02 diff 0.006 is below MC noise ~0.02)",
+        "predictively_useful_conditional_us": "INERT_NOT_TESTED (kappa_nl pinned near 0 by bounds/penalties)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "INERT_NOT_TESTED (collapsed to T02 in GBR/EA/CAN/JPN); cross-country conditional WITHDRAWN",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "high (uses u_gap^2 not TCU; latent NAIRU)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.0,
+        "lomo_uncond_4q_delta": 0.0,
+        "lomo_uncond_4q_raw_dm_p": 0.3278,
+        "lomo_cond_1q_delta": 0.0,
+        "lomo_cond_4q_delta": 0.0,
+        "lomo_cond_4q_raw_dm_p": 0.514,
+        "standalone_us_uncond_4q_rmse": 2.531,
+        "standalone_us_cond_4q_rmse": 2.5375,
+        "panel6_uncond_4q_rmse": 2.5985,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Switched off by estimator bounds/penalties and used unemployment^2 rather than physical capacity (TCU). Must NOT be reported as rejected by data.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (Delta_pi_M2(t) = kappa_nl * max(0, slack_{t-1})^2), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "NOT_TESTED_INERT_IN_M4_REBUILD_IN_M5"
+    },
+    {
+      "mechanism_id": "M3_ENERGY_IMPORT_SUPPLY",
+      "name": "Energy & Import Cost-Push Supply Transmission",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "Recovered 8/8 in independent blind World B strong (3/8 weak); 1/8 false ID in D2",
+        "predictively_useful_unconditional_us": "harmful_unconditionally (-11.4% LOMO; unpredictable future oil via AR(1))",
+        "predictively_useful_conditional_us": "helpful_ONLY_given_realized_future_oil (+14.6% LOMO; NOT significant after Holm/BH; OLS twin beats T02 by 12-17%)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "unconditional H01 spread (0.065 vs null) small; cross-country conditional WITHDRAWN (fiscal leak)",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "low_to_moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": -0.1943,
+        "lomo_uncond_4q_delta": -0.2953,
+        "lomo_uncond_4q_raw_dm_p": 0.1594,
+        "lomo_cond_1q_delta": 0.6129,
+        "lomo_cond_4q_delta": 0.2928,
+        "lomo_cond_4q_raw_dm_p": 0.3579,
+        "standalone_us_uncond_4q_rmse": 2.5243,
+        "standalone_us_cond_4q_rmse": 2.0619,
+        "panel6_uncond_4q_rmse": 2.5378,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Conditional gain is the value of perfect foresight of future oil/import prices, not unconditional forecast skill; OLS twin with same inputs outperforms structural T02.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (Delta_pi_M3(t) = beta_oil * pi_oil_t + beta_oil_lag * pi_oil_{t-1} + beta_imp * pi_import_{t-1}), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_CONDITIONAL_ENERGY_PASSTHROUGH_ONLY"
+    },
+    {
+      "mechanism_id": "M4_WAGE_CONFLICT",
+      "name": "Wage-Price Interaction & Distributional Conflict",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "FAILED blind confounder F1: false-recovered CONFLICT 8/8 (DM p<=0.021) when wages were a non-causal proxy!",
+        "predictively_useful_unconditional_us": "slight_drag (-1.0% LOMO; not significant after Holm/BH)",
+        "predictively_useful_conditional_us": "modest_point_gain_not_significant (+3.4% LOMO, raw p=0.16; fails Holm/BH)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "harmed by missing wage data in CAN/EA; cross-country conditional WITHDRAWN",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "moderate (missing CAN/EA wages; ULC vs AHE)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.053,
+        "lomo_uncond_4q_delta": -0.0264,
+        "lomo_uncond_4q_raw_dm_p": 0.2668,
+        "lomo_cond_1q_delta": 0.0267,
+        "lomo_cond_4q_delta": 0.068,
+        "lomo_cond_4q_raw_dm_p": 0.1588,
+        "standalone_us_uncond_4q_rmse": 2.5245,
+        "standalone_us_cond_4q_rmse": 2.5341,
+        "panel6_uncond_4q_rmse": 2.5385,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Blind world F1 proves forecast improvement from wage series cannot separate wage-push conflict from a non-causal proxy responding to hidden shocks.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (pi_w_t = c_w + alpha_w * pi_{t-1} + gamma_w * slack_{t-1} - theta_w * omega_gap_{t-1}; Delta_pi_M4(t) = lam_w * (pi_w_{t-1} - g_prod_bar) + theta_f * omega_gap_{t-1}; omega_gap_t = omega_gap_{t-1} + (pi_w_t - pi_t - g_prod_bar) / 4), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "RETAIN_AS_UNIDENTIFIED_REQUIRES_CAUSAL_DESIGN"
+    },
+    {
+      "mechanism_id": "M5_EXPECTATIONS_ANCHORED",
+      "name": "Inflation Expectations Channel (Anchored Survey / Adaptive)",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "Poor recovery in independent blind World C (3/8 conditional, 2/8 unconditional)",
+        "predictively_useful_unconditional_us": "unestablished (+1.2% LOMO, raw p=0.64; anchoring partly hard-coded in pi_exp_adaptive 0.60/0.15/0.25)",
+        "predictively_useful_conditional_us": "unestablished (+5.6% LOMO, raw p=0.41; fails Holm/BH; OLS twin beats H01 by 17%)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "unconditional H01 edge (0.065 vs null) reflects hard-coded 2% shrinkage; cross-country conditional WITHDRAWN",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "high (hard-coded 0.60/0.15/0.25 anchoring; MICH 12M-as-1Q mismatch)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.1307,
+        "lomo_uncond_4q_delta": 0.0312,
+        "lomo_uncond_4q_raw_dm_p": 0.6371,
+        "lomo_cond_1q_delta": 0.1001,
+        "lomo_cond_4q_delta": 0.1113,
+        "lomo_cond_4q_raw_dm_p": 0.4052,
+        "standalone_us_uncond_4q_rmse": 2.5522,
+        "standalone_us_cond_4q_rmse": 2.0652,
+        "panel6_uncond_4q_rmse": 2.5011,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Anchoring is partly imposed by data construction (C6) rather than estimated; MICH is a 12-month expectation used as 1-quarter (horizon mismatch). Testable prospectively in US H09 vs adaptive (~1 pp spread).",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (pi_base_t = psi * pi_e_t + (1 - psi) * pi_{t-1}; pi_e_{t+1} = (1 - lam_e - anc_e) * pi_e_t + lam_e * pi_t + anc_e * pi_star), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "REBUILD_EXPECTATIONS_AND_TEST_PROSPECTIVELY"
+    },
+    {
+      "mechanism_id": "M6_FISCAL_TRANSFER_DEMAND",
+      "name": "SFC Fiscal-Transfer & Disposable-Income Demand Channel",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "Not independently identifiable in current probe suite",
+        "predictively_useful_unconditional_us": "INERT_NOT_TESTED (+0.08% LOMO; C4 perturbation moves inflation only 0.005 pp)",
+        "predictively_useful_conditional_us": "INERT_NOT_TESTED (+0.79% LOMO; raw p=0.15)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "cross-country conditional WITHDRAWN (debt-implied surplus leaks realized inflation/GDP)",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "low_to_moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.0,
+        "lomo_uncond_4q_delta": 0.0021,
+        "lomo_uncond_4q_raw_dm_p": 0.6147,
+        "lomo_cond_1q_delta": 0.0,
+        "lomo_cond_4q_delta": 0.0159,
+        "lomo_cond_4q_raw_dm_p": 0.1517,
+        "standalone_us_uncond_4q_rmse": 2.6745,
+        "standalone_us_cond_4q_rmse": 2.1182,
+        "panel6_uncond_4q_rmse": 2.5385,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Virtually inert under current bounds/penalties; needs disaggregated household transfers and cash-flow OECD/IMF primary balances with placebo tests in Milestone 5.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (slack_t = rho_s * slack_{t-1} - sigma_r * (i_{t-1} - pi_e_{t-1} - r_star) + phi_fis * (-s_prim_{t-1} - d_bar) + phi_w * d_b_{t-1}; s_prim_t = s_bar + tau_y * slack_t + gamma_b * (b_{t-1} - b_bar)), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "NOT_TESTED_INERT_IN_M4_REBUILD_IN_M5"
+    },
+    {
+      "mechanism_id": "M7_FISCAL_VALUATION_FTPL",
+      "name": "Fiscal Backing & Debt Valuation Channel (FTPL Operational Proxy)",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "sovereign_fiat_only (explicit scope caveat in Euro Area monetary union)",
+        "independent_blind_synthetic_controls": "FAILED blind confounder F2: false-recovered FISCAL_VALUATION 7/8 when deficits merely responded to a hidden shock!",
+        "predictively_useful_unconditional_us": "predictive_association_with_fiscal_size_one_episode_NOT_mechanism_specific (US 2020-2022 only; phi=-0.053 unconstrained pre-2020; survives 4Q timing placebo; fails Holm/BH: full-family BH q>=0.28, 8-test LOMO BH q=0.21; matched by plain lagged-proxy OLS)",
+        "predictively_useful_conditional_us": "not_significant (+3.4% LOMO, raw p=0.13; fails Holm/BH)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "does NOT generalize unconditionally; cross-country conditional WITHDRAWN (debt-implied surplus leaks realized inflation/GDP); EA category error",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "very_high (GFDEGDQ188S includes intragov debt; expected PV surpluses unmeasured; survives 4Q timing placebo)"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.1096,
+        "lomo_uncond_4q_delta": 0.0934,
+        "lomo_uncond_4q_raw_dm_p": 0.0266,
+        "lomo_cond_1q_delta": 0.1282,
+        "lomo_cond_4q_delta": 0.0686,
+        "lomo_cond_4q_raw_dm_p": 0.131,
+        "standalone_us_uncond_4q_rmse": 2.3001,
+        "standalone_us_cond_4q_rmse": 2.3394,
+        "panel6_uncond_4q_rmse": 2.5636,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Predictive association with fiscal size in one episode; placebo-robust (shifting fiscal data 4Q late preserves ~3.5% gain), hence NOT mechanism-specific evidence for FTPL. Requires public debt (FYGFDPUN), CBO expected-surplus vintages, and dated policy-event tests.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (unfunded_t = max(0, (-s_prim_{t-1} - d_bar) - gamma_pass * (b_{t-1} - b_bar)) + 0.25 * max(0, d_b_{t-1}); Delta_pi_M7(t) = phi_ftpl * unfunded_t), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "UNIDENTIFIED_PLACEBO_ROBUST_REBUILD_IN_M5"
+    },
+    {
+      "mechanism_id": "M8_MONETARY_CREDIT",
+      "name": "Monetary Policy Transmission & Private Credit / Debt-Service Channel",
+      "categories": {
+        "symbolic_equation_inventory_checked": true,
+        "estimated_model_verified_accounting_coupled": "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)",
+        "institutionally_supported": "supported_across_all_6_economies",
+        "independent_blind_synthetic_controls": "Embedded in closure; credit channel not isolated",
+        "predictively_useful_unconditional_us": "INERT_NOT_TESTED (delta_cr = delta_ds = 0 on bound; T07 identical to T01)",
+        "predictively_useful_conditional_us": "INERT_NOT_TESTED (+0.01% LOMO)",
+        "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+        "cross_country_evidence": "INERT_NOT_TESTED; cross-country conditional WITHDRAWN",
+        "supported_by_causal_identification": "NOT_CAUSALLY_IDENTIFIED (blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)",
+        "sensitive_to_measurement_choices": "low_to_moderate"
+      },
+      "quantitative_evidence_us_2020_2025": {
+        "lomo_uncond_1q_delta": 0.0,
+        "lomo_uncond_4q_delta": 0.0001,
+        "lomo_uncond_4q_raw_dm_p": 0.4607,
+        "lomo_cond_1q_delta": 0.0,
+        "lomo_cond_4q_delta": 0.0001,
+        "lomo_cond_4q_raw_dm_p": 0.4058,
+        "standalone_us_uncond_4q_rmse": 2.5126,
+        "standalone_us_cond_4q_rmse": 2.5152,
+        "panel6_uncond_4q_rmse": 2.5402,
+        "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
+        "null_S01_us_uncond_4q_rmse": 2.531,
+        "null_S01_us_cond_4q_rmse": 2.5375
+      },
+      "post_review_caveat": "Credit/debt-service parameters pinned at zero by bounds/penalties; must NOT be reported as rejected by the data.",
+      "specification_vs_mechanism_note": "Evidence reflects this specific parametric quarterly specification (i_t = max(i_floor, rho_i * i_{t-1} + (1 - rho_i) * (r_star + pi_star + phi_pi * (pi_t - pi_star) + phi_y * slack_t)); Delta_slack_M8(t) = -sigma_r * (i_{t-1} - pi_e_{t-1} - r_star) + delta_cr * d_cr_{t-1} - delta_ds * (ds_{t-1} - ds_bar)), NOT a definitive verdict on the broader economic concept.",
+      "disposition": "NOT_TESTED_INERT_IN_M4_REBUILD_IN_M5"
+    }
+  ]
+}

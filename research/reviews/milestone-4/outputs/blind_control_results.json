@@ -1,0 +1,3715 @@
+{
+ "conditional": {
+  "A_demand_strong": {
+   "n": 8,
+   "outcomes": {
+    "correct": 3,
+    "abstain": 4,
+    "wrong": 1
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 3,
+    "INSUFFICIENT_EVIDENCE": 4,
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 1
+   },
+   "recovered_families": {
+    "DEMAND": 3
+   },
+   "correct_rate": 0.375,
+   "correct_wilson95": [
+    0.137,
+    0.694
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.095,
+     "top_rmse_1q": 0.8886,
+     "null_rmse_1q": 0.9819,
+     "ar4_rmse_1q": 0.9816,
+     "dm_p_vs_null": 0.0421,
+     "lb_p": 0.45111,
+     "oos_r2": 0.7501,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1484,
+     "top_rmse_1q": 0.7496,
+     "null_rmse_1q": 0.8802,
+     "ar4_rmse_1q": 0.8255,
+     "dm_p_vs_null": 0.1154,
+     "lb_p": 0.18131,
+     "oos_r2": 0.8867,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0825,
+     "top_rmse_1q": 0.7583,
+     "null_rmse_1q": 0.8265,
+     "ar4_rmse_1q": 0.8003,
+     "dm_p_vs_null": 0.2295,
+     "lb_p": 0.61151,
+     "oos_r2": 0.8013,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.036,
+     "top_rmse_1q": 0.8253,
+     "null_rmse_1q": 0.8561,
+     "ar4_rmse_1q": 0.8857,
+     "dm_p_vs_null": 0.5202,
+     "lb_p": 0.13857,
+     "oos_r2": 0.209,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1094,
+     "top_rmse_1q": 0.7266,
+     "null_rmse_1q": 0.8159,
+     "ar4_rmse_1q": 0.8459,
+     "dm_p_vs_null": 0.0844,
+     "lb_p": 0.83355,
+     "oos_r2": 0.8196,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1522,
+     "top_rmse_1q": 0.7802,
+     "null_rmse_1q": 0.9203,
+     "ar4_rmse_1q": 0.949,
+     "dm_p_vs_null": 0.1176,
+     "lb_p": 0.5328,
+     "oos_r2": 0.7374,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 7703,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0557,
+     "top_rmse_1q": 0.6998,
+     "null_rmse_1q": 0.7411,
+     "ar4_rmse_1q": 0.7708,
+     "dm_p_vs_null": 0.383,
+     "lb_p": 0.21686,
+     "oos_r2": 0.6362,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2293,
+     "top_rmse_1q": 0.7689,
+     "null_rmse_1q": 0.9976,
+     "ar4_rmse_1q": 0.9358,
+     "dm_p_vs_null": 0.0383,
+     "lb_p": 0.9754,
+     "oos_r2": 0.9139,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "A_demand_weak": {
+   "n": 8,
+   "outcomes": {
+    "abstain": 5,
+    "wrong": 3
+   },
+   "statuses": {
+    "INSUFFICIENT_EVIDENCE": 5,
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 3
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0258,
+     "top_rmse_1q": 1.1195,
+     "null_rmse_1q": 1.1492,
+     "ar4_rmse_1q": 1.1674,
+     "dm_p_vs_null": 0.2735,
+     "lb_p": 0.22993,
+     "oos_r2": 0.5037,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0622,
+     "top_rmse_1q": 0.949,
+     "null_rmse_1q": 1.0119,
+     "ar4_rmse_1q": 0.9931,
+     "dm_p_vs_null": 0.1202,
+     "lb_p": 0.18571,
+     "oos_r2": 0.6576,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0046,
+     "top_rmse_1q": 0.8966,
+     "null_rmse_1q": 0.9007,
+     "ar4_rmse_1q": 0.8825,
+     "dm_p_vs_null": 0.3068,
+     "lb_p": 0.78063,
+     "oos_r2": 0.5518,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0007,
+     "top_rmse_1q": 0.9932,
+     "null_rmse_1q": 0.9939,
+     "ar4_rmse_1q": 0.9977,
+     "dm_p_vs_null": 0.7698,
+     "lb_p": 0.32926,
+     "oos_r2": 0.1206,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0296,
+     "top_rmse_1q": 0.8799,
+     "null_rmse_1q": 0.9067,
+     "ar4_rmse_1q": 0.9283,
+     "dm_p_vs_null": 0.2806,
+     "lb_p": 0.29353,
+     "oos_r2": 0.4753,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0484,
+     "top_rmse_1q": 0.9169,
+     "null_rmse_1q": 0.9635,
+     "ar4_rmse_1q": 0.9844,
+     "dm_p_vs_null": 0.3429,
+     "lb_p": 0.63935,
+     "oos_r2": 0.1735,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": -0.0035,
+     "top_rmse_1q": 0.8409,
+     "null_rmse_1q": 0.838,
+     "ar4_rmse_1q": 0.9038,
+     "dm_p_vs_null": 0.9405,
+     "lb_p": 0.40506,
+     "oos_r2": 0.3775,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0993,
+     "top_rmse_1q": 0.8978,
+     "null_rmse_1q": 0.9968,
+     "ar4_rmse_1q": 0.9886,
+     "dm_p_vs_null": 0.1734,
+     "lb_p": 0.89603,
+     "oos_r2": 0.6963,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "B_supply_strong": {
+   "n": 8,
+   "outcomes": {
+    "correct": 8
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 8
+   },
+   "recovered_families": {
+    "SUPPLY": 8
+   },
+   "correct_rate": 1.0,
+   "correct_wilson95": [
+    0.676,
+    1.0
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3801,
+     "top_rmse_1q": 1.1205,
+     "null_rmse_1q": 1.8076,
+     "ar4_rmse_1q": 1.7611,
+     "dm_p_vs_null": 0.0355,
+     "lb_p": 0.32786,
+     "oos_r2": 0.8486,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3834,
+     "top_rmse_1q": 1.2815,
+     "null_rmse_1q": 2.0785,
+     "ar4_rmse_1q": 1.7673,
+     "dm_p_vs_null": 0.0011,
+     "lb_p": 0.16364,
+     "oos_r2": 0.8507,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3442,
+     "top_rmse_1q": 0.904,
+     "null_rmse_1q": 1.3784,
+     "ar4_rmse_1q": 1.313,
+     "dm_p_vs_null": 0.0167,
+     "lb_p": 0.5665,
+     "oos_r2": 0.8523,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3003,
+     "top_rmse_1q": 1.3507,
+     "null_rmse_1q": 1.9304,
+     "ar4_rmse_1q": 1.8301,
+     "dm_p_vs_null": 0.0003,
+     "lb_p": 0.8499,
+     "oos_r2": 0.8115,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2566,
+     "top_rmse_1q": 1.1665,
+     "null_rmse_1q": 1.5692,
+     "ar4_rmse_1q": 1.4131,
+     "dm_p_vs_null": 0.0141,
+     "lb_p": 0.88162,
+     "oos_r2": 0.7977,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.4242,
+     "top_rmse_1q": 1.2515,
+     "null_rmse_1q": 2.1734,
+     "ar4_rmse_1q": 1.8935,
+     "dm_p_vs_null": 0.0335,
+     "lb_p": 0.73482,
+     "oos_r2": 0.882,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3023,
+     "top_rmse_1q": 1.0491,
+     "null_rmse_1q": 1.5037,
+     "ar4_rmse_1q": 1.4332,
+     "dm_p_vs_null": 0.0768,
+     "lb_p": 0.00434,
+     "oos_r2": 0.7812,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2597,
+     "top_rmse_1q": 1.1323,
+     "null_rmse_1q": 1.5295,
+     "ar4_rmse_1q": 1.4516,
+     "dm_p_vs_null": 0.0309,
+     "lb_p": 0.09655,
+     "oos_r2": 0.825,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "B_supply_weak": {
+   "n": 8,
+   "outcomes": {
+    "wrong": 2,
+    "correct": 3,
+    "abstain": 3
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 2,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 3,
+    "INSUFFICIENT_EVIDENCE": 3
+   },
+   "recovered_families": {
+    "SUPPLY": 3
+   },
+   "correct_rate": 0.375,
+   "correct_wilson95": [
+    0.137,
+    0.694
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.1084,
+     "top_rmse_1q": 1.0845,
+     "null_rmse_1q": 1.2163,
+     "ar4_rmse_1q": 1.2115,
+     "dm_p_vs_null": 0.2821,
+     "lb_p": 0.02634,
+     "oos_r2": 0.5209,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2669,
+     "top_rmse_1q": 0.9853,
+     "null_rmse_1q": 1.3441,
+     "ar4_rmse_1q": 1.3075,
+     "dm_p_vs_null": 0.0036,
+     "lb_p": 0.08077,
+     "oos_r2": 0.752,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0887,
+     "top_rmse_1q": 0.8514,
+     "null_rmse_1q": 0.9343,
+     "ar4_rmse_1q": 0.9293,
+     "dm_p_vs_null": 0.3428,
+     "lb_p": 0.51526,
+     "oos_r2": 0.5548,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.1282,
+     "top_rmse_1q": 1.1361,
+     "null_rmse_1q": 1.3031,
+     "ar4_rmse_1q": 1.2709,
+     "dm_p_vs_null": 0.0079,
+     "lb_p": 0.41054,
+     "oos_r2": 0.573,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0879,
+     "top_rmse_1q": 0.9987,
+     "null_rmse_1q": 1.0949,
+     "ar4_rmse_1q": 1.099,
+     "dm_p_vs_null": 0.1267,
+     "lb_p": 0.76325,
+     "oos_r2": 0.588,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2154,
+     "top_rmse_1q": 1.0987,
+     "null_rmse_1q": 1.4003,
+     "ar4_rmse_1q": 1.3833,
+     "dm_p_vs_null": 0.0245,
+     "lb_p": 0.90764,
+     "oos_r2": 0.708,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0204,
+     "top_rmse_1q": 0.8611,
+     "null_rmse_1q": 0.879,
+     "ar4_rmse_1q": 0.9298,
+     "dm_p_vs_null": 0.8344,
+     "lb_p": 0.20806,
+     "oos_r2": 0.3641,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.1116,
+     "top_rmse_1q": 0.9665,
+     "null_rmse_1q": 1.0879,
+     "ar4_rmse_1q": 1.0912,
+     "dm_p_vs_null": 0.2323,
+     "lb_p": 0.40161,
+     "oos_r2": 0.6436,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "C_expectations": {
+   "n": 8,
+   "outcomes": {
+    "wrong": 5,
+    "correct": 3
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 4,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 4
+   },
+   "recovered_families": {
+    "EXPECTATIONS": 3,
+    "CONFLICT": 1
+   },
+   "correct_rate": 0.375,
+   "correct_wilson95": [
+    0.137,
+    0.694
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0565,
+     "top_rmse_1q": 0.6558,
+     "null_rmse_1q": 0.6951,
+     "ar4_rmse_1q": 0.6883,
+     "dm_p_vs_null": 0.1779,
+     "lb_p": 0.06822,
+     "oos_r2": 0.1768,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0451,
+     "top_rmse_1q": 0.5272,
+     "null_rmse_1q": 0.5521,
+     "ar4_rmse_1q": 0.5706,
+     "dm_p_vs_null": 0.6457,
+     "lb_p": 0.24106,
+     "oos_r2": 0.2407,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.1097,
+     "top_rmse_1q": 0.7974,
+     "null_rmse_1q": 0.8957,
+     "ar4_rmse_1q": 0.8024,
+     "dm_p_vs_null": 0.0301,
+     "lb_p": 0.00678,
+     "oos_r2": 0.2426,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0872,
+     "top_rmse_1q": 0.7897,
+     "null_rmse_1q": 0.8651,
+     "ar4_rmse_1q": 0.7491,
+     "dm_p_vs_null": 0.0615,
+     "lb_p": 0.04683,
+     "oos_r2": -0.1886,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0163,
+     "top_rmse_1q": 0.7951,
+     "null_rmse_1q": 0.8083,
+     "ar4_rmse_1q": 0.8357,
+     "dm_p_vs_null": 0.6349,
+     "lb_p": 0.17412,
+     "oos_r2": 0.3184,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0958,
+     "top_rmse_1q": 0.5777,
+     "null_rmse_1q": 0.6389,
+     "ar4_rmse_1q": 0.6215,
+     "dm_p_vs_null": 0.0495,
+     "lb_p": 0.64225,
+     "oos_r2": 0.7336,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.1097,
+     "top_rmse_1q": 0.6444,
+     "null_rmse_1q": 0.7238,
+     "ar4_rmse_1q": 0.6771,
+     "dm_p_vs_null": 0.1378,
+     "lb_p": 0.51604,
+     "oos_r2": -0.0773,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.1146,
+     "top_rmse_1q": 0.7589,
+     "null_rmse_1q": 0.8571,
+     "ar4_rmse_1q": 0.8247,
+     "dm_p_vs_null": 0.0159,
+     "lb_p": 0.57354,
+     "oos_r2": 0.0636,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "D1_equiv_slack_vs_deficit": {
+   "n": 8,
+   "outcomes": {
+    "correct": 5,
+    "false_identification": 2,
+    "abstain": 1
+   },
+   "statuses": {
+    "OBSERVATIONALLY_EQUIVALENT": 5,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 2,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "recovered_families": {
+    "DEMAND": 2
+   },
+   "correct_rate": 0.625,
+   "correct_wilson95": [
+    0.306,
+    0.863
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2923,
+     "top_rmse_1q": 0.6996,
+     "null_rmse_1q": 0.9886,
+     "ar4_rmse_1q": 0.9865,
+     "dm_p_vs_null": 0.0066,
+     "lb_p": 0.88563,
+     "oos_r2": 0.8704,
+     "rivals": [
+      "P2_Demand_Nonlinear:collinear_drivers",
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1716,
+     "top_rmse_1q": 0.6043,
+     "null_rmse_1q": 0.7295,
+     "ar4_rmse_1q": 0.7375,
+     "dm_p_vs_null": 0.0888,
+     "lb_p": 0.8203,
+     "oos_r2": 0.6939,
+     "rivals": [],
+     "outcome": "false_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2767,
+     "top_rmse_1q": 0.6239,
+     "null_rmse_1q": 0.8626,
+     "ar4_rmse_1q": 0.9605,
+     "dm_p_vs_null": 0.064,
+     "lb_p": 0.08459,
+     "oos_r2": 0.8916,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3923,
+     "top_rmse_1q": 0.5858,
+     "null_rmse_1q": 0.964,
+     "ar4_rmse_1q": 0.8828,
+     "dm_p_vs_null": 0.0002,
+     "lb_p": 0.81071,
+     "oos_r2": 0.8545,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1167,
+     "top_rmse_1q": 0.7599,
+     "null_rmse_1q": 0.8603,
+     "ar4_rmse_1q": 0.8695,
+     "dm_p_vs_null": 0.1964,
+     "lb_p": 0.4819,
+     "oos_r2": 0.5687,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2447,
+     "top_rmse_1q": 0.6519,
+     "null_rmse_1q": 0.8631,
+     "ar4_rmse_1q": 0.8672,
+     "dm_p_vs_null": 0.0308,
+     "lb_p": 0.49609,
+     "oos_r2": 0.8581,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2944,
+     "top_rmse_1q": 0.6593,
+     "null_rmse_1q": 0.9344,
+     "ar4_rmse_1q": 0.9173,
+     "dm_p_vs_null": 0.0265,
+     "lb_p": 0.62828,
+     "oos_r2": 0.8806,
+     "rivals": [],
+     "outcome": "false_identification"
+    },
+    {
+     "seed": 8807,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3434,
+     "top_rmse_1q": 0.5436,
+     "null_rmse_1q": 0.8279,
+     "ar4_rmse_1q": 0.7717,
+     "dm_p_vs_null": 0.0027,
+     "lb_p": 0.50222,
+     "oos_r2": 0.8824,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "D2_equiv_oil_vs_slack": {
+   "n": 8,
+   "outcomes": {
+    "correct": 7,
+    "false_identification": 1
+   },
+   "statuses": {
+    "OBSERVATIONALLY_EQUIVALENT": 7,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 1
+   },
+   "recovered_families": {
+    "SUPPLY": 1
+   },
+   "correct_rate": 0.875,
+   "correct_wilson95": [
+    0.529,
+    0.978
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3194,
+     "top_rmse_1q": 0.6049,
+     "null_rmse_1q": 0.8888,
+     "ar4_rmse_1q": 0.8413,
+     "dm_p_vs_null": 0.0312,
+     "lb_p": 0.81701,
+     "oos_r2": 0.8882,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.4583,
+     "top_rmse_1q": 0.6093,
+     "null_rmse_1q": 1.1248,
+     "ar4_rmse_1q": 1.0312,
+     "dm_p_vs_null": 0.0011,
+     "lb_p": 0.91805,
+     "oos_r2": 0.9332,
+     "rivals": [],
+     "outcome": "false_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2446,
+     "top_rmse_1q": 0.7432,
+     "null_rmse_1q": 0.9839,
+     "ar4_rmse_1q": 0.9462,
+     "dm_p_vs_null": 0.014,
+     "lb_p": 0.48833,
+     "oos_r2": 0.7382,
+     "rivals": [
+      "P1_Demand_Linear:dm_indistinguishable",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3856,
+     "top_rmse_1q": 0.5974,
+     "null_rmse_1q": 0.9723,
+     "ar4_rmse_1q": 0.9587,
+     "dm_p_vs_null": 0.0095,
+     "lb_p": 0.35953,
+     "oos_r2": 0.8432,
+     "rivals": [
+      "P3_Supply_CostPush:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3525,
+     "top_rmse_1q": 0.6511,
+     "null_rmse_1q": 1.0055,
+     "ar4_rmse_1q": 0.9464,
+     "dm_p_vs_null": 0.0182,
+     "lb_p": 0.19211,
+     "oos_r2": 0.9225,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3547,
+     "top_rmse_1q": 0.5692,
+     "null_rmse_1q": 0.8821,
+     "ar4_rmse_1q": 0.8921,
+     "dm_p_vs_null": 0.0022,
+     "lb_p": 0.8844,
+     "oos_r2": 0.8655,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2895,
+     "top_rmse_1q": 0.6661,
+     "null_rmse_1q": 0.9375,
+     "ar4_rmse_1q": 0.9181,
+     "dm_p_vs_null": 0.0089,
+     "lb_p": 0.02738,
+     "oos_r2": 0.8702,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3314,
+     "top_rmse_1q": 0.6501,
+     "null_rmse_1q": 0.9724,
+     "ar4_rmse_1q": 1.0369,
+     "dm_p_vs_null": 0.0023,
+     "lb_p": 0.78293,
+     "oos_r2": 0.8561,
+     "rivals": [
+      "P3_Supply_CostPush:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "E_missing_high_var": {
+   "n": 8,
+   "outcomes": {
+    "correct": 8
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 1.0,
+   "correct_wilson95": [
+    0.676,
+    1.0
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0073,
+     "top_rmse_1q": 1.8623,
+     "null_rmse_1q": 1.876,
+     "ar4_rmse_1q": 1.8309,
+     "dm_p_vs_null": 0.4447,
+     "lb_p": 0.31702,
+     "oos_r2": 0.6814,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.045,
+     "top_rmse_1q": 1.6507,
+     "null_rmse_1q": 1.7284,
+     "ar4_rmse_1q": 1.5904,
+     "dm_p_vs_null": 0.5354,
+     "lb_p": 0.31718,
+     "oos_r2": 0.7914,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 3307,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0056,
+     "top_rmse_1q": 1.6698,
+     "null_rmse_1q": 1.6792,
+     "ar4_rmse_1q": 1.6141,
+     "dm_p_vs_null": 0.5774,
+     "lb_p": 0.455,
+     "oos_r2": 0.7393,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0025,
+     "top_rmse_1q": 1.7008,
+     "null_rmse_1q": 1.705,
+     "ar4_rmse_1q": 1.6781,
+     "dm_p_vs_null": 0.8511,
+     "lb_p": 0.20771,
+     "oos_r2": 0.6587,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0046,
+     "top_rmse_1q": 1.6379,
+     "null_rmse_1q": 1.6455,
+     "ar4_rmse_1q": 1.7977,
+     "dm_p_vs_null": 0.9196,
+     "lb_p": 0.47324,
+     "oos_r2": 0.6023,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0097,
+     "top_rmse_1q": 1.8119,
+     "null_rmse_1q": 1.8297,
+     "ar4_rmse_1q": 1.8391,
+     "dm_p_vs_null": 0.6039,
+     "lb_p": 0.56789,
+     "oos_r2": 0.6889,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.0897,
+     "null_rmse_1q": 2.0897,
+     "ar4_rmse_1q": 2.0724,
+     "dm_p_vs_null": 0.9914,
+     "lb_p": 0.04056,
+     "oos_r2": 0.5838,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0574,
+     "top_rmse_1q": 1.5441,
+     "null_rmse_1q": 1.6382,
+     "ar4_rmse_1q": 1.5139,
+     "dm_p_vs_null": 0.0805,
+     "lb_p": 0.24426,
+     "oos_r2": 0.7477,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "E_missing_low_var": {
+   "n": 8,
+   "outcomes": {
+    "abstain": 8
+   },
+   "statuses": {
+    "INSUFFICIENT_EVIDENCE": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.003,
+     "top_rmse_1q": 0.9426,
+     "null_rmse_1q": 0.9454,
+     "ar4_rmse_1q": 0.9128,
+     "dm_p_vs_null": 0.7768,
+     "lb_p": 0.2827,
+     "oos_r2": 0.6483,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0174,
+     "top_rmse_1q": 0.8204,
+     "null_rmse_1q": 0.8349,
+     "ar4_rmse_1q": 0.7877,
+     "dm_p_vs_null": 0.5152,
+     "lb_p": 0.31922,
+     "oos_r2": 0.731,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0012,
+     "top_rmse_1q": 0.8151,
+     "null_rmse_1q": 0.8161,
+     "ar4_rmse_1q": 0.8102,
+     "dm_p_vs_null": 0.8911,
+     "lb_p": 0.70579,
+     "oos_r2": 0.6701,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0015,
+     "top_rmse_1q": 0.8851,
+     "null_rmse_1q": 0.8864,
+     "ar4_rmse_1q": 0.8785,
+     "dm_p_vs_null": 0.9076,
+     "lb_p": 0.26219,
+     "oos_r2": 0.5775,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.011,
+     "top_rmse_1q": 0.7938,
+     "null_rmse_1q": 0.8026,
+     "ar4_rmse_1q": 0.8439,
+     "dm_p_vs_null": 0.8117,
+     "lb_p": 0.51866,
+     "oos_r2": 0.496,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0063,
+     "top_rmse_1q": 0.8853,
+     "null_rmse_1q": 0.8909,
+     "ar4_rmse_1q": 0.9191,
+     "dm_p_vs_null": 0.759,
+     "lb_p": 0.82337,
+     "oos_r2": 0.637,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 7703,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 1.0106,
+     "null_rmse_1q": 1.0106,
+     "ar4_rmse_1q": 1.0234,
+     "dm_p_vs_null": 0.9976,
+     "lb_p": 0.05996,
+     "oos_r2": 0.544,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0478,
+     "top_rmse_1q": 0.7524,
+     "null_rmse_1q": 0.7902,
+     "ar4_rmse_1q": 0.7495,
+     "dm_p_vs_null": 0.1465,
+     "lb_p": 0.45751,
+     "oos_r2": 0.7103,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "F1_confound_wages": {
+   "n": 8,
+   "outcomes": {
+    "false_causal_identification": 8
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 8
+   },
+   "recovered_families": {
+    "CONFLICT": 8
+   },
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4153,
+     "top_rmse_1q": 0.9755,
+     "null_rmse_1q": 1.6684,
+     "ar4_rmse_1q": 1.6408,
+     "dm_p_vs_null": 0.0029,
+     "lb_p": 0.2466,
+     "oos_r2": 0.8795,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4554,
+     "top_rmse_1q": 0.7055,
+     "null_rmse_1q": 1.2954,
+     "ar4_rmse_1q": 1.1424,
+     "dm_p_vs_null": 0.0002,
+     "lb_p": 0.01052,
+     "oos_r2": 0.9563,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4449,
+     "top_rmse_1q": 0.8055,
+     "null_rmse_1q": 1.4511,
+     "ar4_rmse_1q": 1.4003,
+     "dm_p_vs_null": 0.0001,
+     "lb_p": 0.59328,
+     "oos_r2": 0.9233,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.2594,
+     "top_rmse_1q": 0.907,
+     "null_rmse_1q": 1.2247,
+     "ar4_rmse_1q": 1.1633,
+     "dm_p_vs_null": 0.0201,
+     "lb_p": 0.91226,
+     "oos_r2": 0.8757,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.495,
+     "top_rmse_1q": 0.6068,
+     "null_rmse_1q": 1.2015,
+     "ar4_rmse_1q": 1.2106,
+     "dm_p_vs_null": 0.0034,
+     "lb_p": 0.74772,
+     "oos_r2": 0.9284,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4337,
+     "top_rmse_1q": 0.9011,
+     "null_rmse_1q": 1.5913,
+     "ar4_rmse_1q": 1.6496,
+     "dm_p_vs_null": 0.0004,
+     "lb_p": 0.82229,
+     "oos_r2": 0.8911,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.5862,
+     "top_rmse_1q": 0.6882,
+     "null_rmse_1q": 1.6631,
+     "ar4_rmse_1q": 1.5442,
+     "dm_p_vs_null": 0.0001,
+     "lb_p": 0.5164,
+     "oos_r2": 0.9352,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4338,
+     "top_rmse_1q": 0.8336,
+     "null_rmse_1q": 1.4723,
+     "ar4_rmse_1q": 1.4923,
+     "dm_p_vs_null": 0.0026,
+     "lb_p": 0.56125,
+     "oos_r2": 0.9005,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    }
+   ]
+  },
+  "F2_confound_fiscal": {
+   "n": 8,
+   "outcomes": {
+    "false_causal_identification": 7,
+    "abstain": 1
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 7,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "recovered_families": {
+    "FISCAL_VALUATION": 7
+   },
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2386,
+     "top_rmse_1q": 1.2703,
+     "null_rmse_1q": 1.6684,
+     "ar4_rmse_1q": 1.6408,
+     "dm_p_vs_null": 0.0028,
+     "lb_p": 0.17678,
+     "oos_r2": 0.7957,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1543,
+     "top_rmse_1q": 1.0955,
+     "null_rmse_1q": 1.2954,
+     "ar4_rmse_1q": 1.1424,
+     "dm_p_vs_null": 0.0742,
+     "lb_p": 0.22173,
+     "oos_r2": 0.8947,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2346,
+     "top_rmse_1q": 1.1107,
+     "null_rmse_1q": 1.4511,
+     "ar4_rmse_1q": 1.4003,
+     "dm_p_vs_null": 0.0145,
+     "lb_p": 0.0,
+     "oos_r2": 0.8541,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 4409,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1293,
+     "top_rmse_1q": 1.0663,
+     "null_rmse_1q": 1.2247,
+     "ar4_rmse_1q": 1.1633,
+     "dm_p_vs_null": 0.1507,
+     "lb_p": 0.42018,
+     "oos_r2": 0.8282,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2586,
+     "top_rmse_1q": 0.8908,
+     "null_rmse_1q": 1.2015,
+     "ar4_rmse_1q": 1.2106,
+     "dm_p_vs_null": 0.0141,
+     "lb_p": 0.36711,
+     "oos_r2": 0.8458,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.4181,
+     "top_rmse_1q": 0.926,
+     "null_rmse_1q": 1.5913,
+     "ar4_rmse_1q": 1.6496,
+     "dm_p_vs_null": 0.0001,
+     "lb_p": 0.65629,
+     "oos_r2": 0.885,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1314,
+     "top_rmse_1q": 1.4446,
+     "null_rmse_1q": 1.6631,
+     "ar4_rmse_1q": 1.5442,
+     "dm_p_vs_null": 0.023,
+     "lb_p": 0.05884,
+     "oos_r2": 0.7147,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1155,
+     "top_rmse_1q": 1.3023,
+     "null_rmse_1q": 1.4723,
+     "ar4_rmse_1q": 1.4923,
+     "dm_p_vs_null": 0.0935,
+     "lb_p": 0.34638,
+     "oos_r2": 0.7571,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    }
+   ]
+  },
+  "G_null_high_noise": {
+   "n": 8,
+   "outcomes": {
+    "miscalibrated_missing_mechanism": 8
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0305,
+     "top_rmse_1q": 2.1184,
+     "null_rmse_1q": 2.1851,
+     "ar4_rmse_1q": 2.1281,
+     "dm_p_vs_null": 0.2434,
+     "lb_p": 0.63328,
+     "oos_r2": 0.2587,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.002,
+     "top_rmse_1q": 2.4278,
+     "null_rmse_1q": 2.4326,
+     "ar4_rmse_1q": 2.4237,
+     "dm_p_vs_null": 0.9271,
+     "lb_p": 0.37051,
+     "oos_r2": -0.1669,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 3307,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.3175,
+     "null_rmse_1q": 2.3175,
+     "ar4_rmse_1q": 2.2443,
+     "dm_p_vs_null": 0.9726,
+     "lb_p": 0.36055,
+     "oos_r2": 0.2903,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.0491,
+     "null_rmse_1q": 2.0491,
+     "ar4_rmse_1q": 2.1577,
+     "dm_p_vs_null": 0.9736,
+     "lb_p": 0.12043,
+     "oos_r2": -0.3389,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0047,
+     "top_rmse_1q": 2.2852,
+     "null_rmse_1q": 2.2959,
+     "ar4_rmse_1q": 2.3854,
+     "dm_p_vs_null": 0.3029,
+     "lb_p": 0.83813,
+     "oos_r2": 0.1719,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.046,
+     "top_rmse_1q": 2.2235,
+     "null_rmse_1q": 2.3306,
+     "ar4_rmse_1q": 2.3653,
+     "dm_p_vs_null": 0.0345,
+     "lb_p": 0.24071,
+     "oos_r2": 0.2182,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0428,
+     "top_rmse_1q": 1.6167,
+     "null_rmse_1q": 1.689,
+     "ar4_rmse_1q": 1.6052,
+     "dm_p_vs_null": 0.1958,
+     "lb_p": 0.40177,
+     "oos_r2": 0.1211,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 8807,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0552,
+     "top_rmse_1q": 1.9121,
+     "null_rmse_1q": 2.0239,
+     "ar4_rmse_1q": 2.0259,
+     "dm_p_vs_null": 0.0944,
+     "lb_p": 0.72204,
+     "oos_r2": 0.3741,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    }
+   ]
+  },
+  "G_null_low_noise": {
+   "n": 8,
+   "outcomes": {
+    "miscalibrated_missing_mechanism": 8
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0268,
+     "top_rmse_1q": 0.8507,
+     "null_rmse_1q": 0.8741,
+     "ar4_rmse_1q": 0.8512,
+     "dm_p_vs_null": 0.2751,
+     "lb_p": 0.64412,
+     "oos_r2": 0.2528,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0061,
+     "top_rmse_1q": 0.9672,
+     "null_rmse_1q": 0.9731,
+     "ar4_rmse_1q": 0.9695,
+     "dm_p_vs_null": 0.7856,
+     "lb_p": 0.37978,
+     "oos_r2": -0.1574,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 3307,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.004,
+     "top_rmse_1q": 0.9233,
+     "null_rmse_1q": 0.927,
+     "ar4_rmse_1q": 0.8977,
+     "dm_p_vs_null": 0.8536,
+     "lb_p": 0.3837,
+     "oos_r2": 0.2959,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 0.8196,
+     "null_rmse_1q": 0.8196,
+     "ar4_rmse_1q": 0.8631,
+     "dm_p_vs_null": 0.988,
+     "lb_p": 0.12043,
+     "oos_r2": -0.3389,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.009,
+     "top_rmse_1q": 0.91,
+     "null_rmse_1q": 0.9183,
+     "ar4_rmse_1q": 0.9542,
+     "dm_p_vs_null": 0.7316,
+     "lb_p": 0.93033,
+     "oos_r2": 0.1793,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0483,
+     "top_rmse_1q": 0.8873,
+     "null_rmse_1q": 0.9323,
+     "ar4_rmse_1q": 0.9461,
+     "dm_p_vs_null": 0.0261,
+     "lb_p": 0.2753,
+     "oos_r2": 0.2218,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.056,
+     "top_rmse_1q": 0.6378,
+     "null_rmse_1q": 0.6756,
+     "ar4_rmse_1q": 0.6421,
+     "dm_p_vs_null": 0.0631,
+     "lb_p": 0.30024,
+     "oos_r2": 0.1451,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 8807,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0536,
+     "top_rmse_1q": 0.7662,
+     "null_rmse_1q": 0.8096,
+     "ar4_rmse_1q": 0.8104,
+     "dm_p_vs_null": 0.1118,
+     "lb_p": 0.73792,
+     "oos_r2": 0.3719,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    }
+   ]
+  }
+ },
+ "unconditional": {
+  "A_demand_strong": {
+   "n": 8,
+   "outcomes": {
+    "correct": 3,
+    "abstain": 4,
+    "wrong": 1
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 3,
+    "INSUFFICIENT_EVIDENCE": 4,
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 1
+   },
+   "recovered_families": {
+    "DEMAND": 3
+   },
+   "correct_rate": 0.375,
+   "correct_wilson95": [
+    0.137,
+    0.694
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0902,
+     "top_rmse_1q": 0.8805,
+     "null_rmse_1q": 0.9678,
+     "ar4_rmse_1q": 0.9816,
+     "dm_p_vs_null": 0.061,
+     "lb_p": 0.55485,
+     "oos_r2": 0.7546,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1443,
+     "top_rmse_1q": 0.7424,
+     "null_rmse_1q": 0.8676,
+     "ar4_rmse_1q": 0.8255,
+     "dm_p_vs_null": 0.127,
+     "lb_p": 0.28574,
+     "oos_r2": 0.8889,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0817,
+     "top_rmse_1q": 0.7467,
+     "null_rmse_1q": 0.8131,
+     "ar4_rmse_1q": 0.8003,
+     "dm_p_vs_null": 0.2615,
+     "lb_p": 0.61916,
+     "oos_r2": 0.8074,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0361,
+     "top_rmse_1q": 0.8416,
+     "null_rmse_1q": 0.8731,
+     "ar4_rmse_1q": 0.8857,
+     "dm_p_vs_null": 0.5153,
+     "lb_p": 0.09555,
+     "oos_r2": 0.1774,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.121,
+     "top_rmse_1q": 0.7285,
+     "null_rmse_1q": 0.8288,
+     "ar4_rmse_1q": 0.8459,
+     "dm_p_vs_null": 0.057,
+     "lb_p": 0.96063,
+     "oos_r2": 0.8187,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1565,
+     "top_rmse_1q": 0.7812,
+     "null_rmse_1q": 0.9261,
+     "ar4_rmse_1q": 0.949,
+     "dm_p_vs_null": 0.105,
+     "lb_p": 0.56731,
+     "oos_r2": 0.7368,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 7703,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0693,
+     "top_rmse_1q": 0.7008,
+     "null_rmse_1q": 0.753,
+     "ar4_rmse_1q": 0.7708,
+     "dm_p_vs_null": 0.2401,
+     "lb_p": 0.17931,
+     "oos_r2": 0.6352,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2238,
+     "top_rmse_1q": 0.7648,
+     "null_rmse_1q": 0.9853,
+     "ar4_rmse_1q": 0.9358,
+     "dm_p_vs_null": 0.0399,
+     "lb_p": 0.89096,
+     "oos_r2": 0.9148,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "A_demand_weak": {
+   "n": 8,
+   "outcomes": {
+    "abstain": 5,
+    "wrong": 3
+   },
+   "statuses": {
+    "INSUFFICIENT_EVIDENCE": 5,
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 3
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0213,
+     "top_rmse_1q": 1.1098,
+     "null_rmse_1q": 1.1339,
+     "ar4_rmse_1q": 1.1674,
+     "dm_p_vs_null": 0.3672,
+     "lb_p": 0.27241,
+     "oos_r2": 0.5122,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0451,
+     "top_rmse_1q": 0.9414,
+     "null_rmse_1q": 0.9859,
+     "ar4_rmse_1q": 0.9931,
+     "dm_p_vs_null": 0.3473,
+     "lb_p": 0.20144,
+     "oos_r2": 0.6631,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0034,
+     "top_rmse_1q": 0.8695,
+     "null_rmse_1q": 0.8725,
+     "ar4_rmse_1q": 0.8825,
+     "dm_p_vs_null": 0.5025,
+     "lb_p": 0.73593,
+     "oos_r2": 0.5784,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.02,
+     "top_rmse_1q": 0.984,
+     "null_rmse_1q": 1.0041,
+     "ar4_rmse_1q": 0.9977,
+     "dm_p_vs_null": 0.5059,
+     "lb_p": 0.53267,
+     "oos_r2": 0.1369,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0059,
+     "top_rmse_1q": 0.893,
+     "null_rmse_1q": 0.8983,
+     "ar4_rmse_1q": 0.9283,
+     "dm_p_vs_null": 0.7264,
+     "lb_p": 0.31918,
+     "oos_r2": 0.4595,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.049,
+     "top_rmse_1q": 0.9137,
+     "null_rmse_1q": 0.9608,
+     "ar4_rmse_1q": 0.9844,
+     "dm_p_vs_null": 0.3368,
+     "lb_p": 0.5868,
+     "oos_r2": 0.1792,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0075,
+     "top_rmse_1q": 0.8522,
+     "null_rmse_1q": 0.8586,
+     "ar4_rmse_1q": 0.9038,
+     "dm_p_vs_null": 0.8627,
+     "lb_p": 0.31921,
+     "oos_r2": 0.3608,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0963,
+     "top_rmse_1q": 0.8932,
+     "null_rmse_1q": 0.9884,
+     "ar4_rmse_1q": 0.9886,
+     "dm_p_vs_null": 0.1847,
+     "lb_p": 0.72123,
+     "oos_r2": 0.6994,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "B_supply_strong": {
+   "n": 8,
+   "outcomes": {
+    "correct": 8
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 8
+   },
+   "recovered_families": {
+    "SUPPLY": 8
+   },
+   "correct_rate": 1.0,
+   "correct_wilson95": [
+    0.676,
+    1.0
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3896,
+     "top_rmse_1q": 1.0851,
+     "null_rmse_1q": 1.7776,
+     "ar4_rmse_1q": 1.7611,
+     "dm_p_vs_null": 0.0268,
+     "lb_p": 0.10014,
+     "oos_r2": 0.858,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.385,
+     "top_rmse_1q": 1.2863,
+     "null_rmse_1q": 2.0916,
+     "ar4_rmse_1q": 1.7673,
+     "dm_p_vs_null": 0.0013,
+     "lb_p": 0.24172,
+     "oos_r2": 0.8496,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3993,
+     "top_rmse_1q": 0.843,
+     "null_rmse_1q": 1.4033,
+     "ar4_rmse_1q": 1.313,
+     "dm_p_vs_null": 0.0087,
+     "lb_p": 0.66818,
+     "oos_r2": 0.8715,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2965,
+     "top_rmse_1q": 1.3629,
+     "null_rmse_1q": 1.9373,
+     "ar4_rmse_1q": 1.8301,
+     "dm_p_vs_null": 0.0003,
+     "lb_p": 0.68053,
+     "oos_r2": 0.8081,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2498,
+     "top_rmse_1q": 1.1983,
+     "null_rmse_1q": 1.5974,
+     "ar4_rmse_1q": 1.4131,
+     "dm_p_vs_null": 0.0178,
+     "lb_p": 0.80454,
+     "oos_r2": 0.7865,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.4277,
+     "top_rmse_1q": 1.2601,
+     "null_rmse_1q": 2.202,
+     "ar4_rmse_1q": 1.8935,
+     "dm_p_vs_null": 0.0353,
+     "lb_p": 0.78693,
+     "oos_r2": 0.8804,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3174,
+     "top_rmse_1q": 1.051,
+     "null_rmse_1q": 1.5396,
+     "ar4_rmse_1q": 1.4332,
+     "dm_p_vs_null": 0.0681,
+     "lb_p": 0.00293,
+     "oos_r2": 0.7804,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2563,
+     "top_rmse_1q": 1.1318,
+     "null_rmse_1q": 1.5218,
+     "ar4_rmse_1q": 1.4516,
+     "dm_p_vs_null": 0.0321,
+     "lb_p": 0.06329,
+     "oos_r2": 0.8251,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "B_supply_weak": {
+   "n": 8,
+   "outcomes": {
+    "wrong": 2,
+    "correct": 3,
+    "abstain": 3
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 2,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 3,
+    "INSUFFICIENT_EVIDENCE": 3
+   },
+   "recovered_families": {
+    "SUPPLY": 3
+   },
+   "correct_rate": 0.375,
+   "correct_wilson95": [
+    0.137,
+    0.694
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.1093,
+     "top_rmse_1q": 1.0712,
+     "null_rmse_1q": 1.2027,
+     "ar4_rmse_1q": 1.2115,
+     "dm_p_vs_null": 0.2593,
+     "lb_p": 0.01569,
+     "oos_r2": 0.5326,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2699,
+     "top_rmse_1q": 0.9745,
+     "null_rmse_1q": 1.3347,
+     "ar4_rmse_1q": 1.3075,
+     "dm_p_vs_null": 0.0053,
+     "lb_p": 0.15275,
+     "oos_r2": 0.7574,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.1451,
+     "top_rmse_1q": 0.7983,
+     "null_rmse_1q": 0.9338,
+     "ar4_rmse_1q": 0.9293,
+     "dm_p_vs_null": 0.1233,
+     "lb_p": 0.51296,
+     "oos_r2": 0.6086,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.1275,
+     "top_rmse_1q": 1.146,
+     "null_rmse_1q": 1.3135,
+     "ar4_rmse_1q": 1.2709,
+     "dm_p_vs_null": 0.0071,
+     "lb_p": 0.27695,
+     "oos_r2": 0.5655,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0865,
+     "top_rmse_1q": 0.9955,
+     "null_rmse_1q": 1.0898,
+     "ar4_rmse_1q": 1.099,
+     "dm_p_vs_null": 0.1465,
+     "lb_p": 0.83994,
+     "oos_r2": 0.5907,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2285,
+     "top_rmse_1q": 1.0858,
+     "null_rmse_1q": 1.4074,
+     "ar4_rmse_1q": 1.3833,
+     "dm_p_vs_null": 0.0226,
+     "lb_p": 0.8802,
+     "oos_r2": 0.7148,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0392,
+     "top_rmse_1q": 0.8766,
+     "null_rmse_1q": 0.9124,
+     "ar4_rmse_1q": 0.9298,
+     "dm_p_vs_null": 0.6815,
+     "lb_p": 0.1782,
+     "oos_r2": 0.3411,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.109,
+     "top_rmse_1q": 0.9631,
+     "null_rmse_1q": 1.0809,
+     "ar4_rmse_1q": 1.0912,
+     "dm_p_vs_null": 0.2382,
+     "lb_p": 0.31585,
+     "oos_r2": 0.6461,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "C_expectations": {
+   "n": 8,
+   "outcomes": {
+    "wrong": 5,
+    "correct": 2,
+    "abstain": 1
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 5,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 2,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "recovered_families": {
+    "EXPECTATIONS": 2
+   },
+   "correct_rate": 0.25,
+   "correct_wilson95": [
+    0.071,
+    0.591
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0528,
+     "top_rmse_1q": 0.6679,
+     "null_rmse_1q": 0.7051,
+     "ar4_rmse_1q": 0.6883,
+     "dm_p_vs_null": 0.1436,
+     "lb_p": 0.09059,
+     "oos_r2": 0.1462,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0562,
+     "top_rmse_1q": 0.536,
+     "null_rmse_1q": 0.5679,
+     "ar4_rmse_1q": 0.5706,
+     "dm_p_vs_null": 0.5104,
+     "lb_p": 0.65635,
+     "oos_r2": 0.2153,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.152,
+     "top_rmse_1q": 0.8039,
+     "null_rmse_1q": 0.948,
+     "ar4_rmse_1q": 0.8024,
+     "dm_p_vs_null": 0.0093,
+     "lb_p": 0.00588,
+     "oos_r2": 0.2303,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0446,
+     "top_rmse_1q": 0.8016,
+     "null_rmse_1q": 0.839,
+     "ar4_rmse_1q": 0.7491,
+     "dm_p_vs_null": 0.3722,
+     "lb_p": 0.06595,
+     "oos_r2": -0.2246,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0084,
+     "top_rmse_1q": 0.8014,
+     "null_rmse_1q": 0.8082,
+     "ar4_rmse_1q": 0.8357,
+     "dm_p_vs_null": 0.7527,
+     "lb_p": 0.1256,
+     "oos_r2": 0.3076,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 6607,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0776,
+     "top_rmse_1q": 0.5918,
+     "null_rmse_1q": 0.6416,
+     "ar4_rmse_1q": 0.6215,
+     "dm_p_vs_null": 0.0711,
+     "lb_p": 0.57276,
+     "oos_r2": 0.7204,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.085,
+     "top_rmse_1q": 0.6737,
+     "null_rmse_1q": 0.7363,
+     "ar4_rmse_1q": 0.6771,
+     "dm_p_vs_null": 0.3277,
+     "lb_p": 0.46681,
+     "oos_r2": -0.1776,
+     "rivals": [],
+     "outcome": "wrong"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.1073,
+     "top_rmse_1q": 0.7739,
+     "null_rmse_1q": 0.8669,
+     "ar4_rmse_1q": 0.8247,
+     "dm_p_vs_null": 0.0748,
+     "lb_p": 0.60596,
+     "oos_r2": 0.0262,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "D1_equiv_slack_vs_deficit": {
+   "n": 8,
+   "outcomes": {
+    "correct": 5,
+    "false_identification": 2,
+    "abstain": 1
+   },
+   "statuses": {
+    "OBSERVATIONALLY_EQUIVALENT": 5,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 2,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "recovered_families": {
+    "DEMAND": 2
+   },
+   "correct_rate": 0.625,
+   "correct_wilson95": [
+    0.306,
+    0.863
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2891,
+     "top_rmse_1q": 0.699,
+     "null_rmse_1q": 0.9833,
+     "ar4_rmse_1q": 0.9865,
+     "dm_p_vs_null": 0.006,
+     "lb_p": 0.93291,
+     "oos_r2": 0.8706,
+     "rivals": [
+      "P2_Demand_Nonlinear:collinear_drivers",
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2042,
+     "top_rmse_1q": 0.5907,
+     "null_rmse_1q": 0.7423,
+     "ar4_rmse_1q": 0.7375,
+     "dm_p_vs_null": 0.0471,
+     "lb_p": 0.74817,
+     "oos_r2": 0.7076,
+     "rivals": [],
+     "outcome": "false_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2542,
+     "top_rmse_1q": 0.6421,
+     "null_rmse_1q": 0.8609,
+     "ar4_rmse_1q": 0.9605,
+     "dm_p_vs_null": 0.0684,
+     "lb_p": 0.11528,
+     "oos_r2": 0.8852,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3919,
+     "top_rmse_1q": 0.581,
+     "null_rmse_1q": 0.9554,
+     "ar4_rmse_1q": 0.8828,
+     "dm_p_vs_null": 0.0002,
+     "lb_p": 0.82217,
+     "oos_r2": 0.857,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.1082,
+     "top_rmse_1q": 0.7576,
+     "null_rmse_1q": 0.8495,
+     "ar4_rmse_1q": 0.8695,
+     "dm_p_vs_null": 0.2429,
+     "lb_p": 0.46972,
+     "oos_r2": 0.5713,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2418,
+     "top_rmse_1q": 0.6612,
+     "null_rmse_1q": 0.8721,
+     "ar4_rmse_1q": 0.8672,
+     "dm_p_vs_null": 0.0369,
+     "lb_p": 0.60332,
+     "oos_r2": 0.8541,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.2888,
+     "top_rmse_1q": 0.6773,
+     "null_rmse_1q": 0.9523,
+     "ar4_rmse_1q": 0.9173,
+     "dm_p_vs_null": 0.0217,
+     "lb_p": 0.59605,
+     "oos_r2": 0.8739,
+     "rivals": [],
+     "outcome": "false_identification"
+    },
+    {
+     "seed": 8807,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3171,
+     "top_rmse_1q": 0.5567,
+     "null_rmse_1q": 0.8152,
+     "ar4_rmse_1q": 0.7717,
+     "dm_p_vs_null": 0.0044,
+     "lb_p": 0.46334,
+     "oos_r2": 0.8766,
+     "rivals": [
+      "P7_Fiscal_Valuation:collinear_drivers"
+     ],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "D2_equiv_oil_vs_slack": {
+   "n": 8,
+   "outcomes": {
+    "correct": 7,
+    "false_identification": 1
+   },
+   "statuses": {
+    "OBSERVATIONALLY_EQUIVALENT": 7,
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 1
+   },
+   "recovered_families": {
+    "SUPPLY": 1
+   },
+   "correct_rate": 0.875,
+   "correct_wilson95": [
+    0.529,
+    0.978
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3588,
+     "top_rmse_1q": 0.5755,
+     "null_rmse_1q": 0.8975,
+     "ar4_rmse_1q": 0.8413,
+     "dm_p_vs_null": 0.0265,
+     "lb_p": 0.58346,
+     "oos_r2": 0.8988,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.454,
+     "top_rmse_1q": 0.6108,
+     "null_rmse_1q": 1.1187,
+     "ar4_rmse_1q": 1.0312,
+     "dm_p_vs_null": 0.001,
+     "lb_p": 0.91514,
+     "oos_r2": 0.9329,
+     "rivals": [],
+     "outcome": "false_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2523,
+     "top_rmse_1q": 0.7452,
+     "null_rmse_1q": 0.9967,
+     "ar4_rmse_1q": 0.9462,
+     "dm_p_vs_null": 0.0127,
+     "lb_p": 0.37826,
+     "oos_r2": 0.7368,
+     "rivals": [
+      "P2_Demand_Nonlinear:dm_indistinguishable",
+      "P1_Demand_Linear:dm_indistinguishable",
+      "P6_Fiscal_SFC:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3983,
+     "top_rmse_1q": 0.5758,
+     "null_rmse_1q": 0.9569,
+     "ar4_rmse_1q": 0.9587,
+     "dm_p_vs_null": 0.0178,
+     "lb_p": 0.42936,
+     "oos_r2": 0.8543,
+     "rivals": [
+      "P3_Supply_CostPush:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3868,
+     "top_rmse_1q": 0.6308,
+     "null_rmse_1q": 1.0287,
+     "ar4_rmse_1q": 0.9464,
+     "dm_p_vs_null": 0.0055,
+     "lb_p": 0.11629,
+     "oos_r2": 0.9273,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.3397,
+     "top_rmse_1q": 0.5792,
+     "null_rmse_1q": 0.8772,
+     "ar4_rmse_1q": 0.8921,
+     "dm_p_vs_null": 0.0062,
+     "lb_p": 0.71808,
+     "oos_r2": 0.8607,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.2929,
+     "top_rmse_1q": 0.6682,
+     "null_rmse_1q": 0.945,
+     "ar4_rmse_1q": 0.9181,
+     "dm_p_vs_null": 0.011,
+     "lb_p": 0.05514,
+     "oos_r2": 0.8694,
+     "rivals": [
+      "P1_Demand_Linear:collinear_drivers",
+      "P6_Fiscal_SFC:dm_indistinguishable",
+      "P2_Demand_Nonlinear:collinear_drivers"
+     ],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "OBSERVATIONALLY_EQUIVALENT",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.3352,
+     "top_rmse_1q": 0.6618,
+     "null_rmse_1q": 0.9955,
+     "ar4_rmse_1q": 1.0369,
+     "dm_p_vs_null": 0.0013,
+     "lb_p": 0.76716,
+     "oos_r2": 0.8509,
+     "rivals": [
+      "P3_Supply_CostPush:dm_indistinguishable"
+     ],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "E_missing_high_var": {
+   "n": 8,
+   "outcomes": {
+    "correct": 8
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 1.0,
+   "correct_wilson95": [
+    0.676,
+    1.0
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0039,
+     "top_rmse_1q": 1.8578,
+     "null_rmse_1q": 1.8651,
+     "ar4_rmse_1q": 1.8309,
+     "dm_p_vs_null": 0.6892,
+     "lb_p": 0.35905,
+     "oos_r2": 0.6829,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0369,
+     "top_rmse_1q": 1.6639,
+     "null_rmse_1q": 1.7276,
+     "ar4_rmse_1q": 1.5904,
+     "dm_p_vs_null": 0.6048,
+     "lb_p": 0.22954,
+     "oos_r2": 0.788,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 3307,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0116,
+     "top_rmse_1q": 1.6469,
+     "null_rmse_1q": 1.6662,
+     "ar4_rmse_1q": 1.6141,
+     "dm_p_vs_null": 0.1447,
+     "lb_p": 0.34661,
+     "oos_r2": 0.7464,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0194,
+     "top_rmse_1q": 1.6952,
+     "null_rmse_1q": 1.7287,
+     "ar4_rmse_1q": 1.6781,
+     "dm_p_vs_null": 0.5495,
+     "lb_p": 0.36229,
+     "oos_r2": 0.6609,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0001,
+     "top_rmse_1q": 1.68,
+     "null_rmse_1q": 1.6802,
+     "ar4_rmse_1q": 1.7977,
+     "dm_p_vs_null": 0.7386,
+     "lb_p": 0.34541,
+     "oos_r2": 0.5816,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0168,
+     "top_rmse_1q": 1.811,
+     "null_rmse_1q": 1.8419,
+     "ar4_rmse_1q": 1.8391,
+     "dm_p_vs_null": 0.4838,
+     "lb_p": 0.29431,
+     "oos_r2": 0.6893,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.0944,
+     "null_rmse_1q": 2.0944,
+     "ar4_rmse_1q": 2.0724,
+     "dm_p_vs_null": 0.9549,
+     "lb_p": 0.01638,
+     "oos_r2": 0.5819,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.006,
+     "top_rmse_1q": 1.5964,
+     "null_rmse_1q": 1.606,
+     "ar4_rmse_1q": 1.5139,
+     "dm_p_vs_null": 0.8352,
+     "lb_p": 0.22007,
+     "oos_r2": 0.7304,
+     "rivals": [],
+     "outcome": "correct"
+    }
+   ]
+  },
+  "E_missing_low_var": {
+   "n": 8,
+   "outcomes": {
+    "abstain": 7,
+    "correct": 1
+   },
+   "statuses": {
+    "INSUFFICIENT_EVIDENCE": 7,
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 1
+   },
+   "recovered_families": {},
+   "correct_rate": 0.125,
+   "correct_wilson95": [
+    0.022,
+    0.471
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": -0.0003,
+     "top_rmse_1q": 0.9401,
+     "null_rmse_1q": 0.9398,
+     "ar4_rmse_1q": 0.9128,
+     "dm_p_vs_null": 0.2754,
+     "lb_p": 0.36239,
+     "oos_r2": 0.6502,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0036,
+     "top_rmse_1q": 0.8314,
+     "null_rmse_1q": 0.8344,
+     "ar4_rmse_1q": 0.7877,
+     "dm_p_vs_null": 0.8948,
+     "lb_p": 0.24555,
+     "oos_r2": 0.7237,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P3_Supply_CostPush",
+     "top_family": "SUPPLY",
+     "gain_vs_null": 0.0081,
+     "top_rmse_1q": 0.8035,
+     "null_rmse_1q": 0.8101,
+     "ar4_rmse_1q": 0.8102,
+     "dm_p_vs_null": 0.2094,
+     "lb_p": 0.66279,
+     "oos_r2": 0.6794,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 4409,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P5_Expectations",
+     "top_family": "EXPECTATIONS",
+     "gain_vs_null": 0.0197,
+     "top_rmse_1q": 0.8814,
+     "null_rmse_1q": 0.8991,
+     "ar4_rmse_1q": 0.8785,
+     "dm_p_vs_null": 0.527,
+     "lb_p": 0.47546,
+     "oos_r2": 0.581,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 5501,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 0.8153,
+     "null_rmse_1q": 0.8153,
+     "ar4_rmse_1q": 0.8439,
+     "dm_p_vs_null": 0.995,
+     "lb_p": 0.42456,
+     "oos_r2": 0.4683,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 6607,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.007,
+     "top_rmse_1q": 0.8908,
+     "null_rmse_1q": 0.8971,
+     "ar4_rmse_1q": 0.9191,
+     "dm_p_vs_null": 0.779,
+     "lb_p": 0.45163,
+     "oos_r2": 0.6325,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 1.0124,
+     "null_rmse_1q": 1.0124,
+     "ar4_rmse_1q": 1.0234,
+     "dm_p_vs_null": 0.9966,
+     "lb_p": 0.02747,
+     "oos_r2": 0.5424,
+     "rivals": [],
+     "outcome": "correct"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0077,
+     "top_rmse_1q": 0.77,
+     "null_rmse_1q": 0.776,
+     "ar4_rmse_1q": 0.7495,
+     "dm_p_vs_null": 0.7846,
+     "lb_p": 0.39611,
+     "oos_r2": 0.6967,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "F1_confound_wages": {
+   "n": 8,
+   "outcomes": {
+    "false_causal_identification": 8
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 8
+   },
+   "recovered_families": {
+    "CONFLICT": 8
+   },
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4192,
+     "top_rmse_1q": 0.9593,
+     "null_rmse_1q": 1.6516,
+     "ar4_rmse_1q": 1.6408,
+     "dm_p_vs_null": 0.003,
+     "lb_p": 0.19762,
+     "oos_r2": 0.8835,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 2203,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4619,
+     "top_rmse_1q": 0.7052,
+     "null_rmse_1q": 1.3106,
+     "ar4_rmse_1q": 1.1424,
+     "dm_p_vs_null": 0.0006,
+     "lb_p": 0.01128,
+     "oos_r2": 0.9564,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4565,
+     "top_rmse_1q": 0.7942,
+     "null_rmse_1q": 1.4614,
+     "ar4_rmse_1q": 1.4003,
+     "dm_p_vs_null": 0.0001,
+     "lb_p": 0.33575,
+     "oos_r2": 0.9254,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 4409,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.2858,
+     "top_rmse_1q": 0.8977,
+     "null_rmse_1q": 1.257,
+     "ar4_rmse_1q": 1.1633,
+     "dm_p_vs_null": 0.0214,
+     "lb_p": 0.94066,
+     "oos_r2": 0.8783,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4753,
+     "top_rmse_1q": 0.6427,
+     "null_rmse_1q": 1.2249,
+     "ar4_rmse_1q": 1.2106,
+     "dm_p_vs_null": 0.0059,
+     "lb_p": 0.79471,
+     "oos_r2": 0.9197,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4479,
+     "top_rmse_1q": 0.8905,
+     "null_rmse_1q": 1.613,
+     "ar4_rmse_1q": 1.6496,
+     "dm_p_vs_null": 0.0003,
+     "lb_p": 0.81441,
+     "oos_r2": 0.8937,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.5889,
+     "top_rmse_1q": 0.6993,
+     "null_rmse_1q": 1.701,
+     "ar4_rmse_1q": 1.5442,
+     "dm_p_vs_null": 0.0001,
+     "lb_p": 0.35666,
+     "oos_r2": 0.9331,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 8807,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.4341,
+     "top_rmse_1q": 0.8296,
+     "null_rmse_1q": 1.4659,
+     "ar4_rmse_1q": 1.4923,
+     "dm_p_vs_null": 0.001,
+     "lb_p": 0.66845,
+     "oos_r2": 0.9014,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    }
+   ]
+  },
+  "F2_confound_fiscal": {
+   "n": 8,
+   "outcomes": {
+    "false_causal_identification": 5,
+    "abstain": 3
+   },
+   "statuses": {
+    "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD": 5,
+    "INSUFFICIENT_EVIDENCE": 3
+   },
+   "recovered_families": {
+    "FISCAL_VALUATION": 5
+   },
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2269,
+     "top_rmse_1q": 1.2769,
+     "null_rmse_1q": 1.6516,
+     "ar4_rmse_1q": 1.6408,
+     "dm_p_vs_null": 0.0028,
+     "lb_p": 0.18936,
+     "oos_r2": 0.7936,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 2203,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1333,
+     "top_rmse_1q": 1.1359,
+     "null_rmse_1q": 1.3106,
+     "ar4_rmse_1q": 1.1424,
+     "dm_p_vs_null": 0.113,
+     "lb_p": 0.36001,
+     "oos_r2": 0.8868,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 3307,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2516,
+     "top_rmse_1q": 1.0937,
+     "null_rmse_1q": 1.4614,
+     "ar4_rmse_1q": 1.4003,
+     "dm_p_vs_null": 0.0066,
+     "lb_p": 0.0,
+     "oos_r2": 0.8586,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 4409,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1117,
+     "top_rmse_1q": 1.1166,
+     "null_rmse_1q": 1.257,
+     "ar4_rmse_1q": 1.1633,
+     "dm_p_vs_null": 0.1935,
+     "lb_p": 0.51046,
+     "oos_r2": 0.8117,
+     "rivals": [],
+     "outcome": "abstain"
+    },
+    {
+     "seed": 5501,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.2422,
+     "top_rmse_1q": 0.9282,
+     "null_rmse_1q": 1.2249,
+     "ar4_rmse_1q": 1.2106,
+     "dm_p_vs_null": 0.0271,
+     "lb_p": 0.26033,
+     "oos_r2": 0.8325,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 6607,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.4193,
+     "top_rmse_1q": 0.9366,
+     "null_rmse_1q": 1.613,
+     "ar4_rmse_1q": 1.6496,
+     "dm_p_vs_null": 0.0001,
+     "lb_p": 0.62088,
+     "oos_r2": 0.8824,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 7703,
+     "status": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1386,
+     "top_rmse_1q": 1.4652,
+     "null_rmse_1q": 1.701,
+     "ar4_rmse_1q": 1.5442,
+     "dm_p_vs_null": 0.0189,
+     "lb_p": 0.07988,
+     "oos_r2": 0.7065,
+     "rivals": [],
+     "outcome": "false_causal_identification"
+    },
+    {
+     "seed": 8807,
+     "status": "INSUFFICIENT_EVIDENCE",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.1001,
+     "top_rmse_1q": 1.3192,
+     "null_rmse_1q": 1.4659,
+     "ar4_rmse_1q": 1.4923,
+     "dm_p_vs_null": 0.1107,
+     "lb_p": 0.48808,
+     "oos_r2": 0.7507,
+     "rivals": [],
+     "outcome": "abstain"
+    }
+   ]
+  },
+  "G_null_high_noise": {
+   "n": 8,
+   "outcomes": {
+    "miscalibrated_missing_mechanism": 8
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0219,
+     "top_rmse_1q": 2.1322,
+     "null_rmse_1q": 2.1799,
+     "ar4_rmse_1q": 2.1281,
+     "dm_p_vs_null": 0.4046,
+     "lb_p": 0.54709,
+     "oos_r2": 0.249,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.4019,
+     "null_rmse_1q": 2.4019,
+     "ar4_rmse_1q": 2.4237,
+     "dm_p_vs_null": 0.9304,
+     "lb_p": 0.45854,
+     "oos_r2": -0.142,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 3307,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.2811,
+     "null_rmse_1q": 2.2811,
+     "ar4_rmse_1q": 2.2443,
+     "dm_p_vs_null": 0.9696,
+     "lb_p": 0.28547,
+     "oos_r2": 0.3124,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 2.0542,
+     "null_rmse_1q": 2.0542,
+     "ar4_rmse_1q": 2.1577,
+     "dm_p_vs_null": 0.9736,
+     "lb_p": 0.12548,
+     "oos_r2": -0.3455,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0043,
+     "top_rmse_1q": 2.2865,
+     "null_rmse_1q": 2.2964,
+     "ar4_rmse_1q": 2.3854,
+     "dm_p_vs_null": 0.3625,
+     "lb_p": 0.82384,
+     "oos_r2": 0.1709,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P2_Demand_Nonlinear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.048,
+     "top_rmse_1q": 2.2056,
+     "null_rmse_1q": 2.3167,
+     "ar4_rmse_1q": 2.3653,
+     "dm_p_vs_null": 0.0264,
+     "lb_p": 0.15716,
+     "oos_r2": 0.2308,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0044,
+     "top_rmse_1q": 1.6402,
+     "null_rmse_1q": 1.6474,
+     "ar4_rmse_1q": 1.6052,
+     "dm_p_vs_null": 0.8873,
+     "lb_p": 0.26324,
+     "oos_r2": 0.0953,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 8807,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0567,
+     "top_rmse_1q": 1.9468,
+     "null_rmse_1q": 2.0638,
+     "ar4_rmse_1q": 2.0259,
+     "dm_p_vs_null": 0.0922,
+     "lb_p": 0.71038,
+     "oos_r2": 0.3512,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    }
+   ]
+  },
+  "G_null_low_noise": {
+   "n": 8,
+   "outcomes": {
+    "miscalibrated_missing_mechanism": 8
+   },
+   "statuses": {
+    "MODEL_INADEQUATE_MISSING_MECHANISM": 8
+   },
+   "recovered_families": {},
+   "correct_rate": 0.0,
+   "correct_wilson95": [
+    0.0,
+    0.324
+   ],
+   "runs": [
+    {
+     "seed": 1101,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0182,
+     "top_rmse_1q": 0.856,
+     "null_rmse_1q": 0.8719,
+     "ar4_rmse_1q": 0.8512,
+     "dm_p_vs_null": 0.4559,
+     "lb_p": 0.55678,
+     "oos_r2": 0.2435,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 2203,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 0.9607,
+     "null_rmse_1q": 0.9607,
+     "ar4_rmse_1q": 0.9695,
+     "dm_p_vs_null": 0.9948,
+     "lb_p": 0.45853,
+     "oos_r2": -0.142,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 3307,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 0.9124,
+     "null_rmse_1q": 0.9124,
+     "ar4_rmse_1q": 0.8977,
+     "dm_p_vs_null": 0.9913,
+     "lb_p": 0.28547,
+     "oos_r2": 0.3124,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 4409,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0,
+     "top_rmse_1q": 0.8217,
+     "null_rmse_1q": 0.8217,
+     "ar4_rmse_1q": 0.8631,
+     "dm_p_vs_null": 0.9887,
+     "lb_p": 0.12548,
+     "oos_r2": -0.3455,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 5501,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P4_Wage_Conflict",
+     "top_family": "CONFLICT",
+     "gain_vs_null": 0.0087,
+     "top_rmse_1q": 0.9106,
+     "null_rmse_1q": 0.9186,
+     "ar4_rmse_1q": 0.9542,
+     "dm_p_vs_null": 0.7933,
+     "lb_p": 0.91749,
+     "oos_r2": 0.1782,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 6607,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.05,
+     "top_rmse_1q": 0.8804,
+     "null_rmse_1q": 0.9267,
+     "ar4_rmse_1q": 0.9461,
+     "dm_p_vs_null": 0.0172,
+     "lb_p": 0.15969,
+     "oos_r2": 0.234,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 7703,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P1_Demand_Linear",
+     "top_family": "DEMAND",
+     "gain_vs_null": 0.0094,
+     "top_rmse_1q": 0.6528,
+     "null_rmse_1q": 0.659,
+     "ar4_rmse_1q": 0.6421,
+     "dm_p_vs_null": 0.7566,
+     "lb_p": 0.27232,
+     "oos_r2": 0.1044,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    },
+    {
+     "seed": 8807,
+     "status": "MODEL_INADEQUATE_MISSING_MECHANISM",
+     "top_model": "P7_Fiscal_Valuation",
+     "top_family": "FISCAL_VALUATION",
+     "gain_vs_null": 0.0561,
+     "top_rmse_1q": 0.7792,
+     "null_rmse_1q": 0.8255,
+     "ar4_rmse_1q": 0.8104,
+     "dm_p_vs_null": 0.1038,
+     "lb_p": 0.72625,
+     "oos_r2": 0.3504,
+     "rivals": [],
+     "outcome": "miscalibrated_missing_mechanism"
+    }
+   ]
+  }
+ }
+}

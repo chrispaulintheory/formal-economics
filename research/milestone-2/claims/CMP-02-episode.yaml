@@ -1,0 +1,74 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
+id: CMP-02
+kind: comparison
+title: Episode explanations - 2021-23 US inflation
+left: [C-FTPL-EXANTE, C-FTPL-EP]
+right: [C-MMT-EXANTE, C-MMT-RETRO]
+
+question_alignment:
+  same_explanandum: partial
+  note: >-
+    C-FTPL-EP explains the 2021 onset (cumulative level rise from 2020Q1-2021Q3
+    stocks). C-MMT-RETRO explains continuing pressure in late 2022. C-MMT-EXANTE
+    forecasts the effect of the checks only. Only the ex ante pair (Feb vs Apr 2021)
+    addresses overlapping questions, and they were written at different information
+    dates.
+
+shared:
+  - {kind: empirical_observation, text: 'Large 2020-21 fiscal transfers, much of it as household checks.', left: FTPL-19, right: MMT-17}
+  - {kind: mechanism_stage, text: 'Demand meeting constrained supply raises inflation.', left: FTPL-17, right: MMT-20 (implicit, R2)}
+  - {kind: empirical_observation, text: 'Supply disruptions occurred.', left: FTPL-17 ("Shortages of everything from lumber to semiconductors"), right: MMT-19}
+
+disagreements:
+  - id: D1
+    aspect: causal
+    types: [9, 12]
+    revision_note: M3 (review SA-5/PS-6) - types 8 replaced by 12. OP70 (MMT-28/MMT-29) addresses the onset too, so the explananda overlap; the remaining dispute is over the size of contributions (largest_contribution), an empirical question.
+    left: {claim: C-FTPL-EP, premise: P3}
+    right: {claim: C-MMT-RETRO, premise: P1}
+    summary: Root cause fiscal (expected non-repayment) vs mostly supply side. Different dates and partly different explananda (onset vs continuing pressure).
+    resolvable_by: data
+    status: open
+  - id: D2
+    aspect: semantic
+    types: [1]
+    left: {claim: C-FTPL-EP, term: supply_shock.relative_price_change}
+    right: {claim: C-MMT-RETRO, term: supply_shock.capacity_and_input_shortfall}
+    summary: >-
+      "Supply shock" = relative-price disturbance (Cochrane, FTPL-20) vs economy-wide
+      capacity shortfall in energy, food, shelter and supply chains (Wray). Cochrane's
+      own qualification (FTPL-21) allows the channel MMT conflict theory describes.
+    resolvable_by: definition
+    status: partly_open
+    revision_note: M3 (review SA-5) - relabelling separates the words, but whether a relative-price shock propagates (FTPL-21) is the substantive question left open.
+  - id: D3
+    aspect: empirical
+    types: [12]
+    left: {claim: C-FTPL-EXANTE, premise: P1}
+    right: {claim: C-MMT-EXANTE, premise: P1}
+    summary: Ex ante disagreement about how much of the transfers would be spent (and about supply recovery), not about mechanism.
+    resolvable_by: data
+    status: partly_resolvable (spending propensity is measurable; see EMPIRICAL_DISCRIMINATION.md sec. 5)
+  - id: D4
+    aspect: normative
+    types: [13]
+    left: {claim: C-FTPL-EP, premise: none}
+    right: {claim: C-MMT-RETRO, premise: P3}
+    summary: Wray's "relief should have been focused on ... the supply side" is a policy judgment; Cochrane's papers recommend joint fiscal-monetary reform. Both rest on positive claims plus values.
+    resolvable_by: value_judgment
+    status: not_resolvable_by_evidence_alone
+
+compatibility:
+  verdict: insufficiently_specified_to_compare
+  reasons:
+    - Different explananda and dates (onset vs continuing pressure).
+    - Key unobservables unmeasured on both sides (expected repayment; counterfactual supply).
+  candidate_common_process: >-
+    Transfers raise household wealth/income (both) -> spending meets constrained
+    supply (FTPL-17, MMT-20 R2) -> prices rise first where constrained (MMT) ->
+    persistence depends on expectations of repayment and policy response (FTPL) and
+    on wage/mark-up conflict (MMT). This chain is a hypothesis assembled here, not a
+    claim of either source, and its coherence is not established.
+predictive_record:
+  - {claim: C-MMT-EXANTE, prediction: PR1, scored: not_scored, note: 'Outcome looks adverse, but the method requires knowing which premise failed (P1 or P2).'}
+  - {claim: C-FTPL-EXANTE, prediction: PR1, scored: not_scoreable, note: 'Qualitative and conditional ("will it boil?").'}

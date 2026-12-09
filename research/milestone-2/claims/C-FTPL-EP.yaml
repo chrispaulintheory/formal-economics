@@ -1,0 +1,90 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
+id: C-FTPL-EP
+kind: claim
+school_label: FTPL
+title: The 2021 US inflation surge came from an unbacked fiscal transfer ("fiscal helicopter drop")
+timing: {label: during, date: '2021-12-13 (JEP draft) and 2022-04-29 (Hoover)'}
+sources: [FTPL-10, FTPL-11, FTPL-12, FTPL-19, FTPL-20, FTPL-21]
+depends_on: [C-FTPL-GEN]
+
+readings:
+  - id: R1
+    basis: stated
+    text: >-
+      About $5 trillion of transfers financed by new reserves and Treasury debt,
+      without signals of future repayment, lowered expected backing relative to
+      outstanding nominal debt; the price level rose. Supply shocks alone change
+      relative prices, not the aggregate level, unless worked into wage and price
+      setting.
+  - id: R2
+    basis: stated
+    text: The author labels the quantitative part speculation (FTPL-12).
+
+explanandum:
+  phenomenon: onset of the US 2021 inflation surge (cumulative price-level rise)
+  sense_of_inflation: inflation.period_change
+  jurisdiction: United States
+  horizon: 2020Q1 to 2021Q3 stock changes; cumulative price-level effect
+
+abstraction_level: episode_explanation
+question_type: [initiating_cause, equilibrium_determinant]
+
+terms:
+  - term: supply shock
+    sense: supply_shock.relative_price_change
+    defined_by: author_explicit
+    quote: FTPL-20
+  - term: fiscal helicopter drop
+    sense: transfer.unbacked_by_expected_surpluses
+    defined_by: inferred
+    note: Defined by contrast with share splits and offerings (JEP sec. 3).
+
+premises:
+  - id: P1
+    role: empirical_claim
+    status: observed
+    text: 'Debt held by the public + monetary base - Fed Treasury holdings rose from $16,924bn (2020Q1) to $23,274bn (2021Q3).'
+    quote: FTPL-11
+    note: Numbers are in the JEP footnote table; source series H.6, H.4.1 as labelled there; not independently re-downloaded.
+  - id: P2
+    role: behavioural_assumption
+    status: assumed
+    text: People did not expect some or all of the new debt to be repaid by future surpluses.
+    quote: FTPL-11
+  - id: P3
+    role: causal_claim
+    status: asserted
+    text: The fiscal expansion, not interest-rate policy, was the root cause; the Fed's issue is lack of response.
+    quote: FTPL-19
+  - id: P4
+    role: causal_claim
+    status: asserted
+    text: Supply shocks raise relative prices, not all prices and wages together, except via wage/price stickiness.
+    quote: [FTPL-20, FTPL-21]
+  - id: P5
+    role: scope_condition
+    status: asserted
+    text: Quantitative implications (15%-38%) are speculative bounds, not estimates.
+    quote: FTPL-12
+
+predictions:
+  - id: PR1
+    under: none (retro-explanation of onset)
+    outcome: cumulative price rise between 15% and 38% depending on which debt is expected to be repaid
+    horizon: cumulative, unspecified
+    falsifier: >-
+      Not falsifiable as stated, because expected repayment (P2) is unmeasured; it
+      becomes testable if expected repayment is measured independently.
+
+unobservables: [expected repayment of the new debt, discount rates]
+scope: [US 2020-2021]
+ambiguities:
+  - Chapter 21 of the book (fullest version) not obtained.
+  - FTPL-21 concedes a channel (supply shock worked into a Phillips curve) without assessing its size.
+
+mechanism:   # added in M3 (review SA-3: episode claims lacked mechanism blocks)
+  inherits: C-FTPL-GEN
+  episode_specific_edges:
+    - {from: transfers financed by new nominal debt, to: expected backing, relation: 'new debt not matched by expected surpluses', premise: P2}
+    - {from: expected backing, to: price level, relation: 'valuation equation under active fiscal policy', premise: P3, non_causal: false}
+  model_counterpart: research/milestone-3/models/blocks.py FTPL_FLEX / FTPL_STICKY with a date-1 transfer shock

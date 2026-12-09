@@ -1,0 +1,1900 @@
+{
+ "origins": "2019Q4-2025Q3",
+ "target": "pi_cpi (CPIAUCSL), cumulative h-quarter annualized",
+ "unconditional": {
+  "rmse": {
+   "S01_Core_Accounting_Inertial": {
+    "1": 2.6161,
+    "4": 2.531,
+    "8": 2.5008
+   },
+   "T02_Conventional_NK_Supply": {
+    "1": 2.7238,
+    "4": 2.6776,
+    "8": 2.7423
+   },
+   "H01_Supply_Expectations_Only": {
+    "1": 2.587,
+    "4": 2.5522,
+    "8": 2.6005
+   },
+   "T05_FTPL_Inspired_Core": {
+    "1": 2.3477,
+    "4": 2.2713,
+    "8": 2.2825
+   },
+   "S06_Fiscal_Valuation_FTPL": {
+    "1": 2.4072,
+    "4": 2.3001,
+    "8": 2.3091
+   },
+   "T06_FTPL_Inspired_Sticky_Supply": {
+    "1": 2.6193,
+    "4": 2.5826,
+    "8": 2.6646
+   },
+   "H08_Full_Composite_8Mech": {
+    "1": 2.5747,
+    "4": 2.5926,
+    "8": 2.6574
+   },
+   "B01_Random_Walk_LastQ": {
+    "1": 2.5401,
+    "4": 2.6036,
+    "8": 3.3416
+   },
+   "B01b_RW_AtkesonOhanian_4Q": {
+    "1": 2.6125,
+    "4": 2.7667,
+    "8": 3.2785
+   },
+   "B02_Historical_Mean": {
+    "1": 3.1564,
+    "4": 2.6981,
+    "8": 2.5612
+   },
+   "B03_AR1": {
+    "1": 2.6509,
+    "4": 2.5443,
+    "8": 2.5081
+   },
+   "B04_AR4": {
+    "1": 2.7251,
+    "4": 2.6974,
+    "8": 2.5602
+   },
+   "B05_Simple_Phillips_Curve": {
+    "1": 2.6496,
+    "4": 2.6335,
+    "8": 2.4501
+   },
+   "B06_VAR2_Macro": {
+    "1": 2.8239,
+    "4": 2.7744,
+    "8": 2.7084
+   },
+   "B07_SPF_Vintage_Matched": {
+    "1": 1.7006,
+    "4": 2.3281
+   },
+   "TW_AR1_OLS": {
+    "1": 2.6509,
+    "4": 2.5443,
+    "8": 2.5081
+   },
+   "TW_ANCHOR_OLS": {
+    "1": 2.6959,
+    "4": 2.6136,
+    "8": 2.5178
+   },
+   "TW_T02_VARS_OLS": {
+    "1": 2.6841,
+    "4": 2.6143,
+    "8": 2.7161
+   },
+   "TW_T02_VARS_SAME_BOUNDS_RIDGE": {
+    "1": 2.6741,
+    "4": 2.5752,
+    "8": 2.6597
+   },
+   "TW_H01_VARS_OLS": {
+    "1": 2.5272,
+    "4": 2.4537,
+    "8": 2.5261
+   },
+   "TW_DEFICIT_LAG_OLS": {
+    "1": 2.6115,
+    "4": 2.4892,
+    "8": 2.5891
+   },
+   "TW_UNFUNDED_LAG_OLS": {
+    "1": 2.575,
+    "4": 2.4005,
+    "8": 2.5166
+   },
+   "TW_TRANSFERS_LAG_OLS": {
+    "1": 2.6928,
+    "4": 2.5915,
+    "8": 2.6463
+   },
+   "TW_DDEBT_LAG_OLS": {
+    "1": 3.5081,
+    "4": 2.9112,
+    "8": 2.796
+   },
+   "TW_ANCHOR_UNFUNDED_GAP_OLS": {
+    "1": 3.0161,
+    "4": 2.7288,
+    "8": 2.8256
+   }
+  },
+  "comparisons": {
+   "S01_Core_Accounting_Inertial__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6161,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.2346,
+     "conservative_dm": {
+      "stat": -1.221,
+      "p": 0.2346,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.531,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.4929,
+     "conservative_dm": {
+      "stat": -0.826,
+      "p": 0.4464,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.5008,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.5957,
+     "conservative_dm": {
+      "stat": -0.685,
+      "p": 0.6178,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T02_Conventional_NK_Supply__vs__TW_T02_VARS_OLS": {
+    "1": {
+     "rmse_a": 2.7238,
+     "rmse_b": 2.6841,
+     "engine_dm_p": 0.5323,
+     "conservative_dm": {
+      "stat": 0.634,
+      "p": 0.5323,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.6776,
+     "rmse_b": 2.6143,
+     "engine_dm_p": 0.5474,
+     "conservative_dm": {
+      "stat": 0.654,
+      "p": 0.5418,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.7423,
+     "rmse_b": 2.7161,
+     "engine_dm_p": 0.7574,
+     "conservative_dm": {
+      "stat": 0.313,
+      "p": 0.8067,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T02_Conventional_NK_Supply__vs__TW_T02_VARS_SAME_BOUNDS_RIDGE": {
+    "1": {
+     "rmse_a": 2.7238,
+     "rmse_b": 2.6741,
+     "engine_dm_p": 0.1752,
+     "conservative_dm": {
+      "stat": 1.399,
+      "p": 0.1752,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.6776,
+     "rmse_b": 2.5752,
+     "engine_dm_p": 0.185,
+     "conservative_dm": {
+      "stat": 1.294,
+      "p": 0.2521,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.7423,
+     "rmse_b": 2.6597,
+     "engine_dm_p": 0.2903,
+     "conservative_dm": {
+      "stat": 1.088,
+      "p": 0.4732,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "H01_Supply_Expectations_Only__vs__TW_H01_VARS_OLS": {
+    "1": {
+     "rmse_a": 2.587,
+     "rmse_b": 2.5272,
+     "engine_dm_p": 0.3937,
+     "conservative_dm": {
+      "stat": 0.869,
+      "p": 0.3937,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.5522,
+     "rmse_b": 2.4537,
+     "engine_dm_p": 0.3974,
+     "conservative_dm": {
+      "stat": 0.91,
+      "p": 0.4044,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.6005,
+     "rmse_b": 2.5261,
+     "engine_dm_p": 0.411,
+     "conservative_dm": {
+      "stat": 0.841,
+      "p": 0.555,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_UNFUNDED_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4072,
+     "rmse_b": 2.575,
+     "engine_dm_p": 0.2378,
+     "conservative_dm": {
+      "stat": -1.212,
+      "p": 0.2378,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3001,
+     "rmse_b": 2.4005,
+     "engine_dm_p": 0.4931,
+     "conservative_dm": {
+      "stat": -0.921,
+      "p": 0.3993,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3091,
+     "rmse_b": 2.5166,
+     "engine_dm_p": 0.3679,
+     "conservative_dm": {
+      "stat": -1.066,
+      "p": 0.4798,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_DEFICIT_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4072,
+     "rmse_b": 2.6115,
+     "engine_dm_p": 0.1119,
+     "conservative_dm": {
+      "stat": -1.653,
+      "p": 0.1119,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3001,
+     "rmse_b": 2.4892,
+     "engine_dm_p": 0.2256,
+     "conservative_dm": {
+      "stat": -1.126,
+      "p": 0.3112,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3091,
+     "rmse_b": 2.5891,
+     "engine_dm_p": 0.3981,
+     "conservative_dm": {
+      "stat": -0.87,
+      "p": 0.5442,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_TRANSFERS_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4072,
+     "rmse_b": 2.6928,
+     "engine_dm_p": 0.234,
+     "conservative_dm": {
+      "stat": -1.222,
+      "p": 0.234,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3001,
+     "rmse_b": 2.5915,
+     "engine_dm_p": 0.278,
+     "conservative_dm": {
+      "stat": -0.979,
+      "p": 0.3725,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3091,
+     "rmse_b": 2.6463,
+     "engine_dm_p": 0.4123,
+     "conservative_dm": {
+      "stat": -0.848,
+      "p": 0.5524,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_DDEBT_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4072,
+     "rmse_b": 3.5081,
+     "engine_dm_p": 0.2424,
+     "conservative_dm": {
+      "stat": -1.2,
+      "p": 0.2424,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3001,
+     "rmse_b": 2.9112,
+     "engine_dm_p": 0.1922,
+     "conservative_dm": {
+      "stat": -1.279,
+      "p": 0.2572,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3091,
+     "rmse_b": 2.796,
+     "engine_dm_p": 0.3562,
+     "conservative_dm": {
+      "stat": -0.919,
+      "p": 0.5269,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T05_FTPL_Inspired_Core__vs__TW_ANCHOR_UNFUNDED_GAP_OLS": {
+    "1": {
+     "rmse_a": 2.3477,
+     "rmse_b": 3.0161,
+     "engine_dm_p": 0.2808,
+     "conservative_dm": {
+      "stat": -1.104,
+      "p": 0.2808,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.2713,
+     "rmse_b": 2.7288,
+     "engine_dm_p": 0.3013,
+     "conservative_dm": {
+      "stat": -1.068,
+      "p": 0.3344,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.2825,
+     "rmse_b": 2.8256,
+     "engine_dm_p": 0.425,
+     "conservative_dm": {
+      "stat": -0.842,
+      "p": 0.5546,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "TW_DEFICIT_LAG_OLS__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6115,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.7629,
+     "conservative_dm": {
+      "stat": -0.305,
+      "p": 0.7629,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.4892,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.7691,
+     "conservative_dm": {
+      "stat": -0.294,
+      "p": 0.7806,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.5891,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.7459,
+     "conservative_dm": {
+      "stat": 0.542,
+      "p": 0.6839,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "TW_T02_VARS_OLS__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6841,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.9104,
+     "conservative_dm": {
+      "stat": 0.114,
+      "p": 0.9104,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.6143,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.7603,
+     "conservative_dm": {
+      "stat": 0.315,
+      "p": 0.7658,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.7161,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.4824,
+     "conservative_dm": {
+      "stat": 2.079,
+      "p": 0.2854,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "TW_ANCHOR_OLS__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6959,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.2892,
+     "conservative_dm": {
+      "stat": 1.085,
+      "p": 0.2892,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.6136,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.5148,
+     "conservative_dm": {
+      "stat": 0.631,
+      "p": 0.5559,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.5178,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.8696,
+     "conservative_dm": {
+      "stat": 0.166,
+      "p": 0.8951,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T05_FTPL_Inspired_Core__vs__B07_SPF_Vintage_Matched": {
+    "1": {
+     "rmse_a": 2.3477,
+     "rmse_b": 1.7006,
+     "engine_dm_p": 0.1091,
+     "conservative_dm": {
+      "stat": 1.667,
+      "p": 0.1091,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.2713,
+     "rmse_b": 2.3281,
+     "engine_dm_p": 0.6396,
+     "conservative_dm": {
+      "stat": -0.47,
+      "p": 0.6578,
+      "dof": 5
+     },
+     "n": 24
+    }
+   },
+   "TW_DEFICIT_LAG_OLS__vs__B07_SPF_Vintage_Matched": {
+    "1": {
+     "rmse_a": 2.6115,
+     "rmse_b": 1.7006,
+     "engine_dm_p": 0.0341,
+     "conservative_dm": {
+      "stat": 2.253,
+      "p": 0.0341,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.4892,
+     "rmse_b": 2.3281,
+     "engine_dm_p": 0.1872,
+     "conservative_dm": {
+      "stat": 1.704,
+      "p": 0.1491,
+      "dof": 5
+     },
+     "n": 24
+    }
+   },
+   "T05_FTPL_Inspired_Core__vs__B01b_RW_AtkesonOhanian_4Q": {
+    "1": {
+     "rmse_a": 2.3477,
+     "rmse_b": 2.6125,
+     "engine_dm_p": 0.3785,
+     "conservative_dm": {
+      "stat": -0.898,
+      "p": 0.3785,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.2713,
+     "rmse_b": 2.7667,
+     "engine_dm_p": 0.3817,
+     "conservative_dm": {
+      "stat": -1.046,
+      "p": 0.3437,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.2825,
+     "rmse_b": 3.2785,
+     "engine_dm_p": 0.0553,
+     "conservative_dm": {
+      "stat": -2.042,
+      "p": 0.2899,
+      "dof": 1
+     },
+     "n": 20
+    }
+   }
+  },
+  "twin_coefficients": {
+   "TW_AR1_OLS": {
+    "2019Q4": {
+     "const": 1.7046,
+     "pi_l": 0.2129
+    },
+    "2022Q4": {
+     "const": 1.4944,
+     "pi_l": 0.3942
+    },
+    "2025Q3": {
+     "const": 1.5223,
+     "pi_l": 0.3908
+    }
+   },
+   "TW_ANCHOR_OLS": {
+    "2019Q4": {
+     "const": 3.1629,
+     "pi_l": 0.3523,
+     "pe_l": -0.8514
+    },
+    "2022Q4": {
+     "const": 0.6533,
+     "pi_l": 0.2933,
+     "pe_l": 0.5069
+    },
+    "2025Q3": {
+     "const": 0.6561,
+     "pi_l": 0.2858,
+     "pe_l": 0.5159
+    }
+   },
+   "TW_T02_VARS_OLS": {
+    "2019Q4": {
+     "const": 0.4481,
+     "pi_l": -0.1351,
+     "pe_l": 0.8742,
+     "gap_l": 0.127,
+     "oil": 0.025,
+     "oil_l": 0.006,
+     "imp_l": 0.0173
+    },
+    "2022Q4": {
+     "const": -1.5105,
+     "pi_l": 0.0883,
+     "pe_l": 1.6759,
+     "gap_l": 0.0165,
+     "oil": 0.0269,
+     "oil_l": 0.0041,
+     "imp_l": -0.0348
+    },
+    "2025Q3": {
+     "const": -1.3136,
+     "pi_l": 0.0937,
+     "pe_l": 1.5815,
+     "gap_l": 0.0168,
+     "oil": 0.0267,
+     "oil_l": 0.0034,
+     "imp_l": -0.0277
+    }
+   },
+   "TW_T02_VARS_SAME_BOUNDS_RIDGE": {
+    "2019Q4": {
+     "const": 0.7294,
+     "pi_l": 0.0,
+     "pe_l": 0.604,
+     "gap_l": 0.1155,
+     "oil": 0.025,
+     "oil_l": 0.0045,
+     "imp_l": 0.007
+    },
+    "2022Q4": {
+     "const": -0.2567,
+     "pi_l": 0.211,
+     "pe_l": 0.95,
+     "gap_l": 0.0384,
+     "oil": 0.0266,
+     "oil_l": 0.0,
+     "imp_l": 0.0
+    },
+    "2025Q3": {
+     "const": -0.2231,
+     "pi_l": 0.2083,
+     "pe_l": 0.95,
+     "gap_l": 0.0346,
+     "oil": 0.0264,
+     "oil_l": 0.0,
+     "imp_l": 0.0
+    }
+   },
+   "TW_H01_VARS_OLS": {
+    "2019Q4": {
+     "const": 0.2485,
+     "pi_l": -0.0784,
+     "pe_l": 0.9307,
+     "oil": 0.0247,
+     "oil_l": 0.0055,
+     "imp_l": 0.0032
+    },
+    "2022Q4": {
+     "const": -1.5263,
+     "pi_l": 0.0922,
+     "pe_l": 1.68,
+     "oil": 0.0267,
+     "oil_l": 0.0041,
+     "imp_l": -0.0365
+    },
+    "2025Q3": {
+     "const": -1.3258,
+     "pi_l": 0.0977,
+     "pe_l": 1.5834,
+     "oil": 0.0266,
+     "oil_l": 0.0035,
+     "imp_l": -0.0293
+    }
+   },
+   "TW_DEFICIT_LAG_OLS": {
+    "2019Q4": {
+     "const": 1.744,
+     "pi_l": 0.2018,
+     "def_l": -0.0523
+    },
+    "2022Q4": {
+     "const": 1.3635,
+     "pi_l": 0.4044,
+     "def_l": 0.0982
+    },
+    "2025Q3": {
+     "const": 1.3811,
+     "pi_l": 0.3998,
+     "def_l": 0.0984
+    }
+   },
+   "TW_UNFUNDED_LAG_OLS": {
+    "2019Q4": {
+     "const": 1.7828,
+     "pi_l": 0.2061,
+     "unf_l": -0.0528
+    },
+    "2022Q4": {
+     "const": 1.1683,
+     "pi_l": 0.421,
+     "unf_l": 0.1456
+    },
+    "2025Q3": {
+     "const": 1.2015,
+     "pi_l": 0.4186,
+     "unf_l": 0.1501
+    }
+   },
+   "TW_TRANSFERS_LAG_OLS": {
+    "2019Q4": {
+     "const": 3.7464,
+     "pi_l": 0.186,
+     "trf_l": -0.1529
+    },
+    "2022Q4": {
+     "const": -0.7998,
+     "pi_l": 0.3979,
+     "trf_l": 0.1684
+    },
+    "2025Q3": {
+     "const": -0.7569,
+     "pi_l": 0.3916,
+     "trf_l": 0.1656
+    }
+   },
+   "TW_DDEBT_LAG_OLS": {
+    "2019Q4": {
+     "const": 2.0058,
+     "pi_l": 0.1351,
+     "ddebt_l": -0.3258
+    },
+    "2022Q4": {
+     "const": 1.3623,
+     "pi_l": 0.4335,
+     "ddebt_l": 0.0752
+    },
+    "2025Q3": {
+     "const": 1.3881,
+     "pi_l": 0.4309,
+     "ddebt_l": 0.0774
+    }
+   },
+   "TW_ANCHOR_UNFUNDED_GAP_OLS": {
+    "2019Q4": {
+     "const": 4.1728,
+     "pi_l": 0.3839,
+     "pe_l": -1.2146,
+     "gap_l": -0.194,
+     "unf_l": -0.2355
+    },
+    "2022Q4": {
+     "const": -0.1688,
+     "pi_l": 0.2706,
+     "pe_l": 0.7664,
+     "gap_l": 0.0625,
+     "unf_l": 0.1776
+    },
+    "2025Q3": {
+     "const": -0.0962,
+     "pi_l": 0.2715,
+     "pe_l": 0.7333,
+     "gap_l": 0.0688,
+     "unf_l": 0.1847
+    }
+   }
+  },
+  "fiscal_subperiod_rmse": {
+   "S06_Fiscal_Valuation_FTPL": {
+    "4": {
+     "origins_2019Q4_2021Q4": 3.6492,
+     "origins_2022Q1_2025Q3": 0.6888
+    }
+   },
+   "T05_FTPL_Inspired_Core": {
+    "4": {
+     "origins_2019Q4_2021Q4": 3.6126,
+     "origins_2022Q1_2025Q3": 0.6505
+    }
+   },
+   "S01_Core_Accounting_Inertial": {
+    "4": {
+     "origins_2019Q4_2021Q4": 4.0133,
+     "origins_2022Q1_2025Q3": 0.7653
+    }
+   },
+   "TW_DEFICIT_LAG_OLS": {
+    "4": {
+     "origins_2019Q4_2021Q4": 3.9397,
+     "origins_2022Q1_2025Q3": 0.7753
+    }
+   },
+   "TW_AR1_OLS": {
+    "4": {
+     "origins_2019Q4_2021Q4": 4.0165,
+     "origins_2022Q1_2025Q3": 0.8234
+    }
+   }
+  }
+ },
+ "conditional": {
+  "rmse": {
+   "S01_Core_Accounting_Inertial": {
+    "1": 2.6587,
+    "4": 2.5375,
+    "8": 2.4944
+   },
+   "T02_Conventional_NK_Supply": {
+    "1": 1.8948,
+    "4": 2.1254,
+    "8": 2.3251
+   },
+   "H01_Supply_Expectations_Only": {
+    "1": 1.8441,
+    "4": 2.0652,
+    "8": 2.2311
+   },
+   "T05_FTPL_Inspired_Core": {
+    "1": 2.33,
+    "4": 2.3155,
+    "8": 2.3832
+   },
+   "S06_Fiscal_Valuation_FTPL": {
+    "1": 2.4466,
+    "4": 2.3394,
+    "8": 2.3763
+   },
+   "T06_FTPL_Inspired_Sticky_Supply": {
+    "1": 1.7929,
+    "4": 2.0831,
+    "8": 2.3066
+   },
+   "H08_Full_Composite_8Mech": {
+    "1": 1.76,
+    "4": 2.0114,
+    "8": 2.2674
+   },
+   "TW_AR1_OLS": {
+    "1": 2.6509,
+    "4": 2.5443,
+    "8": 2.5081
+   },
+   "TW_ANCHOR_OLS": {
+    "1": 2.6959,
+    "4": 2.6136,
+    "8": 2.5178
+   },
+   "TW_T02_VARS_OLS": {
+    "1": 1.7105,
+    "4": 1.8162,
+    "8": 2.0625
+   },
+   "TW_T02_VARS_SAME_BOUNDS_RIDGE": {
+    "1": 1.7377,
+    "4": 1.8623,
+    "8": 2.1003
+   },
+   "TW_H01_VARS_OLS": {
+    "1": 1.6282,
+    "4": 1.7138,
+    "8": 1.9042
+   },
+   "TW_DEFICIT_LAG_OLS": {
+    "1": 2.6115,
+    "4": 2.4863,
+    "8": 2.5805
+   },
+   "TW_UNFUNDED_LAG_OLS": {
+    "1": 2.575,
+    "4": 2.4178,
+    "8": 2.5356
+   },
+   "TW_TRANSFERS_LAG_OLS": {
+    "1": 2.6928,
+    "4": 2.5915,
+    "8": 2.6463
+   },
+   "TW_DDEBT_LAG_OLS": {
+    "1": 3.5081,
+    "4": 2.9112,
+    "8": 2.796
+   },
+   "TW_ANCHOR_UNFUNDED_GAP_OLS": {
+    "1": 3.0161,
+    "4": 2.6283,
+    "8": 2.7648
+   }
+  },
+  "comparisons": {
+   "S01_Core_Accounting_Inertial__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6587,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.8838,
+     "conservative_dm": {
+      "stat": 0.148,
+      "p": 0.8838,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.5375,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.741,
+     "conservative_dm": {
+      "stat": -0.48,
+      "p": 0.6513,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.4944,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.484,
+     "conservative_dm": {
+      "stat": -0.714,
+      "p": 0.6053,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T02_Conventional_NK_Supply__vs__TW_T02_VARS_OLS": {
+    "1": {
+     "rmse_a": 1.8948,
+     "rmse_b": 1.7105,
+     "engine_dm_p": 0.0886,
+     "conservative_dm": {
+      "stat": 1.778,
+      "p": 0.0886,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.1254,
+     "rmse_b": 1.8162,
+     "engine_dm_p": 0.0566,
+     "conservative_dm": {
+      "stat": 1.785,
+      "p": 0.1343,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3251,
+     "rmse_b": 2.0625,
+     "engine_dm_p": 0.0102,
+     "conservative_dm": {
+      "stat": 4.05,
+      "p": 0.1541,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T02_Conventional_NK_Supply__vs__TW_T02_VARS_SAME_BOUNDS_RIDGE": {
+    "1": {
+     "rmse_a": 1.8948,
+     "rmse_b": 1.7377,
+     "engine_dm_p": 0.0293,
+     "conservative_dm": {
+      "stat": 2.324,
+      "p": 0.0293,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.1254,
+     "rmse_b": 1.8623,
+     "engine_dm_p": 0.0152,
+     "conservative_dm": {
+      "stat": 2.288,
+      "p": 0.0708,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3251,
+     "rmse_b": 2.1003,
+     "engine_dm_p": 0.0016,
+     "conservative_dm": {
+      "stat": 4.581,
+      "p": 0.1368,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "H01_Supply_Expectations_Only__vs__TW_H01_VARS_OLS": {
+    "1": {
+     "rmse_a": 1.8441,
+     "rmse_b": 1.6282,
+     "engine_dm_p": 0.051,
+     "conservative_dm": {
+      "stat": 2.059,
+      "p": 0.051,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.0652,
+     "rmse_b": 1.7138,
+     "engine_dm_p": 0.0501,
+     "conservative_dm": {
+      "stat": 1.821,
+      "p": 0.1283,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.2311,
+     "rmse_b": 1.9042,
+     "engine_dm_p": 0.0064,
+     "conservative_dm": {
+      "stat": 3.577,
+      "p": 0.1736,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_UNFUNDED_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4466,
+     "rmse_b": 2.575,
+     "engine_dm_p": 0.3835,
+     "conservative_dm": {
+      "stat": -0.888,
+      "p": 0.3835,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3394,
+     "rmse_b": 2.4178,
+     "engine_dm_p": 0.2908,
+     "conservative_dm": {
+      "stat": -1.113,
+      "p": 0.3165,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3763,
+     "rmse_b": 2.5356,
+     "engine_dm_p": 0.3833,
+     "conservative_dm": {
+      "stat": -0.867,
+      "p": 0.5452,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_DEFICIT_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4466,
+     "rmse_b": 2.6115,
+     "engine_dm_p": 0.1942,
+     "conservative_dm": {
+      "stat": -1.337,
+      "p": 0.1942,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3394,
+     "rmse_b": 2.4863,
+     "engine_dm_p": 0.3472,
+     "conservative_dm": {
+      "stat": -0.804,
+      "p": 0.4578,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3763,
+     "rmse_b": 2.5805,
+     "engine_dm_p": 0.4507,
+     "conservative_dm": {
+      "stat": -0.747,
+      "p": 0.5916,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_TRANSFERS_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4466,
+     "rmse_b": 2.6928,
+     "engine_dm_p": 0.2915,
+     "conservative_dm": {
+      "stat": -1.08,
+      "p": 0.2915,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3394,
+     "rmse_b": 2.5915,
+     "engine_dm_p": 0.4146,
+     "conservative_dm": {
+      "stat": -0.709,
+      "p": 0.51,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3763,
+     "rmse_b": 2.6463,
+     "engine_dm_p": 0.4965,
+     "conservative_dm": {
+      "stat": -0.752,
+      "p": 0.5895,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "S06_Fiscal_Valuation_FTPL__vs__TW_DDEBT_LAG_OLS": {
+    "1": {
+     "rmse_a": 2.4466,
+     "rmse_b": 3.5081,
+     "engine_dm_p": 0.2559,
+     "conservative_dm": {
+      "stat": -1.165,
+      "p": 0.2559,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3394,
+     "rmse_b": 2.9112,
+     "engine_dm_p": 0.2474,
+     "conservative_dm": {
+      "stat": -1.068,
+      "p": 0.3345,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3763,
+     "rmse_b": 2.796,
+     "engine_dm_p": 0.4088,
+     "conservative_dm": {
+      "stat": -0.853,
+      "p": 0.5503,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "T05_FTPL_Inspired_Core__vs__TW_ANCHOR_UNFUNDED_GAP_OLS": {
+    "1": {
+     "rmse_a": 2.33,
+     "rmse_b": 3.0161,
+     "engine_dm_p": 0.2689,
+     "conservative_dm": {
+      "stat": -1.133,
+      "p": 0.2689,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.3155,
+     "rmse_b": 2.6283,
+     "engine_dm_p": 0.1834,
+     "conservative_dm": {
+      "stat": -1.211,
+      "p": 0.28,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.3832,
+     "rmse_b": 2.7648,
+     "engine_dm_p": 0.443,
+     "conservative_dm": {
+      "stat": -0.732,
+      "p": 0.5977,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "TW_DEFICIT_LAG_OLS__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6115,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.7629,
+     "conservative_dm": {
+      "stat": -0.305,
+      "p": 0.7629,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.4863,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.6098,
+     "conservative_dm": {
+      "stat": -0.526,
+      "p": 0.6213,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.5805,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.7113,
+     "conservative_dm": {
+      "stat": 0.483,
+      "p": 0.7137,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "TW_T02_VARS_OLS__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 1.7105,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.0323,
+     "conservative_dm": {
+      "stat": -2.279,
+      "p": 0.0323,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 1.8162,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.1558,
+     "conservative_dm": {
+      "stat": -1.185,
+      "p": 0.2891,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.0625,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.3376,
+     "conservative_dm": {
+      "stat": -0.89,
+      "p": 0.5372,
+      "dof": 1
+     },
+     "n": 20
+    }
+   },
+   "TW_ANCHOR_OLS__vs__TW_AR1_OLS": {
+    "1": {
+     "rmse_a": 2.6959,
+     "rmse_b": 2.6509,
+     "engine_dm_p": 0.2892,
+     "conservative_dm": {
+      "stat": 1.085,
+      "p": 0.2892,
+      "dof": 23
+     },
+     "n": 24
+    },
+    "4": {
+     "rmse_a": 2.6136,
+     "rmse_b": 2.5443,
+     "engine_dm_p": 0.5148,
+     "conservative_dm": {
+      "stat": 0.631,
+      "p": 0.5559,
+      "dof": 5
+     },
+     "n": 24
+    },
+    "8": {
+     "rmse_a": 2.5178,
+     "rmse_b": 2.5081,
+     "engine_dm_p": 0.8696,
+     "conservative_dm": {
+      "stat": 0.166,
+      "p": 0.8951,
+      "dof": 1
+     },
+     "n": 20
+    }
+   }
+  },
+  "twin_coefficients": {
+   "TW_AR1_OLS": {
+    "2019Q4": {
+     "const": 1.7046,
+     "pi_l": 0.2129
+    },
+    "2022Q4": {
+     "const": 1.4944,
+     "pi_l": 0.3942
+    },
+    "2025Q3": {
+     "const": 1.5223,
+     "pi_l": 0.3908
+    }
+   },
+   "TW_ANCHOR_OLS": {
+    "2019Q4": {
+     "const": 3.1629,
+     "pi_l": 0.3523,
+     "pe_l": -0.8514
+    },
+    "2022Q4": {
+     "const": 0.6533,
+     "pi_l": 0.2933,
+     "pe_l": 0.5069
+    },
+    "2025Q3": {
+     "const": 0.6561,
+     "pi_l": 0.2858,
+     "pe_l": 0.5159
+    }
+   },
+   "TW_T02_VARS_OLS": {
+    "2019Q4": {
+     "const": 0.4481,
+     "pi_l": -0.1351,
+     "pe_l": 0.8742,
+     "gap_l": 0.127,
+     "oil": 0.025,
+     "oil_l": 0.006,
+     "imp_l": 0.0173
+    },
+    "2022Q4": {
+     "const": -1.5105,
+     "pi_l": 0.0883,
+     "pe_l": 1.6759,
+     "gap_l": 0.0165,
+     "oil": 0.0269,
+     "oil_l": 0.0041,
+     "imp_l": -0.0348
+    },
+    "2025Q3": {
+     "const": -1.3136,
+     "pi_l": 0.0937,
+     "pe_l": 1.5815,
+     "gap_l": 0.0168,
+     "oil": 0.0267,
+     "oil_l": 0.0034,
+     "imp_l": -0.0277
+    }
+   },
+   "TW_T02_VARS_SAME_BOUNDS_RIDGE": {
+    "2019Q4": {
+     "const": 0.7294,
+     "pi_l": 0.0,
+     "pe_l": 0.604,
+     "gap_l": 0.1155,
+     "oil": 0.025,
+     "oil_l": 0.0045,
+     "imp_l": 0.007
+    },
+    "2022Q4": {
+     "const": -0.2567,
+     "pi_l": 0.211,
+     "pe_l": 0.95,
+     "gap_l": 0.0384,
+     "oil": 0.0266,
+     "oil_l": 0.0,
+     "imp_l": 0.0
+    },
+    "2025Q3": {
+     "const": -0.2231,
+     "pi_l": 0.2083,
+     "pe_l": 0.95,
+     "gap_l": 0.0346,
+     "oil": 0.0264,
+     "oil_l": 0.0,
+     "imp_l": 0.0
+    }
+   },
+   "TW_H01_VARS_OLS": {
+    "2019Q4": {
+     "const": 0.2485,
+     "pi_l": -0.0784,
+     "pe_l": 0.9307,
+     "oil": 0.0247,
+     "oil_l": 0.0055,
+     "imp_l": 0.0032
+    },
+    "2022Q4": {
+     "const": -1.5263,
+     "pi_l": 0.0922,
+     "pe_l": 1.68,
+     "oil": 0.0267,
+     "oil_l": 0.0041,
+     "imp_l": -0.0365
+    },
+    "2025Q3": {
+     "const": -1.3258,
+     "pi_l": 0.0977,
+     "pe_l": 1.5834,
+     "oil": 0.0266,
+     "oil_l": 0.0035,
+     "imp_l": -0.0293
+    }
+   },
+   "TW_DEFICIT_LAG_OLS": {
+    "2019Q4": {
+     "const": 1.744,
+     "pi_l": 0.2018,
+     "def_l": -0.0523
+    },
+    "2022Q4": {
+     "const": 1.3635,
+     "pi_l": 0.4044,
+     "def_l": 0.0982
+    },
+    "2025Q3": {
+     "const": 1.3811,
+     "pi_l": 0.3998,
+     "def_l": 0.0984
+    }
+   },
+   "TW_UNFUNDED_LAG_OLS": {
+    "2019Q4": {
+     "const": 1.7828,
+     "pi_l": 0.2061,
+     "unf_l": -0.0528
+    },
+    "2022Q4": {
+     "const": 1.1683,
+     "pi_l": 0.421,
+     "unf_l": 0.1456
+    },
+    "2025Q3": {
+     "const": 1.2015,
+     "pi_l": 0.4186,
+     "unf_l": 0.1501
+    }
+   },
+   "TW_TRANSFERS_LAG_OLS": {
+    "2019Q4": {
+     "const": 3.7464,
+     "pi_l": 0.186,
+     "trf_l": -0.1529
+    },
+    "2022Q4": {
+     "const": -0.7998,
+     "pi_l": 0.3979,
+     "trf_l": 0.1684
+    },
+    "2025Q3": {
+     "const": -0.7569,
+     "pi_l": 0.3916,
+     "trf_l": 0.1656
+    }
+   },
+   "TW_DDEBT_LAG_OLS": {
+    "2019Q4": {
+     "const": 2.0058,
+     "pi_l": 0.1351,
+     "ddebt_l": -0.3258
+    },
+    "2022Q4": {
+     "const": 1.3623,
+     "pi_l": 0.4335,
+     "ddebt_l": 0.0752
+    },
+    "2025Q3": {
+     "const": 1.3881,
+     "pi_l": 0.4309,
+     "ddebt_l": 0.0774
+    }
+   },
+   "TW_ANCHOR_UNFUNDED_GAP_OLS": {
+    "2019Q4": {
+     "const": 4.1728,
+     "pi_l": 0.3839,
+     "pe_l": -1.2146,
+     "gap_l": -0.194,
+     "unf_l": -0.2355
+    },
+    "2022Q4": {
+     "const": -0.1688,
+     "pi_l": 0.2706,
+     "pe_l": 0.7664,
+     "gap_l": 0.0625,
+     "unf_l": 0.1776
+    },
+    "2025Q3": {
+     "const": -0.0962,
+     "pi_l": 0.2715,
+     "pe_l": 0.7333,
+     "gap_l": 0.0688,
+     "unf_l": 0.1847
+    }
+   }
+  },
+  "fiscal_subperiod_rmse": {
+   "S06_Fiscal_Valuation_FTPL": {
+    "4": {
+     "origins_2019Q4_2021Q4": 3.6523,
+     "origins_2022Q1_2025Q3": 0.8679
+    }
+   },
+   "T05_FTPL_Inspired_Core": {
+    "4": {
+     "origins_2019Q4_2021Q4": 3.6192,
+     "origins_2022Q1_2025Q3": 0.8481
+    }
+   },
+   "S01_Core_Accounting_Inertial": {
+    "4": {
+     "origins_2019Q4_2021Q4": 4.0164,
+     "origins_2022Q1_2025Q3": 0.7896
+    }
+   },
+   "TW_DEFICIT_LAG_OLS": {
+    "4": {
+     "origins_2019Q4_2021Q4": 3.9365,
+     "origins_2022Q1_2025Q3": 0.7702
+    }
+   },
+   "TW_AR1_OLS": {
+    "4": {
+     "origins_2019Q4_2021Q4": 4.0165,
+     "origins_2022Q1_2025Q3": 0.8234
+    }
+   }
+  }
+ },
+ "ftpl_measurement_robustness_uncond": {
+  "baseline_GFDEGDQ188S_NIPA_primary": {
+   "S06_Fiscal_Valuation_FTPL": {
+    "1": 2.4072,
+    "4": 2.3001,
+    "8": 2.3091
+   },
+   "T05_FTPL_Inspired_Core": {
+    "1": 2.3477,
+    "4": 2.2713,
+    "8": 2.2825
+   },
+   "S01_Core_Accounting_Inertial": {
+    "1": 2.6161,
+    "4": 2.531,
+    "8": 2.5008
+   },
+   "phi_ftpl_trace_S06": [
+    [
+     "2019Q4",
+     0.0
+    ],
+    [
+     "2022Q4",
+     0.1446
+    ],
+    [
+     "2025Q3",
+     0.1491
+    ]
+   ]
+  },
+  "BIS_market_value_debt": {
+   "S06_Fiscal_Valuation_FTPL": {
+    "1": 2.4318,
+    "4": 2.327,
+    "8": 2.3317
+   },
+   "T05_FTPL_Inspired_Core": {
+    "1": 2.3771,
+    "4": 2.299,
+    "8": 2.305
+   },
+   "S01_Core_Accounting_Inertial": {
+    "1": 2.6161,
+    "4": 2.531,
+    "8": 2.5008
+   },
+   "phi_ftpl_trace_S06": [
+    [
+     "2019Q4",
+     0.0
+    ],
+    [
+     "2022Q4",
+     0.1401
+    ],
+    [
+     "2025Q3",
+     0.1452
+    ]
+   ]
+  },
+  "debt_law_implied_primary_balance": {
+   "S06_Fiscal_Valuation_FTPL": {
+    "1": 2.5286,
+    "4": 2.4718,
+    "8": 2.4559
+   },
+   "T05_FTPL_Inspired_Core": {
+    "1": 2.5064,
+    "4": 2.4595,
+    "8": 2.4382
+   },
+   "S01_Core_Accounting_Inertial": {
+    "1": 2.6161,
+    "4": 2.531,
+    "8": 2.5008
+   },
+   "phi_ftpl_trace_S06": [
+    [
+     "2019Q4",
+     0.0
+    ],
+    [
+     "2022Q4",
+     0.0496
+    ],
+    [
+     "2025Q3",
+     0.0503
+    ]
+   ]
+  },
+  "fiscal_inputs_lagged_4q_placebo": {
+   "S06_Fiscal_Valuation_FTPL": {
+    "1": 2.4468,
+    "4": 2.4531,
+    "8": 2.4495
+   },
+   "T05_FTPL_Inspired_Core": {
+    "1": 2.4324,
+    "4": 2.4426,
+    "8": 2.4334
+   },
+   "S01_Core_Accounting_Inertial": {
+    "1": 2.6161,
+    "4": 2.531,
+    "8": 2.5008
+   },
+   "phi_ftpl_trace_S06": [
+    [
+     "2019Q4",
+     0.0
+    ],
+    [
+     "2022Q4",
+     0.1441
+    ],
+    [
+     "2025Q3",
+     0.1439
+    ]
+   ]
+  }
+ },
+ "S06_phi_path_all_origins": [
+  {
+   "origin": "2019Q4",
+   "phi_ftpl": 0.0,
+   "unfunded_at_origin": 1.744,
+   "direct_contribution_pp": 0.0
+  },
+  {
+   "origin": "2020Q1",
+   "phi_ftpl": 0.0,
+   "unfunded_at_origin": 2.036,
+   "direct_contribution_pp": 0.0
+  },
+  {
+   "origin": "2020Q2",
+   "phi_ftpl": 0.0,
+   "unfunded_at_origin": 30.053,
+   "direct_contribution_pp": 0.0
+  },
+  {
+   "origin": "2020Q3",
+   "phi_ftpl": 0.0705,
+   "unfunded_at_origin": 12.506,
+   "direct_contribution_pp": 0.882
+  },
+  {
+   "origin": "2020Q4",
+   "phi_ftpl": 0.0654,
+   "unfunded_at_origin": 6.301,
+   "direct_contribution_pp": 0.412
+  },
+  {
+   "origin": "2021Q1",
+   "phi_ftpl": 0.0715,
+   "unfunded_at_origin": 15.463,
+   "direct_contribution_pp": 1.105
+  },
+  {
+   "origin": "2021Q2",
+   "phi_ftpl": 0.1085,
+   "unfunded_at_origin": 11.313,
+   "direct_contribution_pp": 1.228
+  },
+  {
+   "origin": "2021Q3",
+   "phi_ftpl": 0.1217,
+   "unfunded_at_origin": 6.248,
+   "direct_contribution_pp": 0.76
+  },
+  {
+   "origin": "2021Q4",
+   "phi_ftpl": 0.1379,
+   "unfunded_at_origin": 3.24,
+   "direct_contribution_pp": 0.447
+  },
+  {
+   "origin": "2022Q1",
+   "phi_ftpl": 0.1451,
+   "unfunded_at_origin": 0.597,
+   "direct_contribution_pp": 0.087
+  },
+  {
+   "origin": "2022Q2",
+   "phi_ftpl": 0.1448,
+   "unfunded_at_origin": 0.247,
+   "direct_contribution_pp": 0.036
+  },
+  {
+   "origin": "2022Q3",
+   "phi_ftpl": 0.1448,
+   "unfunded_at_origin": 0.269,
+   "direct_contribution_pp": 0.039
+  },
+  {
+   "origin": "2022Q4",
+   "phi_ftpl": 0.1446,
+   "unfunded_at_origin": 0.608,
+   "direct_contribution_pp": 0.088
+  },
+  {
+   "origin": "2023Q1",
+   "phi_ftpl": 0.1445,
+   "unfunded_at_origin": 2.058,
+   "direct_contribution_pp": 0.297
+  },
+  {
+   "origin": "2023Q2",
+   "phi_ftpl": 0.1447,
+   "unfunded_at_origin": 2.547,
+   "direct_contribution_pp": 0.369
+  },
+  {
+   "origin": "2023Q3",
+   "phi_ftpl": 0.1453,
+   "unfunded_at_origin": 1.933,
+   "direct_contribution_pp": 0.281
+  },
+  {
+   "origin": "2023Q4",
+   "phi_ftpl": 0.146,
+   "unfunded_at_origin": 1.956,
+   "direct_contribution_pp": 0.286
+  },
+  {
+   "origin": "2024Q1",
+   "phi_ftpl": 0.1468,
+   "unfunded_at_origin": 1.917,
+   "direct_contribution_pp": 0.281
+  },
+  {
+   "origin": "2024Q2",
+   "phi_ftpl": 0.147,
+   "unfunded_at_origin": 1.639,
+   "direct_contribution_pp": 0.241
+  },
+  {
+   "origin": "2024Q3",
+   "phi_ftpl": 0.1473,
+   "unfunded_at_origin": 2.084,
+   "direct_contribution_pp": 0.307
+  },
+  {
+   "origin": "2024Q4",
+   "phi_ftpl": 0.1484,
+   "unfunded_at_origin": 1.886,
+   "direct_contribution_pp": 0.28
+  },
+  {
+   "origin": "2025Q1",
+   "phi_ftpl": 0.1494,
+   "unfunded_at_origin": 1.341,
+   "direct_contribution_pp": 0.2
+  },
+  {
+   "origin": "2025Q2",
+   "phi_ftpl": 0.1496,
+   "unfunded_at_origin": 1.05,
+   "direct_contribution_pp": 0.157
+  },
+  {
+   "origin": "2025Q3",
+   "phi_ftpl": 0.1491,
+   "unfunded_at_origin": 1.187,
+   "direct_contribution_pp": 0.177
+  }
+ ]
+}

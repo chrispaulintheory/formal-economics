@@ -1,0 +1,112 @@
+{
+ "shapley": {
+  "consumption": {
+   "mean_effect": null,
+   "orders_defined": 0,
+   "orders_undefined": 24,
+   "total_orders": 24
+  },
+  "fiscal_rule": {
+   "mean_effect": null,
+   "orders_defined": 0,
+   "orders_undefined": 24,
+   "total_orders": 24
+  },
+  "price_output": {
+   "mean_effect": -0.15164561245385821,
+   "orders_defined": 8,
+   "orders_undefined": 16,
+   "total_orders": 24
+  },
+  "wages": {
+   "mean_effect": 0.0,
+   "orders_defined": 14,
+   "orders_undefined": 10,
+   "total_orders": 24
+  }
+ },
+ "intermediate": {
+  "(model A)": 0.057738255796270455,
+  "consumption": null,
+  "fiscal_rule": null,
+  "price_output": null,
+  "wages": 0.057738255796270455,
+  "consumption+fiscal_rule": 0.20000000000000007,
+  "consumption+price_output": null,
+  "consumption+wages": null,
+  "fiscal_rule+price_output": null,
+  "fiscal_rule+wages": null,
+  "price_output+wages": null,
+  "consumption+fiscal_rule+price_output": 0.04835438754614185,
+  "consumption+fiscal_rule+wages": 0.20000000000000007,
+  "consumption+price_output+wages": null,
+  "fiscal_rule+price_output+wages": null,
+  "consumption+fiscal_rule+price_output+wages": 0.04835438754614185
+ },
+ "statuses": {
+  "BUDGET+ENDOWMENT+EULER+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+TERMINAL+WAGES_FIXED": [
+   "unique",
+   "unique"
+  ],
+  "BUDGET+CONSFN+ENDOWMENT+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+TERMINAL+WAGES_FIXED": [
+   "unsat (algebraic)",
+   ""
+  ],
+  "BUDGET+ENDOWMENT+EULER+GOODS+PEG+TAX_RULE+WAGES_FIXED": [
+   "structurally underdetermined",
+   ""
+  ],
+  "BUDGET+CAPACITY+EULER+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+PRICES_CONFLICT_DEMAND+TERMINAL+WAGES_FIXED": [
+   "unsat",
+   "unsat"
+  ],
+  "BUDGET+ENDOWMENT+EULER+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+TERMINAL+WAGES_CONFLICT": [
+   "unique",
+   "unique"
+  ],
+  "BUDGET+CONSFN+ENDOWMENT+GOODS+PEG+TAX_RULE+WAGES_FIXED": [
+   "unique",
+   "unique"
+  ],
+  "BUDGET+CAPACITY+CONSFN+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+PRICES_CONFLICT_DEMAND+TERMINAL+WAGES_FIXED": [
+   "unsat (algebraic)",
+   ""
+  ],
+  "BUDGET+CONSFN+ENDOWMENT+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+TERMINAL+WAGES_CONFLICT": [
+   "unsat (algebraic)",
+   ""
+  ],
+  "BUDGET+CAPACITY+EULER+GOODS+PEG+PRICES_CONFLICT_DEMAND+TAX_RULE+WAGES_FIXED": [
+   "structurally underdetermined",
+   ""
+  ],
+  "BUDGET+ENDOWMENT+EULER+GOODS+PEG+TAX_RULE+WAGES_CONFLICT": [
+   "structurally underdetermined",
+   ""
+  ],
+  "BUDGET+CAPACITY+EULER+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+PRICES_CONFLICT_DEMAND+TERMINAL+WAGES_CONFLICT": [
+   "unsat",
+   "unsat"
+  ],
+  "BUDGET+CAPACITY+CONSFN+GOODS+PEG+PRICES_CONFLICT_DEMAND+TAX_RULE+WAGES_FIXED": [
+   "unique",
+   "unique"
+  ],
+  "BUDGET+CONSFN+ENDOWMENT+GOODS+PEG+TAX_RULE+WAGES_CONFLICT": [
+   "unique",
+   "unique"
+  ],
+  "BUDGET+CAPACITY+CONSFN+FISCAL_ACTIVE_EARLY+FISCAL_ACTIVE_LATE+GOODS+PEG+PRICES_CONFLICT_DEMAND+TERMINAL+WAGES_CONFLICT": [
+   "unsat (algebraic)",
+   ""
+  ],
+  "BUDGET+CAPACITY+EULER+GOODS+PEG+PRICES_CONFLICT_DEMAND+TAX_RULE+WAGES_CONFLICT": [
+   "structurally underdetermined",
+   ""
+  ],
+  "BUDGET+CAPACITY+CONSFN+GOODS+PEG+PRICES_CONFLICT_DEMAND+TAX_RULE+WAGES_CONFLICT": [
+   "unique",
+   "unique"
+  ]
+ }
+}

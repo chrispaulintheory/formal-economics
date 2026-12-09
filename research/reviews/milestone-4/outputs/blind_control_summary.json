@@ -1,0 +1,68 @@
+{
+ "conditional": {
+  "correct_recovery_ABC_strong": [
+   14,
+   24,
+   0.583,
+   [
+    0.388,
+    0.755
+   ]
+  ],
+  "false_identification_DEFG": [
+   18,
+   64,
+   0.281,
+   [
+    0.186,
+    0.401
+   ]
+  ],
+  "other_wrong_diagnosis_DEFG": [
+   16,
+   64,
+   0.25
+  ],
+  "abstention_all": [
+   22,
+   104,
+   0.212
+  ],
+  "equivalence_recognition_D": 12,
+  "inadequacy_detection_E": 8,
+  "passes_preregistered_standard": false
+ },
+ "unconditional": {
+  "correct_recovery_ABC_strong": [
+   13,
+   24,
+   0.542,
+   [
+    0.351,
+    0.721
+   ]
+  ],
+  "false_identification_DEFG": [
+   16,
+   64,
+   0.25,
+   [
+    0.16,
+    0.368
+   ]
+  ],
+  "other_wrong_diagnosis_DEFG": [
+   16,
+   64,
+   0.25
+  ],
+  "abstention_all": [
+   24,
+   104,
+   0.231
+  ],
+  "equivalence_recognition_D": 12,
+  "inadequacy_detection_E": 9,
+  "passes_preregistered_standard": false
+ }
+}

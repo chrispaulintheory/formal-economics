@@ -1,0 +1,148 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
+id: C-MMT-GEN
+kind: claim
+school_label: MMT   # label for indexing only
+title: Inflation arises when nominal spending outruns real capacity, and persists through distributional conflict
+timing: {label: general, date: 'MWW 2016; Kelton 2020; Tymoigne and Wray 2013'}
+sources: [MMT-01, MMT-02, MMT-03, MMT-04, MMT-05, MMT-06, MMT-07, MMT-10, MMT-11, MMT-12, MMT-14, MMT-16]
+
+readings:
+  - id: R1
+    basis: stated
+    text: >-
+      Below capacity, firms set prices by mark-up on unit costs and meet demand at
+      those prices; as nominal spending approaches or exceeds real capacity (or hits
+      sector bottlenecks), prices rise. Cost shocks become ongoing inflation only
+      when conflicting nominal claims exceed available real output and are
+      sustained by sufficient demand.
+  - id: R2
+    basis: reconstructed
+    text: >-
+      Causal reading: excess nominal spending relative to capacity, and unresolved
+      distributional claims, cause a continuing rise in prices; government spending
+      is inflationary only to the extent it adds to that excess.
+
+explanandum:
+  phenomenon: inflation as a continuing rise in the price level (a process, not a level)
+  sense_of_inflation: inflation.continuous_rise
+  jurisdiction: currency-issuing government (MWW, Kelton); examples mostly US and Australia
+  horizon: multi-period process
+
+abstraction_level: general_theory
+question_type: [initiating_cause, transmission_mechanism, policy_lever, equilibrium_determinant]
+question_type_note: >-
+  M3 (review SA-3): equilibrium_determinant added because MWW name a price-level anchor
+  (the Job Guarantee buffer-stock wage, MMT-09) and mark-up pricing on normal costs
+  (MMT-26) determines the level, not only its rate of change.
+
+terms:
+  - term: inflation
+    sense: inflation.continuous_rise
+    defined_by: author_explicit
+    quote: MMT-01
+  - term: aggregate demand
+    sense: aggregate_demand.nominal_spending_on_output
+    defined_by: author_explicit
+    note: 'MMT-03: "aggregate demand is always equal to GDP or PY"'
+  - term: productive capacity
+    sense: capacity.real_output_at_full_employment
+    defined_by: author_explicit
+    note: 'Y* in MWW 8.4; "internal speed limit" in Kelton'
+  - term: money value
+    sense: money_value.tax_receivability
+    defined_by: author_explicit
+    quote: MMT-08
+  - term: taxes (role in inflation)
+    sense: taxes.reduce_current_private_spending
+    defined_by: author_explicit
+    quote: MMT-12
+
+premises:
+  - id: P1
+    role: accounting_identity
+    status: asserted
+    text: Nominal aggregate demand = GDP = P*Y.
+    quote: MMT-03
+  - id: P2
+    role: behavioural_assumption
+    status: assumed
+    text: Below capacity, prices are set by mark-up over unit costs and output responds to demand at those prices.
+    quote: MMT-06
+  - id: P3
+    role: scope_condition
+    status: assumed
+    text: There is a real capacity limit Y*; bottlenecks may bind in some sectors before Y*.
+    quote: MMT-07
+  - id: P4
+    role: causal_claim
+    status: asserted
+    text: Nominal demand growth beyond the capacity to expand real output causes prices to accelerate (demand-pull).
+    quote: MMT-02
+  - id: P5
+    role: behavioural_assumption
+    status: assumed
+    text: Workers and firms have market power and target real shares; bargaining power is pro-cyclical.
+    quote: MMT-04
+  - id: P6
+    role: causal_claim
+    status: asserted
+    text: Inflation results when the sum of nominal claims exceeds real output and neither side concedes (conflict / cost-push).
+    quote: MMT-04
+  - id: P7
+    role: empirical_claim
+    status: asserted
+    text: It is hard to tell from the data whether an inflation was initiated by supply or by demand pressure.
+    quote: MMT-05
+  - id: P8
+    role: scope_condition
+    status: asserted
+    text: Inflation can occur before full employment and for reasons unrelated to excess demand.
+    quote: [MMT-14, MMT-16]
+  - id: P9
+    role: definition
+    status: asserted
+    text: A once-off price rise is not inflation.
+    quote: MMT-01
+
+mechanism:
+  stage_labels: [trigger, transmission, absorption, propagation]
+  nodes:
+    - {id: N1, label: nominal spending (any sector), observable: true}
+    - {id: N2, label: real capacity / sector bottlenecks, observable: partly}
+    - {id: N3, label: unit costs and mark-ups, observable: partly}
+    - {id: N4, label: price level, observable: true}
+    - {id: N5, label: wage and mark-up claims (conflict), observable: partly}
+  edges:
+    - {from: N1, to: N4, relation: 'no price effect while N1 < N2 (output absorbs)', premise: P2, stage: absorption}
+    - {from: N1, to: N4, relation: 'price rise when N1 presses on N2', premise: P4, stage: transmission}
+    - {from: N3, to: N4, relation: mark-up pricing, premise: P2}
+    - {from: N4, to: N5, relation: real-wage / margin resistance, premise: P5, stage: propagation}
+    - {from: N5, to: N3, relation: wage-price spiral if claims exceed output, premise: P6, stage: propagation}
+  invariant_under_intervention:
+    - {premise: P2, item: mark-up rule}
+    - {premise: P3, item: capacity Y*}
+    - {premise: P5, item: bargaining institutions}
+
+predictions:
+  - id: PR1
+    under: rise in spending with large slack
+    outcome: output rises, prices roughly unchanged
+    horizon: short run
+    falsifier: price index rising with measured slack and no cost shock or conflict
+  - id: PR2
+    under: rise in spending near capacity or at sector bottlenecks
+    outcome: prices rise, first in constrained sectors
+    horizon: short run
+    falsifier: constrained sectors show no greater price response than unconstrained ones
+  - id: PR3
+    under: cost shock (e.g. imported raw material)
+    outcome: once-off level rise unless conflict and sufficient demand propagate it
+    horizon: multi-period
+    falsifier: persistent inflation after a cost shock with weak demand and no wage response
+
+unobservables: [real capacity Y*, target real shares, bargaining power]
+scope: [currency-issuing government; inflation as a process]
+ambiguities:
+  - MMT-03 reads an identity in causal language; causal direction rests on P4 and P2, not on P1.
+  - Kelton defines inflation as continuous but refers to standard indices that record one-time jumps.
+depends_on: []

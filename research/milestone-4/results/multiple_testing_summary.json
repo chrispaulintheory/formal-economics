@@ -1,0 +1,461 @@
+{
+  "note": "Post-review multiple-testing correction over unmodified Milestone 4 US 2020-2025 DM test outputs (fixed_pre2020_unconditional excluded due to stale benchmark initial conditions). Reports both distinct model-vs-benchmark pairs (m=567) and all stored entries including self-tests (m=583, matching DISCOVERY_AND_STATISTICAL_INFERENCE_AUDIT.md). Monte Carlo simulation noise across structural models is ~0.02 RMSE; differences below 0.02 (e.g. H02 vs T02 at 0.006) are economically nil / numerically identical.",
+  "full_us_family_distinct": {
+    "m_tests": 567,
+    "raw_p_lt_0.05": 82,
+    "raw_p_lt_0.10": 110,
+    "holm_lt_0.05": 0,
+    "holm_lt_0.10": 0,
+    "bh_lt_0.05": 0,
+    "bh_lt_0.10": 0,
+    "min_raw_p": 0.0017,
+    "min_holm_p": 0.9639,
+    "min_bh_q": 0.272,
+    "top_15_smallest_p": [
+      {
+        "test": "pairwise|expanding_conditional|T02_vs_H02_M2_convexity|h1",
+        "p_value": 0.0017,
+        "dm_stat": 3.5564,
+        "rmse_diff": 0.0161,
+        "holm_p": 0.9639,
+        "bh_q": 0.272
+      },
+      {
+        "test": "lomo|unconditional|M7_FISCAL_VALUATION_FTPL|h8",
+        "p_value": 0.0022,
+        "dm_stat": -3.5394,
+        "rmse_change_when_dropped": 0.072,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H02_M2_convexity|h4",
+        "p_value": 0.0046,
+        "dm_stat": 3.1431,
+        "rmse_diff": 0.0066,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "expanding_unconditional|T08_Cost_Push_Conflict_Exp|vs|B07_SPF_Vintage_Matched|h4",
+        "p_value": 0.0071,
+        "dm_stat": 2.9564,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "expanding_unconditional|B06_VAR2_Macro|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0086,
+        "dm_stat": 2.8726,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "rolling_80q_unconditional|B06_VAR2_Macro|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0086,
+        "dm_stat": 2.8726,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H02_M2_convexity|h1",
+        "p_value": 0.0101,
+        "dm_stat": 2.8023,
+        "rmse_diff": 0.0078,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "pairwise|expanding_conditional|T02_vs_H02_M2_convexity|h4",
+        "p_value": 0.0107,
+        "dm_stat": 2.778,
+        "rmse_diff": 0.0131,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "expanding_unconditional|B02_Historical_Mean|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0134,
+        "dm_stat": 2.6786,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "rolling_80q_unconditional|B02_Historical_Mean|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0134,
+        "dm_stat": 2.6786,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "rolling_80q_unconditional|T08_Cost_Push_Conflict_Exp|vs|B07_SPF_Vintage_Matched|h4",
+        "p_value": 0.0162,
+        "dm_stat": 2.5942,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "rolling_80q_unconditional|T04_MMT_Inspired_SFC_Full|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0172,
+        "dm_stat": 2.5684,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "rolling_80q_unconditional|S04_Supply_Energy_Import|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.018,
+        "dm_stat": 2.5476,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "expanding_unconditional|B04_AR4|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0184,
+        "dm_stat": 2.5385,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      },
+      {
+        "test": "expanding_unconditional|B07_SPF_Vintage_Matched|vs|B04_AR4|h1",
+        "p_value": 0.0184,
+        "dm_stat": -2.5385,
+        "holm_p": 1.0,
+        "bh_q": 0.272
+      }
+    ]
+  },
+  "full_us_family_all_stored": {
+    "m_tests": 583,
+    "raw_p_lt_0.05": 82,
+    "raw_p_lt_0.10": 110,
+    "holm_lt_0.05": 0,
+    "holm_lt_0.10": 0,
+    "bh_lt_0.05": 0,
+    "bh_lt_0.10": 0,
+    "min_raw_p": 0.0017,
+    "min_holm_p": 0.9911,
+    "min_bh_q": 0.27967,
+    "top_15_smallest_p": [
+      {
+        "test": "pairwise|expanding_conditional|T02_vs_H02_M2_convexity|h1",
+        "p_value": 0.0017,
+        "dm_stat": 3.5564,
+        "rmse_diff": 0.0161,
+        "holm_p": 0.9911,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "lomo|unconditional|M7_FISCAL_VALUATION_FTPL|h8",
+        "p_value": 0.0022,
+        "dm_stat": -3.5394,
+        "rmse_change_when_dropped": 0.072,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H02_M2_convexity|h4",
+        "p_value": 0.0046,
+        "dm_stat": 3.1431,
+        "rmse_diff": 0.0066,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "expanding_unconditional|T08_Cost_Push_Conflict_Exp|vs|B07_SPF_Vintage_Matched|h4",
+        "p_value": 0.0071,
+        "dm_stat": 2.9564,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "expanding_unconditional|B06_VAR2_Macro|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0086,
+        "dm_stat": 2.8726,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "rolling_80q_unconditional|B06_VAR2_Macro|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0086,
+        "dm_stat": 2.8726,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H02_M2_convexity|h1",
+        "p_value": 0.0101,
+        "dm_stat": 2.8023,
+        "rmse_diff": 0.0078,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "pairwise|expanding_conditional|T02_vs_H02_M2_convexity|h4",
+        "p_value": 0.0107,
+        "dm_stat": 2.778,
+        "rmse_diff": 0.0131,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "expanding_unconditional|B02_Historical_Mean|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0134,
+        "dm_stat": 2.6786,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "rolling_80q_unconditional|B02_Historical_Mean|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0134,
+        "dm_stat": 2.6786,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "rolling_80q_unconditional|T08_Cost_Push_Conflict_Exp|vs|B07_SPF_Vintage_Matched|h4",
+        "p_value": 0.0162,
+        "dm_stat": 2.5942,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "rolling_80q_unconditional|T04_MMT_Inspired_SFC_Full|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0172,
+        "dm_stat": 2.5684,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "rolling_80q_unconditional|S04_Supply_Energy_Import|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.018,
+        "dm_stat": 2.5476,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "expanding_unconditional|B04_AR4|vs|B07_SPF_Vintage_Matched|h1",
+        "p_value": 0.0184,
+        "dm_stat": 2.5385,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      },
+      {
+        "test": "expanding_unconditional|B07_SPF_Vintage_Matched|vs|B04_AR4|h1",
+        "p_value": 0.0184,
+        "dm_stat": -2.5385,
+        "holm_p": 1.0,
+        "bh_q": 0.27967
+      }
+    ]
+  },
+  "subfamily_lomo_uncond_h4": {
+    "m_tests": 8,
+    "raw_p_lt_0.05": 1,
+    "raw_p_lt_0.10": 1,
+    "holm_lt_0.05": 0,
+    "holm_lt_0.10": 0,
+    "bh_lt_0.05": 0,
+    "bh_lt_0.10": 0,
+    "min_raw_p": 0.0266,
+    "min_holm_p": 0.2128,
+    "min_bh_q": 0.2128,
+    "top_15_smallest_p": [
+      {
+        "test": "lomo|unconditional|M7_FISCAL_VALUATION_FTPL|h4",
+        "p_value": 0.0266,
+        "dm_stat": -2.3684,
+        "rmse_change_when_dropped": 0.0934,
+        "holm_p": 0.2128,
+        "bh_q": 0.2128
+      },
+      {
+        "test": "lomo|unconditional|M3_ENERGY_IMPORT_SUPPLY|h4",
+        "p_value": 0.1594,
+        "dm_stat": 1.4543,
+        "rmse_change_when_dropped": -0.2953,
+        "holm_p": 1.0,
+        "bh_q": 0.6376
+      },
+      {
+        "test": "lomo|unconditional|M4_WAGE_CONFLICT|h4",
+        "p_value": 0.2668,
+        "dm_stat": 1.1382,
+        "rmse_change_when_dropped": -0.0264,
+        "holm_p": 1.0,
+        "bh_q": 0.6556
+      },
+      {
+        "test": "lomo|unconditional|M2_CAPACITY_NONLINEAR|h4",
+        "p_value": 0.3278,
+        "dm_stat": 0.9998,
+        "rmse_change_when_dropped": 0.0,
+        "holm_p": 1.0,
+        "bh_q": 0.6556
+      },
+      {
+        "test": "lomo|unconditional|M8_MONETARY_CREDIT|h4",
+        "p_value": 0.4607,
+        "dm_stat": -0.7504,
+        "rmse_change_when_dropped": 0.0001,
+        "holm_p": 1.0,
+        "bh_q": 0.666
+      },
+      {
+        "test": "lomo|unconditional|M6_FISCAL_TRANSFER_DEMAND|h4",
+        "p_value": 0.6147,
+        "dm_stat": -0.5103,
+        "rmse_change_when_dropped": 0.0021,
+        "holm_p": 1.0,
+        "bh_q": 0.666
+      },
+      {
+        "test": "lomo|unconditional|M5_EXPECTATIONS_ANCHORED|h4",
+        "p_value": 0.6371,
+        "dm_stat": -0.4781,
+        "rmse_change_when_dropped": 0.0312,
+        "holm_p": 1.0,
+        "bh_q": 0.666
+      },
+      {
+        "test": "lomo|unconditional|M1_DEMAND_SLACK|h4",
+        "p_value": 0.666,
+        "dm_stat": 0.4373,
+        "rmse_change_when_dropped": -0.0357,
+        "holm_p": 1.0,
+        "bh_q": 0.666
+      }
+    ]
+  },
+  "subfamily_lomo_cond_h4": {
+    "m_tests": 8,
+    "raw_p_lt_0.05": 0,
+    "raw_p_lt_0.10": 0,
+    "holm_lt_0.05": 0,
+    "holm_lt_0.10": 0,
+    "bh_lt_0.05": 0,
+    "bh_lt_0.10": 0,
+    "min_raw_p": 0.131,
+    "min_holm_p": 1.0,
+    "min_bh_q": 0.42347,
+    "top_15_smallest_p": [
+      {
+        "test": "lomo|conditional|M7_FISCAL_VALUATION_FTPL|h4",
+        "p_value": 0.131,
+        "dm_stat": -1.5662,
+        "rmse_change_when_dropped": 0.0686,
+        "holm_p": 1.0,
+        "bh_q": 0.42347
+      },
+      {
+        "test": "lomo|conditional|M6_FISCAL_TRANSFER_DEMAND|h4",
+        "p_value": 0.1517,
+        "dm_stat": -1.4827,
+        "rmse_change_when_dropped": 0.0159,
+        "holm_p": 1.0,
+        "bh_q": 0.42347
+      },
+      {
+        "test": "lomo|conditional|M4_WAGE_CONFLICT|h4",
+        "p_value": 0.1588,
+        "dm_stat": -1.4563,
+        "rmse_change_when_dropped": 0.068,
+        "holm_p": 1.0,
+        "bh_q": 0.42347
+      },
+      {
+        "test": "lomo|conditional|M3_ENERGY_IMPORT_SUPPLY|h4",
+        "p_value": 0.3579,
+        "dm_stat": -0.9382,
+        "rmse_change_when_dropped": 0.2928,
+        "holm_p": 1.0,
+        "bh_q": 0.54107
+      },
+      {
+        "test": "lomo|conditional|M5_EXPECTATIONS_ANCHORED|h4",
+        "p_value": 0.4052,
+        "dm_stat": -0.8479,
+        "rmse_change_when_dropped": 0.1113,
+        "holm_p": 1.0,
+        "bh_q": 0.54107
+      },
+      {
+        "test": "lomo|conditional|M8_MONETARY_CREDIT|h4",
+        "p_value": 0.4058,
+        "dm_stat": -0.8469,
+        "rmse_change_when_dropped": 0.0001,
+        "holm_p": 1.0,
+        "bh_q": 0.54107
+      },
+      {
+        "test": "lomo|conditional|M2_CAPACITY_NONLINEAR|h4",
+        "p_value": 0.514,
+        "dm_stat": 0.6629,
+        "rmse_change_when_dropped": 0.0,
+        "holm_p": 1.0,
+        "bh_q": 0.58743
+      },
+      {
+        "test": "lomo|conditional|M1_DEMAND_SLACK|h4",
+        "p_value": 0.6877,
+        "dm_stat": -0.4071,
+        "rmse_change_when_dropped": 0.0145,
+        "holm_p": 1.0,
+        "bh_q": 0.6877
+      }
+    ]
+  },
+  "subfamily_pairwise_uncond_h4": {
+    "m_tests": 5,
+    "raw_p_lt_0.05": 1,
+    "raw_p_lt_0.10": 1,
+    "holm_lt_0.05": 1,
+    "holm_lt_0.10": 1,
+    "bh_lt_0.05": 1,
+    "bh_lt_0.10": 1,
+    "min_raw_p": 0.0046,
+    "min_holm_p": 0.023,
+    "min_bh_q": 0.023,
+    "top_15_smallest_p": [
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H02_M2_convexity|h4",
+        "p_value": 0.0046,
+        "dm_stat": 3.1431,
+        "rmse_diff": 0.0066,
+        "holm_p": 0.023,
+        "bh_q": 0.023
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_T06_M7_FTPL_val|h4",
+        "p_value": 0.1312,
+        "dm_stat": -1.5653,
+        "rmse_diff": -0.095,
+        "holm_p": 0.5248,
+        "bh_q": 0.328
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H09_MICH_survey|h4",
+        "p_value": 0.3809,
+        "dm_stat": -0.8934,
+        "rmse_diff": -0.0936,
+        "holm_p": 1.0,
+        "bh_q": 0.63483
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_H03_M6_SFC_fiscal|h4",
+        "p_value": 0.5413,
+        "dm_stat": -0.6201,
+        "rmse_diff": -0.0031,
+        "holm_p": 1.0,
+        "bh_q": 0.67663
+      },
+      {
+        "test": "pairwise|expanding_unconditional|T02_vs_B05_structural_vs_OLS|h4",
+        "p_value": 0.8841,
+        "dm_stat": 0.1474,
+        "rmse_diff": 0.0441,
+        "holm_p": 1.0,
+        "bh_q": 0.8841
+      }
+    ]
+  }
+}

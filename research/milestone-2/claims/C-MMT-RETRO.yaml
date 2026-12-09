@@ -1,0 +1,72 @@
+# Revised in Milestone 3 (see research/milestone-2/REVISIONS.md); original at git tag m2-original.
+id: C-MMT-RETRO
+kind: claim
+school_label: MMT
+title: Late-2022 explanation that continuing US inflation pressure came mostly from the supply side
+timing: {label: retro, date: '2022-12-06'}
+sources: [MMT-19, MMT-20, MMT-21, MMT-28, MMT-29, MMT-36]
+depends_on: [C-MMT-GEN]
+
+readings:
+  - id: R1
+    basis: stated
+    text: >-
+      Demand had largely recovered but supply had not; continuing pressure came from
+      oil, food and shelter, as in earlier US high-inflation periods; relief should
+      have targeted the supply side.
+  - id: R2
+    basis: reconstructed
+    text: >-
+      Implicit concession: restoring demand in the face of supply shortages added to
+      inflation pressure (MMT-20).
+
+explanandum:
+  phenomenon: the US pandemic-era inflation episode as a whole, with emphasis on continuing pressure in late 2022
+  phenomenon_note: >-
+    M3 (review SA-3): widened because OP70 also addresses the cause of the 2021 onset
+    (MMT-28 rejects the claim that MMT-guided relief caused the inflation; MMT-29 concedes that relief
+    restored demand). The original narrower reading is kept at tag m2-original.
+  sense_of_inflation: unclear
+  jurisdiction: United States (Europe discussed separately)
+  horizon: 2022 and forecast beyond
+
+abstraction_level: episode_explanation
+question_type: [largest_contribution, policy_lever]
+
+terms:
+  - term: supply side
+    sense: supply_shock.capacity_and_input_shortfall
+    defined_by: inferred
+    note: Shutdowns, supply chains, zero-Covid policy, war, weather; named components oil, food, shelter.
+
+premises:
+  - id: P1
+    role: empirical_claim
+    status: asserted
+    text: Demand has largely recovered; supply has not.
+    quote: MMT-19
+  - id: P2
+    role: empirical_claim
+    status: asserted
+    text: US high-inflation periods since 1970 were driven by oil, food and shelter.
+    note: In OP 70 text, not in quote file.
+  - id: P3
+    role: normative_judgment
+    status: asserted
+    text: Relief should have focused on restoring the supply side.
+    quote: MMT-20
+
+predictions:
+  - id: PR1
+    under: policy as of Dec 2022
+    outcome: inflation not accelerating, likely to fall gradually; stagflation expected
+    horizon: 2023+
+    falsifier: re-acceleration of inflation in 2023, or falling inflation without rising unemployment
+    note: Scoring against 2023 data is outside this milestone.
+
+mechanism:   # added in M3 (review SA-3)
+  inherits: C-MMT-GEN
+  episode_specific_edges:
+    - {from: supply shortfall (energy, food, shelter, supply chains), to: unit costs, relation: input-cost shock, premise: P1}
+    - {from: restored demand, to: price level, relation: 'demand meeting constrained supply added pressure (MMT-29)', premise: P1}
+  model_counterpart: research/milestone-3/models/blocks.py MMT_SFC (cost and demand channels)

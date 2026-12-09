@@ -1,0 +1,98 @@
+{
+  "runtime_seconds": 4.97,
+  "power_gate_passed": false,
+  "gate_metrics": {
+    "power_deficit_x_tight_k1": 0.8,
+    "power_oil_x_tight_k1": 0.65,
+    "null_fp_rate_def_grid": 0.025,
+    "null_fp_rate_oil_grid": 0.05
+  },
+  "synthetic_power_study": {
+    "n_seeds": 40,
+    "T": 120,
+    "effect_multiples_k": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "by_target": {
+      "deficit_x_tight_capacity": [
+        {
+          "k_sigma": 0.0,
+          "true_discovery_power": null,
+          "false_discovery_any_rate": 0.025,
+          "empirical_fdr": 1.0,
+          "total_discoveries": 2
+        },
+        {
+          "k_sigma": 0.25,
+          "true_discovery_power": 0.25,
+          "false_discovery_any_rate": 0.075,
+          "empirical_fdr": 0.375,
+          "total_discoveries": 16
+        },
+        {
+          "k_sigma": 0.5,
+          "true_discovery_power": 0.55,
+          "false_discovery_any_rate": 0.1,
+          "empirical_fdr": 0.2414,
+          "total_discoveries": 29
+        },
+        {
+          "k_sigma": 0.75,
+          "true_discovery_power": 0.7,
+          "false_discovery_any_rate": 0.125,
+          "empirical_fdr": 0.2432,
+          "total_discoveries": 37
+        },
+        {
+          "k_sigma": 1.0,
+          "true_discovery_power": 0.8,
+          "false_discovery_any_rate": 0.2,
+          "empirical_fdr": 0.2558,
+          "total_discoveries": 43
+        }
+      ],
+      "oil_x_tight_capacity": [
+        {
+          "k_sigma": 0.0,
+          "true_discovery_power": null,
+          "false_discovery_any_rate": 0.05,
+          "empirical_fdr": 1.0,
+          "total_discoveries": 2
+        },
+        {
+          "k_sigma": 0.25,
+          "true_discovery_power": 0.1,
+          "false_discovery_any_rate": 0.025,
+          "empirical_fdr": 0.2,
+          "total_discoveries": 5
+        },
+        {
+          "k_sigma": 0.5,
+          "true_discovery_power": 0.375,
+          "false_discovery_any_rate": 0.05,
+          "empirical_fdr": 0.1176,
+          "total_discoveries": 17
+        },
+        {
+          "k_sigma": 0.75,
+          "true_discovery_power": 0.575,
+          "false_discovery_any_rate": 0.075,
+          "empirical_fdr": 0.1786,
+          "total_discoveries": 28
+        },
+        {
+          "k_sigma": 1.0,
+          "true_discovery_power": 0.65,
+          "false_discovery_any_rate": 0.125,
+          "empirical_fdr": 0.2121,
+          "total_discoveries": 33
+        }
+      ]
+    }
+  },
+  "empirical_us_pre2020_screen": null
+}

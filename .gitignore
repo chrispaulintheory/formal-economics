@@ -12,3 +12,13 @@ research/matheconlib/
 
 # macOS
 .DS_Store
+
+# Milestone 2: copyrighted or downloaded source texts stay local, never committed
+research/milestone-2/sources/private/
+research/milestone-2/sources/open/
+
+# Python caches and local virtual environments
+__pycache__/
+.venv/
+*.egg-info/
+.pytest_cache/

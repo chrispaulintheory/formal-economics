@@ -1,0 +1,1675 @@
+{
+  "sample": "1990Q1..2026Q2 (N=146 quarters)",
+  "n_dated_external_events": 19,
+  "events_catalog": {
+    "1990Q3": {
+      "signed_weight": 1.5,
+      "description": "Iraq invasion of Kuwait & UN oil embargo (Aug 1990; ~4.3 mb/d offline)"
+    },
+    "1990Q4": {
+      "signed_weight": 1.0,
+      "description": "Continued Persian Gulf embargo / Desert Shield supply shock"
+    },
+    "1991Q1": {
+      "signed_weight": -1.0,
+      "description": "Operation Desert Storm rapid Coalition victory & Saudi surge release"
+    },
+    "1999Q2": {
+      "signed_weight": 0.75,
+      "description": "OPEC Hague/Vienna coordinated production cutback (Mar 1999)"
+    },
+    "2002Q4": {
+      "signed_weight": 0.75,
+      "description": "Venezuelan PDVSA oil strike (Dec 2002)"
+    },
+    "2003Q1": {
+      "signed_weight": 1.0,
+      "description": "Iraq War onset & continued Venezuelan production disruption"
+    },
+    "2005Q3": {
+      "signed_weight": 0.75,
+      "description": "Hurricanes Katrina & Rita Gulf of Mexico offshore/refinery shutdown"
+    },
+    "2011Q1": {
+      "signed_weight": 1.0,
+      "description": "Libyan civil war halts ~1.5 mb/d light sweet crude exports (Feb 2011)"
+    },
+    "2011Q2": {
+      "signed_weight": 0.5,
+      "description": "Continued Libyan export outage"
+    },
+    "2014Q4": {
+      "signed_weight": -1.5,
+      "description": "OPEC Thanksgiving 2014 decision to abandon quotas & flood market against US shale"
+    },
+    "2015Q1": {
+      "signed_weight": -1.0,
+      "description": "Continued OPEC market-share production surge"
+    },
+    "2016Q4": {
+      "signed_weight": 0.75,
+      "description": "OPEC+ Vienna accord first coordinated output cut since 2008 (Nov 2016)"
+    },
+    "2018Q2": {
+      "signed_weight": 0.5,
+      "description": "US withdrawal from JCPOA & re-imposition of Iranian oil sanctions (May 2018)"
+    },
+    "2019Q3": {
+      "signed_weight": 0.5,
+      "description": "Abqaiq-Khurais Saudi Aramco facility attack (Sep 2019; 5.7 mb/d temporarily offline)"
+    },
+    "2020Q1": {
+      "signed_weight": -1.25,
+      "description": "Russia-Saudi Arabia OPEC+ collapse & price war (Mar 2020)"
+    },
+    "2020Q2": {
+      "signed_weight": 0.75,
+      "description": "Historic OPEC+ 9.7 mb/d emergency supply cut agreement (Apr 2020)"
+    },
+    "2022Q1": {
+      "signed_weight": 1.5,
+      "description": "Russia invasion of Ukraine & Western energy sanctions (Feb-Mar 2022)"
+    },
+    "2022Q2": {
+      "signed_weight": 1.0,
+      "description": "EU sixth sanctions package / seaborne Russian crude embargo"
+    },
+    "2023Q3": {
+      "signed_weight": 0.75,
+      "description": "Saudi Arabia & Russia unilateral 1.3 mb/d voluntary supply cut extension (Jul 2023)"
+    }
+  },
+  "irfs_per_10pct_oil_shock": {
+    "headline_cpi_pct": [
+      {
+        "horizon_q": 0,
+        "n": 144,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.2066,
+        "lp_iv_se": 0.0469,
+        "lp_iv_ci95": [
+          0.1146,
+          0.2986
+        ],
+        "lp_iv_p": 1e-05,
+        "first_stage_f": 10.66,
+        "first_stage_partial_r2": 0.1999,
+        "anderson_rubin_p": 0.01278,
+        "wu_hausman_p": 0.63323,
+        "reduced_form_rv1": 0.1926,
+        "naive_lp_ols_effect": 0.2241,
+        "naive_lp_ols_se": 0.0287,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 7.812
+      },
+      {
+        "horizon_q": 1,
+        "n": 143,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.4265,
+        "lp_iv_se": 0.1003,
+        "lp_iv_ci95": [
+          0.2298,
+          0.6232
+        ],
+        "lp_iv_p": 2e-05,
+        "first_stage_f": 10.84,
+        "first_stage_partial_r2": 0.2037,
+        "anderson_rubin_p": 1e-05,
+        "wu_hausman_p": 0.19035,
+        "reduced_form_rv1": 0.314,
+        "naive_lp_ols_effect": 0.3393,
+        "naive_lp_ols_se": 0.0492,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 6.891
+      },
+      {
+        "horizon_q": 2,
+        "n": 142,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.3676,
+        "lp_iv_se": 0.0952,
+        "lp_iv_ci95": [
+          0.181,
+          0.5542
+        ],
+        "lp_iv_p": 0.00011,
+        "first_stage_f": 10.91,
+        "first_stage_partial_r2": 0.2098,
+        "anderson_rubin_p": 0.00461,
+        "wu_hausman_p": 0.86826,
+        "reduced_form_rv1": 0.2173,
+        "naive_lp_ols_effect": 0.3506,
+        "naive_lp_ols_se": 0.0537,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 6.525
+      },
+      {
+        "horizon_q": 3,
+        "n": 141,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.3365,
+        "lp_iv_se": 0.115,
+        "lp_iv_ci95": [
+          0.1111,
+          0.5619
+        ],
+        "lp_iv_p": 0.00343,
+        "first_stage_f": 10.38,
+        "first_stage_partial_r2": 0.2099,
+        "anderson_rubin_p": 0.0434,
+        "wu_hausman_p": 0.84833,
+        "reduced_form_rv1": 0.161,
+        "naive_lp_ols_effect": 0.3617,
+        "naive_lp_ols_se": 0.0563,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 6.424
+      },
+      {
+        "horizon_q": 4,
+        "n": 140,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.3682,
+        "lp_iv_se": 0.1261,
+        "lp_iv_ci95": [
+          0.121,
+          0.6153
+        ],
+        "lp_iv_p": 0.0035,
+        "first_stage_f": 9.99,
+        "first_stage_partial_r2": 0.2097,
+        "anderson_rubin_p": 0.04727,
+        "wu_hausman_p": 0.96828,
+        "reduced_form_rv1": 0.159,
+        "naive_lp_ols_effect": 0.362,
+        "naive_lp_ols_se": 0.0676,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 5.354
+      },
+      {
+        "horizon_q": 6,
+        "n": 138,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.305,
+        "lp_iv_se": 0.1787,
+        "lp_iv_ci95": [
+          -0.0453,
+          0.6553
+        ],
+        "lp_iv_p": 0.08789,
+        "first_stage_f": 9.56,
+        "first_stage_partial_r2": 0.2089,
+        "anderson_rubin_p": 0.21781,
+        "wu_hausman_p": 0.83004,
+        "reduced_form_rv1": 0.1028,
+        "naive_lp_ols_effect": 0.3486,
+        "naive_lp_ols_se": 0.0925,
+        "naive_lp_ols_p": 0.00016,
+        "naive_lp_ols_t": 3.77
+      },
+      {
+        "horizon_q": 8,
+        "n": 136,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.278,
+        "lp_iv_se": 0.2285,
+        "lp_iv_ci95": [
+          -0.1699,
+          0.7259
+        ],
+        "lp_iv_p": 0.22381,
+        "first_stage_f": 9.43,
+        "first_stage_partial_r2": 0.2087,
+        "anderson_rubin_p": 0.34848,
+        "wu_hausman_p": 0.88863,
+        "reduced_form_rv1": 0.0798,
+        "naive_lp_ols_effect": 0.3127,
+        "naive_lp_ols_se": 0.1231,
+        "naive_lp_ols_p": 0.01106,
+        "naive_lp_ols_t": 2.541
+      }
+    ],
+    "core_cpi_pct": [
+      {
+        "horizon_q": 0,
+        "n": 144,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.0131,
+        "lp_iv_se": 0.046,
+        "lp_iv_ci95": [
+          -0.1033,
+          0.077
+        ],
+        "lp_iv_p": 0.77495,
+        "first_stage_f": 10.66,
+        "first_stage_partial_r2": 0.1999,
+        "anderson_rubin_p": 0.75927,
+        "wu_hausman_p": 0.01562,
+        "reduced_form_rv1": 0.026,
+        "naive_lp_ols_effect": 0.0521,
+        "naive_lp_ols_se": 0.0197,
+        "naive_lp_ols_p": 0.00799,
+        "naive_lp_ols_t": 2.653
+      },
+      {
+        "horizon_q": 1,
+        "n": 143,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0537,
+        "lp_iv_se": 0.0521,
+        "lp_iv_ci95": [
+          -0.0485,
+          0.1559
+        ],
+        "lp_iv_p": 0.30299,
+        "first_stage_f": 10.84,
+        "first_stage_partial_r2": 0.2037,
+        "anderson_rubin_p": 0.34956,
+        "wu_hausman_p": 0.50346,
+        "reduced_form_rv1": 0.0776,
+        "naive_lp_ols_effect": 0.0833,
+        "naive_lp_ols_se": 0.0225,
+        "naive_lp_ols_p": 0.00022,
+        "naive_lp_ols_t": 3.697
+      },
+      {
+        "horizon_q": 2,
+        "n": 142,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0504,
+        "lp_iv_se": 0.081,
+        "lp_iv_ci95": [
+          -0.1083,
+          0.2092
+        ],
+        "lp_iv_p": 0.53357,
+        "first_stage_f": 10.91,
+        "first_stage_partial_r2": 0.2098,
+        "anderson_rubin_p": 0.57379,
+        "wu_hausman_p": 0.31489,
+        "reduced_form_rv1": 0.0476,
+        "naive_lp_ols_effect": 0.1144,
+        "naive_lp_ols_se": 0.028,
+        "naive_lp_ols_p": 4e-05,
+        "naive_lp_ols_t": 4.091
+      },
+      {
+        "horizon_q": 3,
+        "n": 141,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0254,
+        "lp_iv_se": 0.1167,
+        "lp_iv_ci95": [
+          -0.2033,
+          0.2542
+        ],
+        "lp_iv_p": 0.82737,
+        "first_stage_f": 10.38,
+        "first_stage_partial_r2": 0.2099,
+        "anderson_rubin_p": 0.8352,
+        "wu_hausman_p": 0.10789,
+        "reduced_form_rv1": 0.0179,
+        "naive_lp_ols_effect": 0.1611,
+        "naive_lp_ols_se": 0.0415,
+        "naive_lp_ols_p": 0.00011,
+        "naive_lp_ols_t": 3.877
+      },
+      {
+        "horizon_q": 4,
+        "n": 140,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0551,
+        "lp_iv_se": 0.1236,
+        "lp_iv_ci95": [
+          -0.1871,
+          0.2973
+        ],
+        "lp_iv_p": 0.65546,
+        "first_stage_f": 9.99,
+        "first_stage_partial_r2": 0.2097,
+        "anderson_rubin_p": 0.68226,
+        "wu_hausman_p": 0.29689,
+        "reduced_form_rv1": 0.0351,
+        "naive_lp_ols_effect": 0.1639,
+        "naive_lp_ols_se": 0.0452,
+        "naive_lp_ols_p": 0.00028,
+        "naive_lp_ols_t": 3.629
+      },
+      {
+        "horizon_q": 6,
+        "n": 138,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.0297,
+        "lp_iv_se": 0.2051,
+        "lp_iv_ci95": [
+          -0.4316,
+          0.3723
+        ],
+        "lp_iv_p": 0.88504,
+        "first_stage_f": 9.56,
+        "first_stage_partial_r2": 0.2089,
+        "anderson_rubin_p": 0.88035,
+        "wu_hausman_p": 0.11261,
+        "reduced_form_rv1": 0.0132,
+        "naive_lp_ols_effect": 0.1975,
+        "naive_lp_ols_se": 0.058,
+        "naive_lp_ols_p": 0.00066,
+        "naive_lp_ols_t": 3.408
+      },
+      {
+        "horizon_q": 8,
+        "n": 136,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.0641,
+        "lp_iv_se": 0.2548,
+        "lp_iv_ci95": [
+          -0.5635,
+          0.4352
+        ],
+        "lp_iv_p": 0.8013,
+        "first_stage_f": 9.43,
+        "first_stage_partial_r2": 0.2087,
+        "anderson_rubin_p": 0.78636,
+        "wu_hausman_p": 0.14396,
+        "reduced_form_rv1": 0.0238,
+        "naive_lp_ols_effect": 0.2029,
+        "naive_lp_ols_se": 0.0746,
+        "naive_lp_ols_p": 0.00653,
+        "naive_lp_ols_t": 2.72
+      }
+    ],
+    "core_pce_pct": [
+      {
+        "horizon_q": 0,
+        "n": 144,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.0044,
+        "lp_iv_se": 0.0351,
+        "lp_iv_ci95": [
+          -0.0732,
+          0.0644
+        ],
+        "lp_iv_p": 0.89971,
+        "first_stage_f": 10.66,
+        "first_stage_partial_r2": 0.1999,
+        "anderson_rubin_p": 0.89642,
+        "wu_hausman_p": 0.00352,
+        "reduced_form_rv1": 0.0111,
+        "naive_lp_ols_effect": 0.0571,
+        "naive_lp_ols_se": 0.0132,
+        "naive_lp_ols_p": 2e-05,
+        "naive_lp_ols_t": 4.326
+      },
+      {
+        "horizon_q": 1,
+        "n": 143,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0383,
+        "lp_iv_se": 0.0375,
+        "lp_iv_ci95": [
+          -0.0351,
+          0.1117
+        ],
+        "lp_iv_p": 0.30647,
+        "first_stage_f": 10.84,
+        "first_stage_partial_r2": 0.2037,
+        "anderson_rubin_p": 0.37233,
+        "wu_hausman_p": 0.16279,
+        "reduced_form_rv1": 0.0742,
+        "naive_lp_ols_effect": 0.0918,
+        "naive_lp_ols_se": 0.019,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 4.824
+      },
+      {
+        "horizon_q": 2,
+        "n": 142,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0367,
+        "lp_iv_se": 0.061,
+        "lp_iv_ci95": [
+          -0.0828,
+          0.1562
+        ],
+        "lp_iv_p": 0.54746,
+        "first_stage_f": 10.91,
+        "first_stage_partial_r2": 0.2098,
+        "anderson_rubin_p": 0.58936,
+        "wu_hausman_p": 0.19989,
+        "reduced_form_rv1": 0.0457,
+        "naive_lp_ols_effect": 0.1094,
+        "naive_lp_ols_se": 0.0249,
+        "naive_lp_ols_p": 1e-05,
+        "naive_lp_ols_t": 4.393
+      },
+      {
+        "horizon_q": 3,
+        "n": 141,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0561,
+        "lp_iv_se": 0.0809,
+        "lp_iv_ci95": [
+          -0.1025,
+          0.2146
+        ],
+        "lp_iv_p": 0.48819,
+        "first_stage_f": 10.38,
+        "first_stage_partial_r2": 0.2099,
+        "anderson_rubin_p": 0.542,
+        "wu_hausman_p": 0.28831,
+        "reduced_form_rv1": 0.0517,
+        "naive_lp_ols_effect": 0.1369,
+        "naive_lp_ols_se": 0.0333,
+        "naive_lp_ols_p": 4e-05,
+        "naive_lp_ols_t": 4.117
+      },
+      {
+        "horizon_q": 4,
+        "n": 140,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0873,
+        "lp_iv_se": 0.0891,
+        "lp_iv_ci95": [
+          -0.0874,
+          0.262
+        ],
+        "lp_iv_p": 0.32725,
+        "first_stage_f": 9.99,
+        "first_stage_partial_r2": 0.2097,
+        "anderson_rubin_p": 0.41237,
+        "wu_hausman_p": 0.55818,
+        "reduced_form_rv1": 0.0691,
+        "naive_lp_ols_effect": 0.1423,
+        "naive_lp_ols_se": 0.0401,
+        "naive_lp_ols_p": 0.00038,
+        "naive_lp_ols_t": 3.551
+      },
+      {
+        "horizon_q": 6,
+        "n": 138,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0336,
+        "lp_iv_se": 0.1561,
+        "lp_iv_ci95": [
+          -0.2724,
+          0.3395
+        ],
+        "lp_iv_p": 0.82971,
+        "first_stage_f": 9.56,
+        "first_stage_partial_r2": 0.2089,
+        "anderson_rubin_p": 0.83874,
+        "wu_hausman_p": 0.36055,
+        "reduced_form_rv1": 0.0178,
+        "naive_lp_ols_effect": 0.1535,
+        "naive_lp_ols_se": 0.0511,
+        "naive_lp_ols_p": 0.00269,
+        "naive_lp_ols_t": 3.001
+      },
+      {
+        "horizon_q": 8,
+        "n": 136,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0134,
+        "lp_iv_se": 0.2021,
+        "lp_iv_ci95": [
+          -0.3828,
+          0.4095
+        ],
+        "lp_iv_p": 0.94727,
+        "first_stage_f": 9.43,
+        "first_stage_partial_r2": 0.2087,
+        "anderson_rubin_p": 0.94821,
+        "wu_hausman_p": 0.36562,
+        "reduced_form_rv1": 0.0057,
+        "naive_lp_ols_effect": 0.1627,
+        "naive_lp_ols_se": 0.0673,
+        "naive_lp_ols_p": 0.01562,
+        "naive_lp_ols_t": 2.418
+      }
+    ],
+    "ppi_energy_pct": [
+      {
+        "horizon_q": 0,
+        "n": 144,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 4.3497,
+        "lp_iv_se": 0.5927,
+        "lp_iv_ci95": [
+          3.1879,
+          5.5114
+        ],
+        "lp_iv_p": 0.0,
+        "first_stage_f": 10.66,
+        "first_stage_partial_r2": 0.1999,
+        "anderson_rubin_p": 0.00017,
+        "wu_hausman_p": 0.2265,
+        "reduced_form_rv1": 0.2755,
+        "naive_lp_ols_effect": 3.823,
+        "naive_lp_ols_se": 0.218,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 17.537
+      },
+      {
+        "horizon_q": 1,
+        "n": 143,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 8.1291,
+        "lp_iv_se": 1.9596,
+        "lp_iv_ci95": [
+          4.2884,
+          11.9697
+        ],
+        "lp_iv_p": 3e-05,
+        "first_stage_f": 10.84,
+        "first_stage_partial_r2": 0.2037,
+        "anderson_rubin_p": 0.0,
+        "wu_hausman_p": 0.00194,
+        "reduced_form_rv1": 0.4974,
+        "naive_lp_ols_effect": 5.3371,
+        "naive_lp_ols_se": 0.6042,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 8.833
+      },
+      {
+        "horizon_q": 2,
+        "n": 142,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 5.5898,
+        "lp_iv_se": 1.3279,
+        "lp_iv_ci95": [
+          2.9872,
+          8.1925
+        ],
+        "lp_iv_p": 3e-05,
+        "first_stage_f": 10.91,
+        "first_stage_partial_r2": 0.2098,
+        "anderson_rubin_p": 0.0,
+        "wu_hausman_p": 0.42946,
+        "reduced_form_rv1": 0.3268,
+        "naive_lp_ols_effect": 4.5344,
+        "naive_lp_ols_se": 0.6529,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 6.945
+      },
+      {
+        "horizon_q": 3,
+        "n": 141,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 4.8667,
+        "lp_iv_se": 1.2653,
+        "lp_iv_ci95": [
+          2.3868,
+          7.3466
+        ],
+        "lp_iv_p": 0.00012,
+        "first_stage_f": 10.38,
+        "first_stage_partial_r2": 0.2099,
+        "anderson_rubin_p": 0.00071,
+        "wu_hausman_p": 0.57254,
+        "reduced_form_rv1": 0.2545,
+        "naive_lp_ols_effect": 3.9845,
+        "naive_lp_ols_se": 0.7308,
+        "naive_lp_ols_p": 0.0,
+        "naive_lp_ols_t": 5.452
+      },
+      {
+        "horizon_q": 4,
+        "n": 140,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 5.5102,
+        "lp_iv_se": 1.7244,
+        "lp_iv_ci95": [
+          2.1304,
+          8.8901
+        ],
+        "lp_iv_p": 0.0014,
+        "first_stage_f": 9.99,
+        "first_stage_partial_r2": 0.2097,
+        "anderson_rubin_p": 0.00996,
+        "wu_hausman_p": 0.41656,
+        "reduced_form_rv1": 0.2013,
+        "naive_lp_ols_effect": 4.0763,
+        "naive_lp_ols_se": 0.9648,
+        "naive_lp_ols_p": 2e-05,
+        "naive_lp_ols_t": 4.225
+      },
+      {
+        "horizon_q": 6,
+        "n": 138,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 5.4302,
+        "lp_iv_se": 2.2124,
+        "lp_iv_ci95": [
+          1.0939,
+          9.7664
+        ],
+        "lp_iv_p": 0.01411,
+        "first_stage_f": 9.56,
+        "first_stage_partial_r2": 0.2089,
+        "anderson_rubin_p": 0.01574,
+        "wu_hausman_p": 0.20315,
+        "reduced_form_rv1": 0.1912,
+        "naive_lp_ols_effect": 2.7621,
+        "naive_lp_ols_se": 1.1743,
+        "naive_lp_ols_p": 0.01866,
+        "naive_lp_ols_t": 2.352
+      },
+      {
+        "horizon_q": 8,
+        "n": 136,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 5.7859,
+        "lp_iv_se": 1.9442,
+        "lp_iv_ci95": [
+          1.9754,
+          9.5964
+        ],
+        "lp_iv_p": 0.00292,
+        "first_stage_f": 9.43,
+        "first_stage_partial_r2": 0.2087,
+        "anderson_rubin_p": 0.00978,
+        "wu_hausman_p": 0.1062,
+        "reduced_form_rv1": 0.2045,
+        "naive_lp_ols_effect": 2.1629,
+        "naive_lp_ols_se": 1.3159,
+        "naive_lp_ols_p": 0.10025,
+        "naive_lp_ols_t": 1.644
+      }
+    ],
+    "mich_1y_exp_pp": [
+      {
+        "horizon_q": 0,
+        "n": 144,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.1512,
+        "lp_iv_se": 0.0491,
+        "lp_iv_ci95": [
+          0.055,
+          0.2474
+        ],
+        "lp_iv_p": 0.00207,
+        "first_stage_f": 10.66,
+        "first_stage_partial_r2": 0.1999,
+        "anderson_rubin_p": 0.03271,
+        "wu_hausman_p": 0.67009,
+        "reduced_form_rv1": 0.1677,
+        "naive_lp_ols_effect": 0.1302,
+        "naive_lp_ols_se": 0.0345,
+        "naive_lp_ols_p": 0.00016,
+        "naive_lp_ols_t": 3.768
+      },
+      {
+        "horizon_q": 1,
+        "n": 143,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.1894,
+        "lp_iv_se": 0.044,
+        "lp_iv_ci95": [
+          0.1032,
+          0.2756
+        ],
+        "lp_iv_p": 2e-05,
+        "first_stage_f": 10.84,
+        "first_stage_partial_r2": 0.2037,
+        "anderson_rubin_p": 0.01318,
+        "wu_hausman_p": 0.82664,
+        "reduced_form_rv1": 0.1924,
+        "naive_lp_ols_effect": 0.1741,
+        "naive_lp_ols_se": 0.0459,
+        "naive_lp_ols_p": 0.00015,
+        "naive_lp_ols_t": 3.794
+      },
+      {
+        "horizon_q": 2,
+        "n": 142,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0354,
+        "lp_iv_se": 0.0608,
+        "lp_iv_ci95": [
+          -0.0837,
+          0.1545
+        ],
+        "lp_iv_p": 0.55987,
+        "first_stage_f": 10.91,
+        "first_stage_partial_r2": 0.2098,
+        "anderson_rubin_p": 0.60144,
+        "wu_hausman_p": 0.41985,
+        "reduced_form_rv1": 0.0443,
+        "naive_lp_ols_effect": 0.0998,
+        "naive_lp_ols_se": 0.0335,
+        "naive_lp_ols_p": 0.00292,
+        "naive_lp_ols_t": 2.976
+      },
+      {
+        "horizon_q": 3,
+        "n": 141,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.05,
+        "lp_iv_se": 0.0464,
+        "lp_iv_ci95": [
+          -0.041,
+          0.1409
+        ],
+        "lp_iv_p": 0.28171,
+        "first_stage_f": 10.38,
+        "first_stage_partial_r2": 0.2099,
+        "anderson_rubin_p": 0.36357,
+        "wu_hausman_p": 0.53618,
+        "reduced_form_rv1": 0.076,
+        "naive_lp_ols_effect": 0.099,
+        "naive_lp_ols_se": 0.0335,
+        "naive_lp_ols_p": 0.00313,
+        "naive_lp_ols_t": 2.955
+      },
+      {
+        "horizon_q": 4,
+        "n": 140,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0203,
+        "lp_iv_se": 0.0715,
+        "lp_iv_ci95": [
+          -0.1198,
+          0.1603
+        ],
+        "lp_iv_p": 0.77686,
+        "first_stage_f": 9.99,
+        "first_stage_partial_r2": 0.2097,
+        "anderson_rubin_p": 0.78814,
+        "wu_hausman_p": 0.58668,
+        "reduced_form_rv1": 0.0232,
+        "naive_lp_ols_effect": 0.066,
+        "naive_lp_ols_se": 0.04,
+        "naive_lp_ols_p": 0.0993,
+        "naive_lp_ols_t": 1.648
+      },
+      {
+        "horizon_q": 6,
+        "n": 138,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.0021,
+        "lp_iv_se": 0.0805,
+        "lp_iv_ci95": [
+          -0.16,
+          0.1557
+        ],
+        "lp_iv_p": 0.97908,
+        "first_stage_f": 9.56,
+        "first_stage_partial_r2": 0.2089,
+        "anderson_rubin_p": 0.97897,
+        "wu_hausman_p": 0.92294,
+        "reduced_form_rv1": 0.0023,
+        "naive_lp_ols_effect": -0.0106,
+        "naive_lp_ols_se": 0.0505,
+        "naive_lp_ols_p": 0.83332,
+        "naive_lp_ols_t": -0.21
+      },
+      {
+        "horizon_q": 8,
+        "n": 136,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0191,
+        "lp_iv_se": 0.0815,
+        "lp_iv_ci95": [
+          -0.1406,
+          0.1789
+        ],
+        "lp_iv_p": 0.81428,
+        "first_stage_f": 9.43,
+        "first_stage_partial_r2": 0.2087,
+        "anderson_rubin_p": 0.82029,
+        "wu_hausman_p": 0.6884,
+        "reduced_form_rv1": 0.02,
+        "naive_lp_ols_effect": -0.0156,
+        "naive_lp_ols_se": 0.0577,
+        "naive_lp_ols_p": 0.78627,
+        "naive_lp_ols_t": -0.271
+      }
+    ],
+    "indpro_activity_neg_control_pct": [
+      {
+        "horizon_q": 0,
+        "n": 144,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.3131,
+        "lp_iv_se": 0.3877,
+        "lp_iv_ci95": [
+          -1.073,
+          0.4468
+        ],
+        "lp_iv_p": 0.41937,
+        "first_stage_f": 10.66,
+        "first_stage_partial_r2": 0.1999,
+        "anderson_rubin_p": 0.30271,
+        "wu_hausman_p": 1e-05,
+        "reduced_form_rv1": 0.0849,
+        "naive_lp_ols_effect": 0.4811,
+        "naive_lp_ols_se": 0.2351,
+        "naive_lp_ols_p": 0.04071,
+        "naive_lp_ols_t": 2.047
+      },
+      {
+        "horizon_q": 1,
+        "n": 143,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.2745,
+        "lp_iv_se": 0.4467,
+        "lp_iv_ci95": [
+          -0.6009,
+          1.1499
+        ],
+        "lp_iv_p": 0.53886,
+        "first_stage_f": 10.84,
+        "first_stage_partial_r2": 0.2037,
+        "anderson_rubin_p": 0.48248,
+        "wu_hausman_p": 0.35587,
+        "reduced_form_rv1": 0.0589,
+        "naive_lp_ols_effect": 0.523,
+        "naive_lp_ols_se": 0.1868,
+        "naive_lp_ols_p": 0.0051,
+        "naive_lp_ols_t": 2.8
+      },
+      {
+        "horizon_q": 2,
+        "n": 142,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.1047,
+        "lp_iv_se": 0.2973,
+        "lp_iv_ci95": [
+          -0.6874,
+          0.478
+        ],
+        "lp_iv_p": 0.72468,
+        "first_stage_f": 10.91,
+        "first_stage_partial_r2": 0.2098,
+        "anderson_rubin_p": 0.73125,
+        "wu_hausman_p": 0.11896,
+        "reduced_form_rv1": 0.0293,
+        "naive_lp_ols_effect": 0.4421,
+        "naive_lp_ols_se": 0.2249,
+        "naive_lp_ols_p": 0.0493,
+        "naive_lp_ols_t": 1.966
+      },
+      {
+        "horizon_q": 3,
+        "n": 141,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.2274,
+        "lp_iv_se": 0.3491,
+        "lp_iv_ci95": [
+          -0.9115,
+          0.4568
+        ],
+        "lp_iv_p": 0.51483,
+        "first_stage_f": 10.38,
+        "first_stage_partial_r2": 0.2099,
+        "anderson_rubin_p": 0.50662,
+        "wu_hausman_p": 0.07439,
+        "reduced_form_rv1": 0.0562,
+        "naive_lp_ols_effect": 0.5344,
+        "naive_lp_ols_se": 0.2674,
+        "naive_lp_ols_p": 0.04566,
+        "naive_lp_ols_t": 1.998
+      },
+      {
+        "horizon_q": 4,
+        "n": 140,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": 0.0903,
+        "lp_iv_se": 0.3383,
+        "lp_iv_ci95": [
+          -0.5727,
+          0.7534
+        ],
+        "lp_iv_p": 0.78943,
+        "first_stage_f": 9.99,
+        "first_stage_partial_r2": 0.2097,
+        "anderson_rubin_p": 0.78567,
+        "wu_hausman_p": 0.57616,
+        "reduced_form_rv1": 0.0235,
+        "naive_lp_ols_effect": 0.3662,
+        "naive_lp_ols_se": 0.1967,
+        "naive_lp_ols_p": 0.06265,
+        "naive_lp_ols_t": 1.862
+      },
+      {
+        "horizon_q": 6,
+        "n": 138,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.046,
+        "lp_iv_se": 0.4456,
+        "lp_iv_ci95": [
+          -0.9194,
+          0.8274
+        ],
+        "lp_iv_p": 0.91779,
+        "first_stage_f": 9.56,
+        "first_stage_partial_r2": 0.2089,
+        "anderson_rubin_p": 0.91852,
+        "wu_hausman_p": 0.64131,
+        "reduced_form_rv1": 0.009,
+        "naive_lp_ols_effect": 0.2259,
+        "naive_lp_ols_se": 0.2209,
+        "naive_lp_ols_p": 0.30648,
+        "naive_lp_ols_t": 1.023
+      },
+      {
+        "horizon_q": 8,
+        "n": 136,
+        "shock_scale_pct": 10.0,
+        "lp_iv_effect": -0.2324,
+        "lp_iv_se": 0.4981,
+        "lp_iv_ci95": [
+          -1.2087,
+          0.744
+        ],
+        "lp_iv_p": 0.64089,
+        "first_stage_f": 9.43,
+        "first_stage_partial_r2": 0.2087,
+        "anderson_rubin_p": 0.65091,
+        "wu_hausman_p": 0.61058,
+        "reduced_form_rv1": 0.0394,
+        "naive_lp_ols_effect": 0.1025,
+        "naive_lp_ols_se": 0.2493,
+        "naive_lp_ols_p": 0.68096,
+        "naive_lp_ols_t": 0.411
+      }
+    ]
+  },
+  "lead_placebo_z": {
+    "wald_stat": 5.2931,
+    "p_value": 0.07089,
+    "lead_coefs": [
+      0.8811,
+      0.7411
+    ],
+    "flagged_reverse_or_confounding": false,
+    "n": 142
+  },
+  "robustness_checks": {
+    "wti_crude_headline_h1": {
+      "horizon_q": 1,
+      "n": 143,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.4624,
+      "lp_iv_se": 0.103,
+      "lp_iv_ci95": [
+        0.2605,
+        0.6644
+      ],
+      "lp_iv_p": 1e-05,
+      "first_stage_f": 12.05,
+      "first_stage_partial_r2": 0.1875,
+      "anderson_rubin_p": 1e-05,
+      "wu_hausman_p": 0.1092,
+      "reduced_form_rv1": 0.3156,
+      "naive_lp_ols_effect": 0.3428,
+      "naive_lp_ols_se": 0.0473,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 7.251
+    },
+    "wti_crude_headline_h4": {
+      "horizon_q": 4,
+      "n": 140,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.3979,
+      "lp_iv_se": 0.1293,
+      "lp_iv_ci95": [
+        0.1445,
+        0.6513
+      ],
+      "lp_iv_p": 0.00208,
+      "first_stage_f": 11.05,
+      "first_stage_partial_r2": 0.1921,
+      "anderson_rubin_p": 0.04743,
+      "wu_hausman_p": 0.84428,
+      "reduced_form_rv1": 0.1589,
+      "naive_lp_ols_effect": 0.364,
+      "naive_lp_ols_se": 0.0697,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 5.219
+    },
+    "pre2020_sample_headline_h1": {
+      "horizon_q": 1,
+      "n": 117,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.3319,
+      "lp_iv_se": 0.067,
+      "lp_iv_ci95": [
+        0.2005,
+        0.4632
+      ],
+      "lp_iv_p": 0.0,
+      "first_stage_f": 28.28,
+      "first_stage_partial_r2": 0.3059,
+      "anderson_rubin_p": 0.0,
+      "wu_hausman_p": 0.57338,
+      "reduced_form_rv1": 0.3747,
+      "naive_lp_ols_effect": 0.3052,
+      "naive_lp_ols_se": 0.0472,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 6.464
+    },
+    "pre2020_sample_headline_h4": {
+      "horizon_q": 4,
+      "n": 114,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.365,
+      "lp_iv_se": 0.0917,
+      "lp_iv_ci95": [
+        0.1853,
+        0.5447
+      ],
+      "lp_iv_p": 7e-05,
+      "first_stage_f": 34.6,
+      "first_stage_partial_r2": 0.3463,
+      "anderson_rubin_p": 0.0,
+      "wu_hausman_p": 0.35717,
+      "reduced_form_rv1": 0.3605,
+      "naive_lp_ols_effect": 0.2864,
+      "naive_lp_ols_se": 0.0462,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 6.197
+    },
+    "leave_2022_ukraine_out_h1": {
+      "horizon_q": 1,
+      "n": 141,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.3344,
+      "lp_iv_se": 0.0852,
+      "lp_iv_ci95": [
+        0.1674,
+        0.5013
+      ],
+      "lp_iv_p": 9e-05,
+      "first_stage_f": 6.69,
+      "first_stage_partial_r2": 0.1659,
+      "anderson_rubin_p": 0.00358,
+      "wu_hausman_p": 0.92416,
+      "reduced_form_rv1": 0.2234,
+      "naive_lp_ols_effect": 0.345,
+      "naive_lp_ols_se": 0.0582,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 5.927
+    },
+    "no_igrea_control_h1": {
+      "horizon_q": 1,
+      "n": 143,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.4445,
+      "lp_iv_se": 0.1114,
+      "lp_iv_ci95": [
+        0.2261,
+        0.6629
+      ],
+      "lp_iv_p": 7e-05,
+      "first_stage_f": 15.57,
+      "first_stage_partial_r2": 0.1961,
+      "anderson_rubin_p": 0.0,
+      "wu_hausman_p": 0.26071,
+      "reduced_form_rv1": 0.3636,
+      "naive_lp_ols_effect": 0.3701,
+      "naive_lp_ols_se": 0.0663,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 5.579
+    },
+    "no_igrea_control_h4": {
+      "horizon_q": 4,
+      "n": 140,
+      "shock_scale_pct": 10.0,
+      "lp_iv_effect": 0.4219,
+      "lp_iv_se": 0.1269,
+      "lp_iv_ci95": [
+        0.1733,
+        0.6706
+      ],
+      "lp_iv_p": 0.00088,
+      "first_stage_f": 14.5,
+      "first_stage_partial_r2": 0.2019,
+      "anderson_rubin_p": 0.00523,
+      "wu_hausman_p": 0.92032,
+      "reduced_form_rv1": 0.2146,
+      "naive_lp_ols_effect": 0.4067,
+      "naive_lp_ols_se": 0.0863,
+      "naive_lp_ols_p": 0.0,
+      "naive_lp_ols_t": 4.71
+    }
+  },
+  "certificates": {
+    "observational_only": {
+      "certificate_id": "CERT_US_OIL_OBS_ONLY",
+      "causal_claim": "Raw Brent oil changes causally raise US CPI (observational OLS without external supply instrument).",
+      "treatment": "pi_oil",
+      "outcome": "pi",
+      "design_regime": "observational_only",
+      "identified_under_stated_assumptions": false,
+      "identification_method": "none_unidentified",
+      "graph_nodes": [
+        "U_global_demand",
+        "indpro",
+        "pi",
+        "pi_l",
+        "pi_oil"
+      ],
+      "graph_directed_edges": [
+        [
+          "U_global_demand",
+          "pi_oil"
+        ],
+        [
+          "U_global_demand",
+          "pi"
+        ],
+        [
+          "U_global_demand",
+          "indpro"
+        ],
+        [
+          "pi_oil",
+          "pi"
+        ],
+        [
+          "pi_oil",
+          "indpro"
+        ],
+        [
+          "pi_l",
+          "pi"
+        ]
+      ],
+      "unobserved_variables": [
+        "U_global_demand"
+      ],
+      "open_backdoor_paths": [
+        [
+          "pi_oil",
+          "U_global_demand",
+          "pi"
+        ]
+      ],
+      "colliders_avoided": [],
+      "valid_adjustment_set": null,
+      "valid_instruments": [],
+      "dowhy_estimand_summary": "DoWhy(backdoor=False vars=[], iv=False vars=[], frontdoor=False vars=[])",
+      "z3_formal_result": "PROVEN_OBSERVATIONALLY_EQUIVALENT",
+      "z3_proof_witness": {
+        "theorem": "unobserved_confounding_implies_observational_equivalence",
+        "z3_status": "SAT_WITNESS_FOUND",
+        "observable_covariance": {
+          "Sigma_XX": "2",
+          "Sigma_XY": "1",
+          "Sigma_YY": "2"
+        },
+        "model_1_non_causal": {
+          "beta": "0",
+          "alpha_U_to_X": "1",
+          "gamma_U_to_Y": "1",
+          "var_ex": "1",
+          "var_ey": "1"
+        },
+        "model_2_causal": {
+          "beta": "1/2",
+          "alpha_U_to_X": "0",
+          "gamma_U_to_Y": "0",
+          "var_ex": "2",
+          "var_ey": "3/2"
+        },
+        "implication": "Zero causal effect (beta=0) and strong causal effect (beta=1/2) induce identical observable moments."
+      },
+      "testable_implications": [
+        "Predictive association in observational data can still be measured (Layer D), NOT promoted to causation.",
+        "Timing/lead placebos and Cinelli-Hazlett sensitivity bounds quantify vulnerability to confounding."
+      ],
+      "untestable_assumptions": [
+        "Unblocked backdoor paths through unobserved ['U_global_demand'] and/or feedback [] prevent point identification in observational data alone."
+      ],
+      "competing_admissible_structures": [
+        "Direct external energy supply pass-through (M3)",
+        "Global aggregate demand boom raising both oil prices and US CPI simultaneously (Kilian 2009)"
+      ],
+      "what_would_identify": [
+        "Controlled intervention do(pi_oil) severing incoming confounders ['U_global_demand'].",
+        "Valid external instrument Z -> pi_oil satisfying relevance (F>=10) and exclusion from pi.",
+        "Multi-environment regime shift altering P(pi_oil) while keeping P(pi|pi_oil) invariant (ICP)."
+      ],
+      "formal_verification_scope": "Formal verification (DoWhy d-separation + Z3 SMT) certifies ONLY the logical entailment from the stated causal graph and structural assumptions to identifiability or non-identifiability. It does NOT prove that any stated exclusion restriction, exogeneity, or graph omission holds empirically."
+    },
+    "lp_iv_external_supply": {
+      "certificate_id": "CERT_US_OIL_LPIV_SUPPLY",
+      "causal_claim": "An externally generated +10% oil price shock (instrumented by dated geopolitical/OPEC supply disruptions controlling for IGREA) raises US CPI.",
+      "treatment": "pi_oil",
+      "outcome": "pi",
+      "design_regime": "local_projection_external_shock",
+      "identified_under_stated_assumptions": true,
+      "identification_method": "iv",
+      "graph_nodes": [
+        "U_global_demand",
+        "Z_oil_supply",
+        "indpro",
+        "pi",
+        "pi_l",
+        "pi_oil"
+      ],
+      "graph_directed_edges": [
+        [
+          "Z_oil_supply",
+          "pi_oil"
+        ],
+        [
+          "U_global_demand",
+          "pi_oil"
+        ],
+        [
+          "U_global_demand",
+          "pi"
+        ],
+        [
+          "U_global_demand",
+          "indpro"
+        ],
+        [
+          "pi_oil",
+          "pi"
+        ],
+        [
+          "pi_oil",
+          "indpro"
+        ],
+        [
+          "pi_l",
+          "pi"
+        ]
+      ],
+      "unobserved_variables": [
+        "U_global_demand"
+      ],
+      "open_backdoor_paths": [
+        [
+          "pi_oil",
+          "U_global_demand",
+          "pi"
+        ]
+      ],
+      "colliders_avoided": [],
+      "valid_adjustment_set": null,
+      "valid_instruments": [
+        "Z_oil_supply"
+      ],
+      "dowhy_estimand_summary": "DoWhy(backdoor=False vars=[], iv=True vars=['Z_oil_supply'], frontdoor=False vars=[])",
+      "z3_formal_result": "PROVEN_UNIQUE_UNDER_ASSUMPTIONS",
+      "z3_proof_witness": {
+        "theorem": "iv_relevance_and_exclusion_entail_unique_beta",
+        "z3_status": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+        "formula": "beta = Sigma_ZY / Sigma_ZX",
+        "required_assumptions": [
+          "instrument_relevance (pi != 0)",
+          "exclusion_restriction (Cov(Z, U) = Cov(Z, eps_Y) = 0)"
+        ],
+        "implication": "Logically guarantees unique linear parameter identification IF relevance and exclusion hold."
+      },
+      "testable_implications": [
+        "First-stage relevance of instrument(s) ['Z_oil_supply'] on pi_oil (F >= 10)",
+        "Lead placebo: future instrument Z_{t+k} does not predict current outcome Y_t",
+        "Negative-control response matches hypothesized mechanism sign"
+      ],
+      "untestable_assumptions": [
+        "Exclusion restriction: ['Z_oil_supply'] affects pi ONLY through pi_oil",
+        "Exogeneity: ['Z_oil_supply'] is uncorrelated with unobserved confounders ['U_global_demand']"
+      ],
+      "competing_admissible_structures": [
+        "Direct energy cost-push pass-through (Headline CPI immediate, PPI energy immediate, Core CPI modest/delayed, INDPRO flat/negative)",
+        "Global demand confounding (would predict POSITIVE INDPRO response!)"
+      ],
+      "what_would_identify": [
+        "Controlled intervention do(pi_oil) severing incoming confounders ['U_global_demand'].",
+        "Valid external instrument Z -> pi_oil satisfying relevance (F>=10) and exclusion from pi.",
+        "Multi-environment regime shift altering P(pi_oil) while keeping P(pi|pi_oil) invariant (ICP)."
+      ],
+      "formal_verification_scope": "Formal verification (DoWhy d-separation + Z3 SMT) certifies ONLY the logical entailment from the stated causal graph and structural assumptions to identifiability or non-identifiability. It does NOT prove that any stated exclusion restriction, exogeneity, or graph omission holds empirically."
+    }
+  },
+  "layers_summary": {
+    "A_Measurement": {
+      "layer": "A_Measurement",
+      "verdict": "MEASUREMENT_ADEQUATE_WITH_CAVEATS",
+      "claim": "Observables (d_ln_brent_pct, pi_cpi) adequately measure the theoretical constructs for evaluating d_ln_brent_pct -> pi_cpi.",
+      "evidence": {
+        "treatment_col": "d_ln_brent_pct",
+        "outcome_col": "pi_cpi",
+        "n_rows": 146,
+        "n_valid_obs": 145,
+        "missing_fraction": 0.0068,
+        "std_treatment": 16.0687,
+        "std_outcome": 2.14672,
+        "secondary_proxy_col": "d_ln_wti_pct",
+        "proxy_pair_correlation": 0.9759,
+        "estimated_reliability_ratio": 0.9511,
+        "reliability_ratio": 0.9511,
+        "issues": [],
+        "caveats": []
+      },
+      "assumptions_required": [
+        "Observable proxy tracks the theoretical construct without severe time-varying bias."
+      ],
+      "uncertainty": {
+        "reliability_ratio": 0.9511297705415277,
+        "n_valid": 145,
+        "caveats": []
+      },
+      "alternatives_considered": [
+        "Alternative price/slack/fiscal operationalizations"
+      ],
+      "limits_of_conclusion": [
+        "Adequate measurement is necessary for testing a mechanism, NEVER sufficient for causal identification."
+      ],
+      "what_would_resolve": [
+        "Cross-check robustness across alternative operational proxies (e.g., Core PCE, TCU, public debt FYGFDPUN)."
+      ]
+    },
+    "B_Accounting": {
+      "layer": "B_Accounting",
+      "verdict": "ACCOUNTING_CONSISTENT",
+      "claim": "Dataset and model satisfy relevant stock-flow and national accounting constraints.",
+      "evidence": {
+        "checks": {
+          "nominal_gdp_identity": {
+            "max_abs_err_pp": 0.0054,
+            "rms_err_pp": 0.0021,
+            "passed": true
+          },
+          "accounting_reaches_outcome": false
+        },
+        "violations": [],
+        "notes": [
+          "Transparency (M4 C4): Government debt/fiscal accounting identities do NOT have a directed path to inflation in this mechanism subset; stock-flow accounting is tracked alongside inflation rather than constraining it."
+        ]
+      },
+      "assumptions_required": [
+        "Double-entry stock-flow and national accounting definitions."
+      ],
+      "uncertainty": {
+        "sfa_tracked": false
+      },
+      "alternatives_considered": [
+        "NIPA flow balances vs debt-stock-flow accounting"
+      ],
+      "limits_of_conclusion": [
+        "Accounting consistency NEVER identifies causal direction: an identity constrains ex-post balances without specifying which behavioral variable adjusts."
+      ],
+      "what_would_resolve": [
+        "Behavioral and causal identification must be evaluated independently in Layers D\u2013F."
+      ]
+    },
+    "C_MathematicalStructure": {
+      "layer": "C_MathematicalStructure",
+      "verdict": "STRUCTURAL_MODEL_VALID_CONDITIONALLY",
+      "claim": "Structural model US_Energy_PassThrough_M3 (mechanisms=['M3_ENERGY_IMPORT_SUPPLY', 'M1_DEMAND_SLACK']) is dimensionally consistent, closed, denominator-safe, and dynamically stable.",
+      "evidence": {
+        "model_id": "US_Energy_PassThrough_M3",
+        "passed": true,
+        "dimensional_ok": true,
+        "accounting_ok": true,
+        "closure_ok": true,
+        "z3_params_sat": true,
+        "denominator_safe": true,
+        "accounting_reaches_inflation": false,
+        "accounting_paths_to_inflation": [],
+        "spectral_radius_at_default": 0.78,
+        "dynamically_stable_at_default": true,
+        "errors": [],
+        "warnings": [
+          "Accounting reachability (C4): Neither government debt (b) nor primary surplus (s_prim) has a directed causal path to inflation (pi) in this mechanism subset."
+        ],
+        "equations_symbolic": {
+          "ACC_debt_law": "b = b_l*(i_eff_l/q_scale_rate + 1)/((g/q_scale_rate + 1)*(pi/q_scale_rate + 1)) - s_prim/q_per_yr   [pct_gdp]",
+          "ACC_fiscal_decomp": "s_tot = -b_l*i_eff_l/q_scale_pct + s_prim   [pct_gdp * per_yr]",
+          "ACC_nominal_gdp": "g_nom = g + pi   [pct_per_yr]",
+          "ACC_okun_u": "u = -theta_u*(g - g_bar) + u_l   [pp]",
+          "BEH_output_growth": "g = g_bar + (slack - slack_l)/theta_u   [pct_per_yr]",
+          "BEH_inflation": "pi = beta_imp*pi_imp_l + beta_oil*pi_oil + beta_oil_lag*pi_oil_l + c_pi + kappa_lin*slack_l + pi_l*rho_pi   [pct_per_yr]",
+          "BEH_slack": "slack = rho_s*slack_l   [pp]",
+          "POL_fiscal_rule": "s_prim = gamma_b*(-b_bar + b_l) + s_bar + slack*tau_y   [pct_gdp * per_yr]",
+          "POL_monetary_rule": "i_rate = i_l*rho_i + (1 - rho_i)*(phi_pi*(pi - pi_star) + phi_y*slack + pi_star + r_star)   [pct_per_yr]"
+        }
+      },
+      "assumptions_required": [
+        "Declared economic domain box for states and parameters.",
+        "Linearized local stability evaluated around default steady-state parameter values."
+      ],
+      "uncertainty": {
+        "spectral_radius_at_default": 0.78,
+        "dynamically_stable_at_default": true,
+        "accounting_reaches_inflation": false
+      },
+      "alternatives_considered": [
+        "Competing mechanism compositions sharing the same accounting substrate"
+      ],
+      "limits_of_conclusion": [
+        "LAYER C BOUNDARY: Symbolic/Z3 verification proves internal mathematical consistency on the declared domain box ONLY.",
+        "It does NOT establish empirical validity, predictive accuracy, or causal identification.",
+        "Accounting variables (b, s_prim) do NOT have a directed path to inflation in this mechanism set (C4)."
+      ],
+      "what_would_resolve": [
+        "Evaluate out-of-sample prediction in Layer D and causal identification in Layer E."
+      ]
+    },
+    "D_Prediction": {
+      "layer": "D_Prediction",
+      "verdict": "PREDICTIVE_RELATIONSHIP_SUPPORTED",
+      "claim": "Observing d_ln_brent_pct (lags=(1,), contemp=True) improves strictly out-of-sample 1-step forecasts of pi_cpi over AR(2).",
+      "evidence": {
+        "clark_west": {
+          "cw_stat": 3.9268,
+          "p_onesided": 4e-05,
+          "n": 65,
+          "rmse_base": 1.9748,
+          "rmse_cand": 1.1965,
+          "gain_pct": 39.414
+        },
+        "in_sample_hac_wald_p": 0.0,
+        "in_sample_sum_beta": 0.1,
+        "in_sample_se_sum_beta": 0.0211,
+        "residual_diagnostics": {
+          "n": 144,
+          "resid_std": 1.2491,
+          "ljung_box_p4": 0.20809,
+          "ljung_box_p8": 0.24977,
+          "mcleod_li_p4": 0.36592,
+          "mcleod_li_p8": 0.10176,
+          "mean_break_p": 0.03015,
+          "var_break_p": 0.30056,
+          "andrews_sup_wald": {
+            "sup_wald": 0.0,
+            "critical_0025": 21.5,
+            "break_detected": false,
+            "break_index": null
+          },
+          "structured_misspecification": false,
+          "triggers": []
+        },
+        "practical_gain_threshold_pct": 1.5
+      },
+      "assumptions_required": [
+        "Strictly ex-ante expanding-window estimation (zero future leakage).",
+        "Stationary or slowly evolving forecasting relationship within evaluation window."
+      ],
+      "uncertainty": {
+        "n_oos": 65,
+        "cw_p_onesided": 4e-05,
+        "oos_rmse_gain_pct": 39.414
+      },
+      "alternatives_considered": [
+        "AR(2) autoregressive baseline (plus lagged controls if specified)"
+      ],
+      "limits_of_conclusion": [
+        "LAYER D BOUNDARY: Out-of-sample predictive support establishes statistical forecasting value ONLY.",
+        "It does NOT establish causal direction, rule out unobserved confounding, or guarantee stability under intervention."
+      ],
+      "what_would_resolve": [
+        "Pass to Layer E (Causal Identification) with an explicit causal graph and identifying variation (intervention, IV, or invariance shift)."
+      ]
+    },
+    "E_CausalIdentification": {
+      "layer": "E_CausalIdentification",
+      "verdict": "CAUSAL_EFFECT_IDENTIFIED_UNDER_ASSUMPTIONS",
+      "claim": "An externally generated +10% oil price shock (instrumented by dated geopolitical/OPEC supply disruptions controlling for IGREA) raises US CPI.",
+      "evidence": {
+        "headline_cpi_h1_lp_iv": {
+          "horizon_q": 1,
+          "n": 143,
+          "shock_scale_pct": 10.0,
+          "lp_iv_effect": 0.4265,
+          "lp_iv_se": 0.1003,
+          "lp_iv_ci95": [
+            0.2298,
+            0.6232
+          ],
+          "lp_iv_p": 2e-05,
+          "first_stage_f": 10.84,
+          "first_stage_partial_r2": 0.2037,
+          "anderson_rubin_p": 1e-05,
+          "wu_hausman_p": 0.19035,
+          "reduced_form_rv1": 0.314,
+          "naive_lp_ols_effect": 0.3393,
+          "naive_lp_ols_se": 0.0492,
+          "naive_lp_ols_p": 0.0,
+          "naive_lp_ols_t": 6.891
+        },
+        "headline_cpi_h4_lp_iv": {
+          "horizon_q": 4,
+          "n": 140,
+          "shock_scale_pct": 10.0,
+          "lp_iv_effect": 0.3682,
+          "lp_iv_se": 0.1261,
+          "lp_iv_ci95": [
+            0.121,
+            0.6153
+          ],
+          "lp_iv_p": 0.0035,
+          "first_stage_f": 9.99,
+          "first_stage_partial_r2": 0.2097,
+          "anderson_rubin_p": 0.04727,
+          "wu_hausman_p": 0.96828,
+          "reduced_form_rv1": 0.159,
+          "naive_lp_ols_effect": 0.362,
+          "naive_lp_ols_se": 0.0676,
+          "naive_lp_ols_p": 0.0,
+          "naive_lp_ols_t": 5.354
+        },
+        "core_cpi_h4_lp_iv": {
+          "horizon_q": 4,
+          "n": 140,
+          "shock_scale_pct": 10.0,
+          "lp_iv_effect": 0.0551,
+          "lp_iv_se": 0.1236,
+          "lp_iv_ci95": [
+            -0.1871,
+            0.2973
+          ],
+          "lp_iv_p": 0.65546,
+          "first_stage_f": 9.99,
+          "first_stage_partial_r2": 0.2097,
+          "anderson_rubin_p": 0.68226,
+          "wu_hausman_p": 0.29689,
+          "reduced_form_rv1": 0.0351,
+          "naive_lp_ols_effect": 0.1639,
+          "naive_lp_ols_se": 0.0452,
+          "naive_lp_ols_p": 0.00028,
+          "naive_lp_ols_t": 3.629
+        },
+        "core_cpi_verdict": "INSUFFICIENT_EVIDENCE",
+        "indpro_negative_control_h1": {
+          "horizon_q": 1,
+          "n": 143,
+          "shock_scale_pct": 10.0,
+          "lp_iv_effect": 0.2745,
+          "lp_iv_se": 0.4467,
+          "lp_iv_ci95": [
+            -0.6009,
+            1.1499
+          ],
+          "lp_iv_p": 0.53886,
+          "first_stage_f": 10.84,
+          "first_stage_partial_r2": 0.2037,
+          "anderson_rubin_p": 0.48248,
+          "wu_hausman_p": 0.35587,
+          "reduced_form_rv1": 0.0589,
+          "naive_lp_ols_effect": 0.523,
+          "naive_lp_ols_se": 0.1868,
+          "naive_lp_ols_p": 0.0051,
+          "naive_lp_ols_t": 2.8
+        },
+        "indpro_negative_control_h4": {
+          "horizon_q": 4,
+          "n": 140,
+          "shock_scale_pct": 10.0,
+          "lp_iv_effect": 0.0903,
+          "lp_iv_se": 0.3383,
+          "lp_iv_ci95": [
+            -0.5727,
+            0.7534
+          ],
+          "lp_iv_p": 0.78943,
+          "first_stage_f": 9.99,
+          "first_stage_partial_r2": 0.2097,
+          "anderson_rubin_p": 0.78567,
+          "wu_hausman_p": 0.57616,
+          "reduced_form_rv1": 0.0235,
+          "naive_lp_ols_effect": 0.3662,
+          "naive_lp_ols_se": 0.1967,
+          "naive_lp_ols_p": 0.06265,
+          "naive_lp_ols_t": 1.862
+        },
+        "indpro_consistent_with_supply_shock": true,
+        "lead_placebo_z": {
+          "wald_stat": 5.2931,
+          "p_value": 0.07089,
+          "lead_coefs": [
+            0.8811,
+            0.7411
+          ],
+          "flagged_reverse_or_confounding": false,
+          "n": 142
+        },
+        "formal_cert_obs_identified": false,
+        "formal_cert_iv_identified": true
+      },
+      "assumptions_required": [
+        "Exclusion restriction: ['Z_oil_supply'] affects pi ONLY through pi_oil",
+        "Exogeneity: ['Z_oil_supply'] is uncorrelated with unobserved confounders ['U_global_demand']",
+        "First-stage instrument relevance (verified: F = 10.84 >= 10).",
+        "Conditional orthogonality of dated geopolitical/OPEC events to US domestic demand given IGREA and pre-shock controls."
+      ],
+      "uncertainty": {
+        "headline_h1_effect_per_10pct_oil": 0.4265,
+        "headline_h1_ci95": [
+          0.2298,
+          0.6232
+        ],
+        "headline_h4_effect_per_10pct_oil": 0.3682,
+        "headline_h4_ci95": [
+          0.121,
+          0.6153
+        ],
+        "core_h4_effect_per_10pct_oil": 0.0551,
+        "core_h4_ci95": [
+          -0.1871,
+          0.2973
+        ],
+        "reduced_form_rv1_h1": 0.314
+      },
+      "alternatives_considered": [
+        "Direct energy cost-push pass-through (Headline CPI immediate, PPI energy immediate, Core CPI modest/delayed, INDPRO flat/negative)",
+        "Global demand confounding (would predict POSITIVE INDPRO response!)"
+      ],
+      "limits_of_conclusion": [
+        "Causal interpretation holds CONDITIONALLY on the exclusion restriction that dated OPEC/geopolitical events affect US CPI solely via energy/import prices (not via simultaneous global uncertainty or war-spending channels).",
+        "Distinguish direct Headline CPI energy-basket pass-through (strong & immediate) from second-round Core CPI/Core PCE pass-through (smaller and subject to wider uncertainty).",
+        "Narrative event coding involves judgment over event weights; cross-check with high-frequency OPEC futures surprises (K\u00e4nzig 2021) when proprietary tick data are available."
+      ],
+      "what_would_resolve": [
+        "Cross-validate with high-frequency 1-day Brent futures surprises around OPEC+ press conferences (K\u00e4nzig 2021) and disaggregated CPI energy vs non-energy goods/services sub-indices."
+      ]
+    }
+  },
+  "runtime_seconds": 0.74
+}

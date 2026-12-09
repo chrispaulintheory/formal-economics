@@ -27,7 +27,7 @@ import statsmodels.api as sm
 from linearmodels.iv import IV2SLS, IVLIML
 from scipy.stats import chi2, norm, t as student_t
 
-from ..identification.timing import TimingSpec
+from ..identification.timing import EstimandKind, TimingSpec
 
 
 def _detect_serial_dependence(resid: np.ndarray, force_ts: bool = False) -> Tuple[bool, float, float, int]:
@@ -386,8 +386,14 @@ def estimate_backdoor_ols(
     timing_spec: Optional[TimingSpec] = None,
     alpha: float = 0.05,
 ) -> Dict[str, Any]:
-    """Backdoor OLS estimator using exact TimingSpec (contemporaneous controls by default)
-    and calibrated HC3 / Newey-West HAC Student-t confidence intervals."""
+    """Backdoor OLS estimator honoring TimingSpec & EstimandSpec (Repair C).
+
+    Supported estimands:
+      - total_causal_effect / contemporaneous_impact: exact slope on X_{t - treatment_lag}
+      - horizon_impulse_response (h >= 0): exact distributed-lag slope beta_h on X_{t-h}
+      - cumulative_impulse_response (h0..h1): exact sum sum_{k=h0}^{h1} beta_k with HAC delta-method SE
+    All unsupported/underspecified estimands are refused cleanly with `unsupported_design=True`.
+    """
     ts = timing_spec or TimingSpec()
     tcheck = ts.validate_adjustment_set(control_cols, "observational_only")
     if tcheck["unsupported_design"]:
@@ -406,6 +412,18 @@ def estimate_backdoor_ols(
             "estimator": "ols_backdoor_rejected_timing",
             "n": 0,
         }
+
+    espec = ts.resolved_estimand_spec(treatment_col, outcome_col)
+    if espec.estimand_kind in (EstimandKind.HORIZON_IMPULSE_RESPONSE, EstimandKind.CUMULATIVE_IMPULSE_RESPONSE):
+        return _estimate_distributed_lag_backdoor_ols(
+            df=df,
+            outcome_col=outcome_col,
+            treatment_col=treatment_col,
+            control_cols=control_cols,
+            timing_spec=ts,
+            tcheck=tcheck,
+            alpha=alpha,
+        )
 
     work, exog_names, _ = _build_aligned_frame(df, outcome_col, treatment_col, control_cols, ts)
     cols = ["x"] + exog_names
@@ -437,6 +455,8 @@ def estimate_backdoor_ols(
     return {
         "ok": True,
         "estimator": f"ols_backdoor_{cov_label}",
+        "estimand_kind": espec.estimand_kind.value,
+        "estimand_description": espec.describe(treatment_col, outcome_col),
         "cov_type": cov_label,
         "n": int(n),
         "df_resid": df_resid,
@@ -447,6 +467,106 @@ def estimate_backdoor_ols(
         "ci95": ci95,
         "ci90": ci90,
         "std_x": round(float(work["x"].std()), 5),
+        "std_y": round(float(work["y"].std()), 5),
+        "residual_ar1": round(rho1, 4),
+        "residual_ar1_p": round(p_ar1, 5),
+        "resolved_control_shifts": tcheck["resolved_control_shifts"],
+        "cinelli_hazlett": sens,
+        "timing_valid": True,
+        "unsupported_design": False,
+    }
+
+
+def _estimate_distributed_lag_backdoor_ols(
+    df: pd.DataFrame,
+    outcome_col: str,
+    treatment_col: str,
+    control_cols: Sequence[str],
+    timing_spec: TimingSpec,
+    tcheck: Dict[str, Any],
+    alpha: float = 0.05,
+) -> Dict[str, Any]:
+    """Distributed-lag backdoor OLS for HORIZON_IMPULSE_RESPONSE and CUMULATIVE_IMPULSE_RESPONSE (Repair C)."""
+    espec = timing_spec.resolved_estimand_spec(treatment_col, outcome_col)
+    h0 = int(espec.horizon_start)
+    h1 = int(espec.horizon_end)
+    max_lag = max([h1] + [int(l) for l in timing_spec.treatment_lags_controls])
+
+    work = pd.DataFrame(index=df.index)
+    work["y"] = pd.to_numeric(df[outcome_col], errors="coerce")
+    x_series = pd.to_numeric(df[treatment_col], errors="coerce")
+    work["const"] = 1.0
+    x_lag_cols: List[str] = []
+    for k in range(0, max_lag + 1):
+        cname = f"x_h{k}"
+        work[cname] = x_series.shift(k)
+        x_lag_cols.append(cname)
+
+    exog_names: List[str] = ["const"]
+    for lg in timing_spec.outcome_lags:
+        cn = f"y_l{lg}"
+        work[cn] = work["y"].shift(lg)
+        exog_names.append(cn)
+    for cc in control_cols:
+        if cc in df.columns and cc not in (outcome_col, treatment_col):
+            sh = timing_spec.control_shift(cc)
+            cn = f"c_{cc}"
+            work[cn] = pd.to_numeric(df[cc], errors="coerce").shift(sh)
+            exog_names.append(cn)
+
+    work = work.dropna()
+    cols = x_lag_cols + exog_names
+    n = len(work)
+    if n < len(cols) + 12 or any(float(work[c].std()) < 1e-10 for c in x_lag_cols):
+        return {
+            "ok": False,
+            "reason": "insufficient_obs_or_collinear_distributed_lags",
+            "estimator": "ols_distributed_lag",
+            "n": n,
+        }
+
+    ols_raw = sm.OLS(work["y"], work[cols]).fit()
+    use_hac, rho1, p_ar1, bw = _detect_serial_dependence(ols_raw.resid.values, force_ts=True)
+    fit = sm.OLS(work["y"], work[cols]).fit(cov_type="HAC", cov_kwds={"maxlags": max(1, bw)}, use_t=True)
+    cov_label = f"HAC_bartlett_bw{max(1, bw)}"
+
+    target_cols = [f"x_h{k}" for k in range(h0, h1 + 1)]
+    c_vec = np.array([1.0 if c in target_cols else 0.0 for c in cols], dtype=float)
+    params_vec = np.asarray(fit.params[cols].values, dtype=float)
+    vcov = np.asarray(fit.cov_params().loc[cols, cols].values, dtype=float)
+
+    beta = float(c_vec @ params_vec)
+    var_comb = max(1e-16, float(c_vec @ vcov @ c_vec))
+    se = math.sqrt(var_comb)
+    df_resid = int(fit.df_resid)
+    tval = beta / max(se, 1e-12)
+    pval = float(2.0 * student_t.sf(abs(tval), df=max(1, df_resid)))
+    t_95 = float(student_t.ppf(1.0 - alpha / 2.0, df=max(1, df_resid)))
+    t_90 = float(student_t.ppf(1.0 - alpha, df=max(1, df_resid)))
+    ci95 = [round(beta - t_95 * se, 4), round(beta + t_95 * se, 4)]
+    ci90 = [round(beta - t_90 * se, 4), round(beta + t_90 * se, 4)]
+    per_h = {f"h={k}": round(float(fit.params[f"x_h{k}"]), 4) for k in range(0, max_lag + 1)}
+    sens = cinelli_hazlett_sensitivity(tval, df_resid, alpha=alpha)
+
+    return {
+        "ok": True,
+        "estimator": f"ols_distributed_lag_{espec.estimand_kind.value}_{cov_label}",
+        "estimand_kind": espec.estimand_kind.value,
+        "estimand_description": espec.describe(treatment_col, outcome_col),
+        "horizon_start": h0,
+        "horizon_end": h1,
+        "aggregation": espec.aggregation,
+        "per_horizon_effects": per_h,
+        "cov_type": cov_label,
+        "n": int(n),
+        "df_resid": df_resid,
+        "beta": round(beta, 4),
+        "se": round(se, 4),
+        "t_stat": round(tval, 4),
+        "p_value": round(pval, 5),
+        "ci95": ci95,
+        "ci90": ci90,
+        "std_x": round(float(work["x_h0"].std()), 5),
         "std_y": round(float(work["y"].std()), 5),
         "residual_ar1": round(rho1, 4),
         "residual_ar1_p": round(p_ar1, 5),

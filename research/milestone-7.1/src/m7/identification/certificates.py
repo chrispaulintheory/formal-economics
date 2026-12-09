@@ -1093,9 +1093,10 @@ def build_graph_dependent_certificate(
     else:
         cert_status = CertificateStatus.NOT_IDENTIFIED_UNDER_STATED_GRAPH
 
+    espec = tspec.resolved_estimand_spec(graph_spec.treatment, graph_spec.outcome)
     estimand_str = (
-        f"tau({graph_spec.treatment} -> {graph_spec.outcome} | design={design_regime}, "
-        f"W={prop_adj}, Z={verified_ivs or prop_ivs}, lag_x={tspec.treatment_lag})"
+        f"{espec.describe(graph_spec.treatment, graph_spec.outcome)} "
+        f"[design={design_regime}, W={prop_adj}, Z={verified_ivs or prop_ivs}, lag_x={tspec.treatment_lag}]"
     )
     formal_prop = (
         f"IF the true linear structural causal model has directed structure '{graph_spec.name}' (hash={graph_hash}) "

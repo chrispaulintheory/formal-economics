@@ -128,6 +128,14 @@ def _lead_placebo_test(
     for lg in timing_spec.outcome_lags:
         work[f"y_l{lg}"] = y.shift(lg)
         pre_cols.append(f"y_l{lg}")
+    espec_lp = timing_spec.resolved_estimand_spec()
+    extra_x_lags = set(timing_spec.treatment_lags_controls)
+    if espec_lp.horizon_end > 0:
+        extra_x_lags.update(range(1, espec_lp.horizon_end + 1))
+    for lg in sorted(extra_x_lags):
+        if lg != timing_spec.treatment_lag:
+            work[f"x_l{lg}"] = z.shift(timing_spec.treatment_lag + lg)
+            pre_cols.append(f"x_l{lg}")
     for cc in control_cols:
         if cc in df.columns and cc not in (outcome_col, target_col):
             work[f"c_{cc}"] = pd.to_numeric(df[cc], errors="coerce").shift(timing_spec.control_shift(cc))
@@ -1341,7 +1349,8 @@ def run_epistemic_causal_audit(
     elif stat_sig and (delta_raw is None or abs(est_res.beta) >= delta_raw):
         req_status = VerdictStatus.CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY
         expl = (
-            f"Nonzero causal effect supported CONDITIONALLY on unverified graph/identifying assumptions: "
+            f"Nonzero causal effect supported CONDITIONALLY on unverified graph/identifying assumptions "
+            f"for estimand {cert.causal_estimand}: "
             f"beta={est_res.beta:.4f}, 95% verdict CI ({verdict_ci95_source}) {list(est_res.ci95)}"
             + (f", Wald reference CI {est_clean.get('wald_ci95')}" if is_iv_design else "")
             + "."

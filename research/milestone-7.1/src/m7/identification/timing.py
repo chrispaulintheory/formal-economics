@@ -19,6 +19,109 @@ from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
+class EstimandKind(str, Enum):
+    """Explicitly distinguished economic estimands (Milestone 7.1 — Repair C).
+
+    The engine NEVER silently substitutes contemporaneous impact OLS for a dynamic,
+    cumulative, long-run, or direct estimand.
+    """
+    TOTAL_CAUSAL_EFFECT = "total_causal_effect"
+    CONTEMPORANEOUS_IMPACT = "contemporaneous_impact"
+    HORIZON_IMPULSE_RESPONSE = "horizon_impulse_response"
+    CUMULATIVE_IMPULSE_RESPONSE = "cumulative_impulse_response"
+    LONG_RUN_MULTIPLIER = "long_run_multiplier"
+    CONTROLLED_DIRECT_EFFECT = "controlled_direct_effect"
+    DYNAMIC_IMPULSE_RESPONSE = "dynamic_impulse_response"  # underspecified unless horizon+aggregation given
+
+
+@dataclass(frozen=True)
+class EstimandSpec:
+    """Complete structured estimand contract (intervention, outcome, timing, horizon, aggregation)."""
+    estimand_kind: EstimandKind = EstimandKind.TOTAL_CAUSAL_EFFECT
+    treatment: Optional[str] = None
+    outcome: Optional[str] = None
+    horizon_start: int = 0
+    horizon_end: int = 0
+    aggregation: str = "point_h"  # "point_h" | "cumulative_sum" | "long_run_ratio"
+    effect_type: str = "total"    # "total" | "direct"
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.estimand_kind, EstimandKind):
+            object.__setattr__(self, "estimand_kind", EstimandKind(self.estimand_kind))
+        if int(self.horizon_start) < 0 or int(self.horizon_end) < int(self.horizon_start):
+            raise ValueError(
+                f"Invalid horizon range [{self.horizon_start}, {self.horizon_end}]: require 0 <= horizon_start <= horizon_end."
+            )
+
+    def describe(self, treatment: str, outcome: str) -> str:
+        t_name = self.treatment or treatment
+        y_name = self.outcome or outcome
+        if self.estimand_kind == EstimandKind.CUMULATIVE_IMPULSE_RESPONSE:
+            return (
+                f"cumulative_impulse_response[h={self.horizon_start}..{self.horizon_end}, "
+                f"agg={self.aggregation}, type={self.effect_type}]({t_name} -> {y_name})"
+            )
+        if self.estimand_kind == EstimandKind.HORIZON_IMPULSE_RESPONSE:
+            return (
+                f"horizon_impulse_response[h={self.horizon_start}, "
+                f"agg={self.aggregation}, type={self.effect_type}]({t_name} -> {y_name})"
+            )
+        return (
+            f"{self.estimand_kind.value}[h={self.horizon_start}..{self.horizon_end}, "
+            f"agg={self.aggregation}, type={self.effect_type}]({t_name} -> {y_name})"
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "estimand_kind": self.estimand_kind.value,
+            "treatment": self.treatment,
+            "outcome": self.outcome,
+            "horizon_start": int(self.horizon_start),
+            "horizon_end": int(self.horizon_end),
+            "aggregation": self.aggregation,
+            "effect_type": self.effect_type,
+        }
+
+    @classmethod
+    def from_dict(cls, d: Optional[Dict[str, Any]]) -> Optional["EstimandSpec"]:
+        if not d:
+            return None
+        return cls(
+            estimand_kind=EstimandKind(d.get("estimand_kind", EstimandKind.TOTAL_CAUSAL_EFFECT.value)),
+            treatment=d.get("treatment"),
+            outcome=d.get("outcome"),
+            horizon_start=int(d.get("horizon_start", 0)),
+            horizon_end=int(d.get("horizon_end", d.get("horizon_start", 0))),
+            aggregation=str(d.get("aggregation", "point_h")),
+            effect_type=str(d.get("effect_type", "total")),
+        )
+
+
+# Estimator capability registry by design_regime (Repair C: hard refusal outside declared support!)
+DESIGN_SUPPORTED_ESTIMAND_KINDS: Dict[str, frozenset] = {
+    "observational_only": frozenset({
+        EstimandKind.TOTAL_CAUSAL_EFFECT.value,
+        EstimandKind.CONTEMPORANEOUS_IMPACT.value,
+        EstimandKind.HORIZON_IMPULSE_RESPONSE.value,
+        EstimandKind.CUMULATIVE_IMPULSE_RESPONSE.value,
+    }),
+    "instrumental_variable": frozenset({
+        EstimandKind.TOTAL_CAUSAL_EFFECT.value,
+        EstimandKind.CONTEMPORANEOUS_IMPACT.value,
+        EstimandKind.HORIZON_IMPULSE_RESPONSE.value,
+    }),
+    "local_projection_external_shock": frozenset({
+        EstimandKind.TOTAL_CAUSAL_EFFECT.value,
+        EstimandKind.CONTEMPORANEOUS_IMPACT.value,
+        EstimandKind.HORIZON_IMPULSE_RESPONSE.value,
+    }),
+    "controlled_intervention": frozenset({
+        EstimandKind.TOTAL_CAUSAL_EFFECT.value,
+        EstimandKind.CONTEMPORANEOUS_IMPACT.value,
+    }),
+}
+
+
 class VariableTimingRole(str, Enum):
     TREATMENT = "TREATMENT"
     OUTCOME = "OUTCOME"
@@ -89,8 +192,123 @@ class TimingSpec:
     variables: Dict[str, VariableTimingEntry] = field(default_factory=dict)
     is_time_series: bool = False
     dynamic_feedback_present: bool = False
-    estimand_kind: str = "total_causal_effect"  # "total_causal_effect" | "controlled_direct_effect" | "dynamic_impulse_response"
+    estimand_kind: str = "total_causal_effect"
     dynamic_treatment_regime: bool = False
+    # Repair C: explicit horizon & aggregation fields (optional EstimandSpec overrides defaults)
+    horizon_start: Optional[int] = None
+    horizon_end: Optional[int] = None
+    aggregation: Optional[str] = None
+    effect_type: str = "total"
+    estimand_spec: Optional[EstimandSpec] = None
+
+    def resolved_estimand_spec(self, treatment: Optional[str] = None, outcome: Optional[str] = None) -> EstimandSpec:
+        """Return canonical EstimandSpec reconciling explicit estimand_spec and flat TimingSpec fields."""
+        if self.estimand_spec is not None:
+            return self.estimand_spec
+        raw_kind = str(self.estimand_kind or "total_causal_effect")
+        try:
+            ek = EstimandKind(raw_kind)
+        except ValueError:
+            ek = EstimandKind.DYNAMIC_IMPULSE_RESPONSE
+        h0 = int(self.horizon_start) if self.horizon_start is not None else int(self.treatment_lag)
+        h1 = int(self.horizon_end) if self.horizon_end is not None else h0
+        if self.aggregation is not None:
+            agg = self.aggregation
+        elif ek == EstimandKind.CUMULATIVE_IMPULSE_RESPONSE:
+            agg = "cumulative_sum"
+        elif ek == EstimandKind.LONG_RUN_MULTIPLIER:
+            agg = "long_run_ratio"
+        else:
+            agg = "point_h"
+        eff_t = "direct" if ek == EstimandKind.CONTROLLED_DIRECT_EFFECT else self.effect_type
+        return EstimandSpec(
+            estimand_kind=ek,
+            treatment=treatment,
+            outcome=outcome,
+            horizon_start=h0,
+            horizon_end=h1,
+            aggregation=agg,
+            effect_type=eff_t,
+        )
+
+    def check_estimand_support(self, design_regime: str) -> Tuple[bool, Optional[str]]:
+        """Verify whether the declared estimand is honestly supported by the chosen design/estimator (Repair C).
+
+        Never silently substitutes impact OLS for dynamic, cumulative, long-run, or direct estimands!
+        """
+        raw_kind = str(self.estimand_kind or "total_causal_effect")
+        if self.estimand_spec is not None:
+            raw_kind = self.estimand_spec.estimand_kind.value
+        known_values = {e.value for e in EstimandKind}
+        if raw_kind not in known_values:
+            return (
+                False,
+                f"Unsupported/unrecognized estimand_kind '{raw_kind}': refusing rather than silently "
+                "substituting contemporaneous impact estimation.",
+            )
+        if raw_kind == EstimandKind.DYNAMIC_IMPULSE_RESPONSE.value:
+            return (
+                False,
+                "Underspecified estimand_kind='dynamic_impulse_response': specify an explicit "
+                "horizon_impulse_response (with horizon_start==horizon_end) or cumulative_impulse_response "
+                "(with horizon_start..horizon_end and aggregation='cumulative_sum'). Refusing rather than "
+                "silently substituting contemporaneous impact OLS.",
+            )
+        if raw_kind == EstimandKind.CONTROLLED_DIRECT_EFFECT.value:
+            return (
+                False,
+                "Estimand 'controlled_direct_effect' is not supported by static total-effect estimators "
+                "(requires explicit mediator-outcome unconfoundedness and sequential g-estimation).",
+            )
+        if raw_kind == EstimandKind.LONG_RUN_MULTIPLIER.value:
+            return (
+                False,
+                "Estimand 'long_run_multiplier' is not supported by static/finite-horizon estimators "
+                "(requires explicit ARDL/error-correction dynamic ratio specification).",
+            )
+
+        supported = DESIGN_SUPPORTED_ESTIMAND_KINDS.get(design_regime, frozenset())
+        if raw_kind not in supported:
+            return (
+                False,
+                f"Estimand '{raw_kind}' is not supported for design_regime='{design_regime}' "
+                f"(supported={sorted(supported)}). Refusing rather than silently substituting another estimand.",
+            )
+
+        spec = self.resolved_estimand_spec()
+        if raw_kind == EstimandKind.CUMULATIVE_IMPULSE_RESPONSE.value:
+            if not self.is_time_series:
+                return (
+                    False,
+                    "Estimand 'cumulative_impulse_response' requires is_time_series=True with explicit dynamic horizons.",
+                )
+            if self.estimand_spec is None and self.horizon_end is None:
+                return (
+                    False,
+                    "Estimand 'cumulative_impulse_response' requires an explicit horizon_end (or EstimandSpec); "
+                    "refusing rather than guessing the cumulative horizon.",
+                )
+            if spec.horizon_end < spec.horizon_start:
+                return False, f"Invalid cumulative horizon [{spec.horizon_start}, {spec.horizon_end}]."
+        elif raw_kind == EstimandKind.HORIZON_IMPULSE_RESPONSE.value:
+            if not self.is_time_series:
+                return (
+                    False,
+                    "Estimand 'horizon_impulse_response' requires is_time_series=True with explicit horizon.",
+                )
+            if spec.horizon_start != spec.horizon_end:
+                return (
+                    False,
+                    f"Estimand 'horizon_impulse_response' requires a single horizon (horizon_start==horizon_end), "
+                    f"got [{spec.horizon_start}, {spec.horizon_end}]. Use 'cumulative_impulse_response' for ranges.",
+                )
+            if design_regime in ("instrumental_variable", "local_projection_external_shock") and spec.horizon_start != int(self.treatment_lag):
+                return (
+                    False,
+                    f"IV horizon_impulse_response at h={spec.horizon_start} must match treatment_lag={self.treatment_lag} "
+                    "(or set treatment_lag=h explicitly).",
+                )
+        return True, None
 
     def control_shift(self, col_name: str) -> int:
         """Exact DataFrame `.shift()` offset for a control variable (0 = contemporaneous with Y when treatment_lag=0)."""
@@ -120,6 +338,12 @@ class TimingSpec:
         violations: List[str] = []
         unsupported_design = False
         unsupported_reason: Optional[str] = None
+
+        # Repair C: Check estimand support BEFORE proceeding (never silently substitute impact OLS!)
+        est_ok, est_reason = self.check_estimand_support(design_regime)
+        if not est_ok:
+            unsupported_design = True
+            unsupported_reason = est_reason
 
         for w in adjustment_set:
             entry = self.variables.get(w)
@@ -160,6 +384,11 @@ class TimingSpec:
             "dynamic_feedback_present": bool(self.dynamic_feedback_present),
             "estimand_kind": self.estimand_kind,
             "dynamic_treatment_regime": bool(self.dynamic_treatment_regime),
+            "horizon_start": self.horizon_start,
+            "horizon_end": self.horizon_end,
+            "aggregation": self.aggregation,
+            "effect_type": self.effect_type,
+            "estimand_spec": self.estimand_spec.to_dict() if self.estimand_spec is not None else None,
         }
 
     @classmethod
@@ -175,6 +404,8 @@ class TimingSpec:
                 affected_by_prior_treatment=bool(v.get("affected_by_prior_treatment", False)),
                 feedback_with=v.get("feedback_with"),
             )
+        espec = EstimandSpec.from_dict(d.get("estimand_spec"))
+        ek_str = str(d.get("estimand_kind", espec.estimand_kind.value if espec else "total_causal_effect"))
         return cls(
             treatment_lag=int(d.get("treatment_lag", 0)),
             outcome_lags=tuple(int(x) for x in d.get("outcome_lags", ())),
@@ -182,6 +413,11 @@ class TimingSpec:
             variables=vars_map,
             is_time_series=bool(d.get("is_time_series", False)),
             dynamic_feedback_present=bool(d.get("dynamic_feedback_present", False)),
-            estimand_kind=str(d.get("estimand_kind", "total_causal_effect")),
+            estimand_kind=ek_str,
             dynamic_treatment_regime=bool(d.get("dynamic_treatment_regime", False)),
+            horizon_start=int(d["horizon_start"]) if d.get("horizon_start") is not None else None,
+            horizon_end=int(d["horizon_end"]) if d.get("horizon_end") is not None else None,
+            aggregation=d.get("aggregation"),
+            effect_type=str(d.get("effect_type", "total")),
+            estimand_spec=espec,
         )

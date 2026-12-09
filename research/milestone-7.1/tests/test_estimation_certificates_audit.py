@@ -83,10 +83,11 @@ def test_lagged_confounding_and_dynamic_treatment_effects():
     for t in range(1, n):
         x[t] = 0.7 * w[t - 1] + rng.normal(scale=0.6)
         y[t] = 0.45 * x[t] + 0.8 * w[t - 1] + rng.normal(scale=0.5)
-    df = pd.DataFrame({"w": w, "x": x, "y": y})
+    df = pd.DataFrame({"t": np.arange(n), "w": w, "x": x, "y": y})
     g = CausalGraphSpec("LaggedConf", "x", "y", ["w", "x", "y"], [], [("w", "x"), ("w", "y"), ("x", "y")])
     ts = TimingSpec(
         treatment_lag=0,
+        time_index_col="t",
         variables={"w": VariableTimingEntry("w", VariableTimingRole.LAGGED_CONTROL, lag_relative_to_treatment=1)},
     )
     res = run_epistemic_causal_audit(df, "y", "x", g, "observational_only", adjustment_set=["w"], timing_spec=ts, sesoi_raw=0.10)

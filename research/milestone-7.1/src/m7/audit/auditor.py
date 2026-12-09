@@ -67,6 +67,8 @@ from ..identification import (
     GraphDependentCertificate,
     TimingSpec,
     build_graph_dependent_certificate,
+    period_shift_series,
+    resolve_time_index,
 )
 
 
@@ -115,18 +117,19 @@ def _lead_placebo_test(
     timing_spec: TimingSpec,
     alpha: float = 0.01,
 ) -> Dict[str, Any]:
-    """Test whether future lead target_{t+1} predicts current Y_t conditional on contemporaneous controls
-    (aligned with TimingSpec — fixes M6's persistent-confounder false alarm caused by lagged controls!)."""
-    y = pd.to_numeric(df[outcome_col], errors="coerce")
-    z = pd.to_numeric(df[target_col], errors="coerce")
-    work = pd.DataFrame(index=df.index)
-    work["y"] = y
+    """Test whether future lead target_{t+1} predicts current Y_t using exact period lookup (Repair D)."""
+    time_info = resolve_time_index(df, timing_spec, control_cols=control_cols)
+    if not time_info.get("ok") or not time_info.get("uses_period_index"):
+        return {"ok": False, "p_value": 1.0, "stat": 0.0, "power_025sd": 0.0}
+    src_df = time_info["sorted_df"]
+    work = pd.DataFrame(index=src_df.index)
+    work["y"] = pd.to_numeric(src_df[outcome_col], errors="coerce")
     work["const"] = 1.0
-    work["target_curr"] = z.shift(timing_spec.treatment_lag)
+    work["target_curr"] = period_shift_series(src_df[target_col], timing_spec.treatment_lag, time_info)
     # Include contemporaneous controls (and any declared lagged controls)
     pre_cols = ["const", "target_curr"]
     for lg in timing_spec.outcome_lags:
-        work[f"y_l{lg}"] = y.shift(lg)
+        work[f"y_l{lg}"] = period_shift_series(src_df[outcome_col], lg, time_info)
         pre_cols.append(f"y_l{lg}")
     espec_lp = timing_spec.resolved_estimand_spec()
     extra_x_lags = set(timing_spec.treatment_lags_controls)
@@ -134,13 +137,13 @@ def _lead_placebo_test(
         extra_x_lags.update(range(1, espec_lp.horizon_end + 1))
     for lg in sorted(extra_x_lags):
         if lg != timing_spec.treatment_lag:
-            work[f"x_l{lg}"] = z.shift(timing_spec.treatment_lag + lg)
+            work[f"x_l{lg}"] = period_shift_series(src_df[target_col], timing_spec.treatment_lag + lg, time_info)
             pre_cols.append(f"x_l{lg}")
     for cc in control_cols:
-        if cc in df.columns and cc not in (outcome_col, target_col):
-            work[f"c_{cc}"] = pd.to_numeric(df[cc], errors="coerce").shift(timing_spec.control_shift(cc))
+        if cc in src_df.columns and cc not in (outcome_col, target_col):
+            work[f"c_{cc}"] = period_shift_series(src_df[cc], timing_spec.control_shift(cc), time_info)
             pre_cols.append(f"c_{cc}")
-    work["lead1"] = z.shift(timing_spec.treatment_lag - 1)
+    work["lead1"] = period_shift_series(src_df[target_col], timing_spec.treatment_lag - 1, time_info)
     work = work.dropna()
     if len(work) < len(pre_cols) + 12 or float(work["lead1"].std()) < 1e-10:
         return {"ok": False, "p_value": 1.0, "stat": 0.0, "power_025sd": 0.0}
@@ -176,19 +179,23 @@ def _negative_control_test(
     timing_spec: TimingSpec,
     alpha: float = 0.01,
 ) -> Dict[str, Any]:
-    """Test whether instrument(s)/treatment affect a negative-control outcome, reporting power."""
-    work = pd.DataFrame(index=df.index)
-    work["nc"] = pd.to_numeric(df[neg_control_col], errors="coerce")
+    """Test whether instrument(s)/treatment affect a negative-control outcome using exact period lookup."""
+    time_info = resolve_time_index(df, timing_spec, control_cols=control_cols)
+    if not time_info.get("ok"):
+        return {"ok": False, "p_value": 1.0, "stat": 0.0, "power_025sd": 0.0, "std_effect": 0.0}
+    src_df = time_info["sorted_df"]
+    work = pd.DataFrame(index=src_df.index)
+    work["nc"] = pd.to_numeric(src_df[neg_control_col], errors="coerce")
     work["const"] = 1.0
     exog = ["const"]
     for cc in control_cols:
-        if cc in df.columns and cc != neg_control_col and cc not in target_cols:
-            work[f"c_{cc}"] = pd.to_numeric(df[cc], errors="coerce").shift(timing_spec.control_shift(cc))
+        if cc in src_df.columns and cc != neg_control_col and cc not in target_cols:
+            work[f"c_{cc}"] = period_shift_series(src_df[cc], timing_spec.control_shift(cc), time_info)
             exog.append(f"c_{cc}")
     z_names = []
     for zc in target_cols:
-        if zc in df.columns:
-            work[f"z_{zc}"] = pd.to_numeric(df[zc], errors="coerce").shift(timing_spec.treatment_lag)
+        if zc in src_df.columns:
+            work[f"z_{zc}"] = period_shift_series(src_df[zc], timing_spec.treatment_lag, time_info)
             z_names.append(f"z_{zc}")
     work = work.dropna()
     if len(work) < len(exog) + len(z_names) + 12 or not z_names:
@@ -531,11 +538,26 @@ def run_epistemic_causal_audit(
         role=AssumptionRole.EFFECT_HOMOGENEITY,
         identification_boundary_note="Overidentification and cross-regime tests reject under EITHER exclusion failure OR heterogeneous treatment effects.",
     )
+    time_info_audit = resolve_time_index(df, ts, control_cols=prop_adj)
+    t_meta_audit = {
+        "uses_period_index": bool(time_info_audit.get("uses_period_index", False)),
+        "time_index_col": time_info_audit.get("time_index_col"),
+        "sampling_frequency": time_info_audit.get("sampling_frequency"),
+        "period_step": int(time_info_audit.get("period_step", 1)),
+        "is_regular_grid": time_info_audit.get("is_regular_grid"),
+        "missing_periods_count": int(time_info_audit.get("missing_periods_count", 0)),
+        "missing_period_fraction": float(time_info_audit.get("missing_period_fraction", 0.0)),
+        "n_observed_periods": int(time_info_audit.get("n_observed_periods", len(df))),
+        "was_unsorted": bool(time_info_audit.get("was_unsorted", False)),
+    }
+
     a_temporal_or_order = Assumption(
-        assumption_id="A_TIME_INDEX_REGULARITY" if ts.is_time_series else "A_ROW_ORDER_EXCHANGEABILITY",
+        assumption_id="A_TIME_INDEX_REGULARITY" if ts.requires_time_index(prop_adj) else "A_ROW_ORDER_EXCHANGEABILITY",
         statement=(
-            "Declared time series follows the specified period index without unmodelled irregular period compression."
-            if ts.is_time_series
+            f"Temporal alignment uses explicit period index '{t_meta_audit['time_index_col']}' "
+            f"(frequency={t_meta_audit['sampling_frequency']}, regular_grid={t_meta_audit['is_regular_grid']}, "
+            f"missing_periods={t_meta_audit['missing_periods_count']}); lags are built by exact period lookup (never raw row shift)."
+            if ts.requires_time_index(prop_adj)
             else "Cross-sectional observations have arbitrary row ordering; lead/lag row-order tests are disabled."
         ),
         categories=[AssumptionCategory.STATISTICAL, AssumptionCategory.BOUNDARY],
@@ -547,6 +569,23 @@ def run_epistemic_causal_audit(
         role=AssumptionRole.TIME_INDEX_REGULARITY,
     )
     assumptions.extend([a_linearity, a_homog, a_temporal_or_order])
+
+    if t_meta_audit["missing_periods_count"] > 0:
+        assumptions.append(Assumption(
+            assumption_id="A_MISSING_PERIOD_HANDLING",
+            statement=(
+                f"{t_meta_audit['missing_periods_count']} missing periods detected ({t_meta_audit['missing_period_fraction']:.1%}) "
+                f"in '{t_meta_audit['time_index_col']}'; incomplete lag transitions are dropped as NaN without interpolation or row compression, "
+                "assuming missingness is ignorable conditional on observed controls."
+            ),
+            categories=[AssumptionCategory.STATISTICAL, AssumptionCategory.BOUNDARY],
+            tier=KnowledgeTier.T6_BEHAVIORAL_ASSUMPTION,
+            status=AssumptionStatus.NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE,
+            is_testable_with_current_data=False,
+            is_sufficiently_verifiable_from_data=False,
+            identifiable_from_available_evidence=False,
+            role=AssumptionRole.TIME_INDEX_REGULARITY,
+        ))
 
     a_nc_validity: Optional[Assumption] = None
     if negative_control_col and negative_control_col in df.columns:
@@ -593,14 +632,15 @@ def run_epistemic_causal_audit(
     joint_rejection_records: List[Dict[str, Any]] = []
     non_load_bearing_rejections: List[Dict[str, Any]] = []
 
-    if cert.unsupported_reason is not None:
+    if cert.unsupported_reason is not None or not time_info_audit.get("ok", True):
         est_dict = {
             "ok": False,
             "estimator": "unsupported",
             "n": int(len(df)),
             "unsupported_design": True,
-            "unsupported_reason": cert.unsupported_reason,
+            "unsupported_reason": cert.unsupported_reason or time_info_audit.get("unsupported_reason"),
             "timing_valid": False,
+            "temporal_metadata": t_meta_audit,
         }
     elif design_regime in ("instrumental_variable", "local_projection_external_shock"):
         # CRITICAL FIX: Estimate ONLY using `cert.verified_instruments` (never rejected IVs)!
@@ -1183,6 +1223,7 @@ def run_epistemic_causal_audit(
         outcome=outcome_col,
         estimand_kind=ts.estimand_kind,
         verdict_ci95_source=verdict_ci95_source,
+        temporal_metadata=dict(est_clean.get("temporal_metadata") or t_meta_audit),
     )
     est_prov = stamp_engine_provenance(
         procedure_name="m7.audit.auditor.run_epistemic_causal_audit",
@@ -1234,6 +1275,7 @@ def run_epistemic_causal_audit(
         outcome=est_prelim.outcome,
         estimand_kind=est_prelim.estimand_kind,
         verdict_ci95_source=est_prelim.verdict_ci95_source,
+        temporal_metadata=est_prelim.temporal_metadata,
         provenance=est_prov,
     )
 

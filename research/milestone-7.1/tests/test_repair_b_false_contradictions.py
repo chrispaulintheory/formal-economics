@@ -58,7 +58,7 @@ def test_b2_policy_feedback_outcome_lag_no_false_contradiction():
     contra = 0
     supported = 0
     g = CausalGraphSpec("PolicyFB", "x", "y", ["x", "y"], [], [("x", "y")])
-    ts = TimingSpec(is_time_series=True, outcome_lags=(1,))
+    ts = TimingSpec(is_time_series=True, time_index_col="t", outcome_lags=(1,))
     for _ in range(reps):
         n = 400
         x = np.zeros(n)
@@ -66,7 +66,7 @@ def test_b2_policy_feedback_outcome_lag_no_false_contradiction():
         for t in range(1, n):
             x[t] = 0.5 * y[t - 1] + 0.3 * x[t - 1] + rng.normal(scale=0.6)
             y[t] = 0.4 * x[t] + 0.4 * y[t - 1] + rng.normal(scale=0.6)
-        df = pd.DataFrame({"x": x, "y": y})
+        df = pd.DataFrame({"t": np.arange(n), "x": x, "y": y})
         res = run_epistemic_causal_audit(
             df, "y", "x", g, "observational_only", timing_spec=ts, sesoi_raw=0.05,
         )

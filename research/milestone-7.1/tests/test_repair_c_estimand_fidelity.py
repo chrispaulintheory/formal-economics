@@ -41,7 +41,7 @@ def _simulate_distributed_lag(rng: np.random.Generator, n: int = 500, b0: float 
         x[t] = (0.5 * x[t - 1] if t > 0 else 0.0) + 0.6 * w[t] + rng.normal(scale=0.6)
         x_lag = x[t - 1] if t > 0 else 0.0
         y[t] = b0 * x[t] + b1 * x_lag + 0.7 * w[t] + rng.normal(scale=0.5)
-    return pd.DataFrame({"w": w, "x": x, "y": y})
+    return pd.DataFrame({"t": np.arange(n), "w": w, "x": x, "y": y})
 
 
 def test_c1_impact_horizon_and_cumulative_estimands_accurately_recovered():
@@ -58,12 +58,14 @@ def test_c1_impact_horizon_and_cumulative_estimands_accurately_recovered():
 
     ts_impact = TimingSpec(
         is_time_series=True,
+        time_index_col="t",
         treatment_lag=0,
         treatment_lags_controls=(1,),
         estimand_kind=EstimandKind.CONTEMPORANEOUS_IMPACT.value,
     )
     ts_h1 = TimingSpec(
         is_time_series=True,
+        time_index_col="t",
         estimand_kind=EstimandKind.HORIZON_IMPULSE_RESPONSE.value,
         horizon_start=1,
         horizon_end=1,
@@ -71,6 +73,7 @@ def test_c1_impact_horizon_and_cumulative_estimands_accurately_recovered():
     )
     ts_cum = TimingSpec(
         is_time_series=True,
+        time_index_col="t",
         estimand_kind=EstimandKind.CUMULATIVE_IMPULSE_RESPONSE.value,
         horizon_start=0,
         horizon_end=1,

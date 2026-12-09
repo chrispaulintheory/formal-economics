@@ -27,7 +27,12 @@ import statsmodels.api as sm
 from linearmodels.iv import IV2SLS, IVLIML
 from scipy.stats import chi2, norm, t as student_t
 
-from ..identification.timing import EstimandKind, TimingSpec
+from ..identification.timing import (
+    EstimandKind,
+    TimingSpec,
+    period_shift_series,
+    resolve_time_index,
+)
 
 
 def _detect_serial_dependence(resid: np.ndarray, force_ts: bool = False) -> Tuple[bool, float, float, int]:
@@ -330,6 +335,21 @@ def tost_equivalence_test(
     }
 
 
+def _temporal_meta_summary(time_info: Dict[str, Any], n_complete: int) -> Dict[str, Any]:
+    return {
+        "uses_period_index": bool(time_info.get("uses_period_index", False)),
+        "time_index_col": time_info.get("time_index_col"),
+        "sampling_frequency": time_info.get("sampling_frequency"),
+        "period_step": int(time_info.get("period_step", 1)),
+        "is_regular_grid": time_info.get("is_regular_grid"),
+        "n_observed_periods": int(time_info.get("n_observed_periods", n_complete)),
+        "missing_periods_count": int(time_info.get("missing_periods_count", 0)),
+        "missing_period_fraction": float(time_info.get("missing_period_fraction", 0.0)),
+        "n_complete_period_transitions": int(n_complete),
+        "was_unsorted": bool(time_info.get("was_unsorted", False)),
+    }
+
+
 def _build_aligned_frame(
     df: pd.DataFrame,
     outcome_col: str,
@@ -338,44 +358,49 @@ def _build_aligned_frame(
     timing_spec: TimingSpec,
     instrument_cols: Sequence[str] = (),
     extra_cols: Optional[Dict[str, Tuple[str, int]]] = None,
-) -> Tuple[pd.DataFrame, List[str], List[str]]:
-    """Build estimation DataFrame strictly obeying TimingSpec (NO blanket control lagging!)."""
-    work = pd.DataFrame(index=df.index)
-    work["y"] = pd.to_numeric(df[outcome_col], errors="coerce")
-    work["x"] = pd.to_numeric(df[treatment_col], errors="coerce").shift(timing_spec.treatment_lag)
+) -> Tuple[Optional[pd.DataFrame], List[str], List[str], Dict[str, Any]]:
+    """Build estimation DataFrame using exact period-aware lookup (Repair D: NO silent `.shift()` on row order!)."""
+    time_info = resolve_time_index(df, timing_spec, control_cols=control_cols)
+    if not time_info.get("ok"):
+        return None, [], [], time_info
+
+    src_df = time_info["sorted_df"]
+    work = pd.DataFrame(index=src_df.index)
+    work["y"] = pd.to_numeric(src_df[outcome_col], errors="coerce")
+    work["x"] = period_shift_series(src_df[treatment_col], timing_spec.treatment_lag, time_info)
     work["const"] = 1.0
     exog_names: List[str] = ["const"]
 
     for lg in timing_spec.outcome_lags:
         cname = f"y_l{lg}"
-        work[cname] = work["y"].shift(lg)
+        work[cname] = period_shift_series(src_df[outcome_col], lg, time_info)
         exog_names.append(cname)
 
     for lg in timing_spec.treatment_lags_controls:
         cname = f"x_l{lg}"
-        work[cname] = pd.to_numeric(df[treatment_col], errors="coerce").shift(timing_spec.treatment_lag + lg)
+        work[cname] = period_shift_series(src_df[treatment_col], timing_spec.treatment_lag + lg, time_info)
         exog_names.append(cname)
 
     for cc in control_cols:
-        if cc in df.columns and cc not in (outcome_col, treatment_col) and cc not in instrument_cols:
+        if cc in src_df.columns and cc not in (outcome_col, treatment_col) and cc not in instrument_cols:
             shift_val = timing_spec.control_shift(cc)
             cn = f"c_{cc}"
-            work[cn] = pd.to_numeric(df[cc], errors="coerce").shift(shift_val)
+            work[cn] = period_shift_series(src_df[cc], shift_val, time_info)
             exog_names.append(cn)
 
     z_names: List[str] = []
     for zc in instrument_cols:
-        if zc in df.columns:
+        if zc in src_df.columns:
             zn = f"z_{zc}"
-            work[zn] = pd.to_numeric(df[zc], errors="coerce").shift(timing_spec.treatment_lag)
+            work[zn] = period_shift_series(src_df[zc], timing_spec.treatment_lag, time_info)
             z_names.append(zn)
 
     if extra_cols:
         for alias, (col_name, sh) in extra_cols.items():
-            if col_name in df.columns:
-                work[alias] = pd.to_numeric(df[col_name], errors="coerce").shift(sh)
+            if col_name in src_df.columns:
+                work[alias] = period_shift_series(src_df[col_name], sh, time_info)
 
-    return work.dropna(), exog_names, z_names
+    return work.dropna(), exog_names, z_names, time_info
 
 
 def estimate_backdoor_ols(
@@ -425,7 +450,16 @@ def estimate_backdoor_ols(
             alpha=alpha,
         )
 
-    work, exog_names, _ = _build_aligned_frame(df, outcome_col, treatment_col, control_cols, ts)
+    work, exog_names, _, time_info = _build_aligned_frame(df, outcome_col, treatment_col, control_cols, ts)
+    if work is None:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": time_info.get("unsupported_reason", "invalid_time_index"),
+            "timing_valid": False,
+            "estimator": "unsupported",
+            "n": 0,
+        }
     cols = ["x"] + exog_names
     n = len(work)
     if n < len(cols) + 10 or float(work["x"].std()) < 1e-10:
@@ -472,6 +506,7 @@ def estimate_backdoor_ols(
         "residual_ar1_p": round(p_ar1, 5),
         "resolved_control_shifts": tcheck["resolved_control_shifts"],
         "cinelli_hazlett": sens,
+        "temporal_metadata": _temporal_meta_summary(time_info, n),
         "timing_valid": True,
         "unsupported_design": False,
     }
@@ -486,32 +521,42 @@ def _estimate_distributed_lag_backdoor_ols(
     tcheck: Dict[str, Any],
     alpha: float = 0.05,
 ) -> Dict[str, Any]:
-    """Distributed-lag backdoor OLS for HORIZON_IMPULSE_RESPONSE and CUMULATIVE_IMPULSE_RESPONSE (Repair C)."""
+    """Distributed-lag backdoor OLS for HORIZON_IMPULSE_RESPONSE and CUMULATIVE_IMPULSE_RESPONSE (Repair C + D)."""
+    time_info = resolve_time_index(df, timing_spec, control_cols=control_cols)
+    if not time_info.get("ok"):
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": time_info.get("unsupported_reason", "invalid_time_index"),
+            "timing_valid": False,
+            "estimator": "unsupported",
+            "n": 0,
+        }
+    src_df = time_info["sorted_df"]
     espec = timing_spec.resolved_estimand_spec(treatment_col, outcome_col)
     h0 = int(espec.horizon_start)
     h1 = int(espec.horizon_end)
     max_lag = max([h1] + [int(l) for l in timing_spec.treatment_lags_controls])
 
-    work = pd.DataFrame(index=df.index)
-    work["y"] = pd.to_numeric(df[outcome_col], errors="coerce")
-    x_series = pd.to_numeric(df[treatment_col], errors="coerce")
+    work = pd.DataFrame(index=src_df.index)
+    work["y"] = pd.to_numeric(src_df[outcome_col], errors="coerce")
     work["const"] = 1.0
     x_lag_cols: List[str] = []
     for k in range(0, max_lag + 1):
         cname = f"x_h{k}"
-        work[cname] = x_series.shift(k)
+        work[cname] = period_shift_series(src_df[treatment_col], k, time_info)
         x_lag_cols.append(cname)
 
     exog_names: List[str] = ["const"]
     for lg in timing_spec.outcome_lags:
         cn = f"y_l{lg}"
-        work[cn] = work["y"].shift(lg)
+        work[cn] = period_shift_series(src_df[outcome_col], lg, time_info)
         exog_names.append(cn)
     for cc in control_cols:
-        if cc in df.columns and cc not in (outcome_col, treatment_col):
+        if cc in src_df.columns and cc not in (outcome_col, treatment_col):
             sh = timing_spec.control_shift(cc)
             cn = f"c_{cc}"
-            work[cn] = pd.to_numeric(df[cc], errors="coerce").shift(sh)
+            work[cn] = period_shift_series(src_df[cc], sh, time_info)
             exog_names.append(cn)
 
     work = work.dropna()
@@ -572,6 +617,7 @@ def _estimate_distributed_lag_backdoor_ols(
         "residual_ar1_p": round(p_ar1, 5),
         "resolved_control_shifts": tcheck["resolved_control_shifts"],
         "cinelli_hazlett": sens,
+        "temporal_metadata": _temporal_meta_summary(time_info, n),
         "timing_valid": True,
         "unsupported_design": False,
     }
@@ -612,9 +658,18 @@ def estimate_iv_2sls_and_ar(
             "n": 0,
         }
 
-    work, exog_names, z_names = _build_aligned_frame(
+    work, exog_names, z_names, time_info = _build_aligned_frame(
         df, outcome_col, treatment_col, control_cols, ts, instrument_cols=instrument_cols
     )
+    if work is None:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": time_info.get("unsupported_reason", "invalid_time_index"),
+            "timing_valid": False,
+            "estimator": "unsupported",
+            "n": 0,
+        }
     n = len(work)
     if n < len(exog_names) + len(z_names) + 12 or not z_names:
         return {"ok": False, "reason": "insufficient_iv_observations", "estimator": "iv_2sls", "n": n}
@@ -732,6 +787,7 @@ def estimate_iv_2sls_and_ar(
         "residual_ar1": round(rho1, 4),
         "residual_ar1_p": round(p_ar1, 5),
         "resolved_control_shifts": tcheck["resolved_control_shifts"],
+        "temporal_metadata": _temporal_meta_summary(time_info, n),
         "timing_valid": True,
         "unsupported_design": False,
         "_work_frame": work,
@@ -781,7 +837,16 @@ def estimate_intervention_ols(
     if state_col and state_col in df.columns:
         extra["state"] = (state_col, ts.treatment_lag)
 
-    work, exog_names, _ = _build_aligned_frame(df, outcome_col, treatment_col, control_cols, ts, extra_cols=extra)
+    work, exog_names, _, time_info = _build_aligned_frame(df, outcome_col, treatment_col, control_cols, ts, extra_cols=extra)
+    if work is None:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": time_info.get("unsupported_reason", "invalid_time_index"),
+            "timing_valid": False,
+            "estimator": "unsupported",
+            "n": 0,
+        }
     work = work[work["env"] == work["env_y"]].dropna()
     obs = work[work["env"] == 0]
     itv = work[work["env"] == 1]
@@ -829,6 +894,7 @@ def estimate_intervention_ols(
         "residual_ar1": round(rho1, 4),
         "residual_ar1_p": round(p_ar1, 5),
         "resolved_control_shifts": tcheck["resolved_control_shifts"],
+        "temporal_metadata": _temporal_meta_summary(time_info, len(itv)),
         "timing_valid": True,
         "unsupported_design": False,
         "_obs_frame": obs,

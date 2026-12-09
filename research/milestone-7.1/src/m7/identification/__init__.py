@@ -1,4 +1,4 @@
-"""Timing specifications, structured estimands, and genuinely graph-dependent identification certificates."""
+"""Timing specifications, structured estimands, period-aware time indexing, and identification certificates."""
 from .certificates import (
     CausalGraphSpec,
     CertificateClause,
@@ -9,16 +9,20 @@ from .certificates import (
 from .timing import (
     DESIGN_SUPPORTED_ESTIMAND_KINDS,
     FORBIDDEN_TOTAL_EFFECT_CONTROL_ROLES,
+    SUPPORTED_SAMPLING_FREQUENCIES,
     EstimandKind,
     EstimandSpec,
     TimingSpec,
     VariableTimingEntry,
     VariableTimingRole,
+    period_shift_series,
+    resolve_time_index,
 )
 
 __all__ = [
     "DESIGN_SUPPORTED_ESTIMAND_KINDS",
     "FORBIDDEN_TOTAL_EFFECT_CONTROL_ROLES",
+    "SUPPORTED_SAMPLING_FREQUENCIES",
     "CausalGraphSpec",
     "CertificateClause",
     "CertificateStatus",
@@ -29,4 +33,6 @@ __all__ = [
     "VariableTimingEntry",
     "VariableTimingRole",
     "build_graph_dependent_certificate",
+    "period_shift_series",
+    "resolve_time_index",
 ]

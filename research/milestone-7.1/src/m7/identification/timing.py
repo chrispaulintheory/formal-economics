@@ -18,6 +18,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+import numpy as np
+import pandas as pd
+
 
 class EstimandKind(str, Enum):
     """Explicitly distinguished economic estimands (Milestone 7.1 — Repair C).
@@ -200,6 +203,30 @@ class TimingSpec:
     aggregation: Optional[str] = None
     effect_type: str = "total"
     estimand_spec: Optional[EstimandSpec] = None
+    # Repair D: explicit time indexing & sampling frequency contract
+    time_index_col: Optional[str] = None
+    sampling_frequency: str = "integer_step"  # "integer_step" | "monthly" | "quarterly" | "annual" | "daily"
+    period_step: int = 1
+    strict_regular_grid: bool = False
+
+    def requires_time_index(self, control_cols: Sequence[str] = ()) -> bool:
+        """Return True whenever any temporal lag/lead/dynamic operation requires an explicit time index."""
+        if self.is_time_series:
+            return True
+        if int(self.treatment_lag) != 0:
+            return True
+        if self.outcome_lags or self.treatment_lags_controls:
+            return True
+        espec = self.resolved_estimand_spec()
+        if espec.estimand_kind in (
+            EstimandKind.HORIZON_IMPULSE_RESPONSE,
+            EstimandKind.CUMULATIVE_IMPULSE_RESPONSE,
+        ):
+            return True
+        for col in set(control_cols) | set(self.variables.keys()):
+            if self.control_shift(col) != 0:
+                return True
+        return False
 
     def resolved_estimand_spec(self, treatment: Optional[str] = None, outcome: Optional[str] = None) -> EstimandSpec:
         """Return canonical EstimandSpec reconciling explicit estimand_spec and flat TimingSpec fields."""
@@ -389,6 +416,10 @@ class TimingSpec:
             "aggregation": self.aggregation,
             "effect_type": self.effect_type,
             "estimand_spec": self.estimand_spec.to_dict() if self.estimand_spec is not None else None,
+            "time_index_col": self.time_index_col,
+            "sampling_frequency": self.sampling_frequency,
+            "period_step": int(self.period_step),
+            "strict_regular_grid": bool(self.strict_regular_grid),
         }
 
     @classmethod
@@ -420,4 +451,280 @@ class TimingSpec:
             aggregation=d.get("aggregation"),
             effect_type=str(d.get("effect_type", "total")),
             estimand_spec=espec,
+            time_index_col=d.get("time_index_col"),
+            sampling_frequency=str(d.get("sampling_frequency", "integer_step")),
+            period_step=int(d.get("period_step", 1)),
+            strict_regular_grid=bool(d.get("strict_regular_grid", False)),
         )
+
+
+SUPPORTED_SAMPLING_FREQUENCIES = frozenset({
+    "integer_step",
+    "monthly",
+    "quarterly",
+    "annual",
+    "daily",
+})
+
+
+def resolve_time_index(
+    df: pd.DataFrame,
+    timing_spec: TimingSpec,
+    control_cols: Sequence[str] = (),
+) -> Dict[str, Any]:
+    """Validate and parse an explicit period index from `df` (Milestone 7.1 — Repair D).
+
+    Never silently falls back to DataFrame row position `.shift(1)` when a time series or
+    lag/lead operation is requested! Distinguishes:
+      - observation order vs calendar/model period index
+      - missing periods on a regular discrete grid (handled via exact `t - k` lookup -> NaN)
+      - non-grid irregular timestamps, duplicates, or missing time_index_col (REFUSED cleanly)
+    """
+    needs_ti = timing_spec.requires_time_index(control_cols)
+    if not needs_ti and not timing_spec.time_index_col:
+        return {
+            "ok": True,
+            "uses_period_index": False,
+            "time_index_col": None,
+            "sampling_frequency": "cross_sectional_unordered",
+            "is_regular_grid": None,
+            "missing_periods_count": 0,
+            "missing_period_fraction": 0.0,
+            "n_observed_periods": int(len(df)),
+            "period_keys": None,
+            "sorted_df": df,
+            "period_step": 1,
+            "was_unsorted": False,
+        }
+
+    col = timing_spec.time_index_col
+    if not col or col not in df.columns:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": (
+                f"Explicit `time_index_col` is required whenever is_time_series=True or lags/leads are used "
+                f"(got time_index_col={col!r}). Refusing rather than silently shifting by raw row position (Repair D)."
+            ),
+            "time_index_col": col,
+            "sampling_frequency": timing_spec.sampling_frequency,
+        }
+
+    freq = str(timing_spec.sampling_frequency or "integer_step").lower()
+    if freq not in SUPPORTED_SAMPLING_FREQUENCIES:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": (
+                f"Unsupported sampling_frequency '{freq}' (supported: {sorted(SUPPORTED_SAMPLING_FREQUENCIES)})."
+            ),
+            "time_index_col": col,
+            "sampling_frequency": freq,
+        }
+
+    step = int(timing_spec.period_step)
+    if step <= 0:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": f"Invalid period_step={step}: must be >= 1.",
+            "time_index_col": col,
+            "sampling_frequency": freq,
+        }
+
+    raw = df[col]
+    if raw.isna().any():
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": f"Time index column '{col}' contains missing/NaN timestamps; refusing silent row shifting.",
+            "time_index_col": col,
+            "sampling_frequency": freq,
+        }
+
+    try:
+        if freq == "integer_step":
+            num = pd.to_numeric(raw, errors="coerce")
+            if num.isna().any():
+                return {
+                    "ok": False,
+                    "unsupported_design": True,
+                    "unsupported_reason": f"Time index column '{col}' contains non-numeric values under sampling_frequency='integer_step'.",
+                    "time_index_col": col,
+                    "sampling_frequency": freq,
+                }
+            vals = num.to_numpy(dtype=float)
+            rounded = np.rint(vals)
+            if not np.allclose(vals, rounded, atol=1e-9, rtol=0.0):
+                return {
+                    "ok": False,
+                    "unsupported_design": True,
+                    "unsupported_reason": (
+                        f"Irregular non-integer/continuous timestamps detected in '{col}' under 'integer_step'; "
+                        "cannot construct discrete period lags without silent interpolation or time compression."
+                    ),
+                    "time_index_col": col,
+                    "sampling_frequency": freq,
+                }
+            period_keys = rounded.astype(np.int64)
+        elif freq == "annual":
+            num = pd.to_numeric(raw, errors="coerce")
+            if not num.isna().any() and np.allclose(num.to_numpy(dtype=float), np.rint(num.to_numpy(dtype=float)), atol=1e-9):
+                period_keys = np.rint(num.to_numpy(dtype=float)).astype(np.int64)
+            else:
+                dt = pd.to_datetime(raw, errors="coerce")
+                if dt.isna().any():
+                    return {
+                        "ok": False,
+                        "unsupported_design": True,
+                        "unsupported_reason": f"Unparseable annual dates in '{col}'.",
+                        "time_index_col": col,
+                        "sampling_frequency": freq,
+                    }
+                period_keys = dt.dt.year.to_numpy(dtype=np.int64)
+        elif freq == "monthly":
+            dt = pd.to_datetime(raw, errors="coerce")
+            if dt.isna().any():
+                return {
+                    "ok": False,
+                    "unsupported_design": True,
+                    "unsupported_reason": f"Unparseable monthly timestamps in '{col}'.",
+                    "time_index_col": col,
+                    "sampling_frequency": freq,
+                }
+            period_keys = (dt.dt.year * 12 + (dt.dt.month - 1)).to_numpy(dtype=np.int64)
+        elif freq == "quarterly":
+            raw_str = raw.astype(str).str.strip()
+            if raw_str.str.match(r"^\d{4}[- ]?[Qq][1-4]$").all():
+                years = raw_str.str.slice(0, 4).astype(int).to_numpy(dtype=np.int64)
+                qs = raw_str.str.slice(-1).astype(int).to_numpy(dtype=np.int64)
+                period_keys = years * 4 + (qs - 1)
+            else:
+                dt = pd.to_datetime(raw, errors="coerce")
+                if dt.isna().any():
+                    return {
+                        "ok": False,
+                        "unsupported_design": True,
+                        "unsupported_reason": f"Unparseable quarterly timestamps in '{col}'.",
+                        "time_index_col": col,
+                        "sampling_frequency": freq,
+                    }
+                period_keys = (dt.dt.year * 4 + (dt.dt.quarter - 1)).to_numpy(dtype=np.int64)
+        elif freq == "daily":
+            dt = pd.to_datetime(raw, errors="coerce")
+            if dt.isna().any():
+                return {
+                    "ok": False,
+                    "unsupported_design": True,
+                    "unsupported_reason": f"Unparseable daily timestamps in '{col}'.",
+                    "time_index_col": col,
+                    "sampling_frequency": freq,
+                }
+            period_keys = (dt.astype("int64") // (86400 * 10**9)).to_numpy(dtype=np.int64)
+        else:
+            raise ValueError(f"Unsupported frequency {freq}")
+    except Exception as exc:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": f"Failed parsing time index '{col}' ({freq}): {exc}",
+            "time_index_col": col,
+            "sampling_frequency": freq,
+        }
+
+    if len(np.unique(period_keys)) != len(period_keys):
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": (
+                f"Duplicate time periods detected in '{col}' under frequency='{freq}'; "
+                "refusing ambiguous period-level lag construction."
+            ),
+            "time_index_col": col,
+            "sampling_frequency": freq,
+        }
+
+    # Sort chronologically by period key
+    was_unsorted = bool(np.any(np.diff(period_keys) < 0))
+    order = np.argsort(period_keys, kind="mergesort")
+    sorted_keys = period_keys[order]
+    sorted_df = df.iloc[order].copy()
+
+    # Check discrete grid alignment against period_step
+    min_p = int(sorted_keys[0])
+    max_p = int(sorted_keys[-1])
+    offsets = sorted_keys - min_p
+    if step > 1 and np.any((offsets % step) != 0):
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": (
+                f"Off-grid irregular spacing in '{col}' relative to period_step={step}; "
+                "cannot construct discrete period lags without silent interpolation."
+            ),
+            "time_index_col": col,
+            "sampling_frequency": freq,
+        }
+
+    # For daily/date timestamps with irregular non-uniform fractional spacing check:
+    expected_total = int((max_p - min_p) // step + 1)
+    n_obs = int(len(sorted_keys))
+    missing_count = int(max(0, expected_total - n_obs))
+    missing_frac = float(missing_count / max(1, expected_total))
+    is_regular = bool(missing_count == 0)
+
+    if timing_spec.strict_regular_grid and not is_regular:
+        return {
+            "ok": False,
+            "unsupported_design": True,
+            "unsupported_reason": (
+                f"Missing periods detected ({missing_count}/{expected_total}, {missing_frac:.1%}) "
+                f"in '{col}' while strict_regular_grid=True."
+            ),
+            "time_index_col": col,
+            "sampling_frequency": freq,
+            "missing_periods_count": missing_count,
+            "is_regular_grid": False,
+        }
+
+    return {
+        "ok": True,
+        "uses_period_index": True,
+        "time_index_col": col,
+        "sampling_frequency": freq,
+        "period_step": step,
+        "is_regular_grid": is_regular,
+        "n_observed_periods": n_obs,
+        "expected_total_periods": expected_total,
+        "missing_periods_count": missing_count,
+        "missing_period_fraction": round(missing_frac, 4),
+        "was_unsorted": was_unsorted,
+        "period_keys": sorted_keys,
+        "sorted_df": sorted_df,
+    }
+
+
+def period_shift_series(
+    values: pd.Series,
+    lag_periods: int,
+    time_info: Dict[str, Any],
+) -> pd.Series:
+    """Exact period-aware lag/lead lookup (lag_periods > 0 = past t - k; < 0 = lead t + |k|).
+
+    When `time_info['uses_period_index']` is True, looks up the exact value at period
+    `t - lag_periods * step`, returning NaN whenever that exact period is missing
+    (NEVER compressing across missing rows and NEVER interpolating!).
+    """
+    num = pd.to_numeric(values, errors="coerce")
+    k = int(lag_periods)
+    if k == 0:
+        return num
+    if not time_info.get("uses_period_index"):
+        raise ValueError(
+            "Attempted non-zero lag/lead shift without a verified period index (Repair D invariant)."
+        )
+    keys = np.asarray(time_info["period_keys"], dtype=np.int64)
+    step = int(time_info.get("period_step", 1))
+    indexed = pd.Series(num.to_numpy(dtype=float), index=keys)
+    shifted_vals = indexed.reindex(keys - k * step).to_numpy(dtype=float)
+    return pd.Series(shifted_vals, index=num.index)

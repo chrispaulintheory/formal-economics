@@ -284,6 +284,10 @@ def main() -> int:
         ts = TimingSpec.from_dict(spec.get("timing_spec"))
         if "lag_x" in spec and "timing_spec" not in spec:
             ts = TimingSpec(treatment_lag=int(spec["lag_x"]))
+        if "time_index_col" in spec and ts.time_index_col is None:
+            ts.time_index_col = spec["time_index_col"]
+        if "sampling_frequency" in spec and "timing_spec" not in spec:
+            ts.sampling_frequency = str(spec["sampling_frequency"])
         scope = Scope.from_dict(spec["scope"]) if "scope" in spec else None
         reg = VerdictRegister(args.registry) if args.registry else None
         res = run_epistemic_causal_audit(

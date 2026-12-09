@@ -104,6 +104,8 @@ class VerdictStatus(str, Enum):
     INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION = "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION"
     CAUSAL_EFFECT_NOT_IDENTIFIED = "CAUSAL_EFFECT_NOT_IDENTIFIED"
     IDENTIFICATION_ASSUMPTION_CONTRADICTED = "IDENTIFICATION_ASSUMPTION_CONTRADICTED"
+    OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED = "OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED"
+    GRAPH_MISSPECIFIED_NON_LOAD_BEARING = "GRAPH_MISSPECIFIED_NON_LOAD_BEARING"
     UNSUPPORTED_DESIGN_OR_ESTIMAND = "UNSUPPORTED_DESIGN_OR_ESTIMAND"
 
     # Model comparison, experimental design, and model inadequacy
@@ -699,7 +701,7 @@ def _validate_estimation_internal_consistency(est) -> None:
                     "requires weak_identification=True (fixes W09)."
                 )
 
-    # 2. Recompute statistical significance from ci95 / p_value / AR set (fixes W08)
+    # 2. Recompute statistical significance from ci95 / p_value / AR set (fixes W08 & Repair A6)
     if est.ci95 is not None:
         ci_excludes_zero = bool(est.ci95[0] > 0.0 or est.ci95[1] < 0.0)
         p_sig = True if est.p_value is None else bool(est.p_value < 0.05)
@@ -711,6 +713,10 @@ def _validate_estimation_internal_consistency(est) -> None:
                 f"STATISTICAL MISMATCH: `statistically_significant=True` disagrees with recorded "
                 f"ci95={est.ci95}, p_value={est.p_value}, ar_ci95={est.ar_ci95} (fixes W08)."
             )
+    elif est.ar_bounded is False and est.statistically_significant is True:
+        raise WarrantViolationError(
+            "STATISTICAL MISMATCH: Cannot mark `statistically_significant=True` when AR confidence set is unbounded."
+        )
 
     # 3. Recompute TOST from ci90 (and ar_ci90 if present) vs sesoi_raw (fixes W16)
     if est.tost_passed is True:
@@ -902,6 +908,13 @@ def _validate_causal_positive_warrant(
 
     # 6. Status-specific statistical gates
     if requested_status == VerdictStatus.CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY:
+        # Repair A6: For IV designs, ALWAYS gate SUPPORT on bounded AR95 excluding zero (not Wald alone!)
+        if ident.identification_method == "iv" or est.ar_bounded is not None or est.ar_ci95 is not None:
+            if not (est.ar_bounded and est.ar_excludes_zero):
+                raise WarrantViolationError(
+                    "Cannot issue CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY for IV unless "
+                    "the weak-IV-robust Anderson-Rubin 95% set is bounded and excludes zero (Repair A6)."
+                )
         if est.weak_identification:
             if not (est.ar_bounded and est.ar_excludes_zero):
                 raise WarrantViolationError(
@@ -1125,6 +1138,55 @@ def _validate_status_specific_warrant(
             raise WarrantViolationError(
                 "PROVENANCE VIOLATION: IDENTIFICATION_ASSUMPTION_CONTRADICTED requires active failing "
                 "ENGINE_COMPUTED evidence backing the contradicted identification assumption (fixes W17)."
+            )
+        return
+
+    if requested_status == VerdictStatus.OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED:
+        all_evs = list(warrant.evidence) + [ev for a in warrant.assumptions for ev in a.evidence_history]
+        has_verified_fail = any(
+            ev.is_active
+            and ev.passed is False
+            and verify_engine_provenance(
+                ev.provenance,
+                ev.to_dict(),
+                allowed_procedure_prefixes=("m7.audit.", "m7.identification.", "m7.epistemology."),
+            )[0]
+            for ev in all_evs
+        )
+        if not has_verified_fail:
+            raise WarrantViolationError(
+                "OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED requires at least one active failing "
+                "ENGINE_COMPUTED observable-implication diagnostic."
+            )
+        return
+
+    if requested_status == VerdictStatus.GRAPH_MISSPECIFIED_NON_LOAD_BEARING:
+        if warrant.identification is None or not warrant.identification.identified_conditionally:
+            raise WarrantViolationError(
+                "GRAPH_MISSPECIFIED_NON_LOAD_BEARING requires a conditionally identified IdentificationResult."
+            )
+        ok_id, msg_id = verify_engine_provenance(
+            warrant.identification.provenance,
+            warrant.identification.to_dict(),
+            allowed_procedure_prefixes=("m7.identification.",),
+        )
+        if not ok_id:
+            raise WarrantViolationError(f"PROVENANCE VIOLATION on IdentificationResult: {msg_id}")
+        all_evs = list(warrant.evidence) + [ev for a in warrant.assumptions for ev in a.evidence_history]
+        has_ci_fail = any(
+            ev.is_active
+            and ev.passed is False
+            and ev.test_name.startswith("dag_ci:")
+            and verify_engine_provenance(
+                ev.provenance,
+                ev.to_dict(),
+                allowed_procedure_prefixes=("m7.audit.",),
+            )[0]
+            for ev in all_evs
+        )
+        if not has_ci_fail:
+            raise WarrantViolationError(
+                "GRAPH_MISSPECIFIED_NON_LOAD_BEARING requires a failing ENGINE_COMPUTED non-load-bearing DAG CI test."
             )
         return
 

@@ -214,12 +214,93 @@ def _negative_control_test(
     }
 
 
+def _is_ci_failure_load_bearing(
+    graph_spec: CausalGraphSpec,
+    a: str,
+    b: str,
+    design_regime: str,
+    verified_ivs: Sequence[str],
+    prop_adj: Sequence[str],
+) -> bool:
+    """Determine whether rejecting d-separation (a _|_ b | cond) breaks causal identification (Repair B).
+
+    Tests three structural perturbations explaining an observed dependence between `a` and `b`:
+      1. Directed edge `a -> b` (if acyclic)
+      2. Directed edge `b -> a` (if acyclic)
+      3. Latent common cause `U_ab -> a` and `U_ab -> b`
+    If ALL THREE perturbations preserve graphical identification of (X, Y) under the supplied
+    design and adjustment set / verified instruments, the omitted edge is provably non-load-bearing
+    for identification (e.g., an omitted edge strictly among pre-treatment controls W1 -> W2).
+    """
+    base_G = nx.DiGraph()
+    base_G.add_nodes_from(sorted(graph_spec.all_nodes()))
+    base_G.add_edges_from(sorted(set(graph_spec.directed_edges)))
+    x = graph_spec.treatment
+    y = graph_spec.outcome
+    adj_set = set(prop_adj)
+    ivs = list(verified_ivs)
+
+    def _still_identified(Gp: nx.DiGraph) -> bool:
+        if not nx.is_directed_acyclic_graph(Gp):
+            return False
+        if design_regime in ("instrumental_variable", "local_projection_external_shock"):
+            if not ivs:
+                return False
+            G_no_x = Gp.copy()
+            G_no_x.remove_edges_from(list(G_no_x.out_edges(x)))
+            desc_x = nx.descendants(Gp, x) | {x}
+            if adj_set & desc_x:
+                return False
+            for z in ivs:
+                if z not in Gp or z in adj_set:
+                    return False
+                if nx.is_d_separator(Gp, {z}, {x}, adj_set):
+                    return False
+                if not nx.is_d_separator(G_no_x, {z}, {y}, adj_set):
+                    return False
+            return True
+        else:
+            # Backdoor / intervention
+            desc_x = nx.descendants(Gp, x) | {x}
+            if adj_set & desc_x:
+                return False
+            G_no_x = Gp.copy()
+            G_no_x.remove_edges_from(list(G_no_x.out_edges(x)))
+            return bool(nx.is_d_separator(G_no_x, {x}, {y}, adj_set))
+
+    # Build the 3 perturbations
+    perturbations: List[nx.DiGraph] = []
+    g1 = base_G.copy()
+    g1.add_edge(a, b)
+    if nx.is_directed_acyclic_graph(g1):
+        perturbations.append(g1)
+    g2 = base_G.copy()
+    g2.add_edge(b, a)
+    if nx.is_directed_acyclic_graph(g2):
+        perturbations.append(g2)
+    g3 = base_G.copy()
+    u_node = f"__U_PERTURB_{a}_{b}"
+    g3.add_node(u_node)
+    g3.add_edge(u_node, a)
+    g3.add_edge(u_node, b)
+    perturbations.append(g3)
+
+    if not perturbations:
+        return True
+    return not all(_still_identified(Gp) for Gp in perturbations)
+
+
 def _graph_ci_tests(
     df: pd.DataFrame,
     graph_spec: CausalGraphSpec,
     max_tests: int = 6,
+    *,
+    design_regime: str = "observational_only",
+    verified_ivs: Sequence[str] = (),
+    prop_adj: Sequence[str] = (),
 ) -> List[Dict[str, Any]]:
-    """Test observable d-separation implications from G, SKIPPING feedback-connected pairs."""
+    """Test observable d-separation implications from G, skipping feedback-connected pairs
+    and tagging whether each implication is load-bearing for causal identification."""
     G = nx.DiGraph()
     G.add_nodes_from(sorted(graph_spec.all_nodes()))
     G.add_edges_from(sorted(set(graph_spec.directed_edges)))
@@ -241,7 +322,6 @@ def _graph_ci_tests(
             if G.has_edge(a, b) or G.has_edge(b, a):
                 continue
             # Do NOT test static DAG d-separation involving simultaneous feedback nodes
-            # (under feedback X <-> Y, X is a collider on Z -> X <- Y so Z _|_ Y | X is FALSE!)
             if a in fb_nodes or b in fb_nodes:
                 continue
             key = (a, b)
@@ -274,8 +354,15 @@ def _graph_ci_tests(
                     se = float(fit.bse["a"])
                     std_eff = abs(float(fit.params["a"])) * float(work["a"].std()) / max(float(work["b"].std()), 1e-8)
                     bench = 0.25 * float(work["b"].std()) / max(float(work["a"].std()), 1e-8)
+                    lb = _is_ci_failure_load_bearing(
+                        graph_spec, a, b, design_regime=design_regime, verified_ivs=verified_ivs, prop_adj=prop_adj
+                    )
                     results.append({
+                        "node_a": a,
+                        "node_b": b,
+                        "cond": list(cond),
                         "implied_ci": f"{a} _|_ {b} | {cond}",
+                        "load_bearing_for_identification": lb,
                         "p_value": round(pv, 5),
                         "std_effect": round(std_eff, 4),
                         "power_025sd": _two_sided_power(se, bench, alpha=0.01),
@@ -411,10 +498,92 @@ def run_epistemic_causal_audit(
                 measurement_valid_for_estimator = False
     assumptions.append(a_meas)
 
+    # Repair B: Explicitly expose previously hidden warrant assumptions!
+    a_linearity = Assumption(
+        assumption_id="A_LINEARITY",
+        statement=f"Conditional expectation of '{outcome_col}' given '{treatment_col}' and controls {prop_adj} is well-approximated by a linear functional form.",
+        categories=[AssumptionCategory.MATHEMATICAL, AssumptionCategory.STATISTICAL],
+        tier=KnowledgeTier.T6_BEHAVIORAL_ASSUMPTION,
+        status=AssumptionStatus.NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE,
+        is_testable_with_current_data=False,
+        is_sufficiently_verifiable_from_data=False,
+        identifiable_from_available_evidence=False,
+        role=AssumptionRole.LINEARITY,
+        identification_boundary_note="Linear adjustment/2SLS can be biased under strong nonlinear confounding.",
+    )
+    a_homog = Assumption(
+        assumption_id="A_EFFECT_HOMOGENEITY",
+        statement=f"Treatment effect of '{treatment_col}' on '{outcome_col}' is homogeneous across instruments and regimes (otherwise IV identifies LATE).",
+        categories=[AssumptionCategory.CAUSAL, AssumptionCategory.STATISTICAL],
+        tier=KnowledgeTier.T6_BEHAVIORAL_ASSUMPTION,
+        status=AssumptionStatus.NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE,
+        is_testable_with_current_data=False,
+        is_sufficiently_verifiable_from_data=False,
+        identifiable_from_available_evidence=False,
+        role=AssumptionRole.EFFECT_HOMOGENEITY,
+        identification_boundary_note="Overidentification and cross-regime tests reject under EITHER exclusion failure OR heterogeneous treatment effects.",
+    )
+    a_temporal_or_order = Assumption(
+        assumption_id="A_TIME_INDEX_REGULARITY" if ts.is_time_series else "A_ROW_ORDER_EXCHANGEABILITY",
+        statement=(
+            "Declared time series follows the specified period index without unmodelled irregular period compression."
+            if ts.is_time_series
+            else "Cross-sectional observations have arbitrary row ordering; lead/lag row-order tests are disabled."
+        ),
+        categories=[AssumptionCategory.STATISTICAL, AssumptionCategory.BOUNDARY],
+        tier=KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+        status=AssumptionStatus.ASSUMED_NOT_VERIFIED,
+        is_testable_with_current_data=False,
+        is_sufficiently_verifiable_from_data=False,
+        identifiable_from_available_evidence=False,
+        role=AssumptionRole.TIME_INDEX_REGULARITY,
+    )
+    assumptions.extend([a_linearity, a_homog, a_temporal_or_order])
+
+    a_nc_validity: Optional[Assumption] = None
+    if negative_control_col and negative_control_col in df.columns:
+        a_nc_validity = Assumption(
+            assumption_id="A_NEGATIVE_CONTROL_VALIDITY",
+            statement=f"Negative-control outcome '{negative_control_col}' is causally unaffected by '{treatment_col}' (and instruments) and shares the relevant confounding structure.",
+            categories=[AssumptionCategory.CAUSAL, AssumptionCategory.MEASUREMENT],
+            tier=KnowledgeTier.T6_BEHAVIORAL_ASSUMPTION,
+            status=AssumptionStatus.NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE,
+            is_testable_with_current_data=False,
+            is_sufficiently_verifiable_from_data=False,
+            identifiable_from_available_evidence=False,
+            role=AssumptionRole.NEGATIVE_CONTROL_VALIDITY,
+            identification_boundary_note="Negative-control rejection implies EITHER identification failure OR invalid negative control.",
+        )
+        assumptions.append(a_nc_validity)
+
+    # Non-load-bearing & joint-ambiguous diagnostic holders (do NOT falsely contradict identification!)
+    a_non_load_bearing = Assumption(
+        assumption_id="A_GRAPH_NON_LOAD_BEARING_IMPLICATIONS",
+        statement="Auxiliary d-separation implications among controls that do not open biasing paths between treatment and outcome.",
+        categories=[AssumptionCategory.BOUNDARY, AssumptionCategory.STATISTICAL],
+        tier=KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+        status=AssumptionStatus.TESTABLE_NOT_TESTED,
+        is_testable_with_current_data=True,
+        is_sufficiently_verifiable_from_data=False,
+        identifiable_from_available_evidence=True,
+    )
+    a_joint_implication = Assumption(
+        assumption_id="A_JOINT_OBSERVABLE_IMPLICATION",
+        statement="Joint observable implications whose rejection reflects ambiguity between identification and auxiliary assumptions (homogeneity / negative-control validity).",
+        categories=[AssumptionCategory.BOUNDARY, AssumptionCategory.STATISTICAL],
+        tier=KnowledgeTier.T5_EMPIRICAL_REGULARITY,
+        status=AssumptionStatus.TESTABLE_NOT_TESTED,
+        is_testable_with_current_data=True,
+        is_sufficiently_verifiable_from_data=False,
+        identifiable_from_available_evidence=True,
+    )
+
     # 3. Design-specific estimation & FDR-controlled empirical diagnostics
     est_dict: Dict[str, Any] = {"ok": False, "estimator": "none", "n": 0}
-    necessary_test_bucket: List[Tuple[Assumption, Evidence, float, bool]] = []
-    # Each tuple: (assumption_obj, evidence_obj, raw_p_value, effect_size_gate_passed)
+    # Each tuple: (pass_target_assumption, fail_target_assumption, evidence_obj, raw_p_value, effect_size_gate_passed, attribution_kind, candidate_causes)
+    necessary_test_bucket: List[Tuple[Assumption, Assumption, Evidence, float, bool, str, List[str]]] = []
+    joint_rejection_records: List[Dict[str, Any]] = []
+    non_load_bearing_rejections: List[Dict[str, Any]] = []
 
     if cert.unsupported_reason is not None:
         est_dict = {
@@ -476,6 +645,7 @@ def run_epistemic_causal_audit(
                 a_excl.sensitivity_summary = est_dict.get("conley_hansen_rossi")
 
                 # Necessary test 1: Overidentification (Hansen J / Wooldridge)
+                # Repair B: Overid tests (Exclusion AND Effect Homogeneity) jointly — NEVER blame exclusion alone!
                 ov = est_dict.get("overidentification", {})
                 if ov.get("applicable"):
                     ev_ov = Evidence(
@@ -491,11 +661,19 @@ def run_epistemic_causal_audit(
                             DiagnosticFailureCause.FALSE_ASSUMPTION,
                             DiagnosticFailureCause.HETEROGENEOUS_EFFECT_LATE,
                         ],
-                        details=f"Overidentification ({ov['test_name']}): stat={ov['stat']}, p={ov['p_value']}. Note: can also reject under heterogeneous LATE across valid IVs.",
+                        details=f"Overidentification ({ov['test_name']}): stat={ov['stat']}, p={ov['p_value']}. Jointly tests IV exclusion AND treatment-effect homogeneity (LATE heterogeneity also rejects).",
                     )
-                    necessary_test_bucket.append((a_excl, ev_ov, float(ov["p_value"]), True))
+                    necessary_test_bucket.append((
+                        a_excl,
+                        a_joint_implication,
+                        ev_ov,
+                        float(ov["p_value"]),
+                        True,
+                        "joint_ambiguous",
+                        ["A_IV_EXCLUSION_EXOGENEITY", "A_EFFECT_HOMOGENEITY"],
+                    ))
 
-                # Necessary test 2: Cross-regime stability (ONLY when regime_col explicitly supplied or split has strong both-halves F >= 10)
+                # Necessary test 2: Cross-regime stability (jointly tests exclusion AND regime homogeneity!)
                 work = est_dict["_work_frame"]
                 exog_names = est_dict["_exog_names"]
                 z_names = est_dict["_z_names"]
@@ -532,17 +710,26 @@ def run_epistemic_causal_audit(
                                         possible_failure_causes=[
                                             DiagnosticFailureCause.FALSE_ASSUMPTION,
                                             DiagnosticFailureCause.STRUCTURAL_INSTABILITY,
+                                            DiagnosticFailureCause.HETEROGENEOUS_EFFECT_LATE,
                                         ],
-                                        details=f"Regime 1 beta={b1:.3f} (F={f1:.1f}) vs Regime 2 beta={b2:.3f} (F={f2:.1f}), p={p_stab:.5f}.",
+                                        details=f"Regime 1 beta={b1:.3f} (F={f1:.1f}) vs Regime 2 beta={b2:.3f} (F={f2:.1f}), p={p_stab:.5f}. Jointly tests exclusion AND cross-regime effect homogeneity.",
                                     )
-                                    necessary_test_bucket.append((a_excl, ev_st, p_stab, True))
+                                    necessary_test_bucket.append((
+                                        a_excl,
+                                        a_joint_implication,
+                                        ev_st,
+                                        p_stab,
+                                        True,
+                                        "joint_ambiguous",
+                                        ["A_IV_EXCLUSION_EXOGENEITY", "A_EFFECT_HOMOGENEITY"],
+                                    ))
                             except Exception:
                                 pass
 
-                # Necessary test 3: Instrument lead placebo (ONLY when time series or no feedback-only artifact)
-                # Under simultaneous feedback Y <-> X with exogenous i.i.d. shifter Z -> X,
-                # future Z_{t+1} is STILL independent of Y_t (so testing Z lead is valid, whereas testing X lead is NOT!).
-                if ts.is_time_series or len(graph_spec.feedback_pairs) == 0:
+                # Necessary test 3: Instrument lead placebo — Repair B: ONLY on declared time series
+                # (NEVER on cross-sectional data whose rows may be sorted by X!)
+                z_has_fb = any(use_ivs[0] in pair for pair in graph_spec.feedback_pairs)
+                if ts.is_time_series and not z_has_fb:
                     lp = _lead_placebo_test(df, outcome_col, use_ivs[0], prop_adj, ts, alpha=fdr_alpha)
                     if lp.get("ok"):
                         ev_lp = Evidence(
@@ -562,9 +749,17 @@ def run_epistemic_causal_audit(
                             ],
                             details=f"Future lead of '{use_ivs[0]}' predicting current '{outcome_col}': p={lp['p_value']}, power(0.25SD)={lp['power_025sd']}.",
                         )
-                        necessary_test_bucket.append((a_excl, ev_lp, float(lp["p_value"]), True))
+                        necessary_test_bucket.append((
+                            a_excl,
+                            a_excl,
+                            ev_lp,
+                            float(lp["p_value"]),
+                            True,
+                            "direct_load_bearing",
+                            ["A_IV_EXCLUSION_EXOGENEITY"],
+                        ))
 
-                # Necessary test 4: Negative-control outcome (if supplied)
+                # Necessary test 4: Negative-control outcome — Repair B: jointly tests Exclusion AND NC Validity!
                 if negative_control_col and negative_control_col in df.columns:
                     nc = _negative_control_test(df, negative_control_col, use_ivs, prop_adj, ts, alpha=fdr_alpha)
                     if nc.get("ok"):
@@ -582,9 +777,17 @@ def run_epistemic_causal_audit(
                                 DiagnosticFailureCause.FALSE_ASSUMPTION,
                                 DiagnosticFailureCause.MODEL_MISSPECIFICATION,
                             ],
-                            details=f"Negative control '{negative_control_col}': p={nc['p_value']}, std_eff={nc['std_effect']}, power(0.25SD)={nc['power_025sd']}.",
+                            details=f"Negative control '{negative_control_col}': p={nc['p_value']}, std_eff={nc['std_effect']}, power(0.25SD)={nc['power_025sd']}. Jointly tests IV exclusion AND negative-control validity.",
                         )
-                        necessary_test_bucket.append((a_excl, ev_nc, float(nc["p_value"]), bool(nc["std_effect"] >= 0.12)))
+                        necessary_test_bucket.append((
+                            a_excl,
+                            a_joint_implication,
+                            ev_nc,
+                            float(nc["p_value"]),
+                            bool(nc["std_effect"] >= 0.12),
+                            "joint_ambiguous",
+                            ["A_IV_EXCLUSION_EXOGENEITY", "A_NEGATIVE_CONTROL_VALIDITY"],
+                        ))
             else:
                 a_rel.record_evidence(Evidence(
                     evidence_id="EV_IV_INSUFFICIENT_SAMPLE",
@@ -650,7 +853,15 @@ def run_epistemic_causal_audit(
                         possible_failure_causes=[DiagnosticFailureCause.FALSE_ASSUMPTION],
                         details=f"Compliance R2={r2_c:.3f}, slope={comp_rate:.3f}, take-up selection p={sel_p:.5f}.",
                     )
-                    necessary_test_bucket.append((a_do, ev_comp, sel_p if imperfect else 1.0, imperfect))
+                    necessary_test_bucket.append((
+                        a_do,
+                        a_do,
+                        ev_comp,
+                        sel_p if imperfect else 1.0,
+                        imperfect,
+                        "direct_load_bearing",
+                        ["A_CLEAN_INTERVENTION_DO"],
+                    ))
         assumptions.append(a_do)
 
     else:
@@ -664,33 +875,48 @@ def run_epistemic_causal_audit(
             is_testable_with_current_data=True,
             is_sufficiently_verifiable_from_data=False,
             identifiable_from_available_evidence=False,
+            role=AssumptionRole.UNCONFOUNDEDNESS,
             identification_boundary_note="Unconfoundedness is fundamentally untestable from observational data alone; Cinelli-Hazlett bounds quantify confounder strength needed to overturn the estimate.",
         )
         if cert.conditional_identification:
             est_dict = estimate_backdoor_ols(df, outcome_col, treatment_col, prop_adj, timing_spec=ts, alpha=alpha)
             if est_dict.get("ok"):
                 a_bd.sensitivity_summary = est_dict.get("cinelli_hazlett")
-                # Lead placebo ONLY on time-series / dynamic setups (or contemporaneous controls included properly!)
-                lp = _lead_placebo_test(df, outcome_col, treatment_col, prop_adj, ts, alpha=fdr_alpha)
-                if lp.get("ok"):
-                    ev_lp = Evidence(
-                        evidence_id="EV_BD_LEAD_PLACEBO",
-                        test_name="observational_lead_placebo",
-                        kind=EvidenceKind.NECESSARY_IMPLICATION,
-                        passed=True,
-                        statistic=lp["stat"],
-                        p_value=lp["p_value"],
-                        power_estimate=lp["power_025sd"],
-                        sample_size=lp["n"],
-                        dataset_fingerprint=fp,
-                        possible_failure_causes=[
-                            DiagnosticFailureCause.FALSE_ASSUMPTION,
-                            DiagnosticFailureCause.MODEL_MISSPECIFICATION,
-                            DiagnosticFailureCause.CHANCE_REJECTION,
-                        ],
-                        details=f"Lead placebo for '{treatment_col}' given contemporaneous {prop_adj}: p={lp['p_value']}, power(0.25SD)={lp['power_025sd']}.",
-                    )
-                    necessary_test_bucket.append((a_bd, ev_lp, float(lp["p_value"]), True))
+                # Repair B: Lead placebo ONLY on declared time series AND ONLY when outcome-lag policy feedback
+                # is NOT declared (under x_t <- y_{t-1}, future x_{t+1} legitimately responds to current y_t!).
+                has_declared_policy_feedback = bool(ts.outcome_lags) or any(
+                    {outcome_col, treatment_col} == set(pair) for pair in graph_spec.feedback_pairs
+                )
+                if ts.is_time_series and not has_declared_policy_feedback:
+                    lp = _lead_placebo_test(df, outcome_col, treatment_col, prop_adj, ts, alpha=fdr_alpha)
+                    if lp.get("ok"):
+                        ev_lp = Evidence(
+                            evidence_id="EV_BD_LEAD_PLACEBO",
+                            test_name="observational_lead_placebo",
+                            kind=EvidenceKind.NECESSARY_IMPLICATION,
+                            passed=True,
+                            statistic=lp["stat"],
+                            p_value=lp["p_value"],
+                            power_estimate=lp["power_025sd"],
+                            sample_size=lp["n"],
+                            dataset_fingerprint=fp,
+                            possible_failure_causes=[
+                                DiagnosticFailureCause.FALSE_ASSUMPTION,
+                                DiagnosticFailureCause.MODEL_MISSPECIFICATION,
+                                DiagnosticFailureCause.CHANCE_REJECTION,
+                            ],
+                            details=f"Lead placebo for '{treatment_col}' given contemporaneous {prop_adj}: p={lp['p_value']}, power(0.25SD)={lp['power_025sd']}.",
+                        )
+                        necessary_test_bucket.append((
+                            a_bd,
+                            a_bd,
+                            ev_lp,
+                            float(lp["p_value"]),
+                            True,
+                            "direct_load_bearing",
+                            ["A_BACKDOOR_UNCONFOUNDEDNESS"],
+                        ))
+                # Negative control — Repair B: jointly tests Backdoor Unconfoundedness AND NC Validity!
                 if negative_control_col and negative_control_col in df.columns:
                     nc = _negative_control_test(df, negative_control_col, [treatment_col], prop_adj, ts, alpha=fdr_alpha)
                     if nc.get("ok"):
@@ -704,15 +930,33 @@ def run_epistemic_causal_audit(
                             power_estimate=nc["power_025sd"],
                             sample_size=nc["n"],
                             dataset_fingerprint=fp,
-                            possible_failure_causes=[DiagnosticFailureCause.FALSE_ASSUMPTION],
-                            details=f"Negative control '{negative_control_col}': p={nc['p_value']}, std_eff={nc['std_effect']}, power={nc['power_025sd']}.",
+                            possible_failure_causes=[
+                                DiagnosticFailureCause.FALSE_ASSUMPTION,
+                                DiagnosticFailureCause.MODEL_MISSPECIFICATION,
+                            ],
+                            details=f"Negative control '{negative_control_col}': p={nc['p_value']}, std_eff={nc['std_effect']}, power={nc['power_025sd']}. Jointly tests unconfoundedness AND negative-control validity.",
                         )
-                        necessary_test_bucket.append((a_bd, ev_nc, float(nc["p_value"]), bool(nc["std_effect"] >= 0.12)))
+                        necessary_test_bucket.append((
+                            a_bd,
+                            a_joint_implication,
+                            ev_nc,
+                            float(nc["p_value"]),
+                            bool(nc["std_effect"] >= 0.12),
+                            "joint_ambiguous",
+                            ["A_BACKDOOR_UNCONFOUNDEDNESS", "A_NEGATIVE_CONTROL_VALIDITY"],
+                        ))
         assumptions.append(a_bd)
 
-    # 4. Graph-implied conditional independence checks (respecting feedback!)
-    ci_checks = _graph_ci_tests(df, graph_spec)
+    # 4. Graph-implied conditional independence checks (respecting feedback & load-bearing relevance!)
+    ci_checks = _graph_ci_tests(
+        df,
+        graph_spec,
+        design_regime=design_regime,
+        verified_ivs=cert.verified_instruments,
+        prop_adj=prop_adj,
+    )
     for idx_ci, ci in enumerate(ci_checks):
+        is_lb = bool(ci.get("load_bearing_for_identification", True))
         ev_ci = Evidence(
             evidence_id=f"EV_GRAPH_CI_{idx_ci}",
             test_name=f"dag_ci:{ci['implied_ci']}",
@@ -728,20 +972,68 @@ def run_epistemic_causal_audit(
                 DiagnosticFailureCause.MODEL_MISSPECIFICATION,
                 DiagnosticFailureCause.CHANCE_REJECTION,
             ],
-            details=f"DAG implied {ci['implied_ci']}: p={ci['p_value']}, std_eff={ci['std_effect']}, power={ci['power_025sd']}.",
+            details=(
+                f"DAG implied {ci['implied_ci']} (load_bearing={is_lb}): "
+                f"p={ci['p_value']}, std_eff={ci['std_effect']}, power={ci['power_025sd']}."
+            ),
         )
-        necessary_test_bucket.append((a_graph_reality, ev_ci, float(ci["p_value"]), bool(ci["std_effect"] >= 0.15)))
+        if is_lb:
+            necessary_test_bucket.append((
+                a_graph_reality,
+                a_graph_reality,
+                ev_ci,
+                float(ci["p_value"]),
+                bool(ci["std_effect"] >= 0.15),
+                "direct_load_bearing",
+                ["A_GRAPH_MATCHES_REALITY"],
+            ))
+        else:
+            necessary_test_bucket.append((
+                a_non_load_bearing,
+                a_non_load_bearing,
+                ev_ci,
+                float(ci["p_value"]),
+                bool(ci["std_effect"] >= 0.15),
+                "non_load_bearing_graph",
+                ["A_GRAPH_NON_LOAD_BEARING_IMPLICATIONS"],
+            ))
 
     # 5. Apply Benjamini-Hochberg FDR control across ALL necessary-implication tests!
     if necessary_test_bucket:
-        raw_ps = [item[2] for item in necessary_test_bucket]
+        raw_ps = [item[3] for item in necessary_test_bucket]
         q_vals = _benjamini_hochberg(raw_ps)
-        for (assump_obj, ev_obj, raw_p, eff_gate), qv in zip(necessary_test_bucket, q_vals):
+        for (pass_target, fail_target, ev_obj, raw_p, eff_gate, attr_kind, cand_causes), qv in zip(necessary_test_bucket, q_vals):
             ev_obj.fdr_adjusted_p = round(float(qv), 5)
-            ev_obj.passed = not bool(qv < fdr_alpha and eff_gate)
-            assump_obj.record_evidence(ev_obj, recompute=False)
-        for a in assumptions:
-            a.recompute_status()
+            passed = not bool(qv < fdr_alpha and eff_gate)
+            ev_obj.passed = passed
+            if passed:
+                pass_target.record_evidence(ev_obj, recompute=False)
+            else:
+                fail_target.record_evidence(ev_obj, recompute=False)
+                if attr_kind == "joint_ambiguous":
+                    joint_rejection_records.append({
+                        "evidence_id": ev_obj.evidence_id,
+                        "test_name": ev_obj.test_name,
+                        "p_value": ev_obj.p_value,
+                        "fdr_adjusted_p": ev_obj.fdr_adjusted_p,
+                        "candidate_causes": list(cand_causes),
+                        "details": ev_obj.details,
+                    })
+                elif attr_kind == "non_load_bearing_graph":
+                    non_load_bearing_rejections.append({
+                        "evidence_id": ev_obj.evidence_id,
+                        "test_name": ev_obj.test_name,
+                        "p_value": ev_obj.p_value,
+                        "fdr_adjusted_p": ev_obj.fdr_adjusted_p,
+                        "details": ev_obj.details,
+                    })
+
+    if a_non_load_bearing.evidence_history:
+        assumptions.append(a_non_load_bearing)
+    if a_joint_implication.evidence_history:
+        assumptions.append(a_joint_implication)
+    for a in assumptions:
+        a.recompute_status()
 
     # Stamp ENGINE_COMPUTED provenance on every finalized Evidence object produced by this audit
     audit_ts = utc_now_iso()
@@ -806,17 +1098,40 @@ def run_epistemic_causal_audit(
     stat_sig: Optional[bool] = None
     ar95_d = est_clean.get("ar_ci95") if est_clean.get("ok") else None
     ar90_d = est_clean.get("ar_ci90") if est_clean.get("ok") else None
+    is_iv_design = design_regime in ("instrumental_variable", "local_projection_external_shock")
+    verdict_ci95: Optional[Tuple[float, float]] = None
+    verdict_ci95_source: Optional[str] = None
+    verdict_p_value: Optional[float] = None
+
     if est_clean.get("ok"):
         beta_v = float(est_clean["beta"])
         se_v = float(est_clean["se"])
         ci95_v = est_clean["ci95"]
         p_v = float(est_clean["p_value"])
         df_r = est_clean.get("df_resid")
-        sig_wald = bool(p_v < alpha and (ci95_v[0] > 0.0 or ci95_v[1] < 0.0))
-        if isinstance(ar95_d, dict) and ar95_d.get("ok"):
-            stat_sig = bool(sig_wald and ar95_d.get("bounded") and ar95_d.get("excludes_zero"))
+        est_clean["wald_ci95"] = list(ci95_v)
+        est_clean["wald_p_value"] = p_v
+
+        if is_iv_design and isinstance(ar95_d, dict) and ar95_d.get("ok"):
+            # Repair A6: IV verdicts ALWAYS report the weak-IV-robust AR95 set and gate SUPPORT on AR95!
+            verdict_ci95_source = "anderson_rubin_95"
+            verdict_p_value = float(ar95_d.get("ar_p_zero", p_v))
+            if ar95_d.get("bounded") and ar95_d.get("ar_ci") is not None:
+                verdict_ci95 = (float(ar95_d["ar_ci"][0]), float(ar95_d["ar_ci"][1]))
+                est_clean["verdict_ci95"] = list(verdict_ci95)
+            else:
+                verdict_ci95 = None
+                est_clean["verdict_ci95"] = None
+            est_clean["verdict_ci95_source"] = "anderson_rubin_95"
+            stat_sig = bool(ar95_d.get("bounded") and ar95_d.get("excludes_zero"))
         else:
-            stat_sig = sig_wald
+            verdict_ci95_source = "wald_robust_95"
+            verdict_ci95 = (float(ci95_v[0]), float(ci95_v[1]))
+            verdict_p_value = p_v
+            est_clean["verdict_ci95"] = list(verdict_ci95)
+            est_clean["verdict_ci95_source"] = "wald_robust_95"
+            stat_sig = bool(p_v < alpha and (ci95_v[0] > 0.0 or ci95_v[1] < 0.0))
+
         if delta_raw is not None:
             tost_res = tost_equivalence_test(beta_v, se_v, delta_raw, alpha=alpha, df=df_r, ar_ci90=ar90_d)
 
@@ -825,6 +1140,8 @@ def run_epistemic_causal_audit(
         sens_bounds["cinelli_hazlett"] = est_clean["cinelli_hazlett"]
     if "conley_hansen_rossi" in est_clean:
         sens_bounds["conley_hansen_rossi"] = est_clean["conley_hansen_rossi"]
+    if is_iv_design and est_clean.get("wald_ci95") is not None:
+        sens_bounds["wald_ci95_reference"] = est_clean["wald_ci95"]
 
     est_prelim = EstimationResult(
         ok=bool(est_clean.get("ok", False)),
@@ -833,8 +1150,8 @@ def run_epistemic_causal_audit(
         n=int(est_clean.get("n", 0)),
         beta=est_clean.get("beta") if est_clean.get("ok") else None,
         se=est_clean.get("se") if est_clean.get("ok") else None,
-        p_value=est_clean.get("p_value") if est_clean.get("ok") else None,
-        ci95=tuple(est_clean["ci95"]) if est_clean.get("ok") and est_clean.get("ci95") else None,
+        p_value=verdict_p_value,
+        ci95=verdict_ci95,
         ci90=tuple(est_clean["ci90"]) if est_clean.get("ok") and est_clean.get("ci90") else None,
         ar_ci95=tuple(ar95_d["ar_ci"]) if isinstance(ar95_d, dict) and ar95_d.get("ar_ci") else None,
         ar_ci90=tuple(ar90_d["ar_ci"]) if isinstance(ar90_d, dict) and ar90_d.get("ar_ci") else None,
@@ -857,6 +1174,7 @@ def run_epistemic_causal_audit(
         treatment=treatment_col,
         outcome=outcome_col,
         estimand_kind=ts.estimand_kind,
+        verdict_ci95_source=verdict_ci95_source,
     )
     est_prov = stamp_engine_provenance(
         procedure_name="m7.audit.auditor.run_epistemic_causal_audit",
@@ -907,6 +1225,7 @@ def run_epistemic_causal_audit(
         treatment=est_prelim.treatment,
         outcome=est_prelim.outcome,
         estimand_kind=est_prelim.estimand_kind,
+        verdict_ci95_source=est_prelim.verdict_ci95_source,
         provenance=est_prov,
     )
 
@@ -917,10 +1236,12 @@ def run_epistemic_causal_audit(
     dep_g.add_node(EpistemicNode("EST_MAIN", EpistemicNodeType.EMPIRICAL_ESTIMATE, f"beta={est_res.beta}, ci95={est_res.ci95}"))
     dep_g.add_node(EpistemicNode(claim_id, EpistemicNodeType.SCIENTIFIC_CONCLUSION, claim_text))
 
+    non_id_diagnostic_ids = {"A_GRAPH_NON_LOAD_BEARING_IMPLICATIONS", "A_JOINT_OBSERVABLE_IMPLICATION"}
     id_premises = ["OBS_DATA"]
     for a in all_assumptions:
         dep_g.add_assumption(a)
-        id_premises.append(a.assumption_id)
+        if a.assumption_id not in non_id_diagnostic_ids:
+            id_premises.append(a.assumption_id)
 
     dep_g.add_derivation("R_ID", "ID_STRATEGY", id_premises, "Identification requires graphical criteria AND non-contradicted load-bearing assumptions.")
     dep_g.add_derivation("R_EST", "EST_MAIN", ["OBS_DATA", "ID_STRATEGY"], "Estimation conditional on identification.")
@@ -947,9 +1268,19 @@ def run_epistemic_causal_audit(
         dependency_audit=dep_audit,
     )
 
-    # Determine sanctioned VerdictStatus
+    # Determine sanctioned VerdictStatus (Repair B: relevance-aware attribution!)
+    load_bearing_id_cats = {
+        AssumptionCategory.IDENTIFICATION,
+        AssumptionCategory.CAUSAL,
+        AssumptionCategory.INTERVENTION,
+        AssumptionCategory.INSTITUTIONAL,
+    }
     contra_substantive = [
-        a.assumption_id for a in assumptions if a.is_contradicted
+        a.assumption_id
+        for a in assumptions
+        if a.is_contradicted
+        and a.assumption_id not in non_id_diagnostic_ids
+        and bool(set(a.categories) & load_bearing_id_cats)
     ]
     if cert.unsupported_reason is not None or est_res.unsupported_design:
         req_status = VerdictStatus.UNSUPPORTED_DESIGN_OR_ESTIMAND
@@ -959,15 +1290,32 @@ def run_epistemic_causal_audit(
         expl = f"Not identified under supplied graph ({cert.status.value}); violating paths={cert.violating_paths[:2]}."
     elif contra_substantive or not dep_audit["has_intact_derivation"]:
         req_status = VerdictStatus.IDENTIFICATION_ASSUMPTION_CONTRADICTED
-        expl = f"Load-bearing assumption(s) contradicted (FDR-controlled): {contra_substantive or dep_audit['contradicted_assumptions']}."
+        expl = f"Load-bearing identification assumption(s) contradicted (FDR-controlled): {contra_substantive or dep_audit['contradicted_assumptions']}."
+    elif joint_rejection_records:
+        req_status = VerdictStatus.OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED
+        causes_flat = sorted({c for rec in joint_rejection_records for c in rec["candidate_causes"]})
+        tests_flat = [rec["test_name"] for rec in joint_rejection_records]
+        expl = (
+            f"Joint observable implication test(s) {tests_flat} rejected (FDR-controlled), "
+            f"but the test alone cannot distinguish between competing causes: {causes_flat}. "
+            "Neither causal support nor identification-contradiction is claimed."
+        )
+    elif non_load_bearing_rejections:
+        req_status = VerdictStatus.GRAPH_MISSPECIFIED_NON_LOAD_BEARING
+        tests_flat = [rec["test_name"] for rec in non_load_bearing_rejections]
+        expl = (
+            f"Supplied DAG is misspecified on non-load-bearing control implication(s) {tests_flat}: "
+            f"adding the omitted control edge does NOT break identification of tau({treatment_col}->{outcome_col}) "
+            f"given W={prop_adj}. Conditional estimate beta={est_res.beta}, 95% CI ({verdict_ci95_source})={list(est_res.ci95) if est_res.ci95 else None}."
+        )
     elif not est_res.measurement_valid_for_estimator:
         req_status = VerdictStatus.CAUSAL_EFFECT_NOT_IDENTIFIED
         expl = "Severe measurement attenuation invalidates naive OLS consistency for this observational design."
-    elif not est_res.ok or est_res.beta is None or est_res.ci95 is None:
+    elif not est_res.ok or est_res.beta is None:
         req_status = VerdictStatus.INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION
         expl = f"Conditionally identified graphically, but estimation could not complete ({est_clean.get('reason', 'unknown')})."
-    elif est_res.weak_identification:
-        # Weak IV NEVER becomes CONTRADICTED! Route to AR inference:
+    elif est_res.weak_identification or (is_iv_design and not est_res.ar_bounded):
+        # Weak IV or unbounded AR set NEVER becomes CONTRADICTED! Route to AR inference:
         if tost_res and tost_res["practically_negligible_supported"]:
             req_status = VerdictStatus.PRACTICALLY_NEGLIGIBLE_EFFECT_SUPPORTED_CONDITIONALLY
             expl = f"Weak first-stage F={est_res.first_stage_f_robust}, yet bounded AR 90% set lies within SESOI +/-{delta_raw:.3f}."
@@ -977,10 +1325,13 @@ def run_epistemic_causal_audit(
         else:
             req_status = VerdictStatus.INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION
             expl = (
-                f"Weak identifying variation (robust F={est_res.first_stage_f_robust}, conv F={est_res.first_stage_f_conv}); "
+                f"Weak identifying variation or unbounded AR set (robust F={est_res.first_stage_f_robust}, conv F={est_res.first_stage_f_conv}); "
                 f"AR 95% set={list(est_res.ar_ci95) if est_res.ar_ci95 else 'unbounded'}. "
                 "Weakness is a precision limit, NOT evidence that the instrument is invalid."
             )
+    elif est_res.ci95 is None:
+        req_status = VerdictStatus.INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION
+        expl = f"No bounded 95% confidence interval available (source={verdict_ci95_source})."
     elif tost_res and tost_res["practically_negligible_supported"]:
         req_status = VerdictStatus.PRACTICALLY_NEGLIGIBLE_EFFECT_SUPPORTED_CONDITIONALLY
         expl = (
@@ -991,8 +1342,8 @@ def run_epistemic_causal_audit(
         req_status = VerdictStatus.CAUSAL_EFFECT_SUPPORTED_CONDITIONALLY
         expl = (
             f"Nonzero causal effect supported CONDITIONALLY on unverified graph/identifying assumptions: "
-            f"beta={est_res.beta:.4f}, 95% CI {list(est_res.ci95)}"
-            + (f", AR 95% set {list(est_res.ar_ci95)}" if est_res.ar_ci95 else "")
+            f"beta={est_res.beta:.4f}, 95% verdict CI ({verdict_ci95_source}) {list(est_res.ci95)}"
+            + (f", Wald reference CI {est_clean.get('wald_ci95')}" if is_iv_design else "")
             + "."
         )
     elif specified_effect_size is not None and (
@@ -1002,7 +1353,7 @@ def run_epistemic_causal_audit(
         expl = f"Specified effect {specified_effect_size} lies outside 95% CI {list(est_res.ci95)} (TOST did not establish zero)."
     else:
         req_status = VerdictStatus.INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION
-        expl = f"Insufficient precision to establish nonzero effect or practical equivalence: beta={est_res.beta:.4f}, 95% CI {list(est_res.ci95)}."
+        expl = f"Insufficient precision to establish nonzero effect or practical equivalence: beta={est_res.beta:.4f}, 95% CI ({verdict_ci95_source}) {list(est_res.ci95)}."
 
     verdict: ScientificVerdict = issue_scientific_verdict(
         req_status,
@@ -1019,6 +1370,8 @@ def run_epistemic_causal_audit(
         "tost": tost_res,
         "measurement_check": meas_info,
         "conditional_independence_checks": ci_checks,
+        "joint_observable_implication_rejections": joint_rejection_records,
+        "non_load_bearing_graph_misspecifications": non_load_bearing_rejections,
         "assumptions": [a.to_dict() for a in all_assumptions],
         "assumption_ledger": summarize_assumption_ledger(all_assumptions),
         "dependency_graph_audit": dep_audit,

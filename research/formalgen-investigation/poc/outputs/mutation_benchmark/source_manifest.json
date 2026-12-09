@@ -1,0 +1,7 @@
+{
+  "benchmark/mutation_benchmark.py": "96e9f4ee1aeb76eee1a7ca253751b58a301cbfac7ad96e212814ab060a021d12",
+  "benchmark/example/relations.json": "9670eb67bfa3dd26c95b41f843d743ac9e49d700ee434d28f30804902c504741",
+  "benchmark/example/sunflower_bamboo/case.json": "bd3684da6f65d06a90d8207e0446e867ff3dcc6ca9f2822a6d06ce1987cec528",
+  "benchmark/example/sunflower_bamboo/checks.py": "a01cd6ef78e9453aeffd8d92d676b1198bbeff12b9b88ed9d129a3b85e1bd687",
+  "examples/sunflower_bamboo/candidate.json": "8cad7401e1b97ffe7af5ebb5f59a48af2f9ced77eb7be0dc87f1d3bc2703d52f"
+}

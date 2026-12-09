@@ -2,3 +2,11 @@ Formal Economics
 Copyright 2026 Chris Paul
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attributions:
+- FormalGen (Lee Marom & Markus J. Buehler, MIT LAMM, arXiv:2611.41809v1,
+  https://github.com/lamm-mit/FormalGen, commit 84c9d2a565a9c4be022d13d3ca33522b044030e4)
+  Licensed under the Apache License, Version 2.0.
+  Selected architectural patterns (typed interface screening, exact-rational Z3 QF_LRA
+  joint domain screening, structural mutation receipts, and byte-preserving proof repair)
+  are analyzed and adapted in research/formalgen-investigation/.

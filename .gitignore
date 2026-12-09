@@ -22,3 +22,12 @@ __pycache__/
 .venv/
 *.egg-info/
 .pytest_cache/
+
+# Node / pnpm / frontend build artifacts
+.pnpm-store/
+node_modules/
+website/dist/
+*.tsbuildinfo
+
+# Local downloaded reference papers
+2611.41809v1.pdf

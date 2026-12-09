@@ -1,0 +1,185 @@
+[
+  {
+    "case": "sunflower_bamboo",
+    "control": "original",
+    "edits": [],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "equivalent_rewrite",
+    "edits": [
+      {
+        "map": "f_radial_profiles",
+        "field": "d_i",
+        "before": "r_w-r_i",
+        "after": "2*(r_w-r_i)/2"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "unit_error",
+    "edits": [
+      {
+        "map": "f_endpoint_export",
+        "field": "B_g_A",
+        "before": "pi*J3_A",
+        "after": "(pi*J3_A)*ell"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "parent_law_change",
+    "edits": [
+      {
+        "map": "f_radial_profiles",
+        "field": "d_i",
+        "before": "r_w-r_i",
+        "after": "(101/100)*(r_w-r_i)"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "constitutive_sign",
+    "edits": [
+      {
+        "map": "f_rotated_laminae",
+        "field": "Qb11_D",
+        "before": "Q11*c_D**4+2*(Q12+2*Q66)*s_D**2*c_D**2+Q22*s_D**4",
+        "after": "-(Q11*c_D**4+2*(Q12+2*Q66)*s_D**2*c_D**2+Q22*s_D**4)"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "balance_error",
+    "edits": [
+      {
+        "map": "f_radial_assembly",
+        "field": "J3_A",
+        "before": "J3_i_A+J3_o_A",
+        "after": "(101/100)*(J3_i_A+J3_o_A)"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "removal_error",
+    "edits": [
+      {
+        "map": "f_balanced_wall",
+        "field": "A16_D",
+        "before": "V_o*(Qb16_D+Qb16_minus_D)/2",
+        "after": "(V_o + 1 / 10) * (Qb16_D + Qb16_minus_D) / 2"
+      },
+      {
+        "map": "f_balanced_wall",
+        "field": "A26_D",
+        "before": "V_o*(Qb26_D+Qb26_minus_D)/2",
+        "after": "(V_o + 1 / 10) * (Qb26_D + Qb26_minus_D) / 2"
+      },
+      {
+        "map": "f_balanced_wall",
+        "field": "A16_A",
+        "before": "V_o*(Qb16_A+Qb16_minus_A)/2",
+        "after": "(V_o + 1 / 10) * (Qb16_A + Qb16_minus_A) / 2"
+      },
+      {
+        "map": "f_balanced_wall",
+        "field": "A26_A",
+        "before": "V_o*(Qb26_A+Qb26_minus_A)/2",
+        "after": "(V_o + 1 / 10) * (Qb26_A + Qb26_minus_A) / 2"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "A11_D",
+        "before": "M11+V_o*Av11_D",
+        "after": "M11 + (V_o + 1 / 10) * Av11_D"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "A12_D",
+        "before": "M12+V_o*Av12_D",
+        "after": "M12 + (V_o + 1 / 10) * Av12_D"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "A22_D",
+        "before": "M22+V_o*Av22_D",
+        "after": "M22 + (V_o + 1 / 10) * Av22_D"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "A11_A",
+        "before": "M11+V_o*Av11_A",
+        "after": "M11 + (V_o + 1 / 10) * Av11_A"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "A12_A",
+        "before": "M12+V_o*Av12_A",
+        "after": "M12 + (V_o + 1 / 10) * Av12_A"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "A22_A",
+        "before": "M22+V_o*Av22_A",
+        "after": "M22 + (V_o + 1 / 10) * Av22_A"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "E_o_D",
+        "before": "E_m+V_o*(Qb11_D-nu_m**2*Qb22_D-E_m)",
+        "after": "E_m + (V_o + 1 / 10) * (Qb11_D - nu_m ** 2 * Qb22_D - E_m)"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "E_o_A",
+        "before": "E_m+V_o*(Qb11_A-nu_m**2*Qb22_A-E_m)",
+        "after": "E_m + (V_o + 1 / 10) * (Qb11_A - nu_m ** 2 * Qb22_A - E_m)"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "Delta_D",
+        "before": "V_o*(Qb11_D-nu_m**2*Qb22_D-E_m)",
+        "after": "(V_o + 1 / 10) * (Qb11_D - nu_m ** 2 * Qb22_D - E_m)"
+      },
+      {
+        "map": "f_relaxed_wall",
+        "field": "Delta_A",
+        "before": "V_o*(Qb11_A-nu_m**2*Qb22_A-E_m)",
+        "after": "(V_o + 1 / 10) * (Qb11_A - nu_m ** 2 * Qb22_A - E_m)"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "binding_error",
+    "edits": [
+      {
+        "map": "f_endpoint_export",
+        "field": "B_g_A",
+        "before": "pi*J3_A",
+        "after": "pi*B_h_over_pi_A"
+      }
+    ],
+    "parameter_override": {}
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "feature_off",
+    "edits": [],
+    "parameter_override": {
+      "V_o": 0
+    }
+  }
+]

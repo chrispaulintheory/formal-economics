@@ -1,0 +1,75 @@
+{
+  "formalgen_root": "/Users/chris/.gemini/antigravity/brain/084dcd69-aca4-40cc-bd14-733809dc8000/scratch/FormalGen",
+  "sunflower_bamboo": {
+    "manifest_files_verified": 16,
+    "path_matches_frozen_reference": true,
+    "comparisons": {
+      "outer_modulus": {
+        "before": 3971995926.680245,
+        "after": 10750000000.0,
+        "difference": 6778004073.319756,
+        "ratio": 2.7064478912959875
+      },
+      "bending_rigidity": {
+        "before": 6049.03081501978,
+        "after": 14882.37889852435,
+        "difference": 8833.34808350457,
+        "ratio": 2.460291467117561
+      },
+      "beam_stiffness": {
+        "before": 35443.53993175651,
+        "after": 87201.43885854109,
+        "difference": 51757.89892678458,
+        "ratio": 2.4602914671175613
+      }
+    },
+    "calculix_archived_replay_status": "passed",
+    "calculix_ratio_errors": {
+      "bending_rigidity": -0.005365879584244726
+    },
+    "calculix_mesh_changes": {
+      "B_g_D": 0.0018674443517376904,
+      "B_g_A": 0.0010763493325880447
+    },
+    "emitted_lean_lines": 1665,
+    "emitted_lean_theorems": 239
+  },
+  "connection_screen_tally": {
+    "mechanisms": 2,
+    "objects": 23,
+    "proposed_object_pairs": 2,
+    "no_matching_field_signature": 1,
+    "unbound_recipient_inputs": 1,
+    "excluded_by_individual_bounds": 0,
+    "excluded_by_joint_constraints": 0,
+    "no_declared_domain": 0,
+    "compositional_graph_links": 0
+  },
+  "mutation_benchmark_counts": {
+    "kg": {
+      "retained": 9,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 7,
+      "valid_target_yield": 0.2222222222222222
+    },
+    "typed": {
+      "retained": 8,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 6,
+      "valid_target_yield": 0.25
+    },
+    "composition": {
+      "retained": 2,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 0,
+      "valid_target_yield": 1.0
+    },
+    "kg_contracts": {
+      "retained": 2,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 0,
+      "valid_target_yield": 1.0
+    }
+  },
+  "mutation_benchmark_enrichment": 4.5
+}

@@ -1,0 +1,118 @@
+{
+  "candidates": 9,
+  "case_families": 1,
+  "recipient_mechanisms": 1,
+  "counts": {
+    "kg": {
+      "retained": 9,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 7,
+      "valid_target_yield": 0.2222222222222222
+    },
+    "typed": {
+      "retained": 8,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 6,
+      "valid_target_yield": 0.25
+    },
+    "composition": {
+      "retained": 2,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 0,
+      "valid_target_yield": 1.0
+    },
+    "kg_contracts": {
+      "retained": 2,
+      "all_checks_pass": 2,
+      "retained_with_failed_obligation": 0,
+      "valid_target_yield": 1.0
+    }
+  },
+  "valid_target_enrichment_composition_vs_kg": 4.5,
+  "control_counts": {
+    "original": 1,
+    "equivalent_rewrite": 1,
+    "unit_error": 1,
+    "parent_law_change": 1,
+    "constitutive_sign": 1,
+    "balance_error": 1,
+    "removal_error": 1,
+    "binding_error": 1,
+    "feature_off": 1
+  },
+  "outcomes_by_control": {
+    "original": {
+      "dimensions": 1,
+      "parent_laws": 1,
+      "domains": 1,
+      "physical_balance": 1,
+      "parent_recovery": 1,
+      "target_behavior": 1
+    },
+    "equivalent_rewrite": {
+      "dimensions": 1,
+      "parent_laws": 1,
+      "domains": 1,
+      "physical_balance": 1,
+      "parent_recovery": 1,
+      "target_behavior": 1
+    },
+    "unit_error": {
+      "dimensions": 0,
+      "parent_laws": 0,
+      "domains": 0,
+      "physical_balance": 0,
+      "parent_recovery": 0,
+      "target_behavior": 1
+    },
+    "parent_law_change": {
+      "dimensions": 1,
+      "parent_laws": 0,
+      "domains": 0,
+      "physical_balance": 0,
+      "parent_recovery": 0,
+      "target_behavior": 1
+    },
+    "constitutive_sign": {
+      "dimensions": 1,
+      "parent_laws": 1,
+      "domains": 0,
+      "physical_balance": 0,
+      "parent_recovery": 1,
+      "target_behavior": 1
+    },
+    "balance_error": {
+      "dimensions": 1,
+      "parent_laws": 0,
+      "domains": 0,
+      "physical_balance": 0,
+      "parent_recovery": 0,
+      "target_behavior": 1
+    },
+    "removal_error": {
+      "dimensions": 1,
+      "parent_laws": 1,
+      "domains": 0,
+      "physical_balance": 0,
+      "parent_recovery": 0,
+      "target_behavior": 1
+    },
+    "binding_error": {
+      "dimensions": 1,
+      "parent_laws": 0,
+      "domains": 0,
+      "physical_balance": 0,
+      "parent_recovery": 1,
+      "target_behavior": 1
+    },
+    "feature_off": {
+      "dimensions": 1,
+      "parent_laws": 1,
+      "domains": 0,
+      "physical_balance": 1,
+      "parent_recovery": 1,
+      "target_behavior": 0
+    }
+  },
+  "scope": "Controlled perturbations of the supplied designs. Counts measure diagnostic discrimination under this constructed prevalence. They are not a discovery yield and do not establish physical validity."
+}

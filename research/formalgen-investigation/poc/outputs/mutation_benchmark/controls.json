@@ -1,0 +1,2274 @@
+[
+  {
+    "case": "sunflower_bamboo",
+    "control": "original",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": true,
+      "kg_contracts": true
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": true,
+      "domains": true,
+      "physical_balance": true,
+      "parent_recovery": true,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [],
+    "screen_contract_failures": [],
+    "evaluation_contract_failures": [],
+    "independent_residuals": {
+      "wall_modulus_D": 1.6029237119571033e-16,
+      "bending_rigidity_D": 6.325959764142132e-16,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 1.038306429849056e-15
+    },
+    "removal_relative_error": 3.7082372494609166e-17,
+    "all_checks_pass": true
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "equivalent_rewrite",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": true,
+      "kg_contracts": true
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": true,
+      "domains": true,
+      "physical_balance": true,
+      "parent_recovery": true,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [],
+    "screen_contract_failures": [],
+    "evaluation_contract_failures": [],
+    "independent_residuals": {
+      "wall_modulus_D": 1.6029237119571033e-16,
+      "bending_rigidity_D": 6.325959764142132e-16,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 1.038306429849056e-15
+    },
+    "removal_relative_error": 3.7082372494609166e-17,
+    "all_checks_pass": true
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "unit_error",
+    "methods": {
+      "kg": true,
+      "typed": false,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": false,
+      "parent_laws": false,
+      "domains": false,
+      "physical_balance": false,
+      "parent_recovery": false,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [
+      "f_endpoint_export/B_g_A"
+    ],
+    "retention_errors": [
+      "f_endpoint_export/B_g_A"
+    ],
+    "screen_contract_failures": [
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A*J3_D == B_g_D*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "ell_B**3*S_g_A == c2_B*B_g_A"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A*J3_D == B_g_D*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "ell_B**3*S_g_A == c2_B*B_g_A"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 1.6029237119571033e-16,
+      "bending_rigidity_D": 6.325959764142132e-16,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 0.20000000000000057
+    },
+    "removal_relative_error": 0.02882038177399051,
+    "all_checks_pass": false
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "parent_law_change",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": false,
+      "domains": false,
+      "physical_balance": false,
+      "parent_recovery": false,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [
+      "f_radial_profiles/d_i"
+    ],
+    "screen_contract_failures": [
+      [
+        "f_radial_profiles",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_radial_profiles",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_radial_profiles",
+        "d_i*h*g_i2 == 1"
+      ],
+      [
+        "f_radial_profiles",
+        "h*E_w_D == d_o*E_i+d_i*E_o_D"
+      ],
+      [
+        "f_radial_profiles",
+        "h*E_w_A == d_o*E_i+d_i*E_o_A"
+      ],
+      [
+        "f_radial_profiles",
+        "E_w_D == E_i+q_i_D*d_i**2"
+      ],
+      [
+        "f_radial_profiles",
+        "E_w_A == E_i+q_i_A*d_i**2"
+      ],
+      [
+        "f_radial_profiles",
+        "q_i_D*d_i == q_o_D*d_o"
+      ],
+      [
+        "f_radial_profiles",
+        "q_i_A*d_i == q_o_A*d_o"
+      ],
+      [
+        "f_radial_contributions",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_radial_contributions",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_radial_contributions",
+        "12*d_i*h*J1_i_D == 6*d_i*h*E_i*(r_w**2-r_i**2)+Delta_D*(4*r_i*d_i**3+3*d_i**4)"
+      ],
+      [
+        "f_radial_contributions",
+        "60*d_i*h*J3_i_D == 15*d_i*h*E_i*(r_w**4-r_i**4)+Delta_D*(20*r_i**3*d_i**3+45*r_i**2*d_i**4+36*r_i*d_i**5+10*d_i**6)"
+      ],
+      [
+        "f_radial_contributions",
+        "12*d_i*h*J1_i_A == 6*d_i*h*E_i*(r_w**2-r_i**2)+Delta_A*(4*r_i*d_i**3+3*d_i**4)"
+      ],
+      [
+        "f_radial_contributions",
+        "60*d_i*h*J3_i_A == 15*d_i*h*E_i*(r_w**4-r_i**4)+Delta_A*(20*r_i**3*d_i**3+45*r_i**2*d_i**4+36*r_i*d_i**5+10*d_i**6)"
+      ],
+      [
+        "f_radial_assembly",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_radial_assembly",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_radial_assembly",
+        "2*h*C1_geom == h*(r_o**2-r_w**2)+2*P1"
+      ],
+      [
+        "f_radial_assembly",
+        "4*h*C3_geom == h*(r_o**4-r_w**4)+4*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "2*h*J1_D == h*(E_i*(r_w**2-r_i**2)+E_o_D*(r_o**2-r_w**2))+2*Delta_D*P1"
+      ],
+      [
+        "f_radial_assembly",
+        "4*h*J3_D == h*(E_i*(r_w**4-r_i**4)+E_o_D*(r_o**4-r_w**4))+4*Delta_D*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "2*h*J1_A == h*(E_i*(r_w**2-r_i**2)+E_o_A*(r_o**2-r_w**2))+2*Delta_A*P1"
+      ],
+      [
+        "f_radial_assembly",
+        "4*h*J3_A == h*(E_i*(r_w**4-r_i**4)+E_o_A*(r_o**4-r_w**4))+4*Delta_A*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "2*J1_D == E_i*(r_o**2-r_i**2)+2*Delta_D*C1_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "4*J3_D == E_i*(r_o**4-r_i**4)+4*Delta_D*C3_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "2*J1_A == E_i*(r_o**2-r_i**2)+2*Delta_A*C1_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "4*J3_A == E_i*(r_o**4-r_i**4)+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "60*h*(2*J3_D-(r_o**2+r_i**2)*J1_D) == Delta_D*Q_gain"
+      ],
+      [
+        "f_radial_assembly",
+        "60*h*(2*J3_A-(r_o**2+r_i**2)*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_section_comparators",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_section_comparators",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_section_comparators",
+        "2*J1_D == E_i*D2+2*Delta_D*C1_geom"
+      ],
+      [
+        "f_section_comparators",
+        "4*J3_D == E_i*D4+4*Delta_D*C3_geom"
+      ],
+      [
+        "f_section_comparators",
+        "2*J1_A == E_i*D2+2*Delta_A*C1_geom"
+      ],
+      [
+        "f_section_comparators",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_section_comparators",
+        "60*h*(2*J3_D-R2*J1_D) == Delta_D*Q_gain"
+      ],
+      [
+        "f_section_comparators",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_beam_tests",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_beam_tests",
+        "2*J1_D == E_i*D2+2*Delta_D*C1_geom"
+      ],
+      [
+        "f_beam_tests",
+        "4*J3_D == E_i*D4+4*Delta_D*C3_geom"
+      ],
+      [
+        "f_beam_tests",
+        "2*J1_A == E_i*D2+2*Delta_A*C1_geom"
+      ],
+      [
+        "f_beam_tests",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_beam_tests",
+        "60*h*(2*J3_D-R2*J1_D) == Delta_D*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "chi_D*B_h_over_pi_D == J3_D"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*B_h_over_pi_A == J3_A"
+      ],
+      [
+        "f_beam_tests",
+        "chi_D*S_h_over_pi_D == S_g_over_pi_D"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*S_h_over_pi_A == S_g_over_pi_A"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_D*(r_o_B**2+r_i_B**2)*J1_D == 2*J3_D"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_A*(r_o_B**2+r_i_B**2)*J1_A == 2*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_D == chi_D*B_h_D"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "f_radial_profiles",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_radial_profiles",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_radial_profiles",
+        "d_i*h*g_i2 == 1"
+      ],
+      [
+        "f_radial_profiles",
+        "h*E_w_D == d_o*E_i+d_i*E_o_D"
+      ],
+      [
+        "f_radial_profiles",
+        "h*E_w_A == d_o*E_i+d_i*E_o_A"
+      ],
+      [
+        "f_radial_profiles",
+        "E_w_D == E_i+q_i_D*d_i**2"
+      ],
+      [
+        "f_radial_profiles",
+        "E_w_A == E_i+q_i_A*d_i**2"
+      ],
+      [
+        "f_radial_profiles",
+        "q_i_D*d_i == q_o_D*d_o"
+      ],
+      [
+        "f_radial_profiles",
+        "q_i_A*d_i == q_o_A*d_o"
+      ],
+      [
+        "f_radial_contributions",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_radial_contributions",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_radial_contributions",
+        "12*d_i*h*J1_i_D == 6*d_i*h*E_i*(r_w**2-r_i**2)+Delta_D*(4*r_i*d_i**3+3*d_i**4)"
+      ],
+      [
+        "f_radial_contributions",
+        "60*d_i*h*J3_i_D == 15*d_i*h*E_i*(r_w**4-r_i**4)+Delta_D*(20*r_i**3*d_i**3+45*r_i**2*d_i**4+36*r_i*d_i**5+10*d_i**6)"
+      ],
+      [
+        "f_radial_contributions",
+        "12*d_i*h*J1_i_A == 6*d_i*h*E_i*(r_w**2-r_i**2)+Delta_A*(4*r_i*d_i**3+3*d_i**4)"
+      ],
+      [
+        "f_radial_contributions",
+        "60*d_i*h*J3_i_A == 15*d_i*h*E_i*(r_w**4-r_i**4)+Delta_A*(20*r_i**3*d_i**3+45*r_i**2*d_i**4+36*r_i*d_i**5+10*d_i**6)"
+      ],
+      [
+        "f_radial_assembly",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_radial_assembly",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_radial_assembly",
+        "2*h*C1_geom == h*(r_o**2-r_w**2)+2*P1"
+      ],
+      [
+        "f_radial_assembly",
+        "4*h*C3_geom == h*(r_o**4-r_w**4)+4*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "2*h*J1_D == h*(E_i*(r_w**2-r_i**2)+E_o_D*(r_o**2-r_w**2))+2*Delta_D*P1"
+      ],
+      [
+        "f_radial_assembly",
+        "4*h*J3_D == h*(E_i*(r_w**4-r_i**4)+E_o_D*(r_o**4-r_w**4))+4*Delta_D*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "2*h*J1_A == h*(E_i*(r_w**2-r_i**2)+E_o_A*(r_o**2-r_w**2))+2*Delta_A*P1"
+      ],
+      [
+        "f_radial_assembly",
+        "4*h*J3_A == h*(E_i*(r_w**4-r_i**4)+E_o_A*(r_o**4-r_w**4))+4*Delta_A*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "2*J1_D == E_i*(r_o**2-r_i**2)+2*Delta_D*C1_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "4*J3_D == E_i*(r_o**4-r_i**4)+4*Delta_D*C3_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "2*J1_A == E_i*(r_o**2-r_i**2)+2*Delta_A*C1_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "4*J3_A == E_i*(r_o**4-r_i**4)+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "60*h*(2*J3_D-(r_o**2+r_i**2)*J1_D) == Delta_D*Q_gain"
+      ],
+      [
+        "f_radial_assembly",
+        "60*h*(2*J3_A-(r_o**2+r_i**2)*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_section_comparators",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_section_comparators",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_section_comparators",
+        "2*J1_D == E_i*D2+2*Delta_D*C1_geom"
+      ],
+      [
+        "f_section_comparators",
+        "4*J3_D == E_i*D4+4*Delta_D*C3_geom"
+      ],
+      [
+        "f_section_comparators",
+        "2*J1_A == E_i*D2+2*Delta_A*C1_geom"
+      ],
+      [
+        "f_section_comparators",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_section_comparators",
+        "60*h*(2*J3_D-R2*J1_D) == Delta_D*Q_gain"
+      ],
+      [
+        "f_section_comparators",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "d_i == r_w-r_i"
+      ],
+      [
+        "f_beam_tests",
+        "h == d_i+d_o"
+      ],
+      [
+        "f_beam_tests",
+        "2*J1_D == E_i*D2+2*Delta_D*C1_geom"
+      ],
+      [
+        "f_beam_tests",
+        "4*J3_D == E_i*D4+4*Delta_D*C3_geom"
+      ],
+      [
+        "f_beam_tests",
+        "2*J1_A == E_i*D2+2*Delta_A*C1_geom"
+      ],
+      [
+        "f_beam_tests",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_beam_tests",
+        "60*h*(2*J3_D-R2*J1_D) == Delta_D*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "chi_D*B_h_over_pi_D == J3_D"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*B_h_over_pi_A == J3_A"
+      ],
+      [
+        "f_beam_tests",
+        "chi_D*S_h_over_pi_D == S_g_over_pi_D"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*S_h_over_pi_A == S_g_over_pi_A"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_D*(r_o_B**2+r_i_B**2)*J1_D == 2*J3_D"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_A*(r_o_B**2+r_i_B**2)*J1_A == 2*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_D == chi_D*B_h_D"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 1.6029237119571033e-16,
+      "bending_rigidity_D": 0.0037030641875949164,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 0.0034440310913731362
+    },
+    "removal_relative_error": 0.0005195770357059359,
+    "all_checks_pass": false
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "constitutive_sign",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": true,
+      "domains": false,
+      "physical_balance": false,
+      "parent_recovery": true,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [],
+    "screen_contract_failures": [
+      [
+        "f_rotated_laminae",
+        "Qb11_D == Q11*c_D**4+2*(Q12+2*Q66)*s_D**2*c_D**2+Q22*s_D**4"
+      ],
+      [
+        "f_rotated_laminae",
+        "Qb11_D*Qb22_D > Qb12_D**2"
+      ],
+      [
+        "f_rotated_laminae",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_balanced_wall",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_balanced_wall",
+        "(M11+V_o*Av11_D)*(M22+V_o*Av22_D) > (M12+V_o*Av12_D)**2"
+      ],
+      [
+        "f_balanced_wall",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_L_D >= E_m"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_relaxed_wall",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_L_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_radial_profiles",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_radial_profiles",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "E_w_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "q_i_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "q_o_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "W_i2_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "W_o0_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "W_o2_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_radial_contributions",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_i_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_o_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_i_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_o_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_i_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_o_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_i_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_o_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "H_i_over_pi_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "H_o_over_pi_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_radial_assembly",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_radial_assembly",
+        "J1_D > 0"
+      ],
+      [
+        "f_radial_assembly",
+        "J3_D > 0"
+      ],
+      [
+        "f_radial_assembly",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "H_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_section_comparators",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_section_comparators",
+        "J1_D > 0"
+      ],
+      [
+        "f_section_comparators",
+        "J3_D > 0"
+      ],
+      [
+        "f_section_comparators",
+        "B_h_over_pi_D > 0"
+      ],
+      [
+        "f_section_comparators",
+        "J3_D >= B_h_over_pi_D"
+      ],
+      [
+        "f_section_comparators",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "H_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "E_bar_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "A_E_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "B_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "H_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_beam_tests",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_beam_tests",
+        "J1_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "J3_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "B_h_over_pi_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "J3_D >= B_h_over_pi_D"
+      ],
+      [
+        "f_beam_tests",
+        "S_g_over_pi_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "E_bar_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "A_E_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "B_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "C_g_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "C_h_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_Fg_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_Fh_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "S_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "S_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "chi_D >= (1)"
+      ],
+      [
+        "f_endpoint_export",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_endpoint_export",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_endpoint_export",
+        "J1_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "J3_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "B_h_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "S_g_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "E_bar_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "B_h_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_D >= (1)"
+      ],
+      [
+        "f_endpoint_export",
+        "S_g_D >= (0)"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "f_rotated_laminae",
+        "Qb11_D == Q11*c_D**4+2*(Q12+2*Q66)*s_D**2*c_D**2+Q22*s_D**4"
+      ],
+      [
+        "f_rotated_laminae",
+        "Qb11_D*Qb22_D > Qb12_D**2"
+      ],
+      [
+        "f_rotated_laminae",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_balanced_wall",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_balanced_wall",
+        "(M11+V_o*Av11_D)*(M22+V_o*Av22_D) > (M12+V_o*Av12_D)**2"
+      ],
+      [
+        "f_balanced_wall",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_L_D >= E_m"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_relaxed_wall",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_L_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_relaxed_wall",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_radial_profiles",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_radial_profiles",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "E_w_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "q_i_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "q_o_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "W_i2_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "W_o0_D >= (0)"
+      ],
+      [
+        "f_radial_profiles",
+        "W_o2_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_radial_contributions",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_i_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_o_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_i_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_o_D > 0"
+      ],
+      [
+        "f_radial_contributions",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_i_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J1_o_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_i_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "J3_o_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "H_i_over_pi_D >= (0)"
+      ],
+      [
+        "f_radial_contributions",
+        "H_o_over_pi_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_radial_assembly",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_radial_assembly",
+        "J1_D > 0"
+      ],
+      [
+        "f_radial_assembly",
+        "J3_D > 0"
+      ],
+      [
+        "f_radial_assembly",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_radial_assembly",
+        "H_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_section_comparators",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_section_comparators",
+        "J1_D > 0"
+      ],
+      [
+        "f_section_comparators",
+        "J3_D > 0"
+      ],
+      [
+        "f_section_comparators",
+        "B_h_over_pi_D > 0"
+      ],
+      [
+        "f_section_comparators",
+        "J3_D >= B_h_over_pi_D"
+      ],
+      [
+        "f_section_comparators",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "H_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "E_bar_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "A_E_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "B_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_section_comparators",
+        "H_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_beam_tests",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_beam_tests",
+        "J1_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "J3_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "B_h_over_pi_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "J3_D >= B_h_over_pi_D"
+      ],
+      [
+        "f_beam_tests",
+        "S_g_over_pi_D > 0"
+      ],
+      [
+        "f_beam_tests",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "E_bar_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "A_E_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "B_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "C_g_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "C_h_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_Fg_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "H_Fh_times_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "S_g_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "S_h_over_pi_D >= (0)"
+      ],
+      [
+        "f_beam_tests",
+        "chi_D >= (1)"
+      ],
+      [
+        "f_endpoint_export",
+        "625*Qb11_D == 81*Q11+288*(Q12+2*Q66)+256*Q22"
+      ],
+      [
+        "f_endpoint_export",
+        "E_o_D >= E_i"
+      ],
+      [
+        "f_endpoint_export",
+        "J1_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "J3_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "B_h_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "S_g_D > 0"
+      ],
+      [
+        "f_endpoint_export",
+        "Qb11_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "A11_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "E_o_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "Delta_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "J1_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "J3_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "E_bar_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "B_h_D >= (0)"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_D >= (1)"
+      ],
+      [
+        "f_endpoint_export",
+        "S_g_D >= (0)"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 2.278897995457687,
+      "bending_rigidity_D": 2.0483805340883583,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 1.038306429849056e-15
+    },
+    "removal_relative_error": 3.7082372494609166e-17,
+    "all_checks_pass": false
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "balance_error",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": false,
+      "domains": false,
+      "physical_balance": false,
+      "parent_recovery": false,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [
+      "f_radial_assembly/J3_A"
+    ],
+    "screen_contract_failures": [
+      [
+        "f_radial_assembly",
+        "4*h*J3_A == h*(E_i*(r_w**4-r_i**4)+E_o_A*(r_o**4-r_w**4))+4*Delta_A*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "4*J3_A == E_i*(r_o**4-r_i**4)+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "2*H_g_over_pi_A == J3_A"
+      ],
+      [
+        "f_radial_assembly",
+        "60*h*(2*J3_A-(r_o**2+r_i**2)*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_section_comparators",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_section_comparators",
+        "2*H_g_over_pi_A == J3_A"
+      ],
+      [
+        "f_section_comparators",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_beam_tests",
+        "2*H_g_over_pi_A == J3_A"
+      ],
+      [
+        "f_beam_tests",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*B_h_over_pi_A == J3_A"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*S_h_over_pi_A == S_g_over_pi_A"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_A*(r_o_B**2+r_i_B**2)*J1_A == 2*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "f_radial_assembly",
+        "4*h*J3_A == h*(E_i*(r_w**4-r_i**4)+E_o_A*(r_o**4-r_w**4))+4*Delta_A*P3"
+      ],
+      [
+        "f_radial_assembly",
+        "4*J3_A == E_i*(r_o**4-r_i**4)+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_radial_assembly",
+        "2*H_g_over_pi_A == J3_A"
+      ],
+      [
+        "f_radial_assembly",
+        "60*h*(2*J3_A-(r_o**2+r_i**2)*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_section_comparators",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_section_comparators",
+        "2*H_g_over_pi_A == J3_A"
+      ],
+      [
+        "f_section_comparators",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "4*J3_A == E_i*D4+4*Delta_A*C3_geom"
+      ],
+      [
+        "f_beam_tests",
+        "2*H_g_over_pi_A == J3_A"
+      ],
+      [
+        "f_beam_tests",
+        "60*h*(2*J3_A-R2*J1_A) == Delta_A*Q_gain"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*B_h_over_pi_A == J3_A"
+      ],
+      [
+        "f_beam_tests",
+        "chi_A*S_h_over_pi_A == S_g_over_pi_A"
+      ],
+      [
+        "f_endpoint_export",
+        "chi_A*(r_o_B**2+r_i_B**2)*J1_A == 2*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 1.6029237119571033e-16,
+      "bending_rigidity_D": 6.325959764142132e-16,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 0.009999999999999115
+    },
+    "removal_relative_error": 0.0011414012583758923,
+    "all_checks_pass": false
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "removal_error",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": true,
+      "domains": false,
+      "physical_balance": false,
+      "parent_recovery": false,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [],
+    "screen_contract_failures": [
+      [
+        "f_relaxed_wall",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_relaxed_wall",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_relaxed_wall",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_relaxed_wall",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_relaxed_wall",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_relaxed_wall",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_D == E_m+V_o*(E_L_D-E_m)"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_A == E_m+V_o*(E_L_A-E_m)"
+      ],
+      [
+        "f_radial_profiles",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_radial_profiles",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_radial_profiles",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_radial_profiles",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_radial_profiles",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_radial_profiles",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_radial_contributions",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_radial_contributions",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_radial_contributions",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_radial_contributions",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_radial_contributions",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_radial_contributions",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_radial_assembly",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_radial_assembly",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_radial_assembly",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_radial_assembly",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_radial_assembly",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_radial_assembly",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_section_comparators",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_section_comparators",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_section_comparators",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_section_comparators",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_section_comparators",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_section_comparators",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_beam_tests",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_beam_tests",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_beam_tests",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_beam_tests",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_beam_tests",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_beam_tests",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_endpoint_export",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_endpoint_export",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_endpoint_export",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_endpoint_export",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_endpoint_export",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_endpoint_export",
+        "A22_A == M22+V_o*Av22_A"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "f_relaxed_wall",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_relaxed_wall",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_relaxed_wall",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_relaxed_wall",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_relaxed_wall",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_relaxed_wall",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_D == E_m+V_o*(E_L_D-E_m)"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_A == E_m+V_o*(E_L_A-E_m)"
+      ],
+      [
+        "f_radial_profiles",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_radial_profiles",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_radial_profiles",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_radial_profiles",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_radial_profiles",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_radial_profiles",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_radial_contributions",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_radial_contributions",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_radial_contributions",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_radial_contributions",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_radial_contributions",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_radial_contributions",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_radial_assembly",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_radial_assembly",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_radial_assembly",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_radial_assembly",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_radial_assembly",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_radial_assembly",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_section_comparators",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_section_comparators",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_section_comparators",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_section_comparators",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_section_comparators",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_section_comparators",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_beam_tests",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_beam_tests",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_beam_tests",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_beam_tests",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_beam_tests",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_beam_tests",
+        "A22_A == M22+V_o*Av22_A"
+      ],
+      [
+        "f_endpoint_export",
+        "A11_D == M11+V_o*Av11_D"
+      ],
+      [
+        "f_endpoint_export",
+        "A12_D == M12+V_o*Av12_D"
+      ],
+      [
+        "f_endpoint_export",
+        "A22_D == M22+V_o*Av22_D"
+      ],
+      [
+        "f_endpoint_export",
+        "A11_A == M11+V_o*Av11_A"
+      ],
+      [
+        "f_endpoint_export",
+        "A12_A == M12+V_o*Av12_A"
+      ],
+      [
+        "f_endpoint_export",
+        "A22_A == M22+V_o*Av22_A"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 0.08309798887462579,
+      "bending_rigidity_D": 0.07469237463543782,
+      "wall_modulus_A": 0.10192837465564736,
+      "bending_rigidity_A": 0.09830205254489295
+    },
+    "removal_relative_error": 0.08950365914104944,
+    "all_checks_pass": false
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "binding_error",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": false,
+      "domains": false,
+      "physical_balance": false,
+      "parent_recovery": true,
+      "target_behavior": true
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [
+      "f_endpoint_export/B_g_A"
+    ],
+    "screen_contract_failures": [
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A*J3_D == B_g_D*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "ell_B**3*S_g_A == c2_B*B_g_A"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "f_endpoint_export",
+        "B_g_A == chi_A*B_h_A"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A*J3_D == B_g_D*J3_A"
+      ],
+      [
+        "f_endpoint_export",
+        "ell_B**3*S_g_A == c2_B*B_g_A"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 1.6029237119571033e-16,
+      "bending_rigidity_D": 6.325959764142132e-16,
+      "wall_modulus_A": 2.1017615788567488e-16,
+      "bending_rigidity_A": 0.15604315371831026
+    },
+    "removal_relative_error": 2.1969353443832398e-17,
+    "all_checks_pass": false
+  },
+  {
+    "case": "sunflower_bamboo",
+    "control": "feature_off",
+    "methods": {
+      "kg": true,
+      "typed": true,
+      "composition": false,
+      "kg_contracts": false
+    },
+    "checks": {
+      "dimensions": true,
+      "parent_laws": true,
+      "domains": false,
+      "physical_balance": true,
+      "parent_recovery": true,
+      "target_behavior": false
+    },
+    "lossless_kg_roundtrip": true,
+    "contract_kg_facts": 193,
+    "unit_errors": [],
+    "retention_errors": [],
+    "screen_contract_failures": [
+      [
+        "parameters",
+        "V_o > 0"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_profiles",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_contributions",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_assembly",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_assembly",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_section_comparators",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_section_comparators",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_beam_tests",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_beam_tests",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_beam_tests",
+        "S_g_over_pi_A > S_g_over_pi_D"
+      ],
+      [
+        "f_endpoint_export",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_endpoint_export",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A > B_g_D"
+      ],
+      [
+        "f_endpoint_export",
+        "S_g_A > S_g_D"
+      ]
+    ],
+    "evaluation_contract_failures": [
+      [
+        "parameters",
+        "V_o > 0"
+      ],
+      [
+        "f_relaxed_wall",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_profiles",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_contributions",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_assembly",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_radial_assembly",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_section_comparators",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_section_comparators",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_beam_tests",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_beam_tests",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_beam_tests",
+        "S_g_over_pi_A > S_g_over_pi_D"
+      ],
+      [
+        "f_endpoint_export",
+        "E_o_A > E_o_D"
+      ],
+      [
+        "f_endpoint_export",
+        "J3_A > J3_D"
+      ],
+      [
+        "f_endpoint_export",
+        "B_g_A > B_g_D"
+      ],
+      [
+        "f_endpoint_export",
+        "S_g_A > S_g_D"
+      ]
+    ],
+    "independent_residuals": {
+      "wall_modulus_D": 0.0,
+      "bending_rigidity_D": 3.216679500067792e-16,
+      "wall_modulus_A": 0.0,
+      "bending_rigidity_A": 3.216679500067792e-16
+    },
+    "removal_relative_error": 3.216679500067793e-16,
+    "all_checks_pass": false
+  }
+]

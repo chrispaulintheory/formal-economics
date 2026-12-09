@@ -1,4 +1,16 @@
-# Mechanism Library and Structural Model Compiler
+# Mechanism Library and Symbolic Equation Inventory *(Revised Post-Review)*
+
+> [!IMPORTANT]
+> **POST-REVIEW RELABELING NOTICE ([STRUCTURAL_MODEL_AND_MECHANISM_AUDIT.md](file:///Volumes/projects/formal_economics/research/reviews/milestone-4/STRUCTURAL_MODEL_AND_MECHANISM_AUDIT.md) §2 `C1–C6`):**
+> The Milestone 4 compiler does **not** certify the estimated econometric models; it performs a **machine-checked symbolic equation inventory**. Independent audit documented six specific structural-verification gaps carried forward into Milestone 5:
+> - **`C1` (Z3 denominator blind spots):** `_sympy_to_z3` only translates `{g, pi, slack_l, theta_u}`, skipping other denominator symbols (e.g., `1/(phi_pi - 1)` or `1/(b_l - b_bar)`).
+> - **`C2` (No real units algebra):** Dimension checks return hardcoded `"ok"` strings unless the test flag `inject_dimensional_mismatch` is set; `accounting_ok` checks equation names rather than algebraic conservation.
+> - **`C3` (Verified system ≠ estimated system):** The symbolic inflation equation writes a convex combination `ψ·π_e + (1-ψ)·π_{t-1}`, whereas the estimator fits decoupled single-equation bounded Ridge regressions (`c + ρ·π_{t-1} + ψ·π_{e,t-1}`), leaving `unfunded_l` and `slack_pos_sq` as free symbolic placeholders.
+> - **`C4` (Accounting decoupled from inflation in 13/24 models):** Perturbing debt, primary surplus, and yields at the forecast origin leaves inflation forecasts bit-identical in the 13 models lacking `M6` or `M7` (and moves `M6` models by only `~0.005 pp`).
+> - **`C5` (Bound-induced model collapse):** Box bounds and Ridge penalties pin `M2`, `M6`, and `M8` near zero, collapsing several named models into identical estimates (`T05 = S01` pre-2020; `T07 = T01`; `T02 = H02 = T06` outside the US).
+> - **`C6` (Hard-coded expectations anchoring):** `pi_exp_adaptive` imposes a `0.60/0.15/0.25` recursion toward 2% in data construction rather than estimating anchoring freely.
+>
+> Per the post-review "relabel, don't retune" policy, `compiler/structural.py` and `estimation/structural_model.py` are preserved unchanged relative to pre-registration commit `b350886`; full AST-to-estimator unification is deferred to Milestone 5.
 
 **Executable Specifications (avoiding prose duplication):**
 - 8-Mechanism Library & Shared Accounting Substrate: [library.py](file:///Volumes/projects/formal_economics/research/milestone-4/src/m4/mechanisms/library.py) & [mechanisms_frozen.yaml](file:///Volumes/projects/formal_economics/research/milestone-4/configs/mechanisms_frozen.yaml)
@@ -46,16 +58,9 @@ No tournament structural model can deteriorate into a loosely coupled single-equ
 
 ---
 
-## 4. Structural Verification & Mandatory Regression Tests
+## 4. Symbolic Equation Inventory Checks & Negative Flag Tests *(Relabeled Post-Review)*
 
-Every one of the **24 candidate models** passed all 6 automated verification gates (`compile_and_verify`):
-1. **Dimensional consistency** (every equation verified in exact units: `%/yr`, `% GDP`, `% GDP/yr`, `pp`).
-2. **Accounting & stock-flow consistency** (all required `ACC_*` identities present and balanced).
-3. **Dulmage–Mendelsohn bipartite closure** (exact 1-to-1 matching between endogenous equations and variables: 9–12 equations in 9–12 unknowns depending on active `M4`/`M5` blocks; explicitly treated as necessary, not sufficient).
-4. **Z3 SMT parameter feasibility & non-contradiction** (`z3.Solver` certifies box constraints + convex expectation weights).
-5. **Z3 SMT denominator non-vanishing** (certifies no denominator factor can vanish on the economic domain $g, \pi \in (-100, 200), \theta_u \ge 0.05$, directly preventing the Milestone 3 soundness bug).
-6. **Institutional scope check** (automatically emits a structured scope warning whenever `M7_FISCAL_VALUATION_FTPL` is instantiated on `EA` `monetary_union`).
-7. **Post-estimation Jacobian spectral radius** (`verify_dynamic_stability` checks $\rho(J) < 1.02$ at every estimation window; all 24 models remained dynamically stable across `2019Q4–2025Q3`).
+Every one of the **24 candidate models** passed the M4 symbolic inventory checks (`compile_and_verify`), establishing that each named equation exists, the symbolic equation–unknown bipartite graph has a perfect matching (`9–12` equations in `9–12` unknowns), Z3 parameter boxes are feasible, and polynomial denominators in `{g, pi, slack_l, theta_u}` do not vanish on the declared box. As documented in the post-review notice above (`C1–C6`), these checks do **not** verify units algebra, full-symbol denominator safety, accounting feedback into inflation during estimation, or equivalence between symbolic and estimated equations.
 
 ### Negative Defect Rejection Tests (`test_structural_filter_rejects_five_defect_classes` — 5/5 PASS)
 - Missing `ACC_debt_law` → **REJECTED** (`accounting_ok=False`).

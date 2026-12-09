@@ -77,7 +77,12 @@ def _triangular_solve(G, gens):
                     roots = [r for r in roots if all(
                         abs(sp.N(q.subs({**known, g: r}), DPS)) < sp.Float("1e-25", DPS)
                         for q in G if q.free_symbols <= set(known) | {g})]
-                    cands = roots
+                    # deduplicate repeated roots (e.g. (x - 1)^2 = 0 has one unique root, not two!)
+                    dedup = []
+                    for r in roots:
+                        if not any(abs(r - u) < sp.Float("1e-20", DPS) for u in dedup):
+                            dedup.append(r)
+                    cands = dedup
                     break
             if cands is None:
                 continue   # variable not determined here (should not happen when zero-dimensional)

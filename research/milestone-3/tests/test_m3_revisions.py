@@ -91,6 +91,12 @@ def test_rabinowitsch_saturation():
     s6 = _sol_dict(solver.check(rel6))
     assert math.isclose(s6["x"], 4.0, abs_tol=1e-9) and math.isclose(s6["y"], 2.0, abs_tol=1e-9)
 
+    # 7. Repeated root (M4 review adversarial audit): x / (x^2 + 1) = 1/2 -> (x - 1)^2 = 0 must be 'unique'
+    rel7 = [sp.Eq(xr / (xr**2 + 1), sp.Rational(1, 2))]
+    r7 = solver.check(rel7)
+    assert r7.status == "unique", f"Repeated root misclassified as {r7.status}: {r7.solutions}"
+    assert math.isclose(float(sp.re(sp.N(r7.solutions[0][xr], 30))), 1.0, abs_tol=1e-9)
+
 
 def test_counterexample_1_consfn_t12_with_terminal():
     """Backward-looking SFC households at t=1,2 + TERMINAL (B_3 = 0) + active FTPL -> unique."""

@@ -17,13 +17,14 @@ from m4.mechanisms.library import MECHANISMS
 
 def build_evidence_register(us_tourn: dict, us_abl: dict, us_sens: dict, xc: dict, syn: dict) -> dict:
     """Compile a transparent, multi-category Evidence Register for all 8 implemented mechanisms.
-    Explicitly refuses to collapse evidence categories into a single arbitrary truth score."""
+    Post-review revision (relabel, do not retune): incorporates Milestone 4 independent review
+    findings — blind-control failures, Holm/BH multiple-testing corrections (0/583 surviving),
+    FTPL timing-placebo failure, withdrawal of cross-country conditional fiscal evidence, and
+    explicit separation of 'INERT / NOT TESTED (bound-pinned)' from 'rejected by data'."""
     lomo_u = us_abl["lomo"]["unconditional"]
     lomo_c = us_abl["lomo"]["conditional"]
     xc_u = xc["panel_aggregates"]["unconditional"]
-    xc_c = xc["panel_aggregates"]["conditional"]
 
-    # Map each mechanism to its single-mechanism standalone model & key nested comparisons
     single_map = {
         "M1_DEMAND_SLACK": "S02_Demand_Linear_PC",
         "M2_CAPACITY_NONLINEAR": "S03_Capacity_Nonlinear",
@@ -38,7 +39,74 @@ def build_evidence_register(us_tourn: dict, us_abl: dict, us_sens: dict, xc: dic
     s01_us_u4 = us_tourn["expanding_unconditional"]["scores"]["S01_Core_Accounting_Inertial"]["4"]["rmse"]
     s01_us_c4 = us_tourn["expanding_conditional"]["scores"]["S01_Core_Accounting_Inertial"]["4"]["rmse"]
     s01_xc_u4 = xc_u["S01_Core_Accounting_Inertial"]["4"]["mean_rmse_all6"]
-    s01_xc_c4 = xc_c["S01_Core_Accounting_Inertial"]["4"]["mean_rmse_all6"]
+
+    # Explicit post-review epistemic metadata per mechanism (grounded in research/reviews/milestone-4/)
+    review_meta = {
+        "M1_DEMAND_SLACK": {
+            "synthetic_blind_status": "Developer World A recovered, but failed independent blind World A (3/8 strong, 0/8 weak when lag structure differs); false-identified 2/8 in D1",
+            "pred_uncond": "no_measurable_gain (not significant after Holm/BH)",
+            "pred_cond": "no_measurable_gain (not significant after Holm/BH)",
+            "xc_status": "unconditional spread within MC noise (~0.02); cross-country conditional WITHDRAWN (fiscal leak)",
+            "disposition": "REVISE_MEASUREMENT_AND_LAGS",
+            "review_caveat": "No measurable contribution in 2020-2025 with lagged u_gap; observable TCU performed better in US CPI sensitivity.",
+        },
+        "M2_CAPACITY_NONLINEAR": {
+            "synthetic_blind_status": "Not isolated cleanly; blind World A recovery only 3/8 strong",
+            "pred_uncond": "INERT_NOT_TESTED (kappa_nl pinned near 0 by bounds/penalties; H02 vs T02 diff 0.006 is below MC noise ~0.02)",
+            "pred_cond": "INERT_NOT_TESTED (kappa_nl pinned near 0 by bounds/penalties)",
+            "xc_status": "INERT_NOT_TESTED (collapsed to T02 in GBR/EA/CAN/JPN); cross-country conditional WITHDRAWN",
+            "disposition": "NOT_TESTED_INERT_IN_M4_REBUILD_IN_M5",
+            "review_caveat": "Switched off by estimator bounds/penalties and used unemployment^2 rather than physical capacity (TCU). Must NOT be reported as rejected by data.",
+        },
+        "M3_ENERGY_IMPORT_SUPPLY": {
+            "synthetic_blind_status": "Recovered 8/8 in independent blind World B strong (3/8 weak); 1/8 false ID in D2",
+            "pred_uncond": "harmful_unconditionally (-11.4% LOMO; unpredictable future oil via AR(1))",
+            "pred_cond": "helpful_ONLY_given_realized_future_oil (+14.6% LOMO; NOT significant after Holm/BH; OLS twin beats T02 by 12-17%)",
+            "xc_status": "unconditional H01 spread (0.065 vs null) small; cross-country conditional WITHDRAWN (fiscal leak)",
+            "disposition": "RETAIN_CONDITIONAL_ENERGY_PASSTHROUGH_ONLY",
+            "review_caveat": "Conditional gain is the value of perfect foresight of future oil/import prices, not unconditional forecast skill; OLS twin with same inputs outperforms structural T02.",
+        },
+        "M4_WAGE_CONFLICT": {
+            "synthetic_blind_status": "FAILED blind confounder F1: false-recovered CONFLICT 8/8 (DM p<=0.021) when wages were a non-causal proxy!",
+            "pred_uncond": "slight_drag (-1.0% LOMO; not significant after Holm/BH)",
+            "pred_cond": "modest_point_gain_not_significant (+3.4% LOMO, raw p=0.16; fails Holm/BH)",
+            "xc_status": "harmed by missing wage data in CAN/EA; cross-country conditional WITHDRAWN",
+            "disposition": "RETAIN_AS_UNIDENTIFIED_REQUIRES_CAUSAL_DESIGN",
+            "review_caveat": "Blind world F1 proves forecast improvement from wage series cannot separate wage-push conflict from a non-causal proxy responding to hidden shocks.",
+        },
+        "M5_EXPECTATIONS_ANCHORED": {
+            "synthetic_blind_status": "Poor recovery in independent blind World C (3/8 conditional, 2/8 unconditional)",
+            "pred_uncond": "unestablished (+1.2% LOMO, raw p=0.64; anchoring partly hard-coded in pi_exp_adaptive 0.60/0.15/0.25)",
+            "pred_cond": "unestablished (+5.6% LOMO, raw p=0.41; fails Holm/BH; OLS twin beats H01 by 17%)",
+            "xc_status": "unconditional H01 edge (0.065 vs null) reflects hard-coded 2% shrinkage; cross-country conditional WITHDRAWN",
+            "disposition": "REBUILD_EXPECTATIONS_AND_TEST_PROSPECTIVELY",
+            "review_caveat": "Anchoring is partly imposed by data construction (C6) rather than estimated; MICH is a 12-month expectation used as 1-quarter (horizon mismatch). Testable prospectively in US H09 vs adaptive (~1 pp spread).",
+        },
+        "M6_FISCAL_TRANSFER_DEMAND": {
+            "synthetic_blind_status": "Not independently identifiable in current probe suite",
+            "pred_uncond": "INERT_NOT_TESTED (+0.08% LOMO; C4 perturbation moves inflation only 0.005 pp)",
+            "pred_cond": "INERT_NOT_TESTED (+0.79% LOMO; raw p=0.15)",
+            "xc_status": "cross-country conditional WITHDRAWN (debt-implied surplus leaks realized inflation/GDP)",
+            "disposition": "NOT_TESTED_INERT_IN_M4_REBUILD_IN_M5",
+            "review_caveat": "Virtually inert under current bounds/penalties; needs disaggregated household transfers and cash-flow OECD/IMF primary balances with placebo tests in Milestone 5.",
+        },
+        "M7_FISCAL_VALUATION_FTPL": {
+            "synthetic_blind_status": "FAILED blind confounder F2: false-recovered FISCAL_VALUATION 7/8 when deficits merely responded to a hidden shock!",
+            "pred_uncond": "predictive_association_with_fiscal_size_one_episode_NOT_mechanism_specific (US 2020-2022 only; phi=-0.053 unconstrained pre-2020; survives 4Q timing placebo; fails Holm/BH: full-family BH q>=0.28, 8-test LOMO BH q=0.21; matched by plain lagged-proxy OLS)",
+            "pred_cond": "not_significant (+3.4% LOMO, raw p=0.13; fails Holm/BH)",
+            "xc_status": "does NOT generalize unconditionally; cross-country conditional WITHDRAWN (debt-implied surplus leaks realized inflation/GDP); EA category error",
+            "disposition": "UNIDENTIFIED_PLACEBO_ROBUST_REBUILD_IN_M5",
+            "review_caveat": "Predictive association with fiscal size in one episode; placebo-robust (shifting fiscal data 4Q late preserves ~3.5% gain), hence NOT mechanism-specific evidence for FTPL. Requires public debt (FYGFDPUN), CBO expected-surplus vintages, and dated policy-event tests.",
+        },
+        "M8_MONETARY_CREDIT": {
+            "synthetic_blind_status": "Embedded in closure; credit channel not isolated",
+            "pred_uncond": "INERT_NOT_TESTED (delta_cr = delta_ds = 0 on bound; T07 identical to T01)",
+            "pred_cond": "INERT_NOT_TESTED (+0.01% LOMO)",
+            "xc_status": "INERT_NOT_TESTED; cross-country conditional WITHDRAWN",
+            "disposition": "NOT_TESTED_INERT_IN_M4_REBUILD_IN_M5",
+            "review_caveat": "Credit/debt-service parameters pinned at zero by bounds/penalties; must NOT be reported as rejected by the data.",
+        },
+    }
 
     register = []
     for mid, mspec in MECHANISMS.items():
@@ -50,93 +118,64 @@ def build_evidence_register(us_tourn: dict, us_abl: dict, us_sens: dict, xc: dic
         us_u4 = us_tourn["expanding_unconditional"]["scores"][smid]["4"]["rmse"]
         us_c4 = us_tourn["expanding_conditional"]["scores"][smid]["4"]["rmse"]
         xc_m_u4 = xc_u[smid]["4"]["mean_rmse_all6"]
-        xc_m_c4 = xc_c[smid]["4"]["mean_rmse_all6"]
-
-        # Check synthetic recovery status
-        syn_status = "not_directly_isolated_as_standalone_dgp"
-        if mid in ("M1_DEMAND_SLACK", "M2_CAPACITY_NONLINEAR"):
-            syn_status = "recovered_cleanly_in_World_A (47-62% RMSE gain); confounded_in_World_D"
-        elif mid == "M3_ENERGY_IMPORT_SUPPLY":
-            syn_status = "recovered_cleanly_in_World_B (68-78% RMSE gain)"
-        elif mid == "M5_EXPECTATIONS_ANCHORED":
-            syn_status = "recovered_cleanly_in_World_C (40-42% RMSE gain when observable)"
-        elif mid == "M7_FISCAL_VALUATION_FTPL":
-            syn_status = "confounded_with_demand_in_World_D (detected as observationally equivalent)"
-
-        # Classify predictive usefulness transparently (separating unconditional vs conditional!)
-        pred_uncond = (
-            "helpful" if (lu4["rmse_change_when_dropped"] > 0.02 or us_u4 < s01_us_u4 - 0.05)
-            else ("harmful_or_noisy" if lu4["rmse_change_when_dropped"] < -0.05 else "neutral_or_statistically_indistinguishable")
-        )
-        pred_cond = (
-            "helpful" if (lc4["rmse_change_when_dropped"] > 0.02 or lc1["rmse_change_when_dropped"] > 0.05 or us_c4 < s01_us_c4 - 0.05)
-            else ("harmful_or_noisy" if lc4["rmse_change_when_dropped"] < -0.05 else "neutral_or_statistically_indistinguishable")
-        )
-
-        # Cross-country robustness
-        xc_robust = (
-            "improves_panel_conditional" if xc_m_c4 < s01_xc_c4 - 0.05
-            else ("improves_panel_unconditional" if xc_m_u4 < s01_xc_u4 - 0.05 else "mixed_or_no_panel_gain")
-        )
-
-        # Causal identification status (always strictly cautious on observational macro data!)
-        causal_id = (
-            "NOT_CAUSALLY_IDENTIFIED_OBSERVATIONALLY "
-            "(predictive association only; latent constructs / common global shock / regime equivalence prevent causal proof)"
-        )
+        rm = review_meta[mid]
 
         register.append({
             "mechanism_id": mid,
             "name": mspec.name,
             "categories": {
-                "mathematically_consistent": True,
-                "accounting_consistent": True,
+                "symbolic_equation_inventory_checked": True,
+                "estimated_model_verified_accounting_coupled": (
+                    "partial_via_M6_or_M7_only (compiler verifies symbolic inventory, NOT estimated single-equation fits; accounting does not reach inflation in 13/24 models)"
+                ),
                 "institutionally_supported": (
                     "sovereign_fiat_only (explicit scope caveat in Euro Area monetary union)"
                     if mspec.requires_sovereign_fiat else "supported_across_all_6_economies"
                 ),
-                "reproduced_in_synthetic_data": syn_status,
-                "predictively_useful_unconditional_us": pred_uncond,
-                "predictively_useful_conditional_us": pred_cond,
-                "robust_across_economies": xc_robust,
-                "supported_by_causal_identification": causal_id,
-                "sensitive_to_measurement_choices": (
-                    "high (depends on latent NAIRU/output gap/TCU choice)" if mid in ("M1_DEMAND_SLACK", "M2_CAPACITY_NONLINEAR")
-                    else "high (depends on latent expected PV surpluses proxy)" if mid == "M7_FISCAL_VALUATION_FTPL"
-                    else "high (depends on MICH vs adaptive vs TIPS)" if mid == "M5_EXPECTATIONS_ANCHORED"
-                    else "moderate (ULC vs AHE; missing CAN/EA)" if mid == "M4_WAGE_CONFLICT"
-                    else "low_to_moderate (market/NIPA observables)"
+                "independent_blind_synthetic_controls": rm["synthetic_blind_status"],
+                "predictively_useful_unconditional_us": rm["pred_uncond"],
+                "predictively_useful_conditional_us": rm["pred_cond"],
+                "multiple_testing_survival_holm_bh_lt_0.10": "NONE (0 / 583 US DM tests survive Holm or BH < 0.10)",
+                "cross_country_evidence": rm["xc_status"],
+                "supported_by_causal_identification": (
+                    "NOT_CAUSALLY_IDENTIFIED "
+                    "(blind controls F1/F2 confirm forecast gain cannot distinguish causes from non-causal proxies)"
                 ),
-                "observationally_indistinguishable_risk": (
-                    "high (Lean active_passive_same_path + World D confounding with demand)" if mid in ("M6_FISCAL_TRANSFER_DEMAND", "M7_FISCAL_VALUATION_FTPL")
-                    else "moderate (global oil partly endogenous to global demand)" if mid == "M3_ENERGY_IMPORT_SUPPLY"
-                    else "moderate"
+                "sensitive_to_measurement_choices": (
+                    "high (uses u_gap^2 not TCU; latent NAIRU)" if mid in ("M1_DEMAND_SLACK", "M2_CAPACITY_NONLINEAR")
+                    else "very_high (GFDEGDQ188S includes intragov debt; expected PV surpluses unmeasured; survives 4Q timing placebo)" if mid == "M7_FISCAL_VALUATION_FTPL"
+                    else "high (hard-coded 0.60/0.15/0.25 anchoring; MICH 12M-as-1Q mismatch)" if mid == "M5_EXPECTATIONS_ANCHORED"
+                    else "moderate (missing CAN/EA wages; ULC vs AHE)" if mid == "M4_WAGE_CONFLICT"
+                    else "low_to_moderate"
                 ),
             },
             "quantitative_evidence_us_2020_2025": {
                 "lomo_uncond_1q_delta": lu1["rmse_change_when_dropped"],
                 "lomo_uncond_4q_delta": lu4["rmse_change_when_dropped"],
-                "lomo_uncond_4q_dm_p": lu4["dm_h08_vs_dropped"]["p_value"],
+                "lomo_uncond_4q_raw_dm_p": lu4["dm_h08_vs_dropped"]["p_value"],
                 "lomo_cond_1q_delta": lc1["rmse_change_when_dropped"],
                 "lomo_cond_4q_delta": lc4["rmse_change_when_dropped"],
-                "lomo_cond_4q_dm_p": lc4["dm_h08_vs_dropped"]["p_value"],
+                "lomo_cond_4q_raw_dm_p": lc4["dm_h08_vs_dropped"]["p_value"],
                 "standalone_us_uncond_4q_rmse": us_u4,
                 "standalone_us_cond_4q_rmse": us_c4,
                 "panel6_uncond_4q_rmse": xc_m_u4,
-                "panel6_cond_4q_rmse": xc_m_c4,
+                "panel6_cond_4q_rmse": "WITHDRAWN_DUE_TO_INFLATION_LEAK_IN_DEBT_IMPLIED_SURPLUS",
                 "null_S01_us_uncond_4q_rmse": s01_us_u4,
                 "null_S01_us_cond_4q_rmse": s01_us_c4,
             },
+            "post_review_caveat": rm["review_caveat"],
             "specification_vs_mechanism_note": (
                 f"Evidence reflects this specific parametric quarterly specification ({mspec.mathematical_representation}), "
                 f"NOT a definitive verdict on the broader economic concept."
             ),
-            "disposition": (
-                "RETAIN_CORE" if (pred_cond == "helpful" or pred_uncond == "helpful")
-                else "RETAIN_WITH_CAVEATS_OR_REVISE_SPECIFICATION"
-            ),
+            "disposition": rm["disposition"],
         })
-    return {"mechanisms": register}
+    return {
+        "revision_status": "POST_M4_REVIEW_RELABELED_NOT_RETUNED",
+        "multiple_testing_note": "0 / 583 US DM tests survive Holm or Benjamini-Hochberg adjustment at q < 0.10 (see results/multiple_testing_summary.json).",
+        "cross_country_conditional_status": "WITHDRAWN (debt-implied primary surplus mathematically embeds realized CPI inflation, GDP growth, and market-value bond swings).",
+        "mechanisms": register,
+    }
 
 
 def main():

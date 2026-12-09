@@ -36,13 +36,19 @@ We never silently equate a monetary union with sovereign national currency issue
 - **Fiscal & Debt:** `GFDEGDQ188S` (Gross Federal Debt/GDP), `QUSGAM770A` (BIS General-Gov Market-Value Debt/GDP), `FGRECPT` (Receipts), `FGEXPND` (Expenditures), `A091RC1Q027SBEA` (Interest Payments), `A084RC1Q027SBEA` (Federal Social Benefits/Transfers).
 - **Monetary, Credit & Expectations:** `FEDFUNDS`, `GS10`, `QUSPAM770A` (BIS Private Credit/GDP, 2Q publication lag), `MICH` (Michigan 1Y survey, unrevised), `T5YIFR` (5Y5Y TIPS breakeven, 2003–2026), Philadelphia Fed `spf_medianLevel.xlsx` (through `2026Q4`).
 
-### 2.2 Machine-Verified Data Validation Checks
+### 2.2 Machine-Verified Data Validation Checks & Post-Review Measurement Audits
 1. **US Nominal GDP Identity** ($GDP = GDPC1 \times GDPDEF / 100$): max relative error = **`0.000011`** (`1.1e-5`).
-2. **US Primary Fiscal Balance Identity** ($S^{\text{prim}} - \text{Interest} = S^{\text{total}}$): max absolute error = **`0.0`** (machine-exact).
+2. **US Primary Fiscal Balance Identity** ($S^{\text{prim}} - \text{Interest} = S^{\text{total}}$): max absolute error = `0.0` *(post-review caveat: this identity check is circular because `primary_surplus_gdp` was constructed from `total_surplus_gdp + gov_interest_gdp`)*.
 3. **US Nominal Growth Identity** ($g^{\text{nom}} = g^{\text{real}} + \pi^{\text{def}}$): max discrepancy = **`0.0066 pp`**.
 4. **BIS vs. FRED CPI Cross-Check:** `BIS WS_LONG_CPI` (`US`) YoY inflation correlates **`r = 1.000000`** with FRED `CPIAUCNS` YoY over `1995Q1–2025Q4`. *(Critical data hygiene catch: FRED `QUSN628BIS` was initially probed and rejected after inspecting values revealed it is BIS Residential Property Prices, not Consumer Prices!)*
 5. **Oct 2025 US BLS Shutdown Gap:** `2025Q4` US `CPIAUCSL` and `UNRATE` had 2 published months instead of 3; setting quarterly aggregation minimum to `>= 2 months` cleanly preserves `2025Q4` while excluding partial 1-month `2026Q4`.
-6. **Zero-Leakage Causal Filter Guarantee:** Every gap and expectation series is strictly one-sided (`<= t`) and verified bit-for-bit invariant under post-`2016Q4` corruption (`test_strict_no_future_leakage_in_causal_filters_and_forecasts`).
+6. **Zero-Leakage Causal Filter Guarantee (Unconditional US):** Every gap and expectation series is strictly one-sided (`<= t`) and verified bit-for-bit invariant under post-`2016Q4` corruption (`test_strict_no_future_leakage_in_causal_filters_and_forecasts`).
+7. **Post-Review Critical Measurement Defects Flagged for Milestone 5 ([DATA_AND_MEASUREMENT_AUDIT.md](file:///Volumes/projects/formal_economics/research/reviews/milestone-4/DATA_AND_MEASUREMENT_AUDIT.md)):**
+   - **Cross-country `primary_surplus_gdp` WITHDRAWN for conditional runs:** In the 6-country panel, `primary_surplus_gdp` was inferred from BIS market-value debt, same-quarter CPI, and real GDP growth—creating non-fiscal denominator/valuation swings (UK `+57.9%` to `-84.9%` of GDP in 2020) and **leaking realized future inflation** into every conditional cross-country and LOCO run (`35%` of post-2020 variance in Canada from the $\pi_t$ term alone). Must be replaced with direct OECD/IMF cash-flow primary balances in Milestone 5.
+   - **US Debt Concept:** `GFDEGDQ188S` includes intragovernmental trust-fund holdings rather than debt held by the public (`FYGFDPUN`).
+   - **Expectations Measurement Defects:** `pi_exp_adaptive` hard-codes `0.60/0.15/0.25` 2% target anchoring in data construction (`C6`); `MICH` is a 12-month expectation used as a 1-quarter expectation (`E_t[pi_{t+1}]`, horizon mismatch).
+   - **SPF Benchmark Caveats:** Matching origin $t$ to survey $t+1$ gives `SPF` a ~half-quarter nowcast information advantage at $h=1$ (survey taken mid-target-quarter); `B07` predictive SDs (`1.2` at $h=1$, `0.9` at $h=4$) were hard-coded rather than recursively estimated, so `B07` coverage/CRPS/log scores are not estimated quantities.
+   - **ALFRED Real-Time PCE Target Mismatch:** Real-time runs were scored against first-release PCE while revised runs were scored against revised PCE—different targets, so the earlier "lower RMSE in real time" comparison is withdrawn.
 
 ---
 

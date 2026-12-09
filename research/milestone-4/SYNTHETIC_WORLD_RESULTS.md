@@ -1,6 +1,13 @@
-# Synthetic World Validation Results and Independent Blind-Control Interface
+# Synthetic World Validation Results and Independent Blind-Control Interface *(Revised Post-Review)*
 
-**Transparency Notice:** All five worlds below (`A`–`E`) are **developer-authored transparent validation tests**, NOT independently blind tests. They establish baseline sanity of the discovery and identification engine before Gemini executes sealed hidden synthetic worlds using the blind-control interface in §4.
+> [!WARNING]
+> **POST-REVIEW WITHDRAWAL & RELABELING NOTICE (see [MILESTONE_4_REVIEW_RESOLUTION.md](file:///Volumes/projects/formal_economics/research/milestone-4/MILESTONE_4_REVIEW_RESOLUTION.md)):**
+> 1. **Failed Independent Blind Controls:** On 104 reviewer-authored sealed worlds (`A–G`, committed at `01a5026`; see [BLIND_SYNTHETIC_CONTROL_RESULTS.md](file:///Volumes/projects/formal_economics/research/reviews/milestone-4/BLIND_SYNTHETIC_CONTROL_RESULTS.md)), the engine **failed** its pre-registered pass bar: **`58%` recovery** on strong identifiable worlds (bar: `≥ 75%`) and **`28%` false causal identification** on non-identifiable/confounded/missing/null worlds (bar: `≤ 10%`).
+> 2. **Forecasting Gain Relabeled (Not Causal Identification):** The engine's `MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD` output is **a forecasting-improvement label, NOT causal mechanism identification**. In adversarial confounder worlds `F1` (non-causal wage proxy) and `F2` (non-causal deficit proxy), the engine falsely declared `CONFLICT` in **8/8** runs and `FISCAL_VALUATION` in **7/8** runs. In pure white-noise worlds `G`, its absolute `OOS R² < 0.45` rule misclassified pure noise as `MODEL_INADEQUATE_MISSING_MECHANISM` in **16/16** runs.
+> 3. **Why Developer Worlds A–E Overstated Performance:** The five transparent developer worlds below (`A–E`) shared the probes' exact lag and functional forms (`t-1` slack, `max(0,·)` transforms), inflating apparent recovery (`47–78%` gains).
+> 4. **No Retuning Policy:** Zero thresholds, probes, or decision rules in `src/m4/synthetic/worlds.py` were modified after seeing the 104 review worlds (which are now development/diagnostic data). Milestone 5's redesigned identification engine will face a **fresh, unseen sealed suite** authored by Chris.
+
+**Transparency Notice:** All five worlds below (`A`–`E`) are **developer-authored transparent validation tests**, NOT independently blind tests.
 
 **Executable Code & Machine-Readable Results:**
 - Synthetic DGP simulator & identification engine: [worlds.py](file:///Volumes/projects/formal_economics/research/milestone-4/src/m4/synthetic/worlds.py)

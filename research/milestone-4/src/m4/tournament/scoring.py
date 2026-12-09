@@ -123,3 +123,34 @@ def diebold_mariano_hln(
         "n": int(T),
         "effective_n": round(T / h, 2),
     }
+
+
+def holm_bonferroni(p_values: List[float]) -> List[float]:
+    """Holm-Bonferroni step-down family-wise error rate (FWER) adjusted p-values."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    order = np.argsort(p_values)
+    adj = np.ones(m, dtype=float)
+    running_max = 0.0
+    for rank, idx in enumerate(order):
+        val = min(1.0, float(p_values[idx]) * (m - rank))
+        running_max = max(running_max, val)
+        adj[idx] = running_max
+    return [round(float(x), 5) for x in adj]
+
+
+def benjamini_hochberg(p_values: List[float]) -> List[float]:
+    """Benjamini-Hochberg false discovery rate (FDR) adjusted q-values."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    order = np.argsort(p_values)
+    adj = np.ones(m, dtype=float)
+    running_min = 1.0
+    for rank in range(m - 1, -1, -1):
+        idx = order[rank]
+        val = min(1.0, float(p_values[idx]) * m / (rank + 1.0))
+        running_min = min(running_min, val)
+        adj[idx] = running_min
+    return [round(float(x), 5) for x in adj]

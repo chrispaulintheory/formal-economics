@@ -14,12 +14,14 @@ step "1. Offline data validation & leak-free quarterly panel preparation"
 $PY "$M4/scripts/prepare_data.py" >/dev/null
 echo "Data validation & accounting checks PASSED (6 economies + 52 ALFRED vintages + SPF)"
 
-step "2. Milestone 4 core pytest suite (24 models, 5 defect filters, zero-leakage, SPF guard, 5 synthetic worlds)"
-$PT -v "$M4/tests/test_m4_core.py"
+step "2. Milestone 4 core & post-review revision pytest suites"
+$PY "$M4/scripts/run_multiple_testing.py" >/dev/null
+$PT -v "$M4/tests/test_m4_core.py" "$M4/tests/test_m4_review_revisions.py"
 
-step "3. Verify all frozen configs, machine-readable results, and 9 required reports exist"
+step "3. Verify all frozen configs, machine-readable results, and required reports exist"
 for f in \
   MILESTONE_3_REVIEW_RESOLUTION.md \
+  MILESTONE_4_REVIEW_RESOLUTION.md \
   EMPIRICAL_DATA_AND_MEASUREMENT.md \
   EXPERIMENTAL_PROTOCOL.md \
   MECHANISM_LIBRARY_AND_MODEL_COMPILER.md \
@@ -37,6 +39,7 @@ for f in \
   results/dev_validation_pre2020.json \
   results/tournament_us_results.json \
   results/ablation_us_results.json \
+  results/multiple_testing_summary.json \
   results/measurement_sensitivity_us.json \
   results/tournament_cross_country_results.json \
   results/discovery_results.json \

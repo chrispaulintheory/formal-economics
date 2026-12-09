@@ -1,22 +1,25 @@
-# Model Tournament Results (Retrospective Out-of-Sample Evaluation, 2020–2025)
+# Model Tournament Results (Retrospective Out-of-Sample Evaluation, 2020–2025) *(Revised Post-Review)*
 
 **Protocol Reference:** Strictly executed under frozen [EXPERIMENTAL_PROTOCOL.md](file:///Volumes/projects/formal_economics/research/milestone-4/EXPERIMENTAL_PROTOCOL.md) (committed at **`b350886`** *before* any 2020–2025 evaluation ran).  
 **Epistemic Classification:** **Retrospective out-of-sample evaluation** (NOT prospective validation).  
+**Post-Review Resolution Register:** [MILESTONE_4_REVIEW_RESOLUTION.md](file:///Volumes/projects/formal_economics/research/milestone-4/MILESTONE_4_REVIEW_RESOLUTION.md)  
 **Machine-Readable Results:**
 - [tournament_us_results.json](file:///Volumes/projects/formal_economics/research/milestone-4/results/tournament_us_results.json)
 - [ablation_us_results.json](file:///Volumes/projects/formal_economics/research/milestone-4/results/ablation_us_results.json)
+- [multiple_testing_summary.json](file:///Volumes/projects/formal_economics/research/milestone-4/results/multiple_testing_summary.json) *(added post-review)*
 - [measurement_sensitivity_us.json](file:///Volumes/projects/formal_economics/research/milestone-4/results/measurement_sensitivity_us.json)
 - [tournament_cross_country_results.json](file:///Volumes/projects/formal_economics/research/milestone-4/results/tournament_cross_country_results.json)
 
 ---
 
-## 1. Executive Summary of Empirical Findings
+## 1. Executive Summary of Empirical Findings *(Revised Post-Review)*
 
-1. **Unconditional ex-ante forecasting (US `2020Q1–2025Q4`):** **No structural model statistically beat serious benchmarks.** Philadelphia Fed `SPF` dominated 1-quarter ahead (`1.701` RMSE vs `2.35–2.72` for structural models). At 4 quarters ahead, `T05_FTPL_Inspired_Core` (`2.271`) and `S06_Fiscal_Valuation_FTPL` (`2.300`) narrowly edged out `SPF` (`2.328`) and `AR(4)` (`2.697`) / `RW-AO` (`2.767`) in point RMSE, **but NONE of these differences are statistically significant** under overlapping-horizon HAC-HLN Diebold–Mariano tests ($p = 0.64$ vs SPF, $p = 0.22$ vs AR4, $p = 0.38$ vs RW-AO; effective $N_{\text{eff}} = 6.0$ at $h=4$). Crucially, with **fixed pre-2020 parameters**, $\hat{\phi}_{\text{ftpl}} = 0.000$ and `T05` (`2.615`) tied the null inertial model (`2.623`) — its expanding-window US gain came entirely from post-2020 regime adaptation on a single shock episode.
-2. **Structural composition vs. conventional OLS regression:** Unconditionally in the US, `T02_Conventional_NK_Supply` (`2.678`) did **not** beat the simple single-equation OLS Phillips curve `B05_Simple_Phillips_Curve` (`2.634`, DM $p = 0.884$). Across the 6-economy panel unconditionally, structural models (`H01` = `2.501`, `T02` = `2.538`) modestly beat `B05` (`2.634`), `AR(4)` (`2.587`), `RW-AO` (`2.787`), and `VAR(2)` (`2.903`) primarily because bounded parameter restrictions and target anchoring prevented the overshooting that hurt unconstrained `VAR(2)` and `RW` during the 2023–2024 disinflation.
-3. **Conditional mechanism validity (given realized oil, import/FX, and primary fiscal paths):** **`M3_ENERGY_IMPORT_SUPPLY`** was overwhelmingly the strongest, most cross-country robust predictive mechanism (`+14.6%` US LOMO 4Q gain; cutting 6-country mean 4Q RMSE from `2.586` null `S01` to `2.301` in `H08` and `2.332` in `H01`), followed by **`M5_EXPECTATIONS_ANCHORED`** (`+5.6%` US conditional LOMO). By contrast, **`M2_CAPACITY_NONLINEAR`** (`0.00%` LOMO, slightly harmful vs linear `T02` at $p = 0.005$–$0.011$), **`M6_FISCAL_TRANSFER_DEMAND`** (`+0.8%` conditional, $p = 0.15$), and **`M8` private credit** (`+0.01%`) added negligible or negative predictive value. **`M7_FISCAL_VALUATION_FTPL`** helped US expanding-window forecasts (`+3.6%` unconditional LOMO, $p = 0.027$; `+3.4%` conditional, $p = 0.13$) but **failed to generalize across the 6-country panel** (`T06` = `2.360` vs `T02` = `2.350`).
-4. **Measurement sensitivity flips winners:** Switching from Headline CPI to Core CPI, Headline PCE, or Core PCE caused **simple Random Walk (`1.308` Core PCE, `1.783` PCE) and AR(4) (`1.662` Core CPI) to beat every structural model**. Conversely, replacing latent unemployment slack (`u_gap`) with directly observable Industrial Capacity Utilization (`TCU`) improved every single structural model on US CPI (`H08`: `2.581 → 2.413`).
-5. **Common global shock limits effective cross-country independence:** Across our 6 economies during `2020–2025`, mean pairwise inflation correlation surged from `0.354` (pre-2020) to `0.587` (`PC1 = 67.3%`), reducing the 6 economies to only **`2.06` effective independent experiments**.
+1. **Strongest defensible result (negative):** Over `2020Q1–2025Q4`, none of the 24 structurally composed models significantly outperformed professional forecasters (`SPF`) or simple statistical benchmarks unconditionally in the US or across the 6-country panel. **Zero of `583` reported US DM tests (`0 / 567` distinct model-vs-benchmark pairs) survive Holm–Bonferroni or Benjamini–Hochberg multiple-testing correction at `< 0.10`** (min BH $q = 0.28$; even within the narrow 8-test LOMO 4Q unconditional family, `M7` has BH/Holm = `0.213`).
+2. **Matched statistical twins beat or match structural composition (`STRUCTURAL_MODEL_AND_MECHANISM_AUDIT.md` §4):** Plain OLS and same-bounds Ridge regressions using the **exact same variables and lags** performed as well as structural models unconditionally (`T02` `2.678` vs OLS twin `2.614`, $p=0.55$; `H01` `2.552` vs OLS `2.454`, $p=0.40$; `S01` `2.531` vs `AR(1)` `2.544`) and **beat them by 12–17% conditionally** (`T02` `2.125` vs OLS `1.816`; `H01` `2.065` vs OLS `1.714`). Structural composition added zero forecasting value over matched regressions.
+3. **US FTPL (`M7`) signal is NOT mechanism-specific (`DATA_AND_MEASUREMENT_AUDIT.md` §3.3, `STRUCTURAL_MODEL_AND_MECHANISM_AUDIT.md` §6):** While `T05` (`2.271`) and `S06` (`2.300`) achieved the lowest raw US 4Q point RMSE in expanding unconditional runs, (a) unconstrained pre-2020 $\hat{\phi} = -0.053$ (masked by lower bound `0`), (b) **shifting every fiscal input 4 quarters late (timing placebo) still produces ~3.5% gain with $\hat{\phi} \approx 0.144$**, (c) plain lagged-proxy OLS (`2.401`) is indistinguishable ($p = 0.49$), (d) LOMO `p = 0.027` fails multiple-testing correction (8-test LOMO BH $q = 0.213$, full-family BH $q \ge 0.28$), and (e) in independent blind world `F2`, the engine falsely named `FISCAL_VALUATION` in `7/8` runs when deficits were a non-causal proxy. The signal reflects *"a large fiscal event preceded US inflation in 2020–2022"*, not evidence for FTPL valuation.
+4. **Conditional US `M3` gain = value of perfect oil foresight; `M2`/`M6`/`M8` were INERT (not tested):** Conditional US `M3` (`+14.6%` LOMO, raw $p=0.36$) requires **known future oil and import prices** (unconditionally, `M3` is harmful at `-11.4%`). Mechanisms `M2`, `M6`, and `M8` were pinned near zero by estimator bounds/penalties (`C5`)—they are **inert / not tested**, NOT rejected by the data.
+5. **Cross-country conditional and LOCO fiscal claims WITHDRAWN (`DATA_AND_MEASUREMENT_AUDIT.md` §3.2):** Because the cross-country panel inferred `primary_surplus_gdp` from BIS market-value debt, same-quarter CPI, and real GDP growth (causing UK swings from `+58%` to `-85%` of GDP), conditional cross-country and LOCO runs **leaked realized future inflation** through the fiscal input. All cross-country conditional and LOCO fiscal rankings are withdrawn. Unconditionally across the 6 economies, eight models lie within `2.537–2.538` (well inside Monte Carlo noise `~0.02` RMSE) and nothing distinguishes the schools.
+6. **Measurement sensitivity & benchmark caveats:** Switching from Headline CPI to Core CPI, Headline PCE, or Core PCE caused simple Random Walk (`1.308` Core PCE, `1.783` PCE) and `AR(4)` (`1.662` Core CPI) to beat every structural model. Note also that `B07_SPF` at `h=1` is a mid-quarter nowcast with a half-quarter information advantage and hard-coded SDs (`1.2`/`0.9`), that fixed-regime benchmarks suffered a stale-origin bug (`VAR` `3.200` withdrawn), and that the earlier ALFRED real-time vs revised PCE comparison scored different targets (withdrawn as a ranking).
 
 ---
 
@@ -62,7 +65,7 @@
 | `H08_Full_Composite_8Mech` | 2.752 | 2.593 | 2.632 | $\hat{\psi}$ rose `0.576 → 0.802`; $\hat{\phi}_{\text{ftpl}}$ `0.000 → 0.121`; $\hat{\beta}_{\text{oil}}$ rock-solid `0.025 → 0.026` |
 | `T02_Conventional_NK_Supply` | 2.731 | 2.678 | 2.748 | $\hat{\beta}_{\text{oil}}$ ultra-stable (`0.0250 → 0.0264`); $\hat{\kappa}_{\text{lin}}$ fell `0.116 → 0.035` |
 | `S01_Core_Accounting_Inertial` | 2.623 | 2.531 | 2.585 | Baseline target-reverting inertia |
-| `B06_VAR2_Macro` | 3.200 | 2.774 | 2.774 | Unregularized VAR severely unstable when frozen pre-2020 (`3.200`!) |
+| `B06_VAR2_Macro` | ~~3.200~~ *(withdrawn: stale 2019Q4 benchmark starting-point bug in fixed regime)* | 2.774 | 2.774 | Fixed-regime benchmarks did not update lags past 2019Q4; excluded from inference |
 
 ---
 
@@ -100,12 +103,17 @@
 | `M8_MONETARY_CREDIT` | +0.000 | +0.00% | 0.461 | +0.000 | +0.01% | 0.406 | Private credit/debt-service channel adds zero incremental inflation accuracy |
 | `M2_CAPACITY_NONLINEAR` | +0.000 | +0.00% | 0.328 | +0.000 | +0.00% | 0.514 | $\hat{\kappa}_{\text{nl}} \approx 0$; fails to improve over linear PC |
 
-### 4.2 Five Frozen Pairwise DM Tests (US 4Q RMSE)
-- `H02` vs `T02` (value of `M2` convexity): **Worse** unconditionally (`2.684` vs `2.678`, DM $= +3.14, p = 0.0046$) and conditionally (`2.139` vs `2.125`, DM $= +2.78, p = 0.0107$).
-- `H03` vs `T02` (value of `M6` SFC fiscal demand): Statistically indistinguishable (`2.675` vs `2.678`, $p = 0.541$; conditional `2.118` vs `2.125`, $p = 0.323$).
-- `T06` vs `T02` (value of `M7` FTPL valuation): Modest US point gain, not significant (`2.583` vs `2.678`, $p = 0.131$; conditional `2.083` vs `2.125`, $p = 0.428$).
-- `H09` vs `T02` (direct `MICH` survey vs adaptive expectations): Modest point gain, not significant (`2.584` vs `2.678`, $p = 0.381$; conditional `2.093` vs `2.125`, $p = 0.848$).
-- `T02` vs `B05` (structural composition vs single-equation OLS): Statistically indistinguishable (`2.678` vs `2.634`, DM $= +0.15, p = 0.884$).
+### 4.2 Five Frozen Pairwise DM Tests & Multiple-Testing Audit (`results/multiple_testing_summary.json`)
+- **Multiple-Testing Summary (US `2020–2025`, excluding stale fixed-regime benchmarks):**
+  - Full US DM family (`m = 583` all stored entries / `m = 567` distinct model-vs-benchmark pairs): `82` raw $p < 0.05$, `110` raw $p < 0.10$, **`0` Holm-adjusted $p < 0.10$** (`min = 0.991` / `0.964`), **`0` BH-adjusted $q < 0.10$** (`min = 0.280` / `0.272`).
+  - Narrow 8-test LOMO 4Q unconditional family (`m = 8`): **`0` survive Holm or BH `< 0.10`** (`M7` raw $p = 0.0266 \to$ Holm/BH $= 0.2128$).
+  - Narrow 8-test LOMO 4Q conditional family (`m = 8`): **`0` survive** (min BH $q = 0.423$).
+- **Five Pre-Specified Pairwise Tests (US 4Q RMSE; note Monte Carlo noise is `~0.02` RMSE):**
+  - `H02` vs `T02` (`M2` convexity): `2.684` vs `2.678` (raw DM $p = 0.0046$, $|\Delta\text{RMSE}| = 0.006$ **below Monte Carlo noise `~0.02`** — relabeled **numerically identical / economically nil**, as `M2` is inert on its bound!).
+  - `H03` vs `T02` (`M6` SFC fiscal demand): `2.675` vs `2.678` ($p = 0.541$; conditional `2.118` vs `2.125`, $p = 0.323$; `M6` inert).
+  - `T06` vs `T02` (`M7` FTPL valuation): `2.583` vs `2.678` ($p = 0.131$; conditional `2.083` vs `2.125`, $p = 0.428$).
+  - `H09` vs `T02` (`MICH` survey vs adaptive): `2.584` vs `2.678` ($p = 0.381$; conditional `2.093` vs `2.125`, $p = 0.848$).
+  - `T02` vs `B05` (structural vs OLS): `2.678` vs `2.634` ($p = 0.884$). Matched OLS twin with identical variables scores `2.614` uncond and `1.816` cond (beating `T02` `2.125` by `15%`).
 
 ---
 
@@ -115,32 +123,32 @@
 |---|---|---|
 | **Inflation Target Choice** | Headline CPI: structural (`2.52–2.58`) beats `RW-AO` (`2.77`) & `AR4` (`2.70`). **Core CPI:** `AR4` (`1.662`) & `RW-AO` (`1.734`) beat all structural models (`1.787+`). **Headline PCE:** `RW` (`1.783`) beats all structural (`2.052+`). **Core PCE:** `RW` (`1.308`) & `RW-AO` (`1.496`) beat all structural (`1.580+`). | **Winners are highly target-sensitive:** simple persistence dominates smooth core/PCE inflation! |
 | **Capacity / Slack Measure** | Switching `u_gap` → `y_gap_hamilton` → observable `cap_util_gap` (`TCU`) improved **every** structural model: `H08` `2.581 → 2.490 → 2.413`; `T04` `2.540 → 2.531 → 2.435`; `T06` `2.564 → 2.482 → 2.449`; `T02` `2.659 → 2.565 → 2.525`. | Observable industrial capacity (`TCU`) outperformed latent unemployment NAIRU across the board. |
-| **ALFRED Real-Time vs. Revised PCE (`2019Q4–2024Q4`)** | Every structural model scored **`0.13–0.21 pp` LOWER RMSE** on real-time ALFRED first-release PCE than latest-revised PCE (`T06`: `2.026` RT vs `2.230` rev; `H08`: `2.033` RT vs `2.240` rev). | Post-2021 NIPA upward revisions systematically inflate revised-data forecast errors relative to true real-time performance. |
+| **ALFRED Real-Time vs. Revised PCE (`2019Q4–2024Q4`)** | ~~Real-time models scored `0.13–0.21 pp` lower RMSE~~ *(**withdrawn as a ranking**: real-time runs were scored against first-release PCE while revised runs were scored against revised PCE—different targets cannot be ranked).* | Demonstrates why vintage tracking matters, but does not establish superior real-time accuracy. |
 
 ---
 
-## 6. Cross-Country 6-Economy Generalization, Institutional Regimes & Common-Shock Control
+## 6. Cross-Country 6-Economy Panel & Common-Shock Control *(Conditional & LOCO Claims WITHDRAWN)*
+
+> [!CAUTION]
+> **WITHDRAWAL OF CROSS-COUNTRY CONDITIONAL & LOCO FISCAL RESULTS ([DATA_AND_MEASUREMENT_AUDIT.md](file:///Volumes/projects/formal_economics/research/reviews/milestone-4/DATA_AND_MEASUREMENT_AUDIT.md) §3.2):**
+> In the 6-country harmonized panel, `primary_surplus_gdp` was computed from BIS market-value debt, same-quarter CPI, and real GDP growth (`s_prim = 4 * [b_{t-1}(1+i/400)/((1+g/400)(1+pi/400)) - b_t]`). That series is not a fiscal variable (UK swings `+58%` to `-85%` of GDP in 2020) and **leaks realized future inflation** into every conditional cross-country run and into the LOCO transfer experiment (which ran conditionally). **All cross-country conditional and LOCO fiscal rankings are therefore withdrawn** pending replacement with cash-flow OECD/IMF primary balances in Milestone 5.
 
 ### 6.1 Common Global Shock Control (`1999–2019` vs. `2020–2025`)
-- **Pre-2020 (`1999Q1–2019Q4`, $N=84$):** Mean pairwise inflation correlation = `0.354`, PC1 variance share = `48.1%`, effective independent economies $M_{\text{eff}} = \mathbf{3.37} / 6$.
-- **Inflation Surge (`2020Q1–2025Q4`, $N=24$):** Mean pairwise correlation = **`0.587`** (max `0.902`), PC1 variance share = **`67.3%`**, effective independent economies $M_{\text{eff}} = \mathbf{2.06} / 6$.
-- **Conclusion:** The 2020–2025 cross-country panel represents roughly **two** effective independent macro experiments, not six.
+- **Pre-2020 (`1999Q1–2019Q4`, $N=84$):** Mean pairwise inflation correlation = `0.354`, PC1 variance share = `48.1%`, eigenvalue participation ratio = `3.37` *(descriptive comovement index, not an inferential sample size)*.
+- **Inflation Surge (`2020Q1–2025Q4`, $N=24$):** Mean pairwise correlation = **`0.587`** (max `0.902`), PC1 variance share = **`67.3%`**, participation ratio = `2.06`.
+- **Conclusion:** For evaluating fiscal or global-shock mechanisms, the 2020–2025 cross-country panel represents roughly **one** common global inflation episode observed across six correlated series (and `EA` is a monetary union, not a sovereign fiscal unit).
 
-### 6.2 Cross-Country 4Q RMSE Across All 6 Economies (Harmonized BIS CPI Panel)
+### 6.2 Cross-Country 4Q Unconditional RMSE Across All 6 Economies (Harmonized BIS CPI Panel)
+*(Conditional columns withdrawn due to debt-implied surplus inflation leak. Note Monte Carlo noise is `~0.02` RMSE; eight structural models cluster within `2.537–2.538` and nothing in the cross-country unconditional panel separates the economic schools.)*
 
-| Economy | Regime | Uncond Best Model (4Q) | `RW-AO` | `AR(4)` | Cond Best Model (4Q) | Cond `T02` | Cond `T06` (+FTPL) | Cond `S01` (Null) |
-|---|---|---|---:|---:|---|---:|---:|---:|
-| `US` | `sovereign_fiat` | `S05_Wage_Conflict` (`2.236`) | 2.801 | 2.511 | `H08_Full_Composite` (**1.764**) | 1.895 | 1.895 | 2.531 |
-| `GBR` | `sovereign_fiat` | `T04_MMT_SFC_Full` (`3.135`) | 3.901 | 3.451 | `S04_Supply_Energy` (**3.062**) | 3.564 | 3.563 | 3.541 |
-| `EA` | **`monetary_union`** | `B05_Simple_PC` (`2.726`) | 3.391 | 3.038 | `T02_Conv_NK_Supply` (**2.679**) | 2.679 | 2.696 | 2.901 |
-| `CAN` | `sovereign_fiat` | `H01_Supply_Exp` (`2.296`) | 2.545 | 2.512 | `H01_Supply_Exp` (**1.963**) | 2.006 | 2.023 | 2.412 |
-| `AUS` | `sovereign_fiat` | `T06_FTPL_Sticky` (`2.168`) | 2.451 | 2.242 | `H08_Full_Composite` (**2.008**) | 2.064 | 2.086 | 2.311 |
-| `JPN` | `sovereign_fiat` (ZLB) | `B01b_RW_AO` (`1.630`) | **1.630** | 1.766 | `H08_Full_Composite` (**1.829**) | 1.894 | 1.894 | 2.060 |
-| **All-6 Mean** | — | **`H01_Supply_Exp` (`2.501`)** | `2.787` | `2.587` | **`H08_Full_Composite` (`2.301`)** | `2.350` | `2.360` | `2.586` |
-| **Sovereign-5 Mean** | `sovereign_fiat` | **`H01_Supply_Exp` (`2.443`)** | `2.666` | `2.496` | **`H08_Full_Composite` (`2.222`)** | `2.285` | `2.292` | `2.523` |
+| Economy | Regime | Uncond Best Model (4Q) | `H01` (`2.501` avg) | `T02` (`2.538` avg) | `S01` Null (`2.566` avg) | `RW-AO` (`2.787` avg) | `AR(4)` (`2.587` avg) |
+|---|---|---|---:|---:|---:|---:|---:|
+| `US` | `sovereign_fiat` | `S05_Wage_Conflict` (`2.236`) | 2.375 | 2.539 | 2.378 | 2.801 | 2.511 |
+| `GBR` | `sovereign_fiat` | `T04_MMT_SFC_Full` (`3.135`) | 3.553 | 3.553 | 3.230 | 3.901 | 3.451 |
+| `EA` | **`monetary_union`** | `B05_Simple_PC` (`2.726`) | 2.793 | 2.784 | 2.878 | 3.391 | 3.038 |
+| `CAN` | `sovereign_fiat` | `H01_Supply_Exp` (`2.296`) | 2.296 | 2.381 | 2.351 | 2.545 | 2.512 |
+| `AUS` | `sovereign_fiat` | `T06_FTPL_Sticky` (`2.168`) | 2.179 | 2.179 | 2.283 | 2.451 | 2.242 |
+| `JPN` | `sovereign_fiat` (ZLB) | `B01b_RW_AO` (`1.630`) | 1.810 | 1.794 | 2.278 | **1.630** | 1.766 |
+| **All-6 Mean** | — | **`H01_Supply_Exp` (`2.501`)** | **2.501** | `2.538` | `2.566` | `2.787` | `2.587` |
 
-### 6.3 Leave-One-Country-Out (LOCO) Cross-Economy Parameter Transfer (4Q Conditional RMSE)
-Estimating structural parameters on the **other 5 economies pre-2020** and transferring them to the held-out 6th economy (retaining only the target country's own pre-2020 steady-state baselines):
-- **Japan (`JPN`):** Foreign parameters **dramatically IMPROVED** forecasts (`-21.0%` to `-41.8%` RMSE reduction; `T02`: `2.202 → 1.732`) because Japan's pre-2020 deflationary ZLB sample lacked inflation-surge variation while foreign economies taught normal energy/slack pass-through!
-- **Canada (`CAN`) & Euro Area (`EA`):** Clean transfer (`CAN`: `-3.9%` to `-4.6%` improvement; `EA`: `+0.8%` parity).
-- **United States (`US`, `+16.9%`), Australia (`AUS`, `+13.1%`), UK (`GBR`, `+4.2%`):** Own-country estimation beat foreign pooling, confirming that while energy/expectations mechanisms are cross-country robust, **parameter magnitudes are NOT universal across economies**.
+*(Spread between best structural model `H01` `2.501` and null `S01` `2.566` is only `0.065` RMSE (~2.5%), driven largely by hard-coded 2% target shrinkage in `pi_exp_adaptive` (`C6`). Section 6.3 LOCO conditional transfer claims are withdrawn due to the cross-country debt-implied surplus leak.)*

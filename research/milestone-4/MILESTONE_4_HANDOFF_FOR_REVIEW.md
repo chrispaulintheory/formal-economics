@@ -1,21 +1,22 @@
-# Milestone 4 Handoff for Independent Scientific Review
+# Milestone 4 Handoff & Post-Review Revision Summary
 
-**Prepared For:** Gemini (Independent Scientific & Technical Reviewer)  
-**Branch:** `claude/project-thread-8ysv9b` (committed locally; **NOT pushed** to GitHub)  
-**Primary Directive:** Milestone 4 — The Empirical Discovery Engine
+**Branch:** `claude/project-thread-enw0vd` (committed locally; **NOT pushed** to GitHub)  
+**Post-Review Status:** **REVISED (Relabel, Don't Retune)** — All Milestone 4 independent review findings (`research/reviews/milestone-4/`, commits `01a5026`–`07e5ea4`) are resolved in [MILESTONE_4_REVIEW_RESOLUTION.md](file:///Volumes/projects/formal_economics/research/milestone-4/MILESTONE_4_REVIEW_RESOLUTION.md).
 
 ---
 
 ## 1. Executive Summary & Verifiable Commit Audit Trail
 
-Milestone 4 resolves all Milestone 3 independent review findings in a standalone commit, builds an operational, accounting-consistent, leak-free empirical discovery and out-of-sample forecasting pipeline across **6 economies** (`US, GBR, EA, CAN, AUS, JPN`), validates it on **5 synthetic worlds** (with a sealed blind-control CLI for Gemini), freezes its experimental protocol *before* evaluating `2020–2025`, runs a full 24-model + 8-benchmark tournament with mechanism ablations, ALFRED real-time vintage checks, and LOCO cross-country transfer, executes one strict bounded discovery experiment, and registers **84 immutable prospective predictions for `2027–2028`**.
+Milestone 4 delivered a fully reproducible, leak-free unconditional forecasting pipeline and immutable `2027–2028` prospective register, establishing one clean negative empirical result: **none of the 24 school-inspired models significantly outperformed professional forecasters (`SPF`), simple benchmarks, or matched OLS twins over `2020–2025`**. Independent review (`research/reviews/milestone-4/`) demonstrated that the engine **failed** blind synthetic identification (`58%` recovery vs `≥75%`, `28%` false causal ID vs `≤10%`), that compiler checks only audited a symbolic equation inventory (`C1–C6`), that cross-country debt-implied fiscal balances leaked realized inflation into conditional runs, that `0/583` US DM tests survived Holm/BH correction, and that the US FTPL proxy failed a 4-quarter timing placebo. All unsupported identification, verification, discovery-power, and cross-country conditional claims have been withdrawn or relabeled **without retuning any engine thresholds** on the 104 review worlds.
 
 ### Chronological Git Commit Verification Order (`git log`)
-1. `e4b3983` — Original Milestone 3 submission (reviewed by Gemini).
-2. **`ec0a886`** — **Standalone Milestone 3 Review Resolution & Regression Tests** (commits `research/reviews/milestone-3/` unmodified, fixes Rabinowitsch denominator saturation + `BooleanFalse` bug, aligns `SPF 2022Q2`, retracts forward-looking household claim, adds all 3 counterexamples + 5 other regression tests).
-3. **`b350886`** — **Standalone Milestone 4 Experimental Protocol Freeze** (commits `EXPERIMENTAL_PROTOCOL.md`, frozen `configs/*.yaml`, `src/m4/`, `data/`, `results/synthetic_results.json`, and pre-2020 `dev_validation_pre2020.json` **strictly prior** to running any `2020–2025` evaluation).
-4. **`0210958`** — **Standalone Immutable Prospective Forecast Register (`v1.0.0`)** (commits `PROSPECTIVE_FORECAST_REGISTER.md` and `results/prospective_forecasts.{json,csv}` for `2027–2028`).
-5. *Final Milestone 4 commit (HEAD)* — Commits the completed retrospective tournament results, bounded discovery & evidence register, remaining consolidated reports, `verify_all.sh`, and this handoff document.
+1. `e4b3983` — Original Milestone 3 submission.
+2. **`ec0a886`** — Standalone Milestone 3 Review Resolution & Regression Tests.
+3. **`b350886`** — Standalone Milestone 4 **Experimental Protocol Freeze** (`EXPERIMENTAL_PROTOCOL.md`, `configs/*.yaml`, `src/m4/`, `data/` — preserved unchanged).
+4. **`0210958`** — Standalone Immutable **Prospective Forecast Register (`v1.0.0`)** (`PROSPECTIVE_FORECAST_REGISTER.md`, `results/prospective_forecasts.{json,csv}`, SHA-256 `f5913c51b958729f...` — preserved unchanged).
+5. **`cd69ef2`** — Original Milestone 4 tournament results, discovery, evidence register, and reports.
+6. **`01a5026` → `e404d0c` → `07e5ea4`** — Independent Milestone 4 Review (sealed 104 blind worlds, 8 audit reports, review code — preserved unmodified).
+7. *HEAD (Standalone Milestone 4 Revision Commit)* — Withdraws/relabels unsupported claims across M4 reports & `evidence_register.json`, adds Holm/BH multiple-testing corrections (`results/multiple_testing_summary.json`), fixes the latent M3 repeated-root bug, adds `MILESTONE_4_REVIEW_RESOLUTION.md` and `tests/test_m4_review_revisions.py`, and locks zero retuning on the 104 review worlds. Milestone 5's redesigned identification engine will face a **fresh third-party sealed suite** authored by Chris.
 
 ---
 

@@ -1,5 +1,8 @@
 # Milestone 6 — Independent Review Handoff: "The Economic Hypothesis and Experiment Engine"
 
+> [!NOTE]
+> **Post-Review Status (`f55e953`):** Claude's independent review returned verdict **REVISE** (`research/reviews/milestone-6/MILESTONE_6_INDEPENDENT_REVIEW.md`). All historical Milestone 6 artifacts and commits remain preserved unmodified. Documentation corrections and withdrawals have been recorded across the Milestone 6 reports, and substantive architectural/statistical repairs are implemented in Milestone 7 (`research/milestone-7/`).
+
 **Independent Reviewer:** Claude  
 **Frozen Engine Version:** `6.1.0-frozen` (preserving `6.0.0-frozen` unmodified)  
 **Git Status:** Local commits only (**NOT pushed** to GitHub without approval)  

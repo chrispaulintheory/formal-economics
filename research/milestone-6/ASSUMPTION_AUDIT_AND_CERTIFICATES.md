@@ -1,5 +1,15 @@
 # Milestone 6 — Assumption Epistemology, Dependency Graph, Substantive Certificates, and Assumption-Testing Engine
 
+> [!WARNING]
+> **Independent Review Correction Notice (Milestone 7, post-review `f55e953`):**
+> Original Milestone 6 code (`research/milestone-6/src/m6/`) is preserved for historical reproducibility. Per Claude's independent audit (`ASSUMPTION_AND_CERTIFICATE_AUDIT.md`, `SEALED_BLIND_VALIDATION_RESULTS.md`), the following implementation defects were identified and are repaired in Milestone 7 (`research/milestone-7/src/m7/`):
+> 1. **Vacuous Z3 check (WITHDRAWN as "graph-specific proof"):** `_graph_specific_linear_z3_check` solved a graph-independent tautology (`pi1=pi2=c, b1*pi1=b2*pi2=d, b1!=b2`) that returned UNSAT for every graph; only the graphical NetworkX checks were substantive.
+> 2. **Supplied graph marked verified:** `engine.py` set `A_GRAPH_SPEC_VALID` to `FORMALLY_ESTABLISHED` ("verified") whenever conditional graphical identification passed, even for wrong graphs omitting `Z -> Y`.
+> 3. **Descriptive-only dependency graph & truncation bug:** Causal verdicts did not consult `AssumptionDependencyGraph`, and `max_sets=32` truncation silently corrupted `essential_assumptions_all_paths`.
+> 4. **Control-variable `.shift(1)` lag defect:** Backdoor, IV, and intervention estimators lagged controls by 1 period, producing severe bias on contemporaneous confounders (T1: mean `1.02` vs. true `0.30`, `0%` CI coverage).
+> 5. **Misclassified contradictions & multiplicity:** Weak valid IVs (`F < 10`), classical measurement error (`r < 0.60`), and simultaneous feedback with a valid shifter were labeled `EMPIRICALLY_CONTRADICTED`; single failures were irreversible; up to ~12 tests ran at `α = 0.01` without multiplicity control or power reporting.
+> 6. **Data-dependent TOST margin:** When `sesoi_raw` was omitted, `delta = 0.10 * sd(y)/sd(x)` depended on sample variances.
+
 **Core Code:**
 - [epistemology.py](file:///Volumes/projects/formal_economics/research/milestone-6/src/m6/assumptions/epistemology.py)
 - [dependency_graph.py](file:///Volumes/projects/formal_economics/research/milestone-6/src/m6/assumptions/dependency_graph.py)

@@ -1,5 +1,13 @@
 # Milestone 6 — Controlled Synthetic Evaluation & Experiment-Design Results
 
+> [!WARNING]
+> **Independent Review Reconciliation & Crossover Notice (Milestone 7, post-review `f55e953`):**
+> Original Milestone 6 JSON outputs (`v6.0.0` and `v6.1.0`) are preserved unmodified. Per Claude's independent review (`MILESTONE_5_RESOLUTION_AND_PROTOCOL_AUDIT.md`, `SEALED_BLIND_VALIDATION_RESULTS.md`):
+> 1. **Crossover attribution (`11/16 → 14/16`):** A full 2×2×2 crossover (`{engine v600, v610} × {generator v600, v610} × {seeds v600, v610}`) established that **scenario-generator changes alone** accounted for `+4` criteria (`11 → 15` holding engine and seeds at `v600`), while engine changes contributed `+1` or `0`. The `11 → 14` jump reflects changes to the evaluation environment, NOT a genuine leap in engine capability.
+> 2. **Scenario `C2` defect & answer leakage in `D1`:** Replacing `C2`'s persistent AR(1) confounder (which `v6.0.0` detected 8/15) with an undetectable iid confounder caused the engine to issue biased `NONZERO` verdicts 14/15 while scoring them as "honest boundary" passes. Scenario `D1` also passed `observationally_equivalent_rivals` explicitly, and criterion 10's "oracle" was a developer label (`oracle_best_option_id`).
+> 3. **Sealed blind validation failure:** On Claude's fresh sealed suite (`390` audit instances + `120` design worlds), frozen `v6.1.0` passed **10 of 17** rate bars (failing valid ID `72.5%`, CI coverage `74.8%`, valid false-contradiction `27.9%`, violation detection `83.3%`, false outside-library flag `43%`, and assumption-failure confident error `60%`).
+> 4. **Hash-seed reproducibility:** Set/dict iteration depended on `PYTHONHASHSEED`, causing minor leaf-value differences across reruns and between `c3b54be` and `65d51df`.
+
 **Pre-Registered Protocols:**
 - `v6.0.0-frozen` (commit `4fb3f4c`, seeds `6001..6015` / `7001..7012`): [m6_protocol_frozen.yaml](file:///Volumes/projects/formal_economics/research/milestone-6/configs/m6_protocol_frozen.yaml) → [m6_synthetic_evaluation_results_v6_0_0.json](file:///Volumes/projects/formal_economics/research/milestone-6/results/m6_synthetic_evaluation_results_v6_0_0.json) (**preserved unmodified**)
 - `v6.1.0-frozen` (commit `4325f77`, **disjoint** seeds `6101..6115` / `7101..7112`, **identical** 16 acceptance criteria): [m6_protocol_v6_1_0.yaml](file:///Volumes/projects/formal_economics/research/milestone-6/configs/m6_protocol_v6_1_0.yaml) → [m6_synthetic_evaluation_results.json](file:///Volumes/projects/formal_economics/research/milestone-6/results/m6_synthetic_evaluation_results.json)

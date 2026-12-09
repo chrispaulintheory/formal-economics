@@ -1,5 +1,11 @@
 # Milestone 6 — Economic Disagreement, Language Disambiguation, and Future Fiscal Research Design
 
+> [!WARNING]
+> **Independent Review Correction & Withdrawal Notice (Milestone 7, post-review `f55e953`):**
+> Original Milestone 6 outputs (`m6_language_and_fiscal_design.json`) are preserved unmodified. Per Claude's independent review (`research/reviews/milestone-6/ECONOMIC_DISAGREEMENT_AND_FISCAL_DESIGN_AUDIT.md`), two interpretations below are explicitly withdrawn/qualified:
+> 1. **Fiscal BOED design exercise (§2 — WITHDRAWN as empirical confirmation):** Any statement claiming that the BOED exercise *"quantitatively confirms Claude's critique"* of an actual empirical fiscal event study is **withdrawn**. In `fiscal_design_exercise.py`, `H_FTPL_VALUATION` and `H_CAPACITY_DEMAND` were manually assigned identical structural edges from `z_cbo_news` to the deficit (`0.45`) and 1-day breakeven (`0.25`), so the low EIG (`0.11` bits) holds by hand-assigned structure even at high reliability (`0.9`) and `4×` sample size. The only defensible conclusion is narrower: *under the supplied hypothetical model structures and hand-chosen parameters, the proposed observations were not sufficiently discriminating.*
+> 2. **Language disambiguation (§1 — QUALIFIED as manual artifact):** The eight formal readings of *"Rising oil prices caused inflation"* were manually authored, not parsed or discovered automatically. `compare_causal_estimands` checks exact equality on normalized fields and does not resolve variable synonyms (`oil_price` vs `p_oil`) or infer estimands from prose. The 8 readings are preserved as useful manual research artifacts.
+
 **Executable Code:** [disambiguation.py](file:///Volumes/projects/formal_economics/research/milestone-6/src/m6/language/disambiguation.py), [fiscal_design_exercise.py](file:///Volumes/projects/formal_economics/research/milestone-6/src/m6/empirical/fiscal_design_exercise.py), [run_language_and_fiscal_design.py](file:///Volumes/projects/formal_economics/research/milestone-6/scripts/run_language_and_fiscal_design.py)  
 **Machine-Readable Output:** [m6_language_and_fiscal_design.json](file:///Volumes/projects/formal_economics/research/milestone-6/results/m6_language_and_fiscal_design.json)
 

@@ -1,5 +1,14 @@
 # Milestone 6 — Oil-Shock Identification, Published Replication, and Experimental Design
 
+> [!WARNING]
+> **Independent Review Correction & Qualification Notice (Milestone 7, post-review `f55e953`):**
+> Original Milestone 6 outputs (`m6_oil_discrimination_results.json`) are preserved unmodified. Per Claude's independent review (`research/reviews/milestone-6/OIL_SHOCK_REPLICATION_AUDIT.md`), the following claims in this document are explicitly corrected/qualified:
+> 1. **Approximate, not exact, replication:** The Proxy-SVAR(12) uses current-vintage `VARdata.xlsx` (running to `2025M12`), starts in `1975M01` (vs. `1974M01`), and uses a Rademacher wild bootstrap (`400` reps) rather than Känzig's moving-block bootstrap (block `24`, `10,000` reps). The headline results closely match Känzig (2021) qualitatively and approximately (`F_conv = 22.51` vs. `22.67`; peak US IP `-0.93%` to `-0.96%` vs. `-1.0%`; peak CPI `+0.41%` to `+0.42%` vs. `+0.4%`), with inventories and world IP 25–30% smaller due to data revisions and sample start.
+> 2. **Conventional vs. HC1 robust first-stage F:** The statistics reported below as `F = 12.34` (`1975–2017`) and `F = 7.92` (`1975–2025`) are **HC1 heteroskedasticity-robust F statistics** (published robust F = `10.55`), NOT conventional F statistics (which are `22.51` and `20.68`, remaining above `20` in every sample).
+> 3. **Post-2020 weakening sensitivity:** The drop in HC1 robust F to `~8.0` in `1975–2025` is driven largely by high-leverage pandemic months (`2020M03–2021M12`); censoring those months restores HC1 robust F to `11.37`. The `2020–2025` subsample (`F = 1.52`) is too short to be informative.
+> 4. **Hypothetical oil BOED ranking (§4):** The oil supply-vs-demand BOED ranking uses hand-assigned SCM coefficients without empirical estimation (`observational_data=None`) and is strictly a hypothetical design exercise, not derived from an estimated structural model.
+> 5. **Post-registration addition:** The Proxy-SVAR(12) code and `h=0` identity guard were added to `oil_discrimination.py` after the pre-registration commit `c3b54be`.
+
 **Pre-Registered Protocol (Committed at `c3b54be` Prior to Estimation):** [oil_case_protocol_frozen.yaml](file:///Volumes/projects/formal_economics/research/milestone-6/configs/oil_case_protocol_frozen.yaml)  
 **Executable Code:** [oil_discrimination.py](file:///Volumes/projects/formal_economics/research/milestone-6/src/m6/empirical/oil_discrimination.py), [run_oil_discrimination_study.py](file:///Volumes/projects/formal_economics/research/milestone-6/scripts/run_oil_discrimination_study.py)  
 **Data Provenance Manifest:** [m6_oil_data_manifest.json](file:///Volumes/projects/formal_economics/research/milestone-6/data/m6_oil_data_manifest.json)  

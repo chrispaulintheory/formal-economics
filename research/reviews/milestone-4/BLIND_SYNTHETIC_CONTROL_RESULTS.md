@@ -80,7 +80,9 @@ There were no engine errors in 208 runs.
    `MODEL_INADEQUATE` whenever OOS R² < 0.45 (or RMSE > 1.5), and in a white-noise world OOS R² is low
    by construction. The fiscal probe P7 was the top model in 7 of the 16 null worlds. "Model
    inadequate" therefore carries almost no information. It fires on noise (G) as readily as on a
-   real missing mechanism (E high variance).
+   real missing mechanism (E high variance). The developer's transcript shows how this happened. Before the
+   freeze, the agent raised this threshold from 0.35 to 0.45 and added the RMSE > 1.5 rule. It did so
+   right after seeing its own World E score OOS R² = 0.4305 and fail to be flagged (step 220).
 3. **Missing-mechanism detection depends on variance, not structure.** E high variance is detected
    8/8, and the same process at lower variance is detected 0/8. Here OOS R² happens to exceed 0.45
    and the engine abstains.

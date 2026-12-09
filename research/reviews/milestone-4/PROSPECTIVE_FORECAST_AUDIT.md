@@ -19,12 +19,13 @@ research/milestone-4/.venv/bin/python -I research/reviews/milestone-4/review_cod
 * **Provenance wording.** Every record says `repository_commit_at_generation = b350886`. But
   `generate_prospective.py` was **first committed in `0210958`**, so it did not exist at `b350886`.
   The models were frozen at `b350886`. The script that selected which six models to register was not.
-* **Ordering.** The register was generated at 01:20:26 UTC (18:20 MST). The US tournament and
-  cross-country result files had been written at 18:15–18:18 MST. The handoff lists the register
-  (commit 4) before the tournament results (commit 5). That is true of the commits, not of the
-  computation. The choice of the six registered US models (T02, H02, H03, T06, H08, H09) could have
-  been informed by tournament results. Nothing proves that it was, but the protocol does not exclude
-  it. The register is still genuinely prospective for 2027–2028 outcomes, which no one could know.
+* **Ordering.** The register was generated at 01:20:26 UTC (18:20 MST), after the tournament result
+  files had been written (18:15–18:18 MST). However, the developer's transcript, which I read with
+  Chris's permission, shows that `generate_prospective.py`, including the six US models, was written
+  at 01:14:06 UTC. The first tournament output reached the agent at 01:16:54 UTC. **The model
+  selection was therefore blind to the tournament results.** The only later edit added the
+  ragged-edge stock carry-forward, a bug fix made before the commit. The register is genuinely
+  prospective for 2027–2028.
 
 ## 2. Nowcast versus forecast, and the ragged edge
 

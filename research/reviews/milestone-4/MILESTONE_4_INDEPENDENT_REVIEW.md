@@ -57,18 +57,37 @@ The ancestry is linear (`ec0a886 → b350886 → 0210958 → cd69ef2`). **`src/`
 unchanged between `b350886` and `cd69ef2`.** Only scripts, results and reports were added.
 
 **Execution evidence, and what it can and cannot show.** The raw data were fetched at 17:57:54 MST
-(manifest). The `.pyc` files show code executing from about 18:05. The synthetic and
-dev-validation results were written at 18:10–18:11, before the freeze. The tournament scripts
-(`run_us_tournament.py`, `run_cross_country.py`, `run_discovery_and_evidence.py`) were **created at
-18:13:34, after the freeze, and are not part of it**. The tournament result files were written at
-18:15–18:18, and the prospective register was generated at 18:20:26. So the **retrospective
-tournament had been computed before the prospective models were chosen**, although the handoff's
-commit order suggests otherwise. File timestamps and local commits are not independent proof of
-anything. They are consistent with this account, and I found nothing that contradicts it. The
-developer's agent transcripts exist on this machine
-(`~/.gemini/antigravity/brain/…/.system_generated/`). Access to them was denied in this session and
-I did not work around that, so **the execution logs were not inspected**. Chris can grant access if
-a log-level audit is wanted.
+(manifest). The synthetic and dev-validation results were written at 18:10–18:11, before the freeze.
+The tournament scripts (`run_us_tournament.py`, `run_cross_country.py`,
+`run_discovery_and_evidence.py`) were created after the freeze and are not part of it.
+
+With Chris's permission I read the developer's agent transcript
+(`~/.gemini/antigravity/brain/d3aaf5d3-…/.system_generated/logs/transcript_full.jsonl`, 309 steps).
+It agrees with the file timestamps and adds three facts that the repository alone cannot show:
+
+1. **No 2020–2025 evaluation ran before the freeze.** Before `b350886` (step 238, 01:12:16 UTC) the
+   only executions are data preparation, pytest, `run_synthetic.py` and the pre-2020
+   `run_dev_check.py`. The tournament scripts were written at step 240 and launched at step 245
+   (01:13:34 UTC).
+2. **The prospective model list was fixed before tournament results were seen.**
+   `generate_prospective.py`, including its six US models, was written at step 248 (01:14:06 UTC).
+   The first tournament output reached the agent at step 252 (01:16:54 UTC). The only later edit
+   (step 275) added the ragged-edge stock carry-forward, after the agent saw a debt ratio that had
+   reset to about 90%. That is a legitimate bug fix made before the register was committed.
+3. **The identification engine's decision rules were tuned on the developer's own synthetic worlds,
+   before the freeze.** At step 219 the agent saw World D seed 137 falsely "recovered" and World E
+   seed 42 labelled INSUFFICIENT with OOS R² = 0.4305. At step 220 it rewrote
+   `evaluate_world_dataframe` (+64/−42 lines). It raised the inadequacy threshold from
+   **OOS R² < 0.35 to < 0.45**, which sits just above the 0.4305 it had seen. It added
+   **`RMSE > 1.50`**, where its World E RMSEs were 2.3–3.1. And it added the `|r| ≥ 0.85`
+   driver-collinearity rival rule, keyed to `max(0,·)` transforms. These are exactly the rules that
+   make every independent null world "missing mechanism" (BLIND report §4.2). This happened before
+   the freeze, so it is not a protocol violation. But it confirms that the engine's thresholds were
+   fitted to the worlds used to validate it, and that the developer's synthetic "recovery" results
+   are therefore in-sample.
+
+A local transcript is stronger evidence than file timestamps, but it is still a local file and is
+not independently authenticated.
 
 ## 2. Pre-registration (`b350886`)
 
@@ -81,12 +100,12 @@ a log-level audit is wanted.
 | DM procedure | **Yes** | but **no family-wise correction** was pre-registered for LOMO or pairwise tests |
 | Discovery search space and rules | **Yes** | protocol §7. The dev-validation window in code (origins to 2019Q3) differs slightly from the protocol (to 2018Q4). Immaterial. |
 | Run scripts (which regimes, conditioning variables and pairs are actually executed) | **No** | written after the freeze. I compared them with the protocol and found them consistent. No sign of post-evaluation selection. |
-| Choice of the six registered prospective models | **No** | made after the tournament results existed (see the prospective audit) |
+| Choice of the six registered prospective models | **Not in the protocol**, but fixed before results were seen | the transcript shows the list was written before any tournament output arrived (see above) |
 
 **Distinguishing bug fixes from selection.** No code changed after the freeze, so there were no
 post-evaluation bug fixes and no post-evaluation model edits. The pre-registration is therefore
 **substantively honoured** for the retrospective tournament. The weaknesses are what was *not*
-registered: a multiple-testing family, and the prospective model selection.
+registered: a multiple-testing family, and the prospective model selection (which the transcript shows was made blind to results). Separately, the identification thresholds were tuned on the developer's own synthetic worlds before the freeze. That is not a protocol deviation, but it means the synthetic validation is in-sample.
 
 ## 3. Scientific representation problem (section 14)
 

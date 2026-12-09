@@ -382,18 +382,18 @@ def diagnose_model_inadequacy(
             "NOT a missing economic mechanism!"
         )
 
-    # Stage 6: Wrong parameter values within a declared DAG (prior draws missed, free DAG refit passes!)
-    elif candidate_free_corr_fn and (best_free_corr_p >= raw_alpha or min_free_corr_gap < 0.14) and min_corr_gap >= 0.16:
+    # Stage 6: Wrong parameter values within a declared DAG (prior draws missed, free DAG refit passes statistically!)
+    elif candidate_free_corr_fn and (best_free_corr_p >= raw_alpha and min_free_corr_gap < 0.16) and min_corr_gap >= 0.16:
         classification = InadequacyClassification.INCORRECT_PARAMETER_VALUES
         cause_resolved = True
         structural_inadequacy = False
         note = (
             f"Prior parameter draws missed empirical correlations (gap={min_corr_gap:.3f}), "
-            f"but refitting edge weights within the existing DAG reduces gap to {min_free_corr_gap:.3f}."
+            f"but refitting edge weights within the existing DAG passes (p={best_free_corr_p:.4f}, gap={min_free_corr_gap:.3f})."
         )
 
     # Stage 7: Structural correlation mismatch persists AFTER all nuisance extensions (scale, heavy tails, N_eff, free refit)!
-    elif best_free_corr_p < raw_alpha and min_free_corr_gap >= 0.18:
+    elif best_free_corr_p < raw_alpha and min_free_corr_gap >= 0.10:
         if candidate_free_corr_fn:
             classification = InadequacyClassification.OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE
             cause_resolved = True

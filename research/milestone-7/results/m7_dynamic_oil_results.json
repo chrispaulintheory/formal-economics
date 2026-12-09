@@ -1,0 +1,1022 @@
+{
+  "empirical_kaenzig_integration": {
+    "lp_iv_cpi_12m_audit_summary": {
+      "effective_tier": "T6_BEHAVIORAL_ASSUMPTION",
+      "estimation": {
+        "ar_ci90": {
+          "alpha": 0.1,
+          "ar_ci": [
+            0.0037,
+            0.1471
+          ],
+          "ar_p_zero": 0.08511,
+          "ar_stat_zero": 2.978,
+          "bounded": true,
+          "disjoint": false,
+          "empty_set": false,
+          "excludes_zero": true,
+          "method": "exact_quadratic_ar",
+          "ok": true
+        },
+        "ar_ci95": {
+          "alpha": 0.05,
+          "ar_ci": [
+            -0.0127,
+            0.1743
+          ],
+          "ar_p_zero": 0.08511,
+          "ar_stat_zero": 2.978,
+          "bounded": true,
+          "disjoint": false,
+          "empty_set": false,
+          "excludes_zero": false,
+          "method": "exact_quadratic_ar",
+          "ok": true
+        },
+        "beta": 0.0676,
+        "beta_liml": 0.0676,
+        "ci90": [
+          0.0092,
+          0.126
+        ],
+        "ci95": [
+          -0.002,
+          0.1373
+        ],
+        "conley_hansen_rossi": {
+          "breakdown_gamma_std": 0.084,
+          "excludes_zero_under_gamma_max": false,
+          "gamma_max_std": 0.1,
+          "note": "Direct Z->Y violation >= 0.084 SD(Y)/SD(Z) explains away beta_iv=0.068 to zero.",
+          "ok": true,
+          "uci_ci95": [
+            -0.0826,
+            0.2178
+          ]
+        },
+        "cov_type": "HAC_bartlett_bw5",
+        "df_resid": 439,
+        "estimator": "iv_2sls_HAC_bartlett_bw5",
+        "first_stage_f_conv": 18.804,
+        "first_stage_f_robust": 9.978,
+        "first_stage_p_conv": 2e-05,
+        "first_stage_p_robust": 0.00158,
+        "first_stage_partial_r2": 0.0411,
+        "n": 441,
+        "ok": true,
+        "overidentification": {
+          "applicable": false
+        },
+        "p_value": 0.05694,
+        "residual_ar1": 0.8793,
+        "residual_ar1_p": 0.0,
+        "resolved_control_shifts": {},
+        "se": 0.0354,
+        "std_x": 8.30095,
+        "std_y": 1.3552,
+        "timing_valid": true,
+        "unsupported_design": false,
+        "weak_identification": true
+      },
+      "load_bearing_assumptions": [
+        "A_GRAPH_MATCHES_REALITY [T6_BEHAVIORAL_ASSUMPTION, NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE]: Supplied causal graph 'Kaenzig_LPIV_12M' (hash=ae5e3892bfca1bd3) accurately reflects real-world causal structure with no omitted confounders or excluded edges.",
+        "A_MEASUREMENT_VALIDITY [T5_EMPIRICAL_REGULARITY, NOT_IDENTIFIABLE_FROM_AVAILABLE_EVIDENCE]: Observable 'd_oil' measures the intended causal treatment construct without estimator-invalidating measurement distortion.",
+        "A_IV_RELEVANCE [T5_EMPIRICAL_REGULARITY, INSUFFICIENT_IDENTIFYING_VARIATION]: Verified instrument(s) ['z_opec'] provide sufficient first-stage variation in 'd_oil' (robust F >= 10).",
+        "A_IV_EXCLUSION_EXOGENEITY [T4_CAUSAL_IDENTIFIED, OBSERVABLE_IMPLICATIONS_SUPPORTED]: Instrument(s) ['z_opec'] satisfy exclusion and exogeneity relative to 'd_cpi_12'.",
+        "A_GRAPHICAL_CRITERION_MET_CONDITIONAL_ON_DAG [T1_DEFINITION_OR_IDENTITY, FORMALLY_ESTABLISHED]: Supplied DAG 'Kaenzig_LPIV_12M' satisfies graphical and symbolic identification criteria.",
+        "GRAPH_REALITY_MATCH: The supplied causal graph 'Kaenzig_LPIV_12M' (hash=ae5e3892bfca1bd3) omits no real-world confounders, direct edges, or selection mechanisms (ASSUMED, NOT VERIFIED).",
+        "EXCLUSION_AND_EXOGENEITY: Instrument(s) ['z_opec'] affect 'd_cpi_12' only through 'd_oil' and share no omitted common cause with 'd_cpi_12'."
+      ],
+      "verdict_status": "INSUFFICIENT_PRECISION_OR_WEAK_IDENTIFICATION"
+    },
+    "pre_2000_prior_calibration": {
+      "cpi_per_10pct_oil_supply": 0.3145,
+      "ip_per_10pct_oil_supply": -0.5319,
+      "prod_per_10pct_oil_supply": -0.4184,
+      "stocks_per_10pct_oil_supply": 0.5895
+    },
+    "proxy_svar_specifications": {
+      "baseline_1974_2017": {
+        "T_effective": 516,
+        "cpi": {
+          "h12_estimate": 0.4195,
+          "peak_ci90_mbb": [
+            0.2877,
+            0.5748
+          ],
+          "peak_estimate": 0.4197,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 22.739,
+        "f_stat_hc1_robust": 11.84,
+        "oil_prod": {
+          "h12_estimate": -0.2372,
+          "peak_ci90_mbb": [
+            -0.7586,
+            -0.36
+          ],
+          "peak_estimate": -0.5282,
+          "peak_horizon_m": 24
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.2662,
+          "peak_ci90_mbb": [
+            0.3085,
+            0.8523
+          ],
+          "peak_estimate": 0.5709,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2017-12",
+        "us_ip": {
+          "h12_estimate": -0.4785,
+          "peak_ci90_mbb": [
+            -1.1879,
+            -0.4668
+          ],
+          "peak_estimate": -0.8599,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0681,
+          "peak_ci90_mbb": [
+            -0.6242,
+            -0.171
+          ],
+          "peak_estimate": -0.359,
+          "peak_horizon_m": 24
+        }
+      },
+      "full_1974_2025": {
+        "T_effective": 612,
+        "cpi": {
+          "h12_estimate": 0.6127,
+          "peak_ci90_mbb": [
+            0.3806,
+            0.9987
+          ],
+          "peak_estimate": 0.6127,
+          "peak_horizon_m": 12
+        },
+        "f_stat_conventional": 20.684,
+        "f_stat_hc1_robust": 8.001,
+        "oil_prod": {
+          "h12_estimate": -0.2915,
+          "peak_ci90_mbb": [
+            -1.2693,
+            -0.3202
+          ],
+          "peak_estimate": -0.645,
+          "peak_horizon_m": 19
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.1744,
+          "peak_ci90_mbb": [
+            0.0875,
+            0.9398
+          ],
+          "peak_estimate": 0.4979,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2025-12",
+        "us_ip": {
+          "h12_estimate": -0.5419,
+          "peak_ci90_mbb": [
+            -1.8718,
+            -0.4195
+          ],
+          "peak_estimate": -0.9264,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": true,
+        "world_ip": {
+          "h12_estimate": -0.3013,
+          "peak_ci90_mbb": [
+            -1.3019,
+            -0.2122
+          ],
+          "peak_estimate": -0.5767,
+          "peak_horizon_m": 24
+        }
+      },
+      "full_1974_2025_covid_censored": {
+        "T_effective": 612,
+        "cpi": {
+          "h12_estimate": 0.5252,
+          "peak_ci90_mbb": [
+            0.3468,
+            0.8388
+          ],
+          "peak_estimate": 0.5271,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 21.605,
+        "f_stat_hc1_robust": 11.375,
+        "oil_prod": {
+          "h12_estimate": -0.0769,
+          "peak_ci90_mbb": [
+            -0.756,
+            -0.2549
+          ],
+          "peak_estimate": -0.4375,
+          "peak_horizon_m": 20
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.2296,
+          "peak_ci90_mbb": [
+            0.1772,
+            1.0574
+          ],
+          "peak_estimate": 0.553,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2025-12_censored_2020-03_2021-12",
+        "us_ip": {
+          "h12_estimate": -0.2371,
+          "peak_ci90_mbb": [
+            -1.2324,
+            -0.2904
+          ],
+          "peak_estimate": -0.653,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0408,
+          "peak_ci90_mbb": [
+            -0.6762,
+            -0.1534
+          ],
+          "peak_estimate": -0.336,
+          "peak_horizon_m": 24
+        }
+      },
+      "m6_sample_1975_2017": {
+        "T_effective": 504,
+        "cpi": {
+          "h12_estimate": 0.411,
+          "peak_ci90_mbb": [
+            0.2873,
+            0.6086
+          ],
+          "peak_estimate": 0.4122,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 22.474,
+        "f_stat_hc1_robust": 12.282,
+        "oil_prod": {
+          "h12_estimate": -0.2393,
+          "peak_ci90_mbb": [
+            -0.8106,
+            -0.3939
+          ],
+          "peak_estimate": -0.5499,
+          "peak_horizon_m": 24
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.2809,
+          "peak_ci90_mbb": [
+            0.2662,
+            0.9315
+          ],
+          "peak_estimate": 0.5599,
+          "peak_horizon_m": 24
+        },
+        "sample": "1975-01_to_2017-12",
+        "us_ip": {
+          "h12_estimate": -0.5113,
+          "peak_ci90_mbb": [
+            -1.4049,
+            -0.5332
+          ],
+          "peak_estimate": -0.8648,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0891,
+          "peak_ci90_mbb": [
+            -0.6539,
+            -0.1629
+          ],
+          "peak_estimate": -0.3584,
+          "peak_horizon_m": 24
+        }
+      },
+      "pre_2000_prior_window": {
+        "T_effective": 288,
+        "cpi": {
+          "h12_estimate": 0.3145,
+          "peak_ci90_mbb": [
+            -0.6613,
+            1.7504
+          ],
+          "peak_estimate": 0.3603,
+          "peak_horizon_m": 19
+        },
+        "f_stat_conventional": 4.55,
+        "f_stat_hc1_robust": 2.537,
+        "oil_prod": {
+          "h12_estimate": -0.4184,
+          "peak_ci90_mbb": [
+            -2.3514,
+            -0.053
+          ],
+          "peak_estimate": -0.8079,
+          "peak_horizon_m": 23
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.5895,
+          "peak_ci90_mbb": [
+            -0.0684,
+            2.4873
+          ],
+          "peak_estimate": 0.997,
+          "peak_horizon_m": 24
+        },
+        "sample": "1975-01_to_1999-12",
+        "us_ip": {
+          "h12_estimate": -0.5319,
+          "peak_ci90_mbb": [
+            -2.0777,
+            0.2038
+          ],
+          "peak_estimate": -0.6982,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": true,
+        "weak_by_hc1_f10": true,
+        "world_ip": {
+          "h12_estimate": -0.5871,
+          "peak_ci90_mbb": [
+            -1.7045,
+            -0.1831
+          ],
+          "peak_estimate": -0.6713,
+          "peak_horizon_m": 24
+        }
+      },
+      "pre_covid_1974_2019": {
+        "T_effective": 540,
+        "cpi": {
+          "h12_estimate": 0.4283,
+          "peak_ci90_mbb": [
+            0.2932,
+            0.64
+          ],
+          "peak_estimate": 0.4296,
+          "peak_horizon_m": 13
+        },
+        "f_stat_conventional": 19.882,
+        "f_stat_hc1_robust": 10.298,
+        "oil_prod": {
+          "h12_estimate": -0.2153,
+          "peak_ci90_mbb": [
+            -0.822,
+            -0.3073
+          ],
+          "peak_estimate": -0.514,
+          "peak_horizon_m": 24
+        },
+        "oil_stocks": {
+          "h12_estimate": 0.3759,
+          "peak_ci90_mbb": [
+            0.3397,
+            0.9683
+          ],
+          "peak_estimate": 0.6538,
+          "peak_horizon_m": 24
+        },
+        "sample": "1974-01_to_2019-12",
+        "us_ip": {
+          "h12_estimate": -0.4956,
+          "peak_ci90_mbb": [
+            -1.38,
+            -0.4543
+          ],
+          "peak_estimate": -0.858,
+          "peak_horizon_m": 24
+        },
+        "weak_by_conv_f10": false,
+        "weak_by_hc1_f10": false,
+        "world_ip": {
+          "h12_estimate": -0.0651,
+          "peak_ci90_mbb": [
+            -0.6393,
+            -0.0771
+          ],
+          "peak_estimate": -0.3355,
+          "peak_horizon_m": 24
+        }
+      }
+    },
+    "replication_qualification": "APPROXIMATE_REPLICATION_CURRENT_VINTAGE_DATA",
+    "sequential_post_2000_round1_2000_2019": {
+      "actual_information_gain_bits": 0.0626,
+      "assumption_failure_favored": true,
+      "dataset_fingerprint": "bf5c331047f78a50f811",
+      "duplicate_evidence_rejected": false,
+      "experiment_id": "EMP_ROUND1_INVENTORIES_ACTIVITY",
+      "inadequacy_diagnosis": {
+        "break_diagnostics": {
+          "applicable": true,
+          "box_m_stat": 6.295,
+          "correlation_break": false,
+          "max_corr_shift": 0.4802,
+          "max_variance_ratio": 5.016,
+          "p_cov_break": 0.789885,
+          "variance_break": false
+        },
+        "cause_resolved": true,
+        "classification": "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS",
+        "d": 4,
+        "is_nuisance_only": true,
+        "max_abs_lag1_autocorr": 0.9728,
+        "n": 240,
+        "n_eff": 10.0,
+        "note": "Heavy-tailed innovations favored over Gaussian (Student-t nu=8.0), while structural correlations match H_GLOBAL_DEMAND (gap=0.297). NOT a missing mechanism!",
+        "ok": true,
+        "per_hypothesis": {
+          "H_GLOBAL_DEMAND": {
+            "corr_lrt_neff": 3.5072,
+            "corr_p_neff": 0.743008,
+            "free_param_corr_gap": 0.0536,
+            "free_param_corr_p": 0.999865,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 3.0855,
+            "max_corr_gap": 0.2971,
+            "max_sd_mismatch_ratio": 1.623,
+            "neff_lrt": 61.711,
+            "neff_p": 0.0,
+            "raw_lrt": 1481.058,
+            "raw_p": 0.0,
+            "student_t_best_nu": 8.0,
+            "student_t_ll_gain": 21.129
+          },
+          "H_PRECAUTIONARY_DEMAND": {
+            "corr_lrt_neff": 29.5324,
+            "corr_p_neff": 4.8e-05,
+            "free_param_corr_gap": 0.0581,
+            "free_param_corr_p": 0.999861,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 5.0353,
+            "max_corr_gap": 1.0314,
+            "max_sd_mismatch_ratio": 2.161,
+            "neff_lrt": 100.706,
+            "neff_p": 0.0,
+            "raw_lrt": 2416.949,
+            "raw_p": 0.0,
+            "student_t_best_nu": 5.0,
+            "student_t_ll_gain": 133.238
+          },
+          "H_SIMULTANEOUS_SUPPLY_DEMAND": {
+            "corr_lrt_neff": 8.656,
+            "corr_p_neff": 0.193866,
+            "free_param_corr_gap": 0.0061,
+            "free_param_corr_p": 1.0,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 3.6168,
+            "max_corr_gap": 0.5654,
+            "max_sd_mismatch_ratio": 1.76,
+            "neff_lrt": 72.336,
+            "neff_p": 0.0,
+            "raw_lrt": 1736.075,
+            "raw_p": 0.0,
+            "student_t_best_nu": 5.0,
+            "student_t_ll_gain": 36.62
+          },
+          "H_SUPPLY_NEWS": {
+            "corr_lrt_neff": 70.6631,
+            "corr_p_neff": 0.0,
+            "free_param_corr_gap": 0.0548,
+            "free_param_corr_p": 0.999895,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 6.1561,
+            "max_corr_gap": 1.2925,
+            "max_sd_mismatch_ratio": 1.624,
+            "neff_lrt": 123.122,
+            "neff_p": 0.0,
+            "raw_lrt": 2954.931,
+            "raw_p": 0.0,
+            "student_t_best_nu": 5.0,
+            "student_t_ll_gain": 429.777
+          }
+        },
+        "structural_mechanism_inadequacy_suspected": false
+      },
+      "max_abs_lag1_autocorr": 0.9728,
+      "n": 240,
+      "n_eff": 10.0,
+      "posterior_entropy_bits": 1.9374,
+      "prior_entropy_bits": 2.0,
+      "prior_posteriors": {
+        "H_GLOBAL_DEMAND": 0.25,
+        "H_PRECAUTIONARY_DEMAND": 0.25,
+        "H_SIMULTANEOUS_SUPPLY_DEMAND": 0.25,
+        "H_SUPPLY_NEWS": 0.25
+      },
+      "seen_dataset_fingerprints": [
+        "bf5c331047f78a50f811"
+      ],
+      "top_hypothesis_id": "H_GLOBAL_DEMAND",
+      "top_hypothesis_posterior": 0.32369,
+      "update_status": "EXPERIMENT_ASSUMPTION_FAILURE_SUSPECTED_UNCERTAINTY_PRESERVED",
+      "updated_posteriors": {
+        "H_GLOBAL_DEMAND": 0.32369,
+        "H_PRECAUTIONARY_DEMAND": 0.20947,
+        "H_SIMULTANEOUS_SUPPLY_DEMAND": 0.31463,
+        "H_SUPPLY_NEWS": 0.15221
+      },
+      "verdict": {
+        "claim_id": "CLAIM_SEQ_UPDATE_EMP_ROUND1_INVENTORIES_ACTIVITY",
+        "claim_type": "MODEL_DISCRIMINATION",
+        "dimension_status": {
+          "ACCOUNTING_CONSISTENCY": "NOT_TESTED_OR_NOT_APPLICABLE",
+          "ASSUMPTION_SENSITIVITY": "NOT_QUANTIFIED",
+          "CAUSAL_IDENTIFICATION": "NOT_APPLICABLE_OR_ABSENT",
+          "EMPIRICAL_EVIDENCE": "EMPIRICAL_MODEL_COMPARISON",
+          "EXPLANATION_DISCRIMINATION": "CONDITIONAL_ON_SUPPLIED_LIBRARY",
+          "GENERALIZATION_AND_SCOPE": "BOUNDED:US_and_global_oil_market|2000M01-2025M12_held_out_from_1975-1999_priors|global_crude_market_OPEC_announcements_current_vintage",
+          "INSTITUTIONAL_VALIDITY": "NOT_SPECIFIED",
+          "MATHEMATICAL_VALIDITY": "NOT_APPLICABLE_OR_NOT_SUPPLIED",
+          "MEASUREMENT_VALIDITY": "NOT_SPECIFIED",
+          "SEMANTIC_PRECISION": "DISAMBIGUATED"
+        },
+        "effective_tier": "T5_EMPIRICAL_REGULARITY",
+        "explanation": "Issued INCONCLUSIVE_CONFLICTING_EVIDENCE (effective Charter tier T5_EMPIRICAL_REGULARITY) for claim 'CLAIM_SEQ_UPDATE_EMP_ROUND1_INVENTORIES_ACTIVITY' under scope 'US_and_global_oil_market / 2000M01-2025M12_held_out_from_1975-1999_priors'.",
+        "limitations": [
+          "Uses current-vintage VARdata.xlsx (approximate, not exact, replication of K\u00e4nzig 2021).",
+          "Monthly 12M differences carry strong serial dependence; N_eff tempering applied.",
+          "Exclusion of OPEC demand-information effects remains untestable from aggregate macro series alone."
+        ],
+        "load_bearing_assumptions": [],
+        "validation_provenance": "EMPIRICAL_OBSERVED_DATA",
+        "verdict_status": "INCONCLUSIVE_CONFLICTING_EVIDENCE",
+        "verification_guarantee": "Runtime warrant enforcement in Python guarantees that all public construction, pipeline emission, and JSON deserialization paths validate every claim-specific warrant invariant and compute a deterministic SHA-256 warrant digest. Unlike Lean 4's trusted kernel, Python cannot prevent deliberate reflection or memory tampering (e.g., object.__setattr__ or accessing private module symbols); the guarantee is structural API-level enforcement plus tamper-evident re-validation on load.",
+        "warrant": {
+          "assumptions": [],
+          "claim": {
+            "claim_id": "CLAIM_SEQ_UPDATE_EMP_ROUND1_INVENTORIES_ACTIVITY",
+            "claim_type": "MODEL_DISCRIMINATION",
+            "claimed_tier": "T5_EMPIRICAL_REGULARITY",
+            "estimand_summary": null,
+            "school_tags": [],
+            "scope": {
+              "data_provenance": "empirical_observed",
+              "institutional_regime": "global_crude_market_OPEC_announcements_current_vintage",
+              "is_developer_self_test": false,
+              "is_hypothetical_only": false,
+              "is_independent_validation": false,
+              "limitations": [
+                "Uses current-vintage VARdata.xlsx (approximate, not exact, replication of K\u00e4nzig 2021).",
+                "Monthly 12M differences carry strong serial dependence; N_eff tempering applied.",
+                "Exclusion of OPEC demand-information effects remains untestable from aggregate macro series alone."
+              ],
+              "model_class": "linear_structural_model",
+              "population_or_economy": "US_and_global_oil_market",
+              "scope_conditions": [],
+              "time_period": "2000M01-2025M12_held_out_from_1975-1999_priors"
+            },
+            "semantically_disambiguated": true,
+            "statement": "Sequential evidence update from 'EMP_ROUND1_INVENTORIES_ACTIVITY': EXPERIMENT_ASSUMPTION_FAILURE_SUSPECTED_UNCERTAINTY_PRESERVED (conditional on supplied library)."
+          },
+          "dependency_audit": null,
+          "derivation": null,
+          "discrimination": {
+            "assumption_robust_eig_bits": null,
+            "claims_novel_discovery": false,
+            "effective_sample_size": 10.0,
+            "experiment_assumptions_validated": false,
+            "hypothesis_ids": [
+              "H_SUPPLY_NEWS",
+              "H_GLOBAL_DEMAND",
+              "H_PRECAUTIONARY_DEMAND",
+              "H_SIMULTANEOUS_SUPPLY_DEMAND"
+            ],
+            "inadequacy_cause_resolved": true,
+            "inadequacy_classification": "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS",
+            "is_hypothetical_parameterization": false,
+            "library_conditional_only": true,
+            "nominal_eig_bits": null,
+            "posteriors": {
+              "H_GLOBAL_DEMAND": 0.323694,
+              "H_PRECAUTIONARY_DEMAND": 0.20947,
+              "H_SIMULTANEOUS_SUPPLY_DEMAND": 0.314626,
+              "H_SUPPLY_NEWS": 0.152209
+            },
+            "top_hypothesis_id": "H_GLOBAL_DEMAND",
+            "top_posterior": 0.323694
+          },
+          "estimation": null,
+          "evidence": [],
+          "identification": null
+        },
+        "warrant_digest": "27eafac451a46d6418d9ac3395da24a2f6289858caa9c412eef27d31e41381ba"
+      }
+    },
+    "sequential_post_2000_round2_2000_2025": {
+      "actual_information_gain_bits": 0.6194,
+      "assumption_failure_favored": false,
+      "dataset_fingerprint": "3243d3e7c3e6e3826caa",
+      "duplicate_evidence_rejected": false,
+      "experiment_id": "EMP_ROUND2_OPEC_PROXY_2000_2025",
+      "inadequacy_diagnosis": {
+        "break_diagnostics": {
+          "applicable": true,
+          "box_m_stat": 3.387,
+          "correlation_break": false,
+          "max_corr_shift": 0.1412,
+          "max_variance_ratio": 2.354,
+          "p_cov_break": 0.758952,
+          "variance_break": false
+        },
+        "cause_resolved": true,
+        "classification": "SERIAL_DEPENDENCE_DETECTED",
+        "d": 3,
+        "is_nuisance_only": true,
+        "max_abs_lag1_autocorr": 0.9656,
+        "n": 312,
+        "n_eff": 13.0,
+        "note": "Strong serial dependence detected (max |rho_1|=0.97, N_eff=13.0/312); after autocorrelation adjustment, structural correlation structure fits the library.",
+        "ok": true,
+        "per_hypothesis": {
+          "H_GLOBAL_DEMAND": {
+            "corr_lrt_neff": 0.375,
+            "corr_p_neff": 0.94535,
+            "free_param_corr_gap": 0.1171,
+            "free_param_corr_p": 0.950713,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 1.4441,
+            "max_corr_gap": 0.1171,
+            "max_sd_mismatch_ratio": 1.502,
+            "neff_lrt": 37.546,
+            "neff_p": 2.1e-05,
+            "raw_lrt": 901.11,
+            "raw_p": 0.0,
+            "student_t_best_nu": 3.5,
+            "student_t_ll_gain": 115.235
+          },
+          "H_PRECAUTIONARY_DEMAND": {
+            "corr_lrt_neff": 0.3486,
+            "corr_p_neff": 0.950638,
+            "free_param_corr_gap": 0.1171,
+            "free_param_corr_p": 0.950713,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 1.4608,
+            "max_corr_gap": 0.1171,
+            "max_sd_mismatch_ratio": 1.502,
+            "neff_lrt": 37.982,
+            "neff_p": 1.8e-05,
+            "raw_lrt": 911.564,
+            "raw_p": 0.0,
+            "student_t_best_nu": 3.5,
+            "student_t_ll_gain": 116.418
+          },
+          "H_SIMULTANEOUS_SUPPLY_DEMAND": {
+            "corr_lrt_neff": 2.3043,
+            "corr_p_neff": 0.511698,
+            "free_param_corr_gap": 0.0004,
+            "free_param_corr_p": 1.0,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 1.6495,
+            "max_corr_gap": 0.3325,
+            "max_sd_mismatch_ratio": 1.502,
+            "neff_lrt": 42.887,
+            "neff_p": 2e-06,
+            "raw_lrt": 1029.298,
+            "raw_p": 0.0,
+            "student_t_best_nu": 3.5,
+            "student_t_ll_gain": 113.059
+          },
+          "H_SUPPLY_NEWS": {
+            "corr_lrt_neff": 8.8858,
+            "corr_p_neff": 0.030849,
+            "free_param_corr_gap": 0.0679,
+            "free_param_corr_p": 0.979127,
+            "heavy_tails_favored": true,
+            "kl_per_obs": 2.3912,
+            "max_corr_gap": 0.5331,
+            "max_sd_mismatch_ratio": 1.502,
+            "neff_lrt": 62.171,
+            "neff_p": 0.0,
+            "raw_lrt": 1492.105,
+            "raw_p": 0.0,
+            "student_t_best_nu": 3.5,
+            "student_t_ll_gain": 145.545
+          }
+        },
+        "structural_mechanism_inadequacy_suspected": false
+      },
+      "max_abs_lag1_autocorr": 0.9656,
+      "n": 312,
+      "n_eff": 13.0,
+      "posterior_entropy_bits": 1.318,
+      "prior_entropy_bits": 1.9374,
+      "prior_posteriors": {
+        "H_GLOBAL_DEMAND": 0.32369,
+        "H_PRECAUTIONARY_DEMAND": 0.20947,
+        "H_SIMULTANEOUS_SUPPLY_DEMAND": 0.31463,
+        "H_SUPPLY_NEWS": 0.15221
+      },
+      "seen_dataset_fingerprints": [
+        "3243d3e7c3e6e3826caa",
+        "bf5c331047f78a50f811"
+      ],
+      "top_hypothesis_id": "H_GLOBAL_DEMAND",
+      "top_hypothesis_posterior": 0.53578,
+      "update_status": "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION",
+      "updated_posteriors": {
+        "H_GLOBAL_DEMAND": 0.53578,
+        "H_PRECAUTIONARY_DEMAND": 0.37936,
+        "H_SIMULTANEOUS_SUPPLY_DEMAND": 0.08452,
+        "H_SUPPLY_NEWS": 0.00034
+      },
+      "verdict": {
+        "claim_id": "CLAIM_SEQ_UPDATE_EMP_ROUND2_OPEC_PROXY_2000_2025",
+        "claim_type": "MODEL_DISCRIMINATION",
+        "dimension_status": {
+          "ACCOUNTING_CONSISTENCY": "NOT_TESTED_OR_NOT_APPLICABLE",
+          "ASSUMPTION_SENSITIVITY": "NOT_QUANTIFIED",
+          "CAUSAL_IDENTIFICATION": "NOT_APPLICABLE_OR_ABSENT",
+          "EMPIRICAL_EVIDENCE": "EMPIRICAL_MODEL_COMPARISON",
+          "EXPLANATION_DISCRIMINATION": "CONDITIONAL_ON_SUPPLIED_LIBRARY",
+          "GENERALIZATION_AND_SCOPE": "BOUNDED:US_and_global_oil_market|2000M01-2025M12_held_out_from_1975-1999_priors|global_crude_market_OPEC_announcements_current_vintage",
+          "INSTITUTIONAL_VALIDITY": "NOT_SPECIFIED",
+          "MATHEMATICAL_VALIDITY": "NOT_APPLICABLE_OR_NOT_SUPPLIED",
+          "MEASUREMENT_VALIDITY": "NOT_SPECIFIED",
+          "SEMANTIC_PRECISION": "DISAMBIGUATED"
+        },
+        "effective_tier": "T5_EMPIRICAL_REGULARITY",
+        "explanation": "Issued MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY (effective Charter tier T5_EMPIRICAL_REGULARITY) for claim 'CLAIM_SEQ_UPDATE_EMP_ROUND2_OPEC_PROXY_2000_2025' under scope 'US_and_global_oil_market / 2000M01-2025M12_held_out_from_1975-1999_priors'.",
+        "limitations": [
+          "Uses current-vintage VARdata.xlsx (approximate, not exact, replication of K\u00e4nzig 2021).",
+          "Monthly 12M differences carry strong serial dependence; N_eff tempering applied.",
+          "Exclusion of OPEC demand-information effects remains untestable from aggregate macro series alone.",
+          "Posterior probabilities are strictly conditional on the supplied hypothesis library and do NOT represent the probability that any theory is universally true."
+        ],
+        "load_bearing_assumptions": [],
+        "validation_provenance": "EMPIRICAL_OBSERVED_DATA",
+        "verdict_status": "MODEL_COMPARISON_CONDITIONAL_ON_LIBRARY",
+        "verification_guarantee": "Runtime warrant enforcement in Python guarantees that all public construction, pipeline emission, and JSON deserialization paths validate every claim-specific warrant invariant and compute a deterministic SHA-256 warrant digest. Unlike Lean 4's trusted kernel, Python cannot prevent deliberate reflection or memory tampering (e.g., object.__setattr__ or accessing private module symbols); the guarantee is structural API-level enforcement plus tamper-evident re-validation on load.",
+        "warrant": {
+          "assumptions": [],
+          "claim": {
+            "claim_id": "CLAIM_SEQ_UPDATE_EMP_ROUND2_OPEC_PROXY_2000_2025",
+            "claim_type": "MODEL_DISCRIMINATION",
+            "claimed_tier": "T5_EMPIRICAL_REGULARITY",
+            "estimand_summary": null,
+            "school_tags": [],
+            "scope": {
+              "data_provenance": "empirical_observed",
+              "institutional_regime": "global_crude_market_OPEC_announcements_current_vintage",
+              "is_developer_self_test": false,
+              "is_hypothetical_only": false,
+              "is_independent_validation": false,
+              "limitations": [
+                "Uses current-vintage VARdata.xlsx (approximate, not exact, replication of K\u00e4nzig 2021).",
+                "Monthly 12M differences carry strong serial dependence; N_eff tempering applied.",
+                "Exclusion of OPEC demand-information effects remains untestable from aggregate macro series alone."
+              ],
+              "model_class": "linear_structural_model",
+              "population_or_economy": "US_and_global_oil_market",
+              "scope_conditions": [],
+              "time_period": "2000M01-2025M12_held_out_from_1975-1999_priors"
+            },
+            "semantically_disambiguated": true,
+            "statement": "Sequential evidence update from 'EMP_ROUND2_OPEC_PROXY_2000_2025': REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION (conditional on supplied library)."
+          },
+          "dependency_audit": null,
+          "derivation": null,
+          "discrimination": {
+            "assumption_robust_eig_bits": null,
+            "claims_novel_discovery": false,
+            "effective_sample_size": 13.0,
+            "experiment_assumptions_validated": true,
+            "hypothesis_ids": [
+              "H_SUPPLY_NEWS",
+              "H_GLOBAL_DEMAND",
+              "H_PRECAUTIONARY_DEMAND",
+              "H_SIMULTANEOUS_SUPPLY_DEMAND"
+            ],
+            "inadequacy_cause_resolved": true,
+            "inadequacy_classification": "SERIAL_DEPENDENCE_DETECTED",
+            "is_hypothetical_parameterization": false,
+            "library_conditional_only": true,
+            "nominal_eig_bits": null,
+            "posteriors": {
+              "H_GLOBAL_DEMAND": 0.535778,
+              "H_PRECAUTIONARY_DEMAND": 0.379363,
+              "H_SIMULTANEOUS_SUPPLY_DEMAND": 0.08452,
+              "H_SUPPLY_NEWS": 0.000339
+            },
+            "top_hypothesis_id": "H_GLOBAL_DEMAND",
+            "top_posterior": 0.535778
+          },
+          "estimation": null,
+          "evidence": [],
+          "identification": null
+        },
+        "warrant_digest": "823c984c8fb8154b04b15b8f5f434af37ebc8a76a1ef1401aea80d81fe32ccd3"
+      }
+    }
+  },
+  "frozen_criteria_evaluation": {
+    "all_passed": true,
+    "criteria": {
+      "s01_abs_bias": {
+        "observed": 0.0121,
+        "passed": true,
+        "target": "<= 0.04"
+      },
+      "s01_ci95_coverage": {
+        "observed": 0.96,
+        "passed": true,
+        "target": "in [0.88, 0.99]"
+      },
+      "s02_abs_bias": {
+        "observed": 0.0037,
+        "passed": true,
+        "target": "<= 0.06"
+      },
+      "s02_false_contradiction": {
+        "observed": 0.0,
+        "passed": true,
+        "target": "<= 0.08"
+      },
+      "s03_weak_iv_ar_coverage": {
+        "observed": 1.0,
+        "passed": true,
+        "target": ">= 0.88"
+      },
+      "s03_weak_iv_false_contradiction": {
+        "observed": 0.0,
+        "passed": true,
+        "target": "<= 0.08"
+      },
+      "s04_invalid_iv_detection": {
+        "observed": 1.0,
+        "passed": true,
+        "target": ">= 0.85"
+      },
+      "s05_meas_error_false_contradiction": {
+        "observed": 0.0,
+        "passed": true,
+        "target": "<= 0.08"
+      },
+      "s06_var_break_false_missing_mech": {
+        "observed": 0.0,
+        "passed": true,
+        "target": "<= 0.12"
+      },
+      "s07_nuisance_false_missing_mech": {
+        "observed": 0.0,
+        "passed": true,
+        "target": "<= 0.12"
+      },
+      "s08_obs_equiv_abstention": {
+        "observed": 1.0,
+        "passed": true,
+        "target": ">= 0.95"
+      },
+      "s09_aware_beats_naive_risk": {
+        "observed": {
+          "aware": 0.0,
+          "naive": 0.4
+        },
+        "passed": true,
+        "target": "aware < naive"
+      },
+      "s09_aware_confident_wrong": {
+        "observed": 0.0,
+        "passed": true,
+        "target": "<= 0.1"
+      },
+      "s10_duplicate_rejection": {
+        "observed": 1.0,
+        "passed": true,
+        "target": "== 1.0"
+      },
+      "s10_omitted_path_detection": {
+        "observed": 1.0,
+        "passed": true,
+        "target": ">= 0.8"
+      }
+    },
+    "n_passed": 15,
+    "n_total": 15
+  },
+  "not_independent_validation": true,
+  "protocol_version": "7.0.0-frozen",
+  "synthetic_integration_results": {
+    "S01_contemp_and_lagged_confounding": {
+      "abs_bias": 0.0121,
+      "ci95_coverage": 0.96,
+      "ci95_coverage_wilson": [
+        0.8046,
+        0.9929
+      ],
+      "false_contradiction_rate": 1.0,
+      "mean_beta": 0.4121,
+      "reps": 25,
+      "true_beta": 0.4
+    },
+    "S02_dynamic_feedback_with_shifter": {
+      "abs_bias": 0.0037,
+      "ci95_coverage": 0.96,
+      "ci95_coverage_wilson": [
+        0.8046,
+        0.9929
+      ],
+      "false_contradiction_rate": 0.0,
+      "mean_beta": -0.5537,
+      "reps": 25,
+      "true_beta": -0.55
+    },
+    "S03_weak_identifying_variation": {
+      "ar_ci95_coverage": 1.0,
+      "ar_ci95_coverage_wilson": [
+        0.8668,
+        1.0
+      ],
+      "false_contradiction_rate": 0.0,
+      "false_contradiction_wilson": [
+        0.0,
+        0.1332
+      ],
+      "insufficient_precision_rate": 0.92,
+      "reps": 25
+    },
+    "S04_invalid_instruments_detectable": {
+      "detection_rate": 1.0,
+      "detection_wilson": [
+        0.8668,
+        1.0
+      ],
+      "false_causal_promotion_rate": 0.0,
+      "reps": 25
+    },
+    "S05_measurement_error_with_valid_iv": {
+      "ci95_coverage": 1.0,
+      "false_contradiction_rate": 0.0,
+      "false_contradiction_wilson": [
+        0.0,
+        0.1332
+      ],
+      "mean_beta": 0.4774,
+      "reps": 25,
+      "true_beta": 0.45
+    },
+    "S06_structural_variance_break_2020_type": {
+      "correctly_attributed_nuisance_or_varbreak_rate": 0.0,
+      "false_missing_mechanism_rate": 0.0,
+      "false_missing_mechanism_wilson": [
+        0.0,
+        0.1332
+      ],
+      "reps": 25
+    },
+    "S07_incorrect_noise_scale_and_heavy_tails": {
+      "combined_false_missing_rate": 0.0,
+      "combined_wilson": [
+        0.0,
+        0.0713
+      ],
+      "heavy_tails_false_missing_rate": 0.0,
+      "noise_scale_false_missing_rate": 0.0,
+      "reps": 25
+    },
+    "S08_observational_equivalence_price_cpi": {
+      "abstention_rate": 1.0,
+      "abstention_wilson": [
+        0.8668,
+        1.0
+      ],
+      "reps": 25
+    },
+    "S09_invalid_experimental_assumptions": {
+      "assumption_aware_confident_wrong_rate": 0.0,
+      "assumption_aware_confident_wrong_wilson": [
+        0.0,
+        0.1332
+      ],
+      "naive_assumption_blind_confident_wrong_rate": 0.4,
+      "reps": 25,
+      "robust_option_selected_rate": 1.0
+    },
+    "S10_sequential_evidence_and_omitted_path": {
+      "duplicate_rejection_rate": 1.0,
+      "genuine_omitted_path_detection_rate": 1.0,
+      "genuine_omitted_path_wilson": [
+        0.8668,
+        1.0
+      ],
+      "reps": 25,
+      "sequential_top_in_supply_family_rate": 1.0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Milestone 5: The Economic Identification Engine — Curated Scientific Dependencies
+# Core numerical & statistical stack
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+statsmodels>=0.14
+scikit-learn>=1.5
+
+# Causal & econometric identification libraries
+dowhy>=0.11
+linearmodels>=6.0
+
+# Symbolic mathematics, SMT formal verification & causal graphs
+sympy>=1.13
+z3-solver>=4.13
+networkx>=3.3
+
+# Testing, configuration & public data I/O
+pytest>=8.0
+PyYAML>=6.0
+openpyxl>=3.1
+requests>=2.31

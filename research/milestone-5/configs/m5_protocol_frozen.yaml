@@ -1,0 +1,59 @@
+# Milestone 5 Frozen Experimental Protocol & Pre-Registered Acceptance Criteria
+# Committed BEFORE running the final multi-seed synthetic evaluation suite.
+
+protocol_version: "5.0.0-frozen"
+epistemic_note: >
+  Developer-authored synthetic benchmark suite (Families A-G + Observational-vs-Interventional
+  paired experiments). Establishes internal statistical calibration, power, false-ID control,
+  and intervention resolution. Does NOT substitute for fresh third-party blind validation
+  (Claude remains independent reviewer for the fresh sealed suite).
+
+engine_parameters_frozen:
+  alpha_statistical: 0.05
+  min_oos_rmse_gain_pct: 1.5
+  collinearity_equiv_threshold: 0.80
+  dm_equiv_p_threshold: 0.10
+  min_iv_first_stage_f: 10.0
+  min_std_causal_effect: 0.10
+  min_cinelli_hazlett_rv1: 0.15
+  min_measurement_reliability: 0.45
+  residual_structure_bonferroni_alpha: 0.0025
+  multiple_testing_method: "holm_bonferroni"
+
+evaluation_grid:
+  primary_seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012]
+  n_seeds_primary: 12
+  primary_T_obs: 160
+  primary_T_intervention: 80
+  primary_noise_sd: 0.70
+  primary_signal_scale: 1.0
+  sensitivity_sample_sizes: [80, 160, 240]
+  sensitivity_signal_scales: [0.4, 0.7, 1.0, 1.4]
+  sensitivity_noise_sds: [0.5, 0.7, 1.1]
+
+paired_intervention_experiments:
+  - name: "Fiscal_Direct_vs_Confounded"
+    causal_scenario: "A4_fiscal_direct_causal"
+    confounded_scenario: "C2_confounded_fiscal_proxy"
+    treatment_family: "FISCAL"
+  - name: "Monetary_Simultaneous_vs_ReverseOnly"
+    causal_scenario: "D3_simultaneous_feedback"
+    confounded_scenario: "D1_reverse_only_taylor"
+    treatment_family: "MONETARY"
+  - name: "Wage_Confounded_Intervention_Refutation"
+    causal_scenario: null
+    confounded_scenario: "C1_confounded_wage_proxy"
+    treatment_family: "CONFLICT"
+
+preregistered_acceptance_criteria:
+  true_causal_identification_rate_identifiable_min: 0.80
+  false_causal_identification_rate_non_identifiable_max: 0.05
+  appropriate_abstention_rate_unidentified_min: 0.85
+  incorrect_abstention_rate_identifiable_max: 0.20
+  observational_equivalence_detection_rate_min: 0.80
+  missing_mechanism_detection_rate_min: 0.80
+  null_false_missing_mechanism_rate_max: 0.05
+  null_false_discovery_rate_max: 0.05
+  measurement_failure_detection_rate_min: 0.85
+  intervention_resolution_accuracy_min: 0.85
+  causal_effect_ci95_coverage_range: [0.85, 0.99]

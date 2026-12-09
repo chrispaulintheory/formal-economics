@@ -1,0 +1,26 @@
+{
+ "IV_STRONG_GAUSS": {
+  "reps": 300,
+  "reviewer_2sls_HC1_cov": 0.92,
+  "reviewer_2sls_homosk_cov": 0.9133,
+  "engine_beta_equals_reviewer": 1.0
+ },
+ "IV_HEAVY_T3": {
+  "reps": 300,
+  "reviewer_2sls_HC1_cov": 0.9333,
+  "reviewer_2sls_homosk_cov": 0.9367,
+  "engine_beta_equals_reviewer": 1.0
+ },
+ "IV_HETEROSKEDASTIC": {
+  "reps": 300,
+  "reviewer_2sls_HC1_cov": 0.92,
+  "reviewer_2sls_homosk_cov": 0.8633,
+  "engine_beta_equals_reviewer": 1.0
+ },
+ "IV_MEAS_ERROR_REL03": {
+  "reps": 300,
+  "reviewer_2sls_HC1_cov": 0.94,
+  "reviewer_2sls_homosk_cov": 0.9467,
+  "engine_beta_equals_reviewer": 1.0
+ }
+}

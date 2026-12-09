@@ -1,0 +1,65 @@
+{
+ "P1_or_alternatives": {
+  "essential": [],
+  "min_sets": [
+   [
+    "A"
+   ],
+   [
+    "B"
+   ]
+  ],
+  "expected_essential": [],
+  "ok": true
+ },
+ "P2_shared_assumption": {
+  "collapsed_when_S_removed": [
+   "C1",
+   "C2"
+  ],
+  "ok": true
+ },
+ "P3_orphan_conclusion": {
+  "established_without_any_premise": true,
+  "has_intact_derivation": true,
+  "min_sets": [
+   []
+  ],
+  "ok": false
+ },
+ "P4_derived_default_bypass": {
+  "has_intact_derivation": true,
+  "contradicted": [
+   "C_base"
+  ],
+  "essential": [
+   "D_derived"
+  ],
+  "module_docstring_claims_default_no_bypass_for_derived": true,
+  "ok": false
+ },
+ "P4b_derived_no_bypass_explicit": {
+  "has_intact_derivation": false
+ },
+ "P5_tier_over_unused_branch": {
+  "weakest_assumption_tier": "T8_VALUE_JUDGMENT",
+  "intact_paths": [
+   [
+    "STRONG"
+   ]
+  ],
+  "note": "tier should reflect the best intact path, not every alternative"
+ },
+ "P6_circular": {
+  "C_established": false,
+  "ok": true
+ },
+ "P7_retracted_estimate_premise": {
+  "C_established": true,
+  "note": "non-assumption nodes carry no status; evidence revision cannot propagate through them"
+ },
+ "P8_documented_api": {
+  "derive_conclusion_support_status_exists": false,
+  "issue_scientific_verdict_references_dependency_graph": false
+ }
+}

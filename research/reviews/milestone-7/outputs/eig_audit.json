@@ -1,0 +1,723 @@
+{
+ "identical_HA_HA": {
+  "oracle_nominal_bits": -0.0017,
+  "oracle_nominal_se": 0.0007,
+  "oracle_robust_bits": -0.0017,
+  "oracle_robust_se": 0.0007,
+  "engine_nominal_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_robust_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_reported_se": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_identical_shortcut": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "engine_zero_clamp": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "renamed_latent_HA_vs_HA_renamed": {
+  "oracle_nominal_bits": -0.0017,
+  "oracle_nominal_se": 0.0007,
+  "oracle_robust_bits": -0.0017,
+  "oracle_robust_se": 0.0007,
+  "engine_nominal_bits_by_seed": [
+   0.0,
+   0.01773,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_robust_bits_by_seed": [
+   0.0,
+   0.01773,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_reported_se": [
+   0.04174,
+   0.0313,
+   0.0682,
+   0.03165,
+   0.02688
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   true,
+   false,
+   true,
+   true,
+   true
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "zero_edge_HA_vs_HA_zero_edge": {
+  "oracle_nominal_bits": -0.0017,
+  "oracle_nominal_se": 0.0007,
+  "oracle_robust_bits": -0.0017,
+  "oracle_robust_se": 0.0007,
+  "engine_nominal_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_robust_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_reported_se": [
+   0.04856,
+   0.03235,
+   0.02216,
+   0.02877,
+   0.03132
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "near_identical_HA_vs_HA_near": {
+  "oracle_nominal_bits": 0.0089,
+  "oracle_nominal_se": 0.0031,
+  "oracle_robust_bits": 0.0089,
+  "oracle_robust_se": 0.0031,
+  "engine_nominal_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_robust_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_reported_se": [
+   0.04837,
+   0.04568,
+   0.11234,
+   0.03636,
+   0.04928
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "markov_equiv_no_prior": {
+  "oracle_nominal_bits": -0.0,
+  "oracle_nominal_se": 0.0,
+  "oracle_robust_bits": -0.0,
+  "oracle_robust_se": 0.0,
+  "engine_nominal_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_robust_bits_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_reported_se": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "markov_equiv_with_prior": {
+  "oracle_nominal_bits": 0.1173,
+  "oracle_nominal_se": 0.0095,
+  "oracle_robust_bits": 0.1173,
+  "oracle_robust_se": 0.0095,
+  "engine_nominal_bits_by_seed": [
+   0.19161,
+   0.17365,
+   0.10052,
+   0.20602,
+   0.25361
+  ],
+  "engine_robust_bits_by_seed": [
+   0.19161,
+   0.17365,
+   0.10052,
+   0.20602,
+   0.25361
+  ],
+  "engine_reported_se": [
+   0.06925,
+   0.05771,
+   0.06691,
+   0.08245,
+   0.05488
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "distinct_HA_HB_n30": {
+  "oracle_nominal_bits": 0.588,
+  "oracle_nominal_se": 0.0145,
+  "oracle_robust_bits": 0.588,
+  "oracle_robust_se": 0.0145,
+  "engine_nominal_bits_by_seed": [
+   0.65603,
+   0.59241,
+   0.71866,
+   0.52168,
+   0.59009
+  ],
+  "engine_robust_bits_by_seed": [
+   0.65603,
+   0.59241,
+   0.71866,
+   0.52168,
+   0.59009
+  ],
+  "engine_reported_se": [
+   0.08469,
+   0.13662,
+   0.06258,
+   0.10512,
+   0.1527
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "distinct_HA_HB_n100": {
+  "oracle_nominal_bits": 0.9039,
+  "oracle_nominal_se": 0.0085,
+  "oracle_robust_bits": 0.9039,
+  "oracle_robust_se": 0.0085,
+  "engine_nominal_bits_by_seed": [
+   0.82902,
+   0.95244,
+   0.94995,
+   0.97024,
+   0.82023
+  ],
+  "engine_robust_bits_by_seed": [
+   0.82902,
+   0.95244,
+   0.94995,
+   0.97024,
+   0.82023
+  ],
+  "engine_reported_se": [
+   0.0994,
+   0.02473,
+   0.02741,
+   0.0116,
+   0.10924
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "distinct_HA_HB_n300": {
+  "oracle_nominal_bits": 0.9871,
+  "oracle_nominal_se": 0.0056,
+  "oracle_robust_bits": 0.9871,
+  "oracle_robust_se": 0.0056,
+  "engine_nominal_bits_by_seed": [
+   0.99989,
+   0.99996,
+   0.99841,
+   0.99647,
+   0.99979
+  ],
+  "engine_robust_bits_by_seed": [
+   0.99989,
+   0.99996,
+   0.99841,
+   0.99647,
+   0.99979
+  ],
+  "engine_reported_se": [
+   7e-05,
+   4e-05,
+   0.00155,
+   0.00347,
+   0.00014
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "distinct_HA_HB_n100_unequal_prior_0.9": {
+  "oracle_nominal_bits": 0.4177,
+  "oracle_nominal_se": 0.0169,
+  "oracle_robust_bits": 0.4177,
+  "oracle_robust_se": 0.0169,
+  "engine_nominal_bits_by_seed": [
+   0.35868,
+   0.42461,
+   0.45051,
+   0.43421,
+   0.35394
+  ],
+  "engine_robust_bits_by_seed": [
+   0.35868,
+   0.42461,
+   0.45051,
+   0.43421,
+   0.35394
+  ],
+  "engine_reported_se": [
+   0.14445,
+   0.12444,
+   0.12996,
+   0.13249,
+   0.1507
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "relabel_order_HB_HA": {
+  "oracle_nominal_bits": 0.913,
+  "oracle_nominal_se": 0.0083,
+  "oracle_robust_bits": 0.913,
+  "oracle_robust_se": 0.0083,
+  "engine_nominal_bits_by_seed": [
+   0.97696,
+   0.92763,
+   0.92018,
+   0.87536,
+   0.95078
+  ],
+  "engine_robust_bits_by_seed": [
+   0.97696,
+   0.92763,
+   0.92018,
+   0.87536,
+   0.95078
+  ],
+  "engine_reported_se": [
+   0.01034,
+   0.03151,
+   0.03681,
+   0.07563,
+   0.02604
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "duplicate_HA_HA_HB": {
+  "oracle_nominal_bits": 0.836,
+  "oracle_nominal_se": 0.0121,
+  "oracle_robust_bits": 0.836,
+  "oracle_robust_se": 0.0121,
+  "engine_nominal_bits_by_seed": [
+   0.74787,
+   0.87242,
+   0.88136,
+   0.88748,
+   0.7339
+  ],
+  "engine_robust_bits_by_seed": [
+   0.74787,
+   0.87242,
+   0.88136,
+   0.88748,
+   0.7339
+  ],
+  "engine_reported_se": [
+   0.12151,
+   0.07044,
+   0.07039,
+   0.06623,
+   0.13129
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "measurement_degraded_q_rel0.4": {
+  "oracle_nominal_bits": 0.6612,
+  "oracle_nominal_se": 0.0132,
+  "oracle_robust_bits": 0.6612,
+  "oracle_robust_se": 0.0132,
+  "engine_nominal_bits_by_seed": [
+   0.72104,
+   0.66598,
+   0.61333,
+   0.68606,
+   0.83017
+  ],
+  "engine_robust_bits_by_seed": [
+   0.72104,
+   0.66598,
+   0.61333,
+   0.68606,
+   0.83017
+  ],
+  "engine_reported_se": [
+   0.07109,
+   0.10686,
+   0.10993,
+   0.10725,
+   0.04455
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "intervention_do_p": {
+  "oracle_nominal_bits": 0.9889,
+  "oracle_nominal_se": 0.0035,
+  "oracle_robust_bits": 0.9889,
+  "oracle_robust_se": 0.0035,
+  "engine_nominal_bits_by_seed": [
+   0.9992,
+   0.99933,
+   0.99999,
+   0.99999,
+   0.99931
+  ],
+  "engine_robust_bits_by_seed": [
+   0.9992,
+   0.99933,
+   0.99999,
+   0.99999,
+   0.99931
+  ],
+  "engine_reported_se": [
+   0.00052,
+   0.00049,
+   0.0,
+   0.0,
+   0.00043
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "robust_iv_phold0.6_default_draws": {
+  "oracle_nominal_bits": 0.9039,
+  "oracle_nominal_se": 0.0085,
+  "oracle_robust_bits": 0.824,
+  "oracle_robust_se": 0.012,
+  "engine_nominal_bits_by_seed": [
+   0.79586,
+   0.99172,
+   0.9644,
+   0.94978,
+   0.95025
+  ],
+  "engine_robust_bits_by_seed": [
+   0.58525,
+   0.80812,
+   0.62581,
+   0.78047,
+   0.76816
+  ],
+  "engine_reported_se": [
+   0.14723,
+   0.0034,
+   0.01603,
+   0.02852,
+   0.02946
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ },
+ "robust_iv_phold0.6_inner400": {
+  "oracle_nominal_bits": 0.9039,
+  "oracle_nominal_se": 0.0085,
+  "oracle_robust_bits": 0.824,
+  "oracle_robust_se": 0.012,
+  "engine_nominal_bits_by_seed": [
+   0.89041,
+   0.8697,
+   0.96645
+  ],
+  "engine_robust_bits_by_seed": [
+   0.75036,
+   0.75207,
+   0.85544
+  ],
+  "engine_reported_se": [
+   0.04638,
+   0.05841,
+   0.01287
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false
+  ],
+  "outer": 96,
+  "inner": 400
+ },
+ "robust_iv_phold0.9_default_draws": {
+  "oracle_nominal_bits": 0.9039,
+  "oracle_nominal_se": 0.0085,
+  "oracle_robust_bits": 0.8898,
+  "oracle_robust_se": 0.0093,
+  "engine_nominal_bits_by_seed": [
+   0.79586,
+   0.99172,
+   0.9644,
+   0.94978,
+   0.95025
+  ],
+  "engine_robust_bits_by_seed": [
+   0.7296,
+   0.9467,
+   0.87919,
+   0.9055,
+   0.89895
+  ],
+  "engine_reported_se": [
+   0.14723,
+   0.0034,
+   0.01603,
+   0.02852,
+   0.02946
+  ],
+  "engine_identical_shortcut": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "engine_zero_clamp": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "outer": 48,
+  "inner": 40
+ }
+}

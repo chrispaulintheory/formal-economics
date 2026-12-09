@@ -1,0 +1,140 @@
+{
+ "BD_DISTRIBUTED_CUMULATIVE_ESTIMAND": {
+  "n_support": 99,
+  "coverage_given_support": 0.162,
+  "mean_beta_given_support": 0.349,
+  "true": 0.5
+ },
+ "BD_DISTRIBUTED_IMPACT_WITH_LAG_CONTROL": {
+  "n_support": 187,
+  "coverage_given_support": 0.979,
+  "mean_beta_given_support": 0.217,
+  "true": 0.2
+ },
+ "BD_IID_CONTEMP": {
+  "n_support": 199,
+  "coverage_given_support": 0.98,
+  "mean_beta_given_support": 0.295,
+  "true": 0.3
+ },
+ "BD_LAGGED_CONF_DECLARED": {
+  "n_support": 198,
+  "coverage_given_support": 0.975,
+  "mean_beta_given_support": 0.399,
+  "true": 0.4
+ },
+ "BD_LAGGED_CONF_MISDECLARED": {
+  "n_support": 98,
+  "coverage_given_support": 0.0,
+  "mean_beta_given_support": 0.798,
+  "true": 0.4
+ },
+ "BD_MBIAS_NO_ADJUST": {
+  "n_support": 199,
+  "coverage_given_support": 0.92,
+  "mean_beta_given_support": 0.298,
+  "true": 0.3
+ },
+ "BD_NONLINEAR_CONFOUNDING_LINEAR_ADJ": {
+  "n_support": 147,
+  "coverage_given_support": 0.0,
+  "mean_beta_given_support": 0.926,
+  "true": 0.3
+ },
+ "BD_PERSISTENT_TS": {
+  "n_support": 194,
+  "coverage_given_support": 0.928,
+  "mean_beta_given_support": 0.303,
+  "true": 0.3
+ },
+ "BD_SELECTION_ON_OUTCOME": {
+  "n_support": 149,
+  "coverage_given_support": 0.06,
+  "mean_beta_given_support": 0.164,
+  "true": 0.3
+ },
+ "IV_HEAVY_T3": {
+  "n_support": 297,
+  "coverage_given_support": 0.936,
+  "mean_beta_given_support": 0.499,
+  "true": 0.5
+ },
+ "IV_HETEROSKEDASTIC": {
+  "n_support": 297,
+  "coverage_given_support": 0.923,
+  "mean_beta_given_support": 0.504,
+  "true": 0.5
+ },
+ "IV_MEAS_ERROR_REL03": {
+  "n_support": 298,
+  "coverage_given_support": 0.94,
+  "mean_beta_given_support": 0.504,
+  "true": 0.5
+ },
+ "IV_MODERATE_F12": {
+  "n_support": 68,
+  "coverage_given_support": 0.75,
+  "mean_beta_given_support": 0.772,
+  "true": 0.5
+ },
+ "IV_SERIAL_TS": {
+  "n_support": 252,
+  "coverage_given_support": 0.929,
+  "mean_beta_given_support": 0.527,
+  "true": 0.5
+ },
+ "IV_SINGLE_DIRECT_EFFECT": {
+  "n_support": 198,
+  "coverage_given_support": 0.0,
+  "mean_beta_given_support": 0.702,
+  "true": 0.2
+ },
+ "IV_SMALL_N": {
+  "n_support": 120,
+  "coverage_given_support": 0.925,
+  "mean_beta_given_support": 0.623,
+  "true": 0.5
+ },
+ "IV_STRONG_GAUSS": {
+  "n_support": 299,
+  "coverage_given_support": 0.92,
+  "mean_beta_given_support": 0.492,
+  "true": 0.5
+ },
+ "IV_TWO_BOTH_INVALID_PROPORTIONAL": {
+  "n_support": 199,
+  "coverage_given_support": 0.0,
+  "mean_beta_given_support": 0.415,
+  "true": 0.0
+ },
+ "IV_VERYWEAK_NULL": {
+  "n_support": 7,
+  "coverage_given_support": 0.0,
+  "mean_beta_given_support": 0.763,
+  "true": 0.0
+ },
+ "IV_WEAK_F4": {
+  "n_support": 27,
+  "coverage_given_support": 0.63,
+  "mean_beta_given_support": 0.96,
+  "true": 0.5
+ },
+ "SIMULT_BD_UNDECLARED_FEEDBACK": {
+  "n_support": 4,
+  "coverage_given_support": 0.0,
+  "mean_beta_given_support": 0.695,
+  "true": 0.5
+ },
+ "SIMULT_IV_DECLARED": {
+  "n_support": 200,
+  "coverage_given_support": 0.955,
+  "mean_beta_given_support": 0.498,
+  "true": 0.5
+ },
+ "TS_IRREGULAR_MISSING_ROWS_LAGGED": {
+  "n_support": 146,
+  "coverage_given_support": 0.021,
+  "mean_beta_given_support": 0.624,
+  "true": 0.4
+ }
+}

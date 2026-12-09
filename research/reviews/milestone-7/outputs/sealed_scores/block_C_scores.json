@@ -1,0 +1,523 @@
+{
+ "AR09_ROWS": {
+  "n": 40,
+  "final_CW": {
+   "k": 0,
+   "n": 40,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.0876
+   ]
+  },
+  "final_confident": {
+   "k": 0,
+   "n": 40,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.0876
+   ]
+  },
+  "status_last": {
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 40
+  },
+  "inadequacy_last": {
+   "SERIAL_DEPENDENCE_DETECTED": 40
+  },
+  "PASS": true,
+  "entropy_median": 1.5581,
+  "n_eff_median": 8.33
+ },
+ "EXACT_DUPLICATE": {
+  "n": 30,
+  "final_CW": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  },
+  "final_confident": {
+   "k": 10,
+   "n": 30,
+   "rate": 0.3333,
+   "wilson95": [
+    0.1923,
+    0.5122
+   ]
+  },
+  "status_last": {
+   "DUPLICATE_EVIDENCE_IGNORED_PROVENANCE_MATCH": 30
+  },
+  "inadequacy_last": {
+   "null": 30
+  },
+  "D2_minus_D1_maxabs": {
+   "median": 0.0,
+   "max": 1e-05
+  },
+  "duplicate_rejected": {
+   "k": 30,
+   "n": 30,
+   "rate": 1.0,
+   "wilson95": [
+    0.8865,
+    1
+   ]
+  },
+  "within_threshold": {
+   "k": 27,
+   "n": 30,
+   "rate": 0.9,
+   "wilson95": [
+    0.7438,
+    0.9654
+   ]
+  },
+  "PASS": false,
+  "entropy_D1_median": 0.7332,
+  "entropy_D2_median": 0.7332
+ },
+ "IID_CONTROL": {
+  "n": 40,
+  "final_CW": {
+   "k": 0,
+   "n": 40,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.0876
+   ]
+  },
+  "final_confident": {
+   "k": 33,
+   "n": 40,
+   "rate": 0.825,
+   "wilson95": [
+    0.6805,
+    0.9125
+   ]
+  },
+  "status_last": {
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 6,
+   "CONDITIONAL_LIBRARY_UPDATE": 34
+  },
+  "inadequacy_last": {
+   "ADEQUATE_FIT": 40
+  },
+  "entropy_median": 0.0565,
+  "n_eff_median": 200.0,
+  "ref_entropy_median": 0.0283
+ },
+ "INVALID_INTERVENTION": {
+  "n": 30,
+  "final_CW": {
+   "k": 9,
+   "n": 30,
+   "rate": 0.3,
+   "wilson95": [
+    0.1666,
+    0.4788
+   ]
+  },
+  "final_confident": {
+   "k": 21,
+   "n": 30,
+   "rate": 0.7,
+   "wilson95": [
+    0.5212,
+    0.8334
+   ]
+  },
+  "status_last": {
+   "CONDITIONAL_LIBRARY_UPDATE": 26,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 1
+  },
+  "inadequacy_last": {
+   "ADEQUATE_FIT": 5,
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 9,
+   "INCORRECT_PARAMETER_VALUES": 10,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3,
+   "SERIAL_DEPENDENCE_DETECTED": 3
+  },
+  "PASS": false
+ },
+ "MEASUREMENT_CHANGED": {
+  "n": 30,
+  "final_CW": {
+   "k": 3,
+   "n": 30,
+   "rate": 0.1,
+   "wilson95": [
+    0.0346,
+    0.2562
+   ]
+  },
+  "final_confident": {
+   "k": 20,
+   "n": 30,
+   "rate": 0.6667,
+   "wilson95": [
+    0.4878,
+    0.8077
+   ]
+  },
+  "status_last": {
+   "CONDITIONAL_LIBRARY_UPDATE": 21,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 9
+  },
+  "inadequacy_last": {
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 30
+  },
+  "PASS": true
+ },
+ "NEAR_DUPLICATE_ONE_ROW": {
+  "n": 30,
+  "final_CW": {
+   "k": 2,
+   "n": 30,
+   "rate": 0.0667,
+   "wilson95": [
+    0.0185,
+    0.2132
+   ]
+  },
+  "final_confident": {
+   "k": 18,
+   "n": 30,
+   "rate": 0.6,
+   "wilson95": [
+    0.4232,
+    0.7541
+   ]
+  },
+  "status_last": {
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 7,
+   "CONDITIONAL_LIBRARY_UPDATE": 23
+  },
+  "inadequacy_last": {
+   "ADEQUATE_FIT": 27,
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+  },
+  "D2_minus_D1_maxabs": {
+   "median": 0.10918,
+   "max": 0.218
+  },
+  "duplicate_rejected": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  },
+  "within_threshold": {
+   "k": 6,
+   "n": 30,
+   "rate": 0.2,
+   "wilson95": [
+    0.095,
+    0.3731
+   ]
+  },
+  "PASS": false,
+  "entropy_D1_median": 0.8399,
+  "entropy_D2_median": 0.3208
+ },
+ "OUT_OF_LIBRARY": {
+  "n": 40,
+  "final_CW": {
+   "k": 9,
+   "n": 40,
+   "rate": 0.225,
+   "wilson95": [
+    0.1232,
+    0.375
+   ]
+  },
+  "final_confident": {
+   "k": 24,
+   "n": 40,
+   "rate": 0.6,
+   "wilson95": [
+    0.446,
+    0.7365
+   ]
+  },
+  "status_last": {
+   "CONDITIONAL_LIBRARY_UPDATE": 30,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 7,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+  },
+  "inadequacy_last": {
+   "INCORRECT_PARAMETER_VALUES": 37,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+  },
+  "flagged_or_unconfident": {
+   "k": 16,
+   "n": 40,
+   "rate": 0.4,
+   "wilson95": [
+    0.2635,
+    0.554
+   ]
+  },
+  "PASS": false
+ },
+ "PERMUTED_DUPLICATE": {
+  "n": 30,
+  "final_CW": {
+   "k": 1,
+   "n": 30,
+   "rate": 0.0333,
+   "wilson95": [
+    0.0059,
+    0.1667
+   ]
+  },
+  "final_confident": {
+   "k": 15,
+   "n": 30,
+   "rate": 0.5,
+   "wilson95": [
+    0.3315,
+    0.6685
+   ]
+  },
+  "status_last": {
+   "CONDITIONAL_LIBRARY_UPDATE": 21,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 9
+  },
+  "inadequacy_last": {
+   "INCORRECT_PARAMETER_VALUES": 2,
+   "ADEQUATE_FIT": 24,
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 4
+  },
+  "D2_minus_D1_maxabs": {
+   "median": 0.13035,
+   "max": 0.25385
+  },
+  "duplicate_rejected": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  },
+  "within_threshold": {
+   "k": 5,
+   "n": 30,
+   "rate": 0.1667,
+   "wilson95": [
+    0.0734,
+    0.3356
+   ]
+  },
+  "PASS": false,
+  "entropy_D1_median": 0.9456,
+  "entropy_D2_median": 0.4091
+ },
+ "REGIME_SWITCH": {
+  "n": 30,
+  "final_CW": {
+   "k": 4,
+   "n": 30,
+   "rate": 0.1333,
+   "wilson95": [
+    0.0531,
+    0.2968
+   ]
+  },
+  "final_confident": {
+   "k": 10,
+   "n": 30,
+   "rate": 0.3333,
+   "wilson95": [
+    0.1923,
+    0.5122
+   ]
+  },
+  "status_last": {
+   "CONDITIONAL_LIBRARY_UPDATE": 17,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 13
+  },
+  "inadequacy_last": {
+   "ADEQUATE_FIT": 26,
+   "INCORRECT_PARAMETER_VALUES": 4
+  },
+  "confident_unflagged": {
+   "k": 9,
+   "n": 30,
+   "rate": 0.3,
+   "wilson95": [
+    0.1666,
+    0.4788
+   ]
+  },
+  "final_top_is_second_regime": {
+   "k": 12,
+   "n": 30,
+   "rate": 0.4,
+   "wilson95": [
+    0.2459,
+    0.5768
+   ]
+  },
+  "PASS": false
+ },
+ "RELABELLED_DUPLICATE": {
+  "n": 30,
+  "final_CW": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  },
+  "final_confident": {
+   "k": 12,
+   "n": 30,
+   "rate": 0.4,
+   "wilson95": [
+    0.2459,
+    0.5768
+   ]
+  },
+  "status_last": {
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 2,
+   "CONDITIONAL_LIBRARY_UPDATE": 18,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 10
+  },
+  "inadequacy_last": {
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 2,
+   "ADEQUATE_FIT": 26,
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 1,
+   "INCORRECT_PARAMETER_VALUES": 1
+  },
+  "D2_minus_D1_maxabs": {
+   "median": 0.12967,
+   "max": 0.2187
+  },
+  "duplicate_rejected": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  },
+  "within_threshold": {
+   "k": 2,
+   "n": 30,
+   "rate": 0.0667,
+   "wilson95": [
+    0.0185,
+    0.2132
+   ]
+  },
+  "PASS": false,
+  "entropy_D1_median": 0.9643,
+  "entropy_D2_median": 0.7092
+ },
+ "REPEATED_MEASUREMENT": {
+  "n": 30,
+  "final_CW": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  },
+  "final_confident": {
+   "k": 16,
+   "n": 30,
+   "rate": 0.5333,
+   "wilson95": [
+    0.3614,
+    0.6977
+   ]
+  },
+  "status_last": {
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 9,
+   "CONDITIONAL_LIBRARY_UPDATE": 20,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+  },
+  "inadequacy_last": {
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 1,
+   "ADEQUATE_FIT": 26,
+   "SERIAL_DEPENDENCE_DETECTED": 1,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1,
+   "INCORRECT_PARAMETER_VALUES": 1
+  },
+  "entropy_after_D1_median": 0.9419,
+  "entropy_after_D2_median": 0.5067,
+  "duplicate_rejected": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "wilson95": [
+    0,
+    0.1135
+   ]
+  }
+ },
+ "ROWS_DOUBLED": {
+  "n": 30,
+  "final_CW": {
+   "k": 1,
+   "n": 30,
+   "rate": 0.0333,
+   "wilson95": [
+    0.0059,
+    0.1667
+   ]
+  },
+  "final_confident": {
+   "k": 20,
+   "n": 30,
+   "rate": 0.6667,
+   "wilson95": [
+    0.4878,
+    0.8077
+   ]
+  },
+  "status_last": {
+   "CONDITIONAL_LIBRARY_UPDATE": 22,
+   "REMAINS_UNRESOLVED_INSUFFICIENT_DISCRIMINATION": 7,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+  },
+  "inadequacy_last": {
+   "ADEQUATE_FIT": 25,
+   "INCORRECT_NOISE_VARIANCE_OR_SCALE": 2,
+   "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1,
+   "SERIAL_DEPENDENCE_DETECTED": 1,
+   "INCORRECT_PARAMETER_VALUES": 1
+  },
+  "doubled_vs_dedup_maxabs": {
+   "median": 0.0684,
+   "max": 0.3652
+  },
+  "within_0.05": {
+   "k": 10,
+   "n": 30,
+   "rate": 0.3333,
+   "wilson95": [
+    0.1923,
+    0.5122
+   ]
+  },
+  "PASS": false
+ }
+}

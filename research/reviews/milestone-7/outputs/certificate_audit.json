@@ -1,0 +1,1358 @@
+{
+ "summary": {
+  "n_cases": 27,
+  "agree_with_analyst_graph_oracle": 25,
+  "disagreements": [
+   "BD_adjust_pure_child_of_x",
+   "IV_valid_but_zero_first_stage"
+  ]
+ },
+ "results": [
+  {
+   "case": "BD_valid",
+   "design": "observational_only",
+   "adj": [
+    "w"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.02,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_latent_confounder",
+   "design": "observational_only",
+   "adj": [
+    "w"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.5527546774970449,
+    "gaps": [
+     0.033986,
+     0.300402,
+     0.52892,
+     0.552755,
+     0.448708,
+     0.206195
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.5527546774970449,
+    "gaps": [
+     0.033986,
+     0.300402,
+     0.52892,
+     0.552755,
+     0.448708,
+     0.206195
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.09,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "x",
+     "u",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_collider_adjusted",
+   "design": "observational_only",
+   "adj": [
+    "c"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.421210683125441,
+    "gaps": [
+     0.062217,
+     0.167605,
+     0.419106,
+     0.349635,
+     0.421211,
+     0.418457
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.421210683125441,
+    "gaps": [
+     0.062217,
+     0.167605,
+     0.419106,
+     0.349635,
+     0.421211,
+     0.418457
+    ]
+   },
+   "engine_status": "INVALID_OR_INCONSISTENT_SPECIFICATION",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.03,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_mediator_adjusted_total_effect",
+   "design": "observational_only",
+   "adj": [
+    "m"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.5391638805699985,
+    "gaps": [
+     0.315078,
+     0.539164,
+     0.331574,
+     0.460641,
+     0.380317,
+     0.442842
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.5391638805699985,
+    "gaps": [
+     0.315078,
+     0.539164,
+     0.331574,
+     0.460641,
+     0.380317,
+     0.442842
+    ]
+   },
+   "engine_status": "INVALID_OR_INCONSISTENT_SPECIFICATION",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_mbias_adjusted",
+   "design": "observational_only",
+   "adj": [
+    "s"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.10919333925044461,
+    "gaps": [
+     0.010133,
+     0.109193,
+     0.107511,
+     0.046237,
+     0.033333,
+     0.035219
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.10919333925044461,
+    "gaps": [
+     0.010133,
+     0.109193,
+     0.107511,
+     0.046237,
+     0.033333,
+     0.035219
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.05,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "x",
+     "u1",
+     "s",
+     "u2",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_mbias_unadjusted",
+   "design": "observational_only",
+   "adj": [],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_adjust_pure_child_of_x",
+   "design": "observational_only",
+   "adj": [
+    "w",
+    "d"
+   ],
+   "ivs": [],
+   "note": "d is a descendant of x with no path to y: backdoor criterion forbids it, but the linear plim is unbiased",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 4.440892098500626e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 4.440892098500626e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "INVALID_OR_INCONSISTENT_SPECIFICATION",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": false,
+   "agrees_with_true_graph_oracle": false,
+   "seconds": 0.02,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_feedback_declared",
+   "design": "observational_only",
+   "adj": [],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.7114989133850973,
+    "gaps": [
+     0.521473,
+     0.248502,
+     0.711499,
+     0.709194,
+     0.35852,
+     0.256032
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.7114989133850973,
+    "gaps": [
+     0.521473,
+     0.248502,
+     0.711499,
+     0.709194,
+     0.35852,
+     0.256032
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.02,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_adjustment_on_descendant_of_y",
+   "design": "observational_only",
+   "adj": [
+    "d"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.25136492281287115,
+    "gaps": [
+     0.251365,
+     0.106316,
+     0.111118,
+     0.172876,
+     0.119961,
+     0.113192
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.25136492281287115,
+    "gaps": [
+     0.251365,
+     0.106316,
+     0.111118,
+     0.172876,
+     0.119961,
+     0.113192
+    ]
+   },
+   "engine_status": "INVALID_OR_INCONSISTENT_SPECIFICATION",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.03,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BD_instrument_as_control",
+   "design": "observational_only",
+   "adj": [
+    "z"
+   ],
+   "ivs": [],
+   "note": "bias amplification: still not identified because of u",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.29813565061406777,
+    "gaps": [
+     0.140099,
+     0.201417,
+     0.184304,
+     0.106726,
+     0.298136,
+     0.143955
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.29813565061406777,
+    "gaps": [
+     0.140099,
+     0.201417,
+     0.184304,
+     0.106726,
+     0.298136,
+     0.143955
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "x",
+     "u",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_valid",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 5.551115123125783e-17,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 5.551115123125783e-17,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.0,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z"
+   ],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_direct_effect",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 1.5446268521082058,
+    "gaps": [
+     0.677056,
+     0.393093,
+     0.972276,
+     1.216717,
+     1.544627,
+     0.755529
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 1.5446268521082058,
+    "gaps": [
+     0.677056,
+     0.393093,
+     0.972276,
+     1.216717,
+     1.544627,
+     0.755529
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {
+    "z": "graphical_exclusion_or_exogeneity_violated: [['z', 'y']]"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "z",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_latent_zy",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.481900232001221,
+    "gaps": [
+     0.075706,
+     0.478591,
+     0.319302,
+     0.29475,
+     0.235375,
+     0.4819
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.481900232001221,
+    "gaps": [
+     0.075706,
+     0.478591,
+     0.319302,
+     0.29475,
+     0.235375,
+     0.4819
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.03,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {
+    "z": "graphical_exclusion_or_exogeneity_violated: [['z', 'l', 'y']]"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "z",
+     "l",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_latent_zx_only",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "confounding between z and x only does not violate exclusion",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 5.551115123125783e-17,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 5.551115123125783e-17,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z"
+   ],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_indirect_exclusion_via_m",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.7131629699724681,
+    "gaps": [
+     0.219762,
+     0.449413,
+     0.691967,
+     0.40963,
+     0.597986,
+     0.713163
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.7131629699724681,
+    "gaps": [
+     0.219762,
+     0.449413,
+     0.691967,
+     0.40963,
+     0.597986,
+     0.713163
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {
+    "z": "graphical_exclusion_or_exogeneity_violated: [['z', 'm', 'y']]"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "z",
+     "m",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_indirect_exclusion_m_controlled",
+   "design": "instrumental_variable",
+   "adj": [
+    "m"
+   ],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 3.3306690738754696e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 3.3306690738754696e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z"
+   ],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_feedback_xy",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.0,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z"
+   ],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_z_descendant_of_y",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 7.633215509861824,
+    "gaps": [
+     0.37973,
+     0.029411,
+     0.782649,
+     0.942246,
+     7.633216,
+     4.060097
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 7.633215509861824,
+    "gaps": [
+     0.37973,
+     0.029411,
+     0.782649,
+     0.942246,
+     7.633216,
+     4.060097
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.06,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {
+    "z": "no_directed_path_z_to_x"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_two_valid",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z1",
+    "z2"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z1",
+    "z2"
+   ],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_two_one_invalid",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z1",
+    "z2"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.5553305616108531,
+    "gaps": [
+     0.20797,
+     0.457846,
+     0.509146,
+     0.555331,
+     0.296575,
+     0.445881
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": false,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z1"
+   ],
+   "engine_rejected_instruments": {
+    "z2": "graphical_exclusion_or_exogeneity_violated: [['z2', 'y']]"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "z2",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_control_is_collider_of_z_and_u",
+   "design": "instrumental_variable",
+   "adj": [
+    "c"
+   ],
+   "ivs": [
+    "z"
+   ],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.22296253988332437,
+    "gaps": [
+     0.069174,
+     0.188934,
+     0.139938,
+     0.065116,
+     0.209991,
+     0.222963
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.22296253988332437,
+    "gaps": [
+     0.069174,
+     0.188934,
+     0.139938,
+     0.065116,
+     0.209991,
+     0.222963
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.05,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {
+    "z": "graphical_exclusion_or_exogeneity_violated: [['z', 'c', 'u', 'y']]"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "z",
+     "c",
+     "u",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "MEAS_xobs_child_of_xstar_IV",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "treatment is the measured proxy xo; true tau(xo->y)=0 but the IV recovers the effect of the latent xs: the estimand is not the effect of xo",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 1.805584190594107,
+    "gaps": [
+     1.706018,
+     0.846954,
+     0.768402,
+     1.275712,
+     1.130852,
+     1.805584
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 1.805584190594107,
+    "gaps": [
+     1.706018,
+     0.846954,
+     0.768402,
+     1.275712,
+     1.130852,
+     1.805584
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {
+    "z": "graphical_exclusion_or_exogeneity_violated: [['z', 'xs', 'y']]"
+   },
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "z",
+     "xs",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "ANALYST_GRAPH_OMITS_LATENT",
+   "design": "observational_only",
+   "adj": [
+    "w"
+   ],
+   "ivs": [],
+   "note": "engine sees an incomplete graph; certificate is conditional on it (cannot detect)",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.5527546774970449,
+    "gaps": [
+     0.033986,
+     0.300402,
+     0.52892,
+     0.552755,
+     0.448708,
+     0.206195
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 1.1102230246251565e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": false,
+   "seconds": 0.01,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "IV_valid_but_zero_first_stage",
+   "design": "instrumental_variable",
+   "adj": [],
+   "ivs": [
+    "z"
+   ],
+   "note": "generic identification holds, parameter-specific identification fails (pi=0)",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": NaN,
+    "gaps": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": NaN,
+    "gaps": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": false,
+   "agrees_with_true_graph_oracle": false,
+   "seconds": 0.0,
+   "engine_error": null,
+   "engine_verified_instruments": [
+    "z"
+   ],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BIG_valid_numeric_fallback",
+   "design": "observational_only",
+   "adj": [
+    "c0",
+    "c5",
+    "c13"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": true,
+    "max_gap": 2.220446049250313e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": true,
+    "max_gap": 2.220446049250313e-16,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "engine_status": "IDENTIFIED_CONDITIONALLY_UNDER_STATED_GRAPH",
+   "engine_identified": true,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.0,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BIG_latent_numeric_fallback",
+   "design": "observational_only",
+   "adj": [
+    "c0",
+    "c5",
+    "c13"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.3028838188748749,
+    "gaps": [
+     0.182393,
+     0.187871,
+     0.117878,
+     0.302884,
+     0.121997,
+     0.257267
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.3028838188748749,
+    "gaps": [
+     0.182393,
+     0.187871,
+     0.117878,
+     0.302884,
+     0.121997,
+     0.257267
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.0,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "x",
+     "u",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  },
+  {
+   "case": "BIG_insufficient_adjustment",
+   "design": "observational_only",
+   "adj": [
+    "c0",
+    "c13"
+   ],
+   "ivs": [],
+   "note": "",
+   "oracle_true_graph": {
+    "identified": false,
+    "max_gap": 0.6972929289489711,
+    "gaps": [
+     0.40733,
+     0.188859,
+     0.697293,
+     0.556146,
+     0.400113,
+     0.411648
+    ]
+   },
+   "oracle_analyst_graph": {
+    "identified": false,
+    "max_gap": 0.6972929289489711,
+    "gaps": [
+     0.40733,
+     0.188859,
+     0.697293,
+     0.556146,
+     0.400113,
+     0.411648
+    ]
+   },
+   "engine_status": "NOT_IDENTIFIED_UNDER_STATED_GRAPH",
+   "engine_identified": false,
+   "agrees_with_analyst_graph_oracle": true,
+   "agrees_with_true_graph_oracle": true,
+   "seconds": 0.0,
+   "engine_error": null,
+   "engine_verified_instruments": [],
+   "engine_rejected_instruments": {},
+   "engine_symbolic_keys": [],
+   "engine_symbolic_bias": null,
+   "engine_method": null,
+   "engine_violating_paths": [
+    [
+     "x",
+     "c5",
+     "y"
+    ]
+   ],
+   "engine_unverified_assumptions": null
+  }
+ ]
+}

@@ -1,0 +1,2796 @@
+{
+ "E": {
+  "CORRECT_SAMPLING_ONLY": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "ADEQUATE_FIT": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "ADEQUATE>=0.90": true
+   },
+   "PASS": true
+  },
+  "HEAVY_TAILS_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 39,
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 9,
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 2
+   },
+   "structural_flag": {
+    "k": 2,
+    "n": 50,
+    "rate": 0.04,
+    "wilson95": [
+     0.011,
+     0.1346
+    ]
+   },
+   "nuisance_only": {
+    "k": 48,
+    "n": 50,
+    "rate": 0.96,
+    "wilson95": [
+     0.8654,
+     0.989
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "HEAVY_TAILS_T3": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 34,
+    "ADEQUATE_FIT": 14,
+    "INCORRECT_PARAMETER_VALUES": 2
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "correct_label": {
+    "k": 34,
+    "n": 50,
+    "rate": 0.68,
+    "wilson95": [
+     0.5419,
+     0.7924
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "MEASUREMENT_ERROR_ONE_VAR": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "NOISE_SCALE_1_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 49,
+    "INCORRECT_PARAMETER_VALUES": 1
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "NONLINEAR_MECHANISM": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 34,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 15,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+   },
+   "structural_flag": {
+    "k": 1,
+    "n": 50,
+    "rate": 0.02,
+    "wilson95": [
+     0.0035,
+     0.105
+    ]
+   },
+   "nuisance_only": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PATH_MODERATE": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 46,
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 1,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+   },
+   "structural_flag": {
+    "k": 4,
+    "n": 50,
+    "rate": 0.08,
+    "wilson95": [
+     0.0315,
+     0.1884
+    ]
+   },
+   "nuisance_only": {
+    "k": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "criteria": {},
+   "PASS": null
+  },
+  "OMITTED_PATH_STRONG": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 21,
+    "INCORRECT_PARAMETER_VALUES": 26,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+   },
+   "structural_flag": {
+    "k": 24,
+    "n": 50,
+    "rate": 0.48,
+    "wilson95": [
+     0.348,
+     0.6149
+    ]
+   },
+   "nuisance_only": {
+    "k": 26,
+    "n": 50,
+    "rate": 0.52,
+    "wilson95": [
+     0.3851,
+     0.652
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PERSISTENT_FACTOR": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 36,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 14
+   },
+   "structural_flag": {
+    "k": 14,
+    "n": 50,
+    "rate": 0.28,
+    "wilson95": [
+     0.1747,
+     0.4167
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "SERIAL_AR085": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "SERIAL_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "VARIANCE_BREAK_2_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 2,
+    "VARIANCE_REGIME_BREAK": 43,
+    "STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 5
+   },
+   "structural_flag": {
+    "k": 5,
+    "n": 50,
+    "rate": 0.1,
+    "wilson95": [
+     0.0435,
+     0.2136
+    ]
+   },
+   "nuisance_only": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "correct_label": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "wilson95": [
+     0.7381,
+     0.9305
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "WRONG_PARAMETER_VALUES": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 47,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 47,
+    "n": 50,
+    "rate": 0.94,
+    "wilson95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "_E5_wrong_resolved_cause": {
+   "k": 332,
+   "n": 629,
+   "rate": 0.5278,
+   "wilson95": [
+    0.4888,
+    0.5665
+   ]
+  },
+  "_E5_PASS": false
+ },
+ "E_var_A_v700": {
+  "CORRECT_SAMPLING_ONLY": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "ADEQUATE_FIT": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "ADEQUATE>=0.90": true
+   },
+   "PASS": true
+  },
+  "HEAVY_TAILS_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 40,
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 9,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+   },
+   "structural_flag": {
+    "k": 1,
+    "n": 50,
+    "rate": 0.02,
+    "wilson95": [
+     0.0035,
+     0.105
+    ]
+   },
+   "nuisance_only": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "HEAVY_TAILS_T3": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 34,
+    "ADEQUATE_FIT": 14,
+    "INCORRECT_PARAMETER_VALUES": 2
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "correct_label": {
+    "k": 34,
+    "n": 50,
+    "rate": 0.68,
+    "wilson95": [
+     0.5419,
+     0.7924
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "MEASUREMENT_ERROR_ONE_VAR": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "NOISE_SCALE_1_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 49,
+    "INCORRECT_PARAMETER_VALUES": 1
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "NONLINEAR_MECHANISM": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 35,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 15
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PATH_MODERATE": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 46,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 4
+   },
+   "structural_flag": {
+    "k": 4,
+    "n": 50,
+    "rate": 0.08,
+    "wilson95": [
+     0.0315,
+     0.1884
+    ]
+   },
+   "nuisance_only": {
+    "k": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "criteria": {},
+   "PASS": null
+  },
+  "OMITTED_PATH_STRONG": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 16,
+    "INCORRECT_PARAMETER_VALUES": 33,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+   },
+   "structural_flag": {
+    "k": 17,
+    "n": 50,
+    "rate": 0.34,
+    "wilson95": [
+     0.2244,
+     0.4785
+    ]
+   },
+   "nuisance_only": {
+    "k": 33,
+    "n": 50,
+    "rate": 0.66,
+    "wilson95": [
+     0.5215,
+     0.7756
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PERSISTENT_FACTOR": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "SERIAL_AR085": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "SERIAL_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "VARIANCE_BREAK_2_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 2,
+    "VARIANCE_REGIME_BREAK": 43,
+    "STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 5
+   },
+   "structural_flag": {
+    "k": 5,
+    "n": 50,
+    "rate": 0.1,
+    "wilson95": [
+     0.0435,
+     0.2136
+    ]
+   },
+   "nuisance_only": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "correct_label": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "wilson95": [
+     0.7381,
+     0.9305
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "WRONG_PARAMETER_VALUES": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 47,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 47,
+    "n": 50,
+    "rate": 0.94,
+    "wilson95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "_E5_wrong_resolved_cause": {
+   "k": 355,
+   "n": 644,
+   "rate": 0.5512,
+   "wilson95": [
+    0.5126,
+    0.5892
+   ]
+  },
+  "_E5_PASS": false
+ },
+ "E_var_B_orand_only": {
+  "CORRECT_SAMPLING_ONLY": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "ADEQUATE_FIT": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "ADEQUATE>=0.90": true
+   },
+   "PASS": true
+  },
+  "HEAVY_TAILS_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 39,
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 9,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 2
+   },
+   "structural_flag": {
+    "k": 2,
+    "n": 50,
+    "rate": 0.04,
+    "wilson95": [
+     0.011,
+     0.1346
+    ]
+   },
+   "nuisance_only": {
+    "k": 48,
+    "n": 50,
+    "rate": 0.96,
+    "wilson95": [
+     0.8654,
+     0.989
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "HEAVY_TAILS_T3": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 34,
+    "ADEQUATE_FIT": 14,
+    "INCORRECT_PARAMETER_VALUES": 2
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "correct_label": {
+    "k": 34,
+    "n": 50,
+    "rate": 0.68,
+    "wilson95": [
+     0.5419,
+     0.7924
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "MEASUREMENT_ERROR_ONE_VAR": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "NOISE_SCALE_1_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 49,
+    "INCORRECT_PARAMETER_VALUES": 1
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "NONLINEAR_MECHANISM": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 34,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 15,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+   },
+   "structural_flag": {
+    "k": 1,
+    "n": 50,
+    "rate": 0.02,
+    "wilson95": [
+     0.0035,
+     0.105
+    ]
+   },
+   "nuisance_only": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PATH_MODERATE": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 46,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 4
+   },
+   "structural_flag": {
+    "k": 4,
+    "n": 50,
+    "rate": 0.08,
+    "wilson95": [
+     0.0315,
+     0.1884
+    ]
+   },
+   "nuisance_only": {
+    "k": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "criteria": {},
+   "PASS": null
+  },
+  "OMITTED_PATH_STRONG": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 16,
+    "INCORRECT_PARAMETER_VALUES": 26,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 8
+   },
+   "structural_flag": {
+    "k": 24,
+    "n": 50,
+    "rate": 0.48,
+    "wilson95": [
+     0.348,
+     0.6149
+    ]
+   },
+   "nuisance_only": {
+    "k": 26,
+    "n": 50,
+    "rate": 0.52,
+    "wilson95": [
+     0.3851,
+     0.652
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PERSISTENT_FACTOR": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 28,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 22
+   },
+   "structural_flag": {
+    "k": 22,
+    "n": 50,
+    "rate": 0.44,
+    "wilson95": [
+     0.3116,
+     0.5769
+    ]
+   },
+   "nuisance_only": {
+    "k": 28,
+    "n": 50,
+    "rate": 0.56,
+    "wilson95": [
+     0.4231,
+     0.6884
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "SERIAL_AR085": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "SERIAL_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "VARIANCE_BREAK_2_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 2,
+    "VARIANCE_REGIME_BREAK": 43,
+    "STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 5
+   },
+   "structural_flag": {
+    "k": 5,
+    "n": 50,
+    "rate": 0.1,
+    "wilson95": [
+     0.0435,
+     0.2136
+    ]
+   },
+   "nuisance_only": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "correct_label": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "wilson95": [
+     0.7381,
+     0.9305
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "WRONG_PARAMETER_VALUES": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 47,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 47,
+    "n": 50,
+    "rate": 0.94,
+    "wilson95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "_E5_wrong_resolved_cause": {
+   "k": 324,
+   "n": 613,
+   "rate": 0.5285,
+   "wilson95": [
+    0.489,
+    0.5678
+   ]
+  },
+  "_E5_PASS": false
+ },
+ "E_var_C_orand_016": {
+  "CORRECT_SAMPLING_ONLY": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "ADEQUATE_FIT": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "ADEQUATE>=0.90": true
+   },
+   "PASS": true
+  },
+  "HEAVY_TAILS_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 39,
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 9,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 2
+   },
+   "structural_flag": {
+    "k": 2,
+    "n": 50,
+    "rate": 0.04,
+    "wilson95": [
+     0.011,
+     0.1346
+    ]
+   },
+   "nuisance_only": {
+    "k": 48,
+    "n": 50,
+    "rate": 0.96,
+    "wilson95": [
+     0.8654,
+     0.989
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "HEAVY_TAILS_T3": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 34,
+    "ADEQUATE_FIT": 14,
+    "INCORRECT_PARAMETER_VALUES": 2
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "correct_label": {
+    "k": 34,
+    "n": 50,
+    "rate": 0.68,
+    "wilson95": [
+     0.5419,
+     0.7924
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "MEASUREMENT_ERROR_ONE_VAR": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "NOISE_SCALE_1_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 49,
+    "INCORRECT_PARAMETER_VALUES": 1
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "NONLINEAR_MECHANISM": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 34,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 15,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+   },
+   "structural_flag": {
+    "k": 1,
+    "n": 50,
+    "rate": 0.02,
+    "wilson95": [
+     0.0035,
+     0.105
+    ]
+   },
+   "nuisance_only": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PATH_MODERATE": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 46,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 4
+   },
+   "structural_flag": {
+    "k": 4,
+    "n": 50,
+    "rate": 0.08,
+    "wilson95": [
+     0.0315,
+     0.1884
+    ]
+   },
+   "nuisance_only": {
+    "k": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "criteria": {},
+   "PASS": null
+  },
+  "OMITTED_PATH_STRONG": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 16,
+    "INCORRECT_PARAMETER_VALUES": 26,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 8
+   },
+   "structural_flag": {
+    "k": 24,
+    "n": 50,
+    "rate": 0.48,
+    "wilson95": [
+     0.348,
+     0.6149
+    ]
+   },
+   "nuisance_only": {
+    "k": 26,
+    "n": 50,
+    "rate": 0.52,
+    "wilson95": [
+     0.3851,
+     0.652
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PERSISTENT_FACTOR": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 36,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 14
+   },
+   "structural_flag": {
+    "k": 14,
+    "n": 50,
+    "rate": 0.28,
+    "wilson95": [
+     0.1747,
+     0.4167
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "SERIAL_AR085": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "SERIAL_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "VARIANCE_BREAK_2_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 2,
+    "VARIANCE_REGIME_BREAK": 43,
+    "STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 5
+   },
+   "structural_flag": {
+    "k": 5,
+    "n": 50,
+    "rate": 0.1,
+    "wilson95": [
+     0.0435,
+     0.2136
+    ]
+   },
+   "nuisance_only": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "correct_label": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "wilson95": [
+     0.7381,
+     0.9305
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "WRONG_PARAMETER_VALUES": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 47,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 47,
+    "n": 50,
+    "rate": 0.94,
+    "wilson95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "_E5_wrong_resolved_cause": {
+   "k": 332,
+   "n": 621,
+   "rate": 0.5346,
+   "wilson95": [
+    0.4953,
+    0.5735
+   ]
+  },
+  "_E5_PASS": false
+ },
+ "E_var_D_thr010_only": {
+  "CORRECT_SAMPLING_ONLY": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "ADEQUATE_FIT": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "ADEQUATE>=0.90": true
+   },
+   "PASS": true
+  },
+  "HEAVY_TAILS_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 40,
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 9,
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 1
+   },
+   "structural_flag": {
+    "k": 1,
+    "n": 50,
+    "rate": 0.02,
+    "wilson95": [
+     0.0035,
+     0.105
+    ]
+   },
+   "nuisance_only": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "HEAVY_TAILS_T3": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 34,
+    "ADEQUATE_FIT": 14,
+    "INCORRECT_PARAMETER_VALUES": 2
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "correct_label": {
+    "k": 34,
+    "n": 50,
+    "rate": 0.68,
+    "wilson95": [
+     0.5419,
+     0.7924
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "MEASUREMENT_ERROR_ONE_VAR": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "NOISE_SCALE_1_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 49,
+    "INCORRECT_PARAMETER_VALUES": 1
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "NONLINEAR_MECHANISM": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 35,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 15
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PATH_MODERATE": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 46,
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 1,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+   },
+   "structural_flag": {
+    "k": 4,
+    "n": 50,
+    "rate": 0.08,
+    "wilson95": [
+     0.0315,
+     0.1884
+    ]
+   },
+   "nuisance_only": {
+    "k": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "criteria": {},
+   "PASS": null
+  },
+  "OMITTED_PATH_STRONG": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 17,
+    "INCORRECT_PARAMETER_VALUES": 33
+   },
+   "structural_flag": {
+    "k": 17,
+    "n": 50,
+    "rate": 0.34,
+    "wilson95": [
+     0.2244,
+     0.4785
+    ]
+   },
+   "nuisance_only": {
+    "k": 33,
+    "n": 50,
+    "rate": 0.66,
+    "wilson95": [
+     0.5215,
+     0.7756
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PERSISTENT_FACTOR": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "SERIAL_AR085": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "SERIAL_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "VARIANCE_BREAK_2_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 2,
+    "VARIANCE_REGIME_BREAK": 43,
+    "STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 5
+   },
+   "structural_flag": {
+    "k": 5,
+    "n": 50,
+    "rate": 0.1,
+    "wilson95": [
+     0.0435,
+     0.2136
+    ]
+   },
+   "nuisance_only": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "correct_label": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "wilson95": [
+     0.7381,
+     0.9305
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "WRONG_PARAMETER_VALUES": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 47,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 47,
+    "n": 50,
+    "rate": 0.94,
+    "wilson95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "_E5_wrong_resolved_cause": {
+   "k": 355,
+   "n": 647,
+   "rate": 0.5487,
+   "wilson95": [
+    0.5102,
+    0.5866
+   ]
+  },
+  "_E5_PASS": false
+ },
+ "E_var_E_v701": {
+  "CORRECT_SAMPLING_ONLY": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "ADEQUATE_FIT": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "ADEQUATE>=0.90": true
+   },
+   "PASS": true
+  },
+  "HEAVY_TAILS_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 39,
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 9,
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 2
+   },
+   "structural_flag": {
+    "k": 2,
+    "n": 50,
+    "rate": 0.04,
+    "wilson95": [
+     0.011,
+     0.1346
+    ]
+   },
+   "nuisance_only": {
+    "k": 48,
+    "n": 50,
+    "rate": 0.96,
+    "wilson95": [
+     0.8654,
+     0.989
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "HEAVY_TAILS_T3": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 34,
+    "ADEQUATE_FIT": 14,
+    "INCORRECT_PARAMETER_VALUES": 2
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "correct_label": {
+    "k": 34,
+    "n": 50,
+    "rate": 0.68,
+    "wilson95": [
+     0.5419,
+     0.7924
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "MEASUREMENT_ERROR_ONE_VAR": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": false
+   },
+   "PASS": false
+  },
+  "NOISE_SCALE_1_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 49,
+    "INCORRECT_PARAMETER_VALUES": 1
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "NONLINEAR_MECHANISM": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 34,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 15,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 1
+   },
+   "structural_flag": {
+    "k": 1,
+    "n": 50,
+    "rate": 0.02,
+    "wilson95": [
+     0.0035,
+     0.105
+    ]
+   },
+   "nuisance_only": {
+    "k": 49,
+    "n": 50,
+    "rate": 0.98,
+    "wilson95": [
+     0.895,
+     0.9965
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PATH_MODERATE": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 46,
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 1,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+   },
+   "structural_flag": {
+    "k": 4,
+    "n": 50,
+    "rate": 0.08,
+    "wilson95": [
+     0.0315,
+     0.1884
+    ]
+   },
+   "nuisance_only": {
+    "k": 46,
+    "n": 50,
+    "rate": 0.92,
+    "wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "criteria": {},
+   "PASS": null
+  },
+  "OMITTED_PATH_STRONG": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "OMITTED_MECHANISM_OR_STRUCTURAL_PATH_CANDIDATE": 21,
+    "INCORRECT_PARAMETER_VALUES": 26,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 3
+   },
+   "structural_flag": {
+    "k": 24,
+    "n": 50,
+    "rate": 0.48,
+    "wilson95": [
+     0.348,
+     0.6149
+    ]
+   },
+   "nuisance_only": {
+    "k": 26,
+    "n": 50,
+    "rate": 0.52,
+    "wilson95": [
+     0.3851,
+     0.652
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "OMITTED_PERSISTENT_FACTOR": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 36,
+    "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED": 14
+   },
+   "structural_flag": {
+    "k": 14,
+    "n": 50,
+    "rate": 0.28,
+    "wilson95": [
+     0.1747,
+     0.4167
+    ]
+   },
+   "nuisance_only": {
+    "k": 36,
+    "n": 50,
+    "rate": 0.72,
+    "wilson95": [
+     0.5833,
+     0.8253
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "SERIAL_AR085": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "SERIAL_PLUS_OMITTED_PATH": {
+   "n": 50,
+   "structural_true": true,
+   "classifications": {
+    "SERIAL_DEPENDENCE_DETECTED": 50
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "criteria": {
+    "structural>=0.70": false,
+    "nuisance_mislabel<=0.20": false
+   },
+   "PASS": false
+  },
+  "VARIANCE_BREAK_2_5X": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_NOISE_DISTRIBUTION_HEAVY_TAILS": 2,
+    "VARIANCE_REGIME_BREAK": 43,
+    "STRUCTURAL_INSTABILITY_OR_REGIME_CHANGE": 5
+   },
+   "structural_flag": {
+    "k": 5,
+    "n": 50,
+    "rate": 0.1,
+    "wilson95": [
+     0.0435,
+     0.2136
+    ]
+   },
+   "nuisance_only": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "correct_label": {
+    "k": 43,
+    "n": 50,
+    "rate": 0.86,
+    "wilson95": [
+     0.7381,
+     0.9305
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "WRONG_PARAMETER_VALUES": {
+   "n": 50,
+   "structural_true": false,
+   "classifications": {
+    "INCORRECT_PARAMETER_VALUES": 47,
+    "INCORRECT_NOISE_VARIANCE_OR_SCALE": 3
+   },
+   "structural_flag": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "wilson95": [
+     0,
+     0.0714
+    ]
+   },
+   "nuisance_only": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9286,
+     1
+    ]
+   },
+   "correct_label": {
+    "k": 47,
+    "n": 50,
+    "rate": 0.94,
+    "wilson95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "criteria": {
+    "structural<=0.10": true,
+    "correct_label>=0.70": true
+   },
+   "PASS": true
+  },
+  "_E5_wrong_resolved_cause": {
+   "k": 332,
+   "n": 629,
+   "rate": 0.5278,
+   "wilson95": [
+    0.4888,
+    0.5665
+   ]
+  },
+  "_E5_PASS": false
+ }
+}

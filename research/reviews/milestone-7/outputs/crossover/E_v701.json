@@ -1,0 +1,115 @@
+{
+  "diagnostics_file": "variants/E_v701/m7/inadequacy/diagnostics.py",
+  "full": {
+    "S01_contemp_and_lagged_confounding": {
+      "abs_bias": 0.0121,
+      "ci95_coverage": 0.96,
+      "ci95_coverage_wilson": [
+        0.8046,
+        0.9929
+      ],
+      "false_contradiction_rate": 1.0,
+      "mean_beta": 0.4121,
+      "reps": 25,
+      "true_beta": 0.4
+    },
+    "S02_dynamic_feedback_with_shifter": {
+      "abs_bias": 0.0037,
+      "ci95_coverage": 0.96,
+      "ci95_coverage_wilson": [
+        0.8046,
+        0.9929
+      ],
+      "false_contradiction_rate": 0.0,
+      "mean_beta": -0.5537,
+      "reps": 25,
+      "true_beta": -0.55
+    },
+    "S03_weak_identifying_variation": {
+      "ar_ci95_coverage": 1.0,
+      "ar_ci95_coverage_wilson": [
+        0.8668,
+        1.0
+      ],
+      "false_contradiction_rate": 0.0,
+      "false_contradiction_wilson": [
+        0.0,
+        0.1332
+      ],
+      "insufficient_precision_rate": 0.92,
+      "reps": 25
+    },
+    "S04_invalid_instruments_detectable": {
+      "detection_rate": 1.0,
+      "detection_wilson": [
+        0.8668,
+        1.0
+      ],
+      "false_causal_promotion_rate": 0.0,
+      "reps": 25
+    },
+    "S05_measurement_error_with_valid_iv": {
+      "ci95_coverage": 1.0,
+      "false_contradiction_rate": 0.0,
+      "false_contradiction_wilson": [
+        0.0,
+        0.1332
+      ],
+      "mean_beta": 0.4774,
+      "reps": 25,
+      "true_beta": 0.45
+    },
+    "S06_structural_variance_break_2020_type": {
+      "correctly_attributed_nuisance_or_varbreak_rate": 0.0,
+      "false_missing_mechanism_rate": 0.0,
+      "false_missing_mechanism_wilson": [
+        0.0,
+        0.1332
+      ],
+      "reps": 25
+    },
+    "S07_incorrect_noise_scale_and_heavy_tails": {
+      "combined_false_missing_rate": 0.0,
+      "combined_wilson": [
+        0.0,
+        0.0713
+      ],
+      "heavy_tails_false_missing_rate": 0.0,
+      "noise_scale_false_missing_rate": 0.0,
+      "reps": 25
+    },
+    "S08_observational_equivalence_price_cpi": {
+      "abstention_rate": 1.0,
+      "abstention_wilson": [
+        0.8668,
+        1.0
+      ],
+      "reps": 25
+    },
+    "S09_invalid_experimental_assumptions": {
+      "assumption_aware_confident_wrong_rate": 0.0,
+      "assumption_aware_confident_wrong_wilson": [
+        0.0,
+        0.1332
+      ],
+      "naive_assumption_blind_confident_wrong_rate": 0.4,
+      "reps": 25,
+      "robust_option_selected_rate": 1.0
+    },
+    "S10_sequential_evidence_and_omitted_path": {
+      "duplicate_rejection_rate": 1.0,
+      "genuine_omitted_path_detection_rate": 1.0,
+      "genuine_omitted_path_wilson": [
+        0.8668,
+        1.0
+      ],
+      "reps": 25,
+      "sequential_top_in_supply_family_rate": 1.0
+    }
+  },
+  "label": "E_v701",
+  "s01_false_contradiction": 1.0,
+  "s06_false_missing": 0.0,
+  "s07_false_missing": 0.0,
+  "s10_omitted_detect": 1.0
+}

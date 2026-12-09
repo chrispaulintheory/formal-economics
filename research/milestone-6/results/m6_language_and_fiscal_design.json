@@ -1,0 +1,1237 @@
+{
+  "oil_inflation_language_disambiguation": {
+    "informal_statement": "Rising oil prices caused inflation.",
+    "n_distinct_formal_claims": 8,
+    "n_pairs_checked": 28,
+    "n_interchangeable_pairs": 0,
+    "by_epistemic_requirement": {
+      "CAUSAL_IDENTIFICATION_REQUIRED": [
+        "OIL_01_EXOG_SUPPLY_CONTRACTION",
+        "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+      ],
+      "GENERAL_EQUILIBRIUM_STRUCTURAL_MODEL_REQUIRED": [
+        "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+        "OIL_05_GE_GLOBAL_DEMAND_RESPONSE"
+      ],
+      "OBSERVATIONAL_ASSOCIATION_ONLY": [
+        "OIL_03_OBSERVATIONAL_ASSOCIATION"
+      ],
+      "ACCOUNTING_AND_MEASUREMENT_ONLY": [
+        "OIL_04_CPI_ENERGY_ACCOUNTING"
+      ],
+      "CAUSAL_AND_BEHAVIORAL_ASSUMPTIONS_REQUIRED": [
+        "OIL_06_INFLATION_EXPECTATIONS_CHANNEL",
+        "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+      ]
+    },
+    "claims": [
+      {
+        "claim_id": "OIL_01_EXOG_SUPPLY_CONTRACTION",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "An externally generated oil-supply contraction (or contractionary supply news shock) raises US headline CPI over h = 0..12 months.",
+        "epistemic_requirement": "CAUSAL_IDENTIFICATION_REQUIRED",
+        "estimand": {
+          "estimand_id": "EST_OIL_01",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "total_causal_effect",
+          "treatment_node": "oil_supply_news_shock",
+          "outcome_node": "headline_cpi",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            12
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "exogenous_oil_supply_contraction",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O1_EXCL",
+            "statement": "OPEC announcement futures surprises satisfy exclusion & no global-demand information contamination.",
+            "categories": [
+              "CAUSAL",
+              "IDENTIFICATION"
+            ],
+            "status": "UNTESTABLE_WITH_AVAILABLE_EVIDENCE",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          },
+          {
+            "assumption_id": "A_O1_FS",
+            "statement": "OPEC futures surprises strongly move real oil prices (F >= 10).",
+            "categories": [
+              "STATISTICAL",
+              "IDENTIFICATION"
+            ],
+            "status": "EMPIRICALLY_SUPPORTED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "High-frequency OPEC futures surprises (K\u00e4nzig 2021) + negative/non-booming IP response + CPI response."
+        ],
+        "current_empirical_status": "CONDITIONALLY_SUPPORTED_AT_SHORT_HORIZON (headline CPI h=3-6M in monthly LP-IV & h=1Q in quarterly LP-IV; Proxy-SVAR(12) h=0..24M; conditional on OPEC exclusion)."
+      },
+      {
+        "claim_id": "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "Any +10% oil-price increase (regardless of whether caused by OPEC cuts, global demand, or speculation) has the same causal effect on inflation.",
+        "epistemic_requirement": "GENERAL_EQUILIBRIUM_STRUCTURAL_MODEL_REQUIRED",
+        "estimand": {
+          "estimand_id": "EST_OIL_02",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "total_causal_effect",
+          "treatment_node": "p_oil_origin_agnostic",
+          "outcome_node": "headline_cpi",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            12
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "origin_invariant_oil_price_effect",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O2_SUTVA",
+            "statement": "Shock-origin invariance (structural stability of dCPI/dP_oil regardless of underlying shock).",
+            "categories": [
+              "CAUSAL",
+              "BEHAVIORAL"
+            ],
+            "status": "EMPIRICALLY_CONTRADICTED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "Compare IRFs per +10% oil under OPEC supply news vs global demand shocks (Kilian 2009): real activity and core CPI respond differently by shock origin."
+        ],
+        "current_empirical_status": "ILL_POSED_OR_CONTRADICTED (oil price is an endogenous equilibrium price, not a single well-defined intervention; Kilian 2009)."
+      },
+      {
+        "claim_id": "OIL_03_OBSERVATIONAL_ASSOCIATION",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "Changes in crude oil prices are positively correlated with contemporaneous and 1\u20134 quarter headline CPI inflation.",
+        "epistemic_requirement": "OBSERVATIONAL_ASSOCIATION_ONLY",
+        "estimand": {
+          "estimand_id": "EST_OIL_03",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "forecasting",
+          "treatment_node": "d_ln_oil_price",
+          "outcome_node": "headline_cpi",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            4
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "reduced_form_association",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O3_STAT",
+            "statement": "Stationarity and valid HAC covariance estimation of reduced-form regression.",
+            "categories": [
+              "STATISTICAL"
+            ],
+            "status": "EMPIRICALLY_SUPPORTED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "Observational LP-OLS / rolling correlation alone establishes association without identifying cause."
+        ],
+        "current_empirical_status": "EMPIRICALLY_SUPPORTED_AS_ASSOCIATION_ONLY (+0.34% to +0.41% per +10% oil in LP-OLS; establishes ZERO causal direction)."
+      },
+      {
+        "claim_id": "OIL_04_CPI_ENERGY_ACCOUNTING",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "Because energy goods carry weight w_E (~7\u20138%) in the BLS CPI-U basket, a realized rise in retail energy prices arithmetically adds w_E * Delta(P_energy) to Headline CPI.",
+        "epistemic_requirement": "ACCOUNTING_AND_MEASUREMENT_ONLY",
+        "estimand": {
+          "estimand_id": "EST_OIL_04",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "accounting_contribution",
+          "treatment_node": "cpi_energy_subindex",
+          "outcome_node": "headline_cpi",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            0
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "laspeyres_index_accounting_identity",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O4_DEF",
+            "statement": "CPI-U Laspeyres index aggregation formula with published BLS expenditure weights.",
+            "categories": [
+              "DEFINITION",
+              "ACCOUNTING_IDENTITY"
+            ],
+            "status": "DEFINITIONAL",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "BLS CPI relative-importance tables + CPI energy subindex (establishes accounting share without identifying why energy rose or counterfactual non-energy prices)."
+        ],
+        "current_empirical_status": "ESTABLISHED_BY_ACCOUNTING_IDENTITY (holds mechanically by index construction; does NOT identify causal pass-through to non-energy prices)."
+      },
+      {
+        "claim_id": "OIL_05_GE_GLOBAL_DEMAND_RESPONSE",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "A global aggregate demand expansion simultaneously drives up crude oil prices, global/US industrial production, and broad consumer inflation.",
+        "epistemic_requirement": "GENERAL_EQUILIBRIUM_STRUCTURAL_MODEL_REQUIRED",
+        "estimand": {
+          "estimand_id": "EST_OIL_05",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "total_causal_effect",
+          "treatment_node": "global_aggregate_demand_shock",
+          "outcome_node": "headline_cpi",
+          "intervention_magnitude": 1.0,
+          "intervention_unit": "unit",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            12
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "global_demand_general_equilibrium",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O5_DEM",
+            "statement": "Global demand shock raises oil price, world IP, and CPI jointly (Kilian 2009 / Baumeister-Hamilton 2019).",
+            "categories": [
+              "CAUSAL",
+              "BEHAVIORAL"
+            ],
+            "status": "ASSUMED_NOT_VERIFIED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "Joint positive co-movement of WORLDIP/INDPRO, oil prices, and Core CPI under demand-side identification."
+        ],
+        "current_empirical_status": "PLAUSIBLE_CO_OPERATIVE_MECHANISM (explains why observational LP-OLS differs in sign/magnitude from supply-shock IP responses, though exact supply-vs-demand variance shares remain sensitive to identification priors)."
+      },
+      {
+        "claim_id": "OIL_06_INFLATION_EXPECTATIONS_CHANNEL",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "An oil-price shock raises household short-run inflation expectations (MICH 1Y), which in turn feeds into wage/price setting.",
+        "epistemic_requirement": "CAUSAL_AND_BEHAVIORAL_ASSUMPTIONS_REQUIRED",
+        "estimand": {
+          "estimand_id": "EST_OIL_06",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "controlled_direct_effect",
+          "treatment_node": "oil_supply_news_shock",
+          "outcome_node": "mich_1y_expectations",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            4
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [
+            "real_activity"
+          ],
+          "mechanism_tag": "expectations_salience_channel",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O6_BEH",
+            "statement": "Households extrapolate salient gasoline/oil price changes into broader inflation expectations and wage demands.",
+            "categories": [
+              "BEHAVIORAL",
+              "MEASUREMENT"
+            ],
+            "status": "ASSUMED_NOT_VERIFIED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "Response of MICH 1Y vs 5Y expectations and TIPS breakevens to high-frequency OPEC shocks, plus separate identification of expectations -> core prices."
+        ],
+        "current_empirical_status": "PARTIALLY_SUPPORTED_FOR_1Y_SALIECE_UNIDENTIFIED_FOR_SECOND_ROUND (short-run 1Y expectations jump temporarily, but causal transmission from expectations to persistent core inflation is not separately identified here)."
+      },
+      {
+        "claim_id": "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "An exogenous oil-supply contraction produces a temporary 1\u20132 quarter relative price-level shift (Headline CPI rises via energy; Core CPI impact at h=1Q is practically negligible).",
+        "epistemic_requirement": "CAUSAL_IDENTIFICATION_REQUIRED",
+        "estimand": {
+          "estimand_id": "EST_OIL_07",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "total_causal_effect",
+          "treatment_node": "oil_supply_news_shock",
+          "outcome_node": "relative_energy_to_core_cpi",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            0,
+            2
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "temporary_relative_price_shift",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O7_ANCHOR",
+            "statement": "Anchored monetary regime prevents relative energy price jumps from passing immediately into core prices.",
+            "categories": [
+              "BEHAVIORAL",
+              "INSTITUTIONAL"
+            ],
+            "status": "EMPIRICALLY_SUPPORTED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "Headline CPI positive & robust at h=0..2Q while Core CPI h=1Q passes TOST equivalence (within +/-0.15%) under K\u00e4nzig OPEC surprises."
+        ],
+        "current_empirical_status": "CONDITIONALLY_SUPPORTED_AT_H1Q (Headline +0.43% [AR95 +0.18, +0.58], Core CPI h=1Q +0.05% [AR95 -0.08, +0.12] passes TOST negligible)."
+      },
+      {
+        "claim_id": "OIL_08_PERSISTENT_GENERALIZED_INFLATION",
+        "informal_statement": "Rising oil prices caused inflation.",
+        "precise_proposition": "An exogenous oil-supply contraction triggers persistent, broad-based Core CPI inflation across non-energy goods and services at 1\u20132 year horizons.",
+        "epistemic_requirement": "CAUSAL_AND_BEHAVIORAL_ASSUMPTIONS_REQUIRED",
+        "estimand": {
+          "estimand_id": "EST_OIL_08",
+          "informal_claim": "Rising oil prices caused inflation.",
+          "estimand_type": "total_causal_effect",
+          "treatment_node": "oil_supply_news_shock",
+          "outcome_node": "core_cpi",
+          "intervention_magnitude": 10.0,
+          "intervention_unit": "pct",
+          "anticipation_status": "unanticipated",
+          "horizon_range_q": [
+            4,
+            8
+          ],
+          "conditioning_set": [],
+          "controlled_mediators": [],
+          "mechanism_tag": "persistent_second_round_core_inflation",
+          "aggregation_level": "us_aggregate",
+          "institutional_boundary": "sovereign_fiat_us",
+          "counterfactual_baseline": "no_shock_endogenous_policy"
+        },
+        "key_assumptions": [
+          {
+            "assumption_id": "A_O8_PASS",
+            "statement": "Second-round input-cost pass-through and/or expectations de-anchoring propagate energy shocks into non-energy core prices.",
+            "categories": [
+              "BEHAVIORAL",
+              "CAUSAL"
+            ],
+            "status": "ASSUMED_NOT_VERIFIED",
+            "formal_representation": null,
+            "is_testable_with_current_data": false,
+            "is_sufficiently_verifiable_from_data": false,
+            "testable_implications": [],
+            "scope_conditions": [],
+            "test_records": [],
+            "sensitivity_summary": null,
+            "identification_boundary_note": null,
+            "propositional_tag": null
+          }
+        ],
+        "distinguishing_evidence": [
+          "1\u20132 year Core CPI / Core PCE LP-IV response with bounded AR set excluding zero (and TOST test if small)."
+        ],
+        "current_empirical_status": "INSUFFICIENT_PRECISION (Core CPI h=4Q under K\u00e4nzig IV has wide AR95 [-0.29%, +0.14%]: neither persistent core pass-through nor exact zero is established!)."
+      }
+    ],
+    "pairwise_comparisons": [
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_03_OBSERVATIONAL_ASSOCIATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_04_CPI_ENERGY_ACCOUNTING"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_01_EXOG_SUPPLY_CONTRACTION",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+          "OIL_03_OBSERVATIONAL_ASSOCIATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+          "OIL_04_CPI_ENERGY_ACCOUNTING"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_02_ORIGIN_AGNOSTIC_PRICE_CHANGE",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_03_OBSERVATIONAL_ASSOCIATION",
+          "OIL_04_CPI_ENERGY_ACCOUNTING"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_03_OBSERVATIONAL_ASSOCIATION",
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_03_OBSERVATIONAL_ASSOCIATION",
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_03_OBSERVATIONAL_ASSOCIATION",
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_03_OBSERVATIONAL_ASSOCIATION",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_04_CPI_ENERGY_ACCOUNTING",
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_04_CPI_ENERGY_ACCOUNTING",
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_04_CPI_ENERGY_ACCOUNTING",
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_04_CPI_ENERGY_ACCOUNTING",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE",
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "horizon_range_q",
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE",
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_05_GE_GLOBAL_DEMAND_RESPONSE",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "intervention_magnitude",
+          "intervention_unit",
+          "mechanism_tag",
+          "outcome_node",
+          "treatment_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL",
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_06_INFLATION_EXPECTATIONS_CHANNEL",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "controlled_mediators",
+          "estimand_type",
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node"
+        ]
+      },
+      {
+        "pair": [
+          "OIL_07_TEMP_RELATIVE_PRICE_ADJUSTMENT",
+          "OIL_08_PERSISTENT_GENERALIZED_INFLATION"
+        ],
+        "interchangeable": false,
+        "divergent_dimensions": [
+          "horizon_range_q",
+          "mechanism_tag",
+          "outcome_node"
+        ]
+      }
+    ]
+  },
+  "deferred_fiscal_experiment_design_exercise": {
+    "phenomenon": "Fiscal deficits and inflation",
+    "competing_hypotheses": [
+      "H_FTPL_VALUATION",
+      "H_CAPACITY_DEMAND",
+      "H_FISCAL_BOTH_ACTIVE"
+    ],
+    "current_observed_variables": [
+      "deficit_priv_debt",
+      "cpi_q"
+    ],
+    "existing_evidence_summary": {
+      "observational_data_supplied": false
+    },
+    "current_identification_status": "UNDERIDENTIFIED_OR_INSUFFICIENT_PRECISION",
+    "current_hypothesis_posteriors": {
+      "H_FTPL_VALUATION": 0.33333,
+      "H_CAPACITY_DEMAND": 0.33333,
+      "H_FISCAL_BOTH_ACTIVE": 0.33333
+    },
+    "current_entropy_bits": 1.585,
+    "pairwise_relationships": [
+      {
+        "hypothesis_1": "H_FTPL_VALUATION",
+        "hypothesis_2": "H_CAPACITY_DEMAND",
+        "relationships": [
+          "MATHEMATICALLY_COMPATIBLE_SIMULTANEOUS",
+          "DISTINGUISHABLE_OBSERVATIONALLY",
+          "DISTINGUISHABLE_UNDER_INSTITUTIONAL_VARIATION"
+        ],
+        "observationally_equivalent_on_current_vars": false,
+        "sym_kl_observational": 0.007173,
+        "intervention_sym_kl": {
+          "deficit_priv_debt": 0.00092
+        },
+        "additional_measurement_sym_kl": {
+          "long_yield_maturity_spread": 0.35733,
+          "sectoral_cpi_tight_minus_slack": 1.01963,
+          "tips_breakeven_1d": 0.01386,
+          "u_capacity_tight": 0.00717,
+          "u_crisis": 0.01018,
+          "z_cbo_news": 0.0079,
+          "z_unbacked_exante": 0.03206
+        },
+        "incompatible_edges": [],
+        "institutional_differences": [
+          "Bond Markets",
+          "Federal Reserve",
+          "Goods/Services Sectors",
+          "Households"
+        ]
+      },
+      {
+        "hypothesis_1": "H_FTPL_VALUATION",
+        "hypothesis_2": "H_FISCAL_BOTH_ACTIVE",
+        "relationships": [
+          "MATHEMATICALLY_COMPATIBLE_SIMULTANEOUS",
+          "DISTINGUISHABLE_OBSERVATIONALLY",
+          "DISTINGUISHABLE_UNDER_INSTITUTIONAL_VARIATION"
+        ],
+        "observationally_equivalent_on_current_vars": false,
+        "sym_kl_observational": 0.001887,
+        "intervention_sym_kl": {
+          "deficit_priv_debt": 0.00051
+        },
+        "additional_measurement_sym_kl": {
+          "long_yield_maturity_spread": 0.10291,
+          "sectoral_cpi_tight_minus_slack": 0.26886,
+          "tips_breakeven_1d": 0.00367,
+          "u_capacity_tight": 0.00189,
+          "u_crisis": 0.0027,
+          "z_cbo_news": 0.00205,
+          "z_unbacked_exante": 0.00802
+        },
+        "incompatible_edges": [],
+        "institutional_differences": [
+          "Goods/Services Sectors",
+          "Households"
+        ]
+      },
+      {
+        "hypothesis_1": "H_CAPACITY_DEMAND",
+        "hypothesis_2": "H_FISCAL_BOTH_ACTIVE",
+        "relationships": [
+          "MATHEMATICALLY_COMPATIBLE_SIMULTANEOUS",
+          "DISTINGUISHABLE_OBSERVATIONALLY",
+          "DISTINGUISHABLE_UNDER_INSTITUTIONAL_VARIATION"
+        ],
+        "observationally_equivalent_on_current_vars": false,
+        "sym_kl_observational": 0.001797,
+        "intervention_sym_kl": {
+          "deficit_priv_debt": 6e-05
+        },
+        "additional_measurement_sym_kl": {
+          "long_yield_maturity_spread": 0.074,
+          "sectoral_cpi_tight_minus_slack": 0.24141,
+          "tips_breakeven_1d": 0.00335,
+          "u_capacity_tight": 0.0018,
+          "u_crisis": 0.00248,
+          "z_cbo_news": 0.00199,
+          "z_unbacked_exante": 0.00802
+        },
+        "incompatible_edges": [],
+        "institutional_differences": [
+          "Bond Markets",
+          "Federal Reserve"
+        ]
+      }
+    ],
+    "evaluated_experiments": [
+      {
+        "experiment": {
+          "experiment_id": "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL",
+          "name": "HYPOTHETICAL: Independent ex-ante backed-vs-unbacked fiscal news + maturity yield spread + sectoral capacity-CPI split (N=120)",
+          "kind": "INSTITUTIONAL_VARIATION",
+          "description": "Requires (i) an ex-ante measure of unbacked fiscal news constructed strictly WITHOUT bond prices, (ii) consolidated Treasury-minus-Fed maturity-weighted debt (FYGFDPUN - FDHBFRBN), (iii) high-frequency long-vs-short maturity yield revaluation, AND (iv) disaggregated sectoral tight-vs-slack CPI responses.",
+          "observed_variables_after": [
+            "deficit_priv_debt",
+            "cpi_q",
+            "z_unbacked_exante",
+            "long_yield_maturity_spread",
+            "sectoral_cpi_tight_minus_slack"
+          ],
+          "sample_size_n": 120,
+          "do_interventions": null,
+          "measurement_reliability": null,
+          "contamination_sd": null,
+          "feasibility": "HYPOTHETICAL_ONLY",
+          "cost_score": 0.95,
+          "required_assumptions": [
+            "Ex-ante classification of backed vs unbacked fiscal expectations independent of market bond prices (NOT currently available in public data!).",
+            "Sufficient cross-event variation in both maturity structure and sectoral slack."
+          ],
+          "potential_confounders": [],
+          "failure_modes": [
+            "Circularity if 'unbacked' is inferred from bond yields; Cochrane (2011) equilibrium regime equivalence."
+          ]
+        },
+        "expected_information_gain_bits": 1.585,
+        "normalized_eig_fraction_of_entropy": 1.0,
+        "discrimination_power_post80": 1.0,
+        "mean_predictive_js_divergence_bits": 0.2775,
+        "predicted_outcomes_by_hypothesis": {
+          "H_FTPL_VALUATION": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q",
+              "z_unbacked_exante",
+              "long_yield_maturity_spread",
+              "sectoral_cpi_tight_minus_slack"
+            ],
+            "mean_regression_slope_y_on_x": 0.6509,
+            "sd_regression_slope_across_param_prior": 0.1118,
+            "expected_outcome_sd": 1.3824,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 1.9111,
+              "z_unbacked_exante": 0.5625,
+              "long_yield_maturity_spread": 0.6089,
+              "sectoral_cpi_tight_minus_slack": 0.3531
+            }
+          },
+          "H_CAPACITY_DEMAND": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q",
+              "z_unbacked_exante",
+              "long_yield_maturity_spread",
+              "sectoral_cpi_tight_minus_slack"
+            ],
+            "mean_regression_slope_y_on_x": 0.5201,
+            "sd_regression_slope_across_param_prior": 0.0898,
+            "expected_outcome_sd": 1.308,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 1.7108,
+              "z_unbacked_exante": 0.5625,
+              "long_yield_maturity_spread": 0.2081,
+              "sectoral_cpi_tight_minus_slack": 1.2288
+            }
+          },
+          "H_FISCAL_BOTH_ACTIVE": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q",
+              "z_unbacked_exante",
+              "long_yield_maturity_spread",
+              "sectoral_cpi_tight_minus_slack"
+            ],
+            "mean_regression_slope_y_on_x": 0.5468,
+            "sd_regression_slope_across_param_prior": 0.0835,
+            "expected_outcome_sd": 1.3373,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 1.7885,
+              "z_unbacked_exante": 0.5625,
+              "long_yield_maturity_spread": 0.3294,
+              "sectoral_cpi_tight_minus_slack": 0.5889
+            }
+          }
+        },
+        "robustness_under_proxy_degradation_eig": 0.784,
+        "sufficiently_informative": true,
+        "informativeness_rank": 1,
+        "feasibility_adjusted_score": 0.0,
+        "interpretation_of_outcomes": [
+          "If H_FTPL_VALUATION holds: expected slope(Y~X)=0.6509 (prior SD=0.1118), outcome SD=1.3824.",
+          "If H_CAPACITY_DEMAND holds: expected slope(Y~X)=0.5201 (prior SD=0.0898), outcome SD=1.308.",
+          "If H_FISCAL_BOTH_ACTIVE holds: expected slope(Y~X)=0.5468 (prior SD=0.0835), outcome SD=1.3373."
+        ]
+      },
+      {
+        "experiment": {
+          "experiment_id": "FISC_EXP_2_M5_PROPOSED_CBO_QUARTERLY_EVENT_STUDY",
+          "name": "M5-proposed CBO baseline + quarterly CPI & aggregate breakeven event study (N=30, bundled shocks)",
+          "kind": "NATURAL_EXPERIMENT_IV",
+          "description": "Use ~30 discrete CBO projection revisions (current-law convention, low reliability for private expectations) + aggregate quarterly CPI and breakevens.",
+          "observed_variables_after": [
+            "deficit_priv_debt",
+            "cpi_q",
+            "z_cbo_news",
+            "tips_breakeven_1d"
+          ],
+          "sample_size_n": 30,
+          "do_interventions": null,
+          "measurement_reliability": {
+            "z_cbo_news": 0.25,
+            "tips_breakeven_1d": 0.45
+          },
+          "contamination_sd": {
+            "cpi_q": 1.4,
+            "tips_breakeven_1d": 0.85
+          },
+          "feasibility": "HIGH",
+          "cost_score": 0.35,
+          "required_assumptions": [
+            "CBO current-law projections equal private expectations (FALSE per Claude M5 review).",
+            "Legislative events do not bundle spending, growth, and expected Fed reactions (FALSE).",
+            "TIPS breakevens are uncontaminated by liquidity & inflation-risk premia (FALSE in 2008/2020)."
+          ],
+          "potential_confounders": [],
+          "failure_modes": [
+            "Low event count (N~30) + noisy quarterly CPI -> low power.",
+            "Both FTPL and capacity predict higher aggregate breakevens and CPI -> cannot discriminate!"
+          ]
+        },
+        "expected_information_gain_bits": 0.0977,
+        "normalized_eig_fraction_of_entropy": 0.0617,
+        "discrimination_power_post80": 0.0,
+        "mean_predictive_js_divergence_bits": 0.0008,
+        "predicted_outcomes_by_hypothesis": {
+          "H_FTPL_VALUATION": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q",
+              "z_cbo_news",
+              "tips_breakeven_1d"
+            ],
+            "mean_regression_slope_y_on_x": 0.6237,
+            "sd_regression_slope_across_param_prior": 0.0706,
+            "expected_outcome_sd": 1.9675,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 3.8711,
+              "z_cbo_news": 2.25,
+              "tips_breakeven_1d": 2.5787
+            }
+          },
+          "H_CAPACITY_DEMAND": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q",
+              "z_cbo_news",
+              "tips_breakeven_1d"
+            ],
+            "mean_regression_slope_y_on_x": 0.4775,
+            "sd_regression_slope_across_param_prior": 0.0872,
+            "expected_outcome_sd": 1.9159,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 3.6708,
+              "z_cbo_news": 2.25,
+              "tips_breakeven_1d": 2.4287
+            }
+          },
+          "H_FISCAL_BOTH_ACTIVE": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q",
+              "z_cbo_news",
+              "tips_breakeven_1d"
+            ],
+            "mean_regression_slope_y_on_x": 0.5632,
+            "sd_regression_slope_across_param_prior": 0.0972,
+            "expected_outcome_sd": 1.9361,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 3.7485,
+              "z_cbo_news": 2.25,
+              "tips_breakeven_1d": 2.5006
+            }
+          }
+        },
+        "robustness_under_proxy_degradation_eig": 0.0351,
+        "sufficiently_informative": false,
+        "informativeness_rank": 2,
+        "feasibility_adjusted_score": 0.0857,
+        "interpretation_of_outcomes": [
+          "If H_FTPL_VALUATION holds: expected slope(Y~X)=0.6237 (prior SD=0.0706), outcome SD=1.9675.",
+          "If H_CAPACITY_DEMAND holds: expected slope(Y~X)=0.4775 (prior SD=0.0872), outcome SD=1.9159.",
+          "If H_FISCAL_BOTH_ACTIVE holds: expected slope(Y~X)=0.5632 (prior SD=0.0972), outcome SD=1.9361."
+        ]
+      },
+      {
+        "experiment": {
+          "experiment_id": "FISC_EXP_1_QUARTERLY_OBS_DEFICIT_CPI",
+          "name": "Existing quarterly observational deficit + CPI (M4/M5 baseline)",
+          "kind": "MORE_OBSERVATIONAL_DATA",
+          "description": "Collect more quarterly aggregate deficit and CPI observations without exogenous fiscal news or maturity/sectoral splits.",
+          "observed_variables_after": [
+            "deficit_priv_debt",
+            "cpi_q"
+          ],
+          "sample_size_n": 40,
+          "do_interventions": null,
+          "measurement_reliability": null,
+          "contamination_sd": null,
+          "feasibility": "HIGH",
+          "cost_score": 0.1,
+          "required_assumptions": [
+            "No crisis confounding (violated in 2020-2022)."
+          ],
+          "potential_confounders": [],
+          "failure_modes": [
+            "Both FTPL and capacity demand predict higher CPI after deficit shocks; observational equivalence (Cochrane 2011)."
+          ]
+        },
+        "expected_information_gain_bits": 0.0874,
+        "normalized_eig_fraction_of_entropy": 0.0551,
+        "discrimination_power_post80": 0.0,
+        "mean_predictive_js_divergence_bits": 0.0013,
+        "predicted_outcomes_by_hypothesis": {
+          "H_FTPL_VALUATION": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q"
+            ],
+            "mean_regression_slope_y_on_x": 0.5874,
+            "sd_regression_slope_across_param_prior": 0.1131,
+            "expected_outcome_sd": 1.3824,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 1.9111
+            }
+          },
+          "H_CAPACITY_DEMAND": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q"
+            ],
+            "mean_regression_slope_y_on_x": 0.4359,
+            "sd_regression_slope_across_param_prior": 0.1068,
+            "expected_outcome_sd": 1.308,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 1.7108
+            }
+          },
+          "H_FISCAL_BOTH_ACTIVE": {
+            "observed_vars": [
+              "deficit_priv_debt",
+              "cpi_q"
+            ],
+            "mean_regression_slope_y_on_x": 0.5281,
+            "sd_regression_slope_across_param_prior": 0.0973,
+            "expected_outcome_sd": 1.3373,
+            "diag_variances": {
+              "deficit_priv_debt": 1.2277,
+              "cpi_q": 1.7885
+            }
+          }
+        },
+        "robustness_under_proxy_degradation_eig": 0.0435,
+        "sufficiently_informative": false,
+        "informativeness_rank": 3,
+        "feasibility_adjusted_score": 0.0843,
+        "interpretation_of_outcomes": [
+          "If H_FTPL_VALUATION holds: expected slope(Y~X)=0.5874 (prior SD=0.1131), outcome SD=1.3824.",
+          "If H_CAPACITY_DEMAND holds: expected slope(Y~X)=0.4359 (prior SD=0.1068), outcome SD=1.308.",
+          "If H_FISCAL_BOTH_ACTIVE holds: expected slope(Y~X)=0.5281 (prior SD=0.0973), outcome SD=1.3373."
+        ]
+      }
+    ],
+    "recommended_experiment_id": null,
+    "most_informative_hypothetical_id": "FISC_EXP_3_HYPOTHETICAL_INDEP_UNBACKED_MATURITY_X_SECTORAL",
+    "most_informative_feasible_id": null,
+    "recommendation_status": "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT",
+    "why_current_data_insufficient": [
+      "Current posterior entropy is 1.585 bits across 3 hypotheses; additional evidence needed."
+    ],
+    "prerequisite_first_step_before_m7": "PREREQUISITE RELEVANCE TEST (Claude MILESTONE_6_RECOMMENDATION.md \u00a72): Before attempting any FTPL-vs-capacity discrimination study, test 1-day relevance around CBO baseline releases and major legislative scoring events on 10Y/30Y nominal & real yields and TIPS breakevens (controlling for liquidity premia). If there is no 1-day yield first stage, CBO releases cannot serve as an instrument at all.",
+    "consolidated_debt_note": "FTPL requires consolidated Treasury + Federal Reserve nominal liabilities held by the private sector (FYGFDPUN - FDHBFRBN) plus maturity weights from the Monthly Statement of the Public Debt \u2014 NOT gross debt (GFDEGDQ188S) or unadjusted FYGFDPUN alone."
+  }
+}

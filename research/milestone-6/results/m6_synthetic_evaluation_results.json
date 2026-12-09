@@ -1,6 +1,6 @@
 {
   "protocol_version": "6.1.0-frozen",
-  "runtime_seconds": 9.28,
+  "runtime_seconds": 9.48,
   "part1_audit_and_verdicts": {
     "n_runs": 195,
     "metrics": {
@@ -6264,13 +6264,13 @@
         ]
       },
       "strategy_comparison_in_library_mean_ig_bits": {
-        "BOED": 0.8895,
-        "Oracle": 0.8895,
-        "PointGap_Heuristic": 0.7274,
-        "Random_Uniform": 0.3831,
-        "More_Obs_Data": 0.0727,
-        "BOED_minus_MoreObs_bits": 0.8168,
-        "BOED_minus_Random_bits": 0.5065,
+        "BOED": 0.8886,
+        "Oracle": 0.8886,
+        "PointGap_Heuristic": 0.7264,
+        "Random_Uniform": 0.3811,
+        "More_Obs_Data": 0.0687,
+        "BOED_minus_MoreObs_bits": 0.8198,
+        "BOED_minus_Random_bits": 0.5075,
         "BOED_minus_Heuristic_bits": 0.1622
       }
     },
@@ -6314,11 +6314,11 @@
           "OPT_3": 11,
           "NO_SUFFICIENTLY_INFORMATIVE_EXPERIMENT": 1
         },
-        "mean_boed_ig": 0.9096,
-        "mean_heuristic_ig": 0.9096,
-        "mean_random_ig": 0.6978,
-        "mean_more_obs_ig": 0.2741,
-        "mean_oracle_ig": 0.9096
+        "mean_boed_ig": 0.9058,
+        "mean_heuristic_ig": 0.9058,
+        "mean_random_ig": 0.6899,
+        "mean_more_obs_ig": 0.2581,
+        "mean_oracle_ig": 0.9058
       },
       "W5_measurement_failure_proxy_trap": {
         "n": 12,
@@ -7868,30 +7868,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 0.921,
-        "heuristic_actual_ig_bits": 0.921,
-        "random_mean_actual_ig_bits": 0.8267,
-        "more_obs_actual_ig_bits": 0.6382,
-        "oracle_actual_ig_bits": 0.921,
+        "boed_actual_ig_bits": 0.9285,
+        "heuristic_actual_ig_bits": 0.9285,
+        "random_mean_actual_ig_bits": 0.8054,
+        "more_obs_actual_ig_bits": 0.5591,
+        "oracle_actual_ig_bits": 0.9285,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.921,
+            "eig_bits": 0.9285,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.921,
+            "eig_bits": 0.9285,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.2022,
-            "power80": 0.3056,
+            "eig_bits": 0.2296,
+            "power80": 0.4129,
             "sufficient": false
           }
         ]
@@ -7908,30 +7908,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 1.067,
-        "heuristic_actual_ig_bits": 1.067,
-        "random_mean_actual_ig_bits": 0.7069,
-        "more_obs_actual_ig_bits": -0.0133,
-        "oracle_actual_ig_bits": 1.067,
+        "boed_actual_ig_bits": 1.0499,
+        "heuristic_actual_ig_bits": 1.0499,
+        "random_mean_actual_ig_bits": 0.709,
+        "more_obs_actual_ig_bits": 0.0272,
+        "oracle_actual_ig_bits": 1.0499,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 1.067,
+            "eig_bits": 1.0499,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 1.067,
+            "eig_bits": 1.0499,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.374,
-            "power80": 0.4585,
+            "eig_bits": 0.28,
+            "power80": 0.419,
             "sufficient": false
           }
         ]
@@ -7948,31 +7948,31 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 1.062,
-        "heuristic_actual_ig_bits": 1.062,
-        "random_mean_actual_ig_bits": 0.7391,
-        "more_obs_actual_ig_bits": 0.0934,
-        "oracle_actual_ig_bits": 1.062,
+        "boed_actual_ig_bits": 1.0499,
+        "heuristic_actual_ig_bits": 1.0499,
+        "random_mean_actual_ig_bits": 0.7223,
+        "more_obs_actual_ig_bits": 0.0672,
+        "oracle_actual_ig_bits": 1.0499,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 1.062,
+            "eig_bits": 1.0499,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 1.0619,
+            "eig_bits": 1.0498,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.4384,
-            "power80": 0.5688,
-            "sufficient": true
+            "eig_bits": 0.4637,
+            "power80": 0.5124,
+            "sufficient": false
           }
         ]
       },
@@ -7988,30 +7988,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 0.9022,
-        "heuristic_actual_ig_bits": 0.9022,
-        "random_mean_actual_ig_bits": 0.6505,
-        "more_obs_actual_ig_bits": 0.1471,
-        "oracle_actual_ig_bits": 0.9022,
+        "boed_actual_ig_bits": 0.8744,
+        "heuristic_actual_ig_bits": 0.8744,
+        "random_mean_actual_ig_bits": 0.6346,
+        "more_obs_actual_ig_bits": 0.1551,
+        "oracle_actual_ig_bits": 0.8744,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.9022,
+            "eig_bits": 0.8744,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.8999,
+            "eig_bits": 0.8733,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.3331,
-            "power80": 0.4469,
+            "eig_bits": 0.3895,
+            "power80": 0.5468,
             "sufficient": false
           }
         ]
@@ -8028,30 +8028,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": false,
         "weak_world_abstained": true,
-        "boed_actual_ig_bits": 0.0445,
-        "heuristic_actual_ig_bits": 0.0445,
-        "random_mean_actual_ig_bits": 0.0247,
-        "more_obs_actual_ig_bits": -0.0148,
-        "oracle_actual_ig_bits": 0.0445,
+        "boed_actual_ig_bits": 0.0733,
+        "heuristic_actual_ig_bits": 0.0733,
+        "random_mean_actual_ig_bits": 0.0442,
+        "more_obs_actual_ig_bits": -0.014,
+        "oracle_actual_ig_bits": 0.0733,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.0445,
+            "eig_bits": 0.0733,
             "power80": 1.0,
             "sufficient": false
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.0445,
+            "eig_bits": 0.0733,
             "power80": 1.0,
             "sufficient": false
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.0097,
-            "power80": 0.9954,
+            "eig_bits": 0.0389,
+            "power80": 0.9918,
             "sufficient": false
           }
         ]
@@ -8068,30 +8068,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 1.0506,
-        "heuristic_actual_ig_bits": 1.0506,
-        "random_mean_actual_ig_bits": 0.6921,
-        "more_obs_actual_ig_bits": -0.0247,
-        "oracle_actual_ig_bits": 1.0506,
+        "boed_actual_ig_bits": 1.0537,
+        "heuristic_actual_ig_bits": 1.0537,
+        "random_mean_actual_ig_bits": 0.7095,
+        "more_obs_actual_ig_bits": 0.0212,
+        "oracle_actual_ig_bits": 1.0537,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 1.0506,
+            "eig_bits": 1.0537,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 1.0424,
+            "eig_bits": 1.0465,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.4977,
-            "power80": 0.4513,
+            "eig_bits": 0.5945,
+            "power80": 0.4419,
             "sufficient": false
           }
         ]
@@ -8108,30 +8108,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 1.5248,
-        "heuristic_actual_ig_bits": 1.5248,
-        "random_mean_actual_ig_bits": 1.2637,
-        "more_obs_actual_ig_bits": 0.7414,
-        "oracle_actual_ig_bits": 1.5248,
+        "boed_actual_ig_bits": 1.5078,
+        "heuristic_actual_ig_bits": 1.5078,
+        "random_mean_actual_ig_bits": 1.256,
+        "more_obs_actual_ig_bits": 0.7525,
+        "oracle_actual_ig_bits": 1.5078,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 1.5248,
+            "eig_bits": 1.5078,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 1.5248,
+            "eig_bits": 1.5078,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.7382,
-            "power80": 0.3398,
+            "eig_bits": 0.7001,
+            "power80": 0.3909,
             "sufficient": false
           }
         ]
@@ -8148,30 +8148,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 0.8356,
-        "heuristic_actual_ig_bits": 0.8356,
-        "random_mean_actual_ig_bits": 0.6546,
-        "more_obs_actual_ig_bits": 0.2926,
-        "oracle_actual_ig_bits": 0.8356,
+        "boed_actual_ig_bits": 0.8492,
+        "heuristic_actual_ig_bits": 0.8492,
+        "random_mean_actual_ig_bits": 0.6262,
+        "more_obs_actual_ig_bits": 0.1803,
+        "oracle_actual_ig_bits": 0.8492,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.8356,
+            "eig_bits": 0.8492,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.8356,
+            "eig_bits": 0.8492,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.1837,
-            "power80": 0.5829,
+            "eig_bits": 0.2595,
+            "power80": 0.5519,
             "sufficient": true
           }
         ]
@@ -8188,30 +8188,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 0.7974,
-        "heuristic_actual_ig_bits": 0.7974,
-        "random_mean_actual_ig_bits": 0.7233,
-        "more_obs_actual_ig_bits": 0.5749,
-        "oracle_actual_ig_bits": 0.7974,
+        "boed_actual_ig_bits": 0.6785,
+        "heuristic_actual_ig_bits": 0.6785,
+        "random_mean_actual_ig_bits": 0.6263,
+        "more_obs_actual_ig_bits": 0.522,
+        "oracle_actual_ig_bits": 0.6785,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.7974,
+            "eig_bits": 0.6785,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.7974,
+            "eig_bits": 0.6784,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.2441,
-            "power80": 0.592,
+            "eig_bits": 0.1752,
+            "power80": 0.7615,
             "sufficient": true
           }
         ]
@@ -8228,30 +8228,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 0.9285,
-        "heuristic_actual_ig_bits": 0.9285,
-        "random_mean_actual_ig_bits": 0.7612,
-        "more_obs_actual_ig_bits": 0.4265,
-        "oracle_actual_ig_bits": 0.9285,
+        "boed_actual_ig_bits": 0.9667,
+        "heuristic_actual_ig_bits": 0.9667,
+        "random_mean_actual_ig_bits": 0.7988,
+        "more_obs_actual_ig_bits": 0.4629,
+        "oracle_actual_ig_bits": 0.9667,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.9285,
+            "eig_bits": 0.9667,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.928,
+            "eig_bits": 0.9664,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.6204,
-            "power80": 0.7633,
+            "eig_bits": 0.556,
+            "power80": 0.7264,
             "sufficient": true
           }
         ]
@@ -8268,30 +8268,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 0.4474,
-        "heuristic_actual_ig_bits": 0.4474,
-        "random_mean_actual_ig_bits": 0.3187,
-        "more_obs_actual_ig_bits": 0.0615,
-        "oracle_actual_ig_bits": 0.4474,
+        "boed_actual_ig_bits": 0.5059,
+        "heuristic_actual_ig_bits": 0.5059,
+        "random_mean_actual_ig_bits": 0.3514,
+        "more_obs_actual_ig_bits": 0.0425,
+        "oracle_actual_ig_bits": 0.5059,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 0.4474,
+            "eig_bits": 0.5059,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 0.4474,
+            "eig_bits": 0.5059,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.2314,
-            "power80": 0.8822,
+            "eig_bits": 0.2323,
+            "power80": 0.8642,
             "sufficient": true
           }
         ]
@@ -8308,30 +8308,30 @@
         "heuristic_choice": "OPT_3",
         "boed_matched_oracle_opt": true,
         "weak_world_abstained": false,
-        "boed_actual_ig_bits": 1.3345,
-        "heuristic_actual_ig_bits": 1.3345,
-        "random_mean_actual_ig_bits": 1.0118,
-        "more_obs_actual_ig_bits": 0.3665,
-        "oracle_actual_ig_bits": 1.3345,
+        "boed_actual_ig_bits": 1.3315,
+        "heuristic_actual_ig_bits": 1.3315,
+        "random_mean_actual_ig_bits": 0.9948,
+        "more_obs_actual_ig_bits": 0.3213,
+        "oracle_actual_ig_bits": 1.3315,
         "boed_correct_hypothesis": true,
         "boed_outside_library_flagged": false,
         "eig_ranking": [
           {
             "experiment_id": "OPT_3",
-            "eig_bits": 1.3345,
+            "eig_bits": 1.3315,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_2",
-            "eig_bits": 1.3345,
+            "eig_bits": 1.3314,
             "power80": 1.0,
             "sufficient": true
           },
           {
             "experiment_id": "OPT_1",
-            "eig_bits": 0.7335,
-            "power80": 0.458,
+            "eig_bits": 0.7496,
+            "power80": 0.4859,
             "sufficient": false
           }
         ]

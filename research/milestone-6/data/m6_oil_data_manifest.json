@@ -1,0 +1,44 @@
+{
+  "primary_source": "K\u00e4nzig, Diego R. (2021). The Macroeconomic Effects of Oil Supply News: Evidence from OPEC Announcements. American Economic Review, 111(4), 1092-1125.",
+  "doi": "10.1257/aer.20190964",
+  "repository": "https://github.com/dkaenzig/oilsupplynews",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "shock_construction": "First principal component (PC1) of daily log WTI crude-oil futures price changes (front-month through 12-month contracts) on OPEC announcement days, aggregated to monthly frequency (zero in months without OPEC announcements). Positive value = contractionary oil-supply news (futures prices rise on OPEC announcement).",
+  "units_and_sign": "Percent log futures price surprise (PC1); positive = higher oil price / adverse supply news.",
+  "vintages_compared": [
+    "2017M12 (exact AER 2021 published sample)",
+    "2025M12 (updated official vintage, pre-Covid & full)"
+  ],
+  "files": {
+    "README.md": {
+      "path": "/Volumes/projects/formal_economics/research/milestone-6/data/raw/kaenzig/README.md",
+      "size_bytes": 2686,
+      "sha256": "987733677cb067a8d765aa9a47de1a056d7cb8150b2c3886002487052359d9d2",
+      "source_url": "https://raw.githubusercontent.com/dkaenzig/oilsupplynews/master/README.md"
+    },
+    "VARdata.xlsx": {
+      "path": "/Volumes/projects/formal_economics/research/milestone-6/data/raw/kaenzig/VARdata.xlsx",
+      "size_bytes": 56010,
+      "sha256": "b9eb6aae09eaf11ce645394ee44a6eae44fd85f71b62537212ec138a2e221f71",
+      "source_url": "https://raw.githubusercontent.com/dkaenzig/oilsupplynews/master/VARdata.xlsx"
+    },
+    "oilSupplyNewsShocks_2017M12.xlsx": {
+      "path": "/Volumes/projects/formal_economics/research/milestone-6/data/raw/kaenzig/oilSupplyNewsShocks_2017M12.xlsx",
+      "size_bytes": 51828,
+      "sha256": "f1721a1f6b5a6b78e0157993263455cd7e2a1bff079d2f5c1072673699d01f86",
+      "source_url": "https://raw.githubusercontent.com/dkaenzig/oilsupplynews/master/oilSupplyNewsShocks_2017M12.xlsx"
+    },
+    "oilSupplyNewsShocks_2025M12.xlsx": {
+      "path": "/Volumes/projects/formal_economics/research/milestone-6/data/raw/kaenzig/oilSupplyNewsShocks_2025M12.xlsx",
+      "size_bytes": 110802,
+      "sha256": "8aa80042f84071ea310b3c2f604b177aed57ee7575e6a18aed5b8ad52ec353de",
+      "source_url": "https://raw.githubusercontent.com/dkaenzig/oilsupplynews/master/oilSupplyNewsShocks_2025M12.xlsx"
+    },
+    "US_repaired_quarterly.csv": {
+      "path": "/Volumes/projects/formal_economics/research/milestone-5/data/processed/US_repaired_quarterly.csv",
+      "size_bytes": 151426,
+      "sha256": "e93fa33cd2779320d984da3e65a0ec465c7b67c57782519474ef2df7fd71f4c6",
+      "source": "Milestone 5 repaired FRED/BEA quarterly US macro panel (preserved unmodified)"
+    }
+  }
+}

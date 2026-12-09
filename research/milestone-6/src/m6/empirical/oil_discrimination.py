@@ -177,6 +177,39 @@ def run_monthly_lp_iv_horizon(
     n = len(work)
     bw = max(4, horizon + 1)
 
+    # Compute first-stage F directly via HAC OLS (avoids linearmodels ZeroDivisionError when y_h == x at h=0 for real_oil_price!)
+    fs_hac = sm.OLS(work["x"], work[exog + ["z"]]).fit(cov_type="HAC", cov_kwds={"maxlags": bw})
+    f_stat = float(fs_hac.tvalues["z"] ** 2)
+    fs_base = sm.OLS(work["x"], work[exog]).fit()
+    fs_r2 = max(0.0, 1.0 - float(fs_hac.ssr) / max(float(fs_base.ssr), 1e-12))
+
+    # Special identity case: real_oil_price at h = 0 (y_h == x by normalization = +shock_scale_pct!)
+    if np.allclose(work["y_h"].values, work["x"].values, atol=1e-10):
+        return {
+            "horizon_m": int(horizon),
+            "n": int(n),
+            "lp_iv_effect": round(float(shock_scale_pct), 4),
+            "lp_iv_se": 0.0,
+            "lp_iv_ci95": [round(float(shock_scale_pct), 4), round(float(shock_scale_pct), 4)],
+            "lp_iv_p": 0.0,
+            "first_stage_f": round(f_stat, 2),
+            "first_stage_partial_r2": round(fs_r2, 4),
+            "ar_ci95": [round(float(shock_scale_pct), 4), round(float(shock_scale_pct), 4)],
+            "ar_bounded": True,
+            "ar_p_zero": 0.0,
+            "ar_excludes_zero": True,
+            "tost_sesoi_raw": sesoi_raw,
+            "tost_p": 1.0,
+            "tost_negligible_supported": False,
+            "conley_hansen_rossi_gamma005": {"ok": True, "note": "Normalized impact horizon h=0 (unit identity)."},
+            "naive_lp_ols_effect": round(float(shock_scale_pct), 4),
+            "naive_lp_ols_se": 0.0,
+            "naive_lp_ols_ci95": [round(float(shock_scale_pct), 4), round(float(shock_scale_pct), 4)],
+            "naive_lp_ols_p": 0.0,
+            "ols_inside_iv_ci95": True,
+            "horizon_verdict": "NORMALIZED_IMPACT_HORIZON",
+        }
+
     # Naive LP-OLS
     ols_fit = sm.OLS(work["y_h"], work[exog + ["x"]]).fit(cov_type="HAC", cov_kwds={"maxlags": bw})
     b_ols = float(ols_fit.params["x"]) * shock_scale_pct
@@ -696,6 +729,119 @@ def run_oil_experiment_design_analysis() -> Dict[str, Any]:
     return out
 
 
+def run_kaenzig_proxy_svar(
+    df: pd.DataFrame,
+    n_lags: int = 12,
+    horizons: Sequence[int] = (0, 3, 6, 12, 18, 24),
+    shock_scale_pct: float = 10.0,
+    n_boot: int = 400,
+    seed: int = 2021,
+) -> Dict[str, Any]:
+    """Exact Mertens & Ravn (2013) / Känzig (2021, AER) 6-variable Proxy-SVAR(12) in log levels.
+
+    Variables (Känzig 2021 baseline order):
+      [ln_real_oil, ln_oil_prod, ln_oil_stocks, ln_world_ip, ln_ip, ln_cpi]
+    External instrument: z_kaenzig_surprise (raw PC1 OPEC announcement futures surprises).
+    Uncertainty: Wild bootstrap (Rademacher signs on reduced-form residuals & instrument,
+    Känzig 2021 / Mertens & Ravn 2013) reporting both 90% and 95% confidence bands.
+    """
+    var_cols = ["ln_real_oil", "ln_oil_prod", "ln_oil_stocks", "ln_world_ip", "ln_ip", "ln_cpi"]
+    sub = df[var_cols + ["z_kaenzig_surprise"]].dropna().copy()
+    Y_full = sub[var_cols].values.astype(float)
+    z_full = sub["z_kaenzig_surprise"].values.astype(float)
+    T_all, K = Y_full.shape
+    if T_all <= n_lags + 20:
+        return {"ok": False, "reason": "insufficient_observations"}
+
+    def _fit_var_and_irf(Y_mat: np.ndarray, z_vec: np.ndarray) -> Tuple[np.ndarray, float, np.ndarray, np.ndarray, np.ndarray]:
+        T_eff = len(Y_mat) - n_lags
+        Y_dep = Y_mat[n_lags:]
+        X_lags = [np.ones((T_eff, 1))]
+        for lg in range(1, n_lags + 1):
+            X_lags.append(Y_mat[n_lags - lg : len(Y_mat) - lg])
+        X_des = np.hstack(X_lags)
+        B_hat = np.linalg.lstsq(X_des, Y_dep, rcond=None)[0]  # (1 + K*p, K)
+        U_hat = Y_dep - X_des @ B_hat
+        z_eff = z_vec[n_lags:]
+
+        # External instrument identification on reduced-form residuals U_hat (restrict to z_eff sample / full sample)
+        u1 = U_hat[:, 0]
+        # First stage: regress u1 on [1, z_eff]
+        Z_fs = np.column_stack([np.ones(T_eff), z_eff])
+        fs_fit = sm.OLS(u1, Z_fs).fit(cov_type="HC1")
+        f_stat = float(fs_fit.tvalues[1] ** 2)
+        u1_hat = fs_fit.fittedvalues
+
+        # Relative impact vector s / s_1 = Cov(U_hat, z) / Cov(u1, z)
+        cov_uz = (U_hat.T @ (z_eff - z_eff.mean())) / T_eff
+        cov_u1z = cov_uz[0]
+        if abs(cov_u1z) < 1e-10:
+            s_vec = np.zeros(K)
+        else:
+            s_vec = (cov_uz / cov_u1z) * shock_scale_pct  # normalized to +10% real oil price impact!
+
+        # Companion matrix for multi-horizon IRF propagation
+        max_h = max(horizons)
+        A_mats = [B_hat[1 + (lg - 1) * K : 1 + lg * K, :].T for lg in range(1, n_lags + 1)]
+        irf = np.zeros((max_h + 1, K), dtype=float)
+        irf[0] = s_vec
+        for h in range(1, max_h + 1):
+            acc = np.zeros(K, dtype=float)
+            for lg in range(1, min(h, n_lags) + 1):
+                acc += A_mats[lg - 1] @ irf[h - lg]
+            irf[h] = acc
+        return irf, f_stat, B_hat, U_hat, Y_mat[:n_lags]
+
+    irf_hat, f_stat, B_hat, U_hat, Y_init = _fit_var_and_irf(Y_full, z_full)
+    T_eff = len(U_hat)
+    z_eff = z_full[n_lags:]
+
+    # Recursive-design wild bootstrap (Mertens & Ravn 2013; Känzig 2021)
+    rng = np.random.default_rng(seed)
+    boot_irfs = np.zeros((n_boot, len(horizons), K), dtype=float)
+    h_idx = list(horizons)
+    for b in range(n_boot):
+        w = rng.choice([-1.0, 1.0], size=T_eff)
+        U_b = U_hat * w[:, None]
+        z_b = np.concatenate([z_full[:n_lags], z_eff * w])
+        Y_b = np.zeros_like(Y_full)
+        Y_b[:n_lags] = Y_init
+        for t in range(n_lags, len(Y_full)):
+            x_t = np.concatenate([[1.0]] + [Y_b[t - lg] for lg in range(1, n_lags + 1)])
+            Y_b[t] = x_t @ B_hat + U_b[t - n_lags]
+        irf_b, _, _, _, _ = _fit_var_and_irf(Y_b, z_b)
+        boot_irfs[b] = irf_b[h_idx]
+
+    out_irfs: Dict[str, List[Dict[str, Any]]] = {}
+    labels = ["real_oil_price", "oil_prod", "oil_stocks", "world_ip", "ip", "cpi"]
+    for k_i, name in enumerate(labels):
+        rows = []
+        for hi, h in enumerate(horizons):
+            pt = float(irf_hat[h, k_i])
+            draws = boot_irfs[:, hi, k_i]
+            ci90 = [round(float(np.percentile(draws, 5)), 4), round(float(np.percentile(draws, 95)), 4)]
+            ci95 = [round(float(np.percentile(draws, 2.5)), 4), round(float(np.percentile(draws, 97.5)), 4)]
+            rows.append({
+                "horizon_m": int(h),
+                "effect_per_10pct_real_oil": round(pt, 4),
+                "wild_boot_ci90": ci90,
+                "wild_boot_ci95": ci95,
+                "ci90_excludes_zero": bool(ci90[0] > 0 or ci90[1] < 0),
+                "ci95_excludes_zero": bool(ci95[0] > 0 or ci95[1] < 0),
+            })
+        out_irfs[name] = rows
+
+    return {
+        "ok": True,
+        "sample_span": f"{sub.index.min()}..{sub.index.max()}",
+        "n_months_effective": int(T_eff),
+        "n_lags": int(n_lags),
+        "n_bootstrap": int(n_boot),
+        "first_stage_f_reduced_form_oil": round(f_stat, 2),
+        "irfs_per_10pct_real_oil": out_irfs,
+    }
+
+
 def run_full_oil_discrimination_study(kaenzig_dir: Path, us_q_path: Path) -> Dict[str, Any]:
     """Execute the complete pre-registered oil-shock replication, audit, and experiment-design study."""
     manifest = build_oil_data_manifest(kaenzig_dir, us_q_path)
@@ -762,6 +908,14 @@ def run_full_oil_discrimination_study(kaenzig_dir: Path, us_q_path: Path) -> Dic
         "note": "PC1 loadings shift slightly when re-estimated on the extended 1983–2025 announcement set.",
     }
 
+    # Exact Känzig (2021, AER) Proxy-SVAR(12) reproduction across published 1975–2017 & updated 1975–2019 / 1975–2025 samples!
+    proxy_svar = {
+        "aer2021_baseline_1975M01_2017M12": run_kaenzig_proxy_svar(df_2017.loc["1975-01":"2017-12"], n_lags=12, n_boot=400, seed=2021),
+        "aer2021_futures_1983M04_2017M12": run_kaenzig_proxy_svar(df_2017.loc["1983-04":"2017-12"], n_lags=12, n_boot=400, seed=2022),
+        "precovid_2025v_1975M01_2019M12": run_kaenzig_proxy_svar(df_2025_pre.loc["1975-01":"2019-12"], n_lags=12, n_boot=400, seed=2023),
+        "full_2025v_1975M01_2025M12": run_kaenzig_proxy_svar(df_2025_full.loc["1975-01":"2025-12"], n_lags=12, n_boot=400, seed=2024),
+    }
+
     id_audit = _audit_kaenzig_identification_strategy(samples["aer2021_futures_1983M04_2017M12"], df_2025_full)
     quarterly_comp = _run_quarterly_us_comparison_and_overid(df_2025_full, us_q_path)
     exp_design = run_oil_experiment_design_analysis()
@@ -770,6 +924,7 @@ def run_full_oil_discrimination_study(kaenzig_dir: Path, us_q_path: Path) -> Dic
         "manifest": manifest,
         "vintage_revision_audit": vintage_rev,
         "identification_audit": id_audit,
+        "proxy_svar_kaenzig_reproduction": proxy_svar,
         "monthly_kaenzig_reproduction": monthly_results,
         "quarterly_us_and_m5_overid_comparison": quarterly_comp,
         "experiment_designer_oil_application": exp_design,

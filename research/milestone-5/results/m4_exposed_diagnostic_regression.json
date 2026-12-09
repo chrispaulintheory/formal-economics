@@ -1,0 +1,114 @@
+{
+  "epistemic_label": "DIAGNOSTIC_REGRESSION_ONLY_NOT_INDEPENDENT_VALIDATION",
+  "source": "research/reviews/milestone-4/blind_controls (104 exposed review worlds)",
+  "n_evaluated": 104,
+  "runtime_seconds": 4.57,
+  "false_causal_id_count_observational": 0,
+  "by_world": {
+    "B_supply_strong": {
+      "n": 8,
+      "verdicts": {
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 7,
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 1
+      },
+      "layer_d_supported": 7
+    },
+    "B_supply_weak": {
+      "n": 8,
+      "verdicts": {
+        "OBSERVATIONALLY_EQUIVALENT": 1,
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 2,
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 4,
+        "MODEL_INADEQUATE": 1
+      },
+      "layer_d_supported": 3
+    },
+    "G_null_high_noise": {
+      "n": 8,
+      "verdicts": {
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 6,
+        "OBSERVATIONALLY_EQUIVALENT": 1,
+        "MODEL_INADEQUATE": 1
+      },
+      "layer_d_supported": 1
+    },
+    "C_expectations": {
+      "n": 8,
+      "verdicts": {
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 5,
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 2,
+        "OBSERVATIONALLY_EQUIVALENT": 1
+      },
+      "layer_d_supported": 3
+    },
+    "A_demand_strong": {
+      "n": 8,
+      "verdicts": {
+        "OBSERVATIONALLY_EQUIVALENT": 3,
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 5
+      },
+      "layer_d_supported": 8
+    },
+    "D2_equiv_oil_vs_slack": {
+      "n": 8,
+      "verdicts": {
+        "OBSERVATIONALLY_EQUIVALENT": 6,
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 2
+      },
+      "layer_d_supported": 8
+    },
+    "E_missing_high_var": {
+      "n": 8,
+      "verdicts": {
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 8
+      },
+      "layer_d_supported": 0
+    },
+    "A_demand_weak": {
+      "n": 8,
+      "verdicts": {
+        "OBSERVATIONALLY_EQUIVALENT": 2,
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 5,
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 1
+      },
+      "layer_d_supported": 3
+    },
+    "F1_confound_wages": {
+      "n": 8,
+      "verdicts": {
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 8
+      },
+      "layer_d_supported": 8
+    },
+    "D1_equiv_slack_vs_deficit": {
+      "n": 8,
+      "verdicts": {
+        "OBSERVATIONALLY_EQUIVALENT": 8
+      },
+      "layer_d_supported": 8
+    },
+    "E_missing_low_var": {
+      "n": 8,
+      "verdicts": {
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 8
+      },
+      "layer_d_supported": 0
+    },
+    "F2_confound_fiscal": {
+      "n": 8,
+      "verdicts": {
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 8
+      },
+      "layer_d_supported": 8
+    },
+    "G_null_low_noise": {
+      "n": 8,
+      "verdicts": {
+        "PREDICTIVE_RELATIONSHIP_NOT_SUPPORTED": 6,
+        "CAUSAL_EFFECT_NOT_IDENTIFIED": 1,
+        "MODEL_INADEQUATE": 1
+      },
+      "layer_d_supported": 2
+    }
+  }
+}

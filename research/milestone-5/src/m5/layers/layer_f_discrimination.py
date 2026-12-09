@@ -43,8 +43,14 @@ def holm_bonferroni(p_values: List[float]) -> List[float]:
 
 
 def dm_non_nested(e1: np.ndarray, e2: np.ndarray, horizon: int = 1) -> Dict[str, Any]:
-    """Two-sided Harvey-Leybourne-Newbold Diebold-Mariano test comparing two non-nested models."""
-    d = np.asarray(e1, dtype=float) ** 2 - np.asarray(e2, dtype=float) ** 2
+    """Two-sided Harvey-Leybourne-Newbold Diebold-Mariano test comparing two non-nested models.
+    Aligns trailing overlapping evaluation quarters if two series have different start dates."""
+    a1 = np.asarray(e1, dtype=float)
+    a2 = np.asarray(e2, dtype=float)
+    m = min(len(a1), len(a2))
+    if m < 10:
+        return {"dm_stat": 0.0, "p_value": 1.0, "n": m}
+    d = a1[-m:] ** 2 - a2[-m:] ** 2
     d = d[np.isfinite(d)]
     n = len(d)
     if n < 10:

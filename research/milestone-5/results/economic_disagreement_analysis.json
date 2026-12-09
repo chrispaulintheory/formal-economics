@@ -1,0 +1,537 @@
+{
+  "n_disambiguated_estimands": 7,
+  "n_pairwise_comparisons": 21,
+  "n_interchangeable_pairs": 0,
+  "estimands": [
+    {
+      "estimand_id": "Q_FISC_01_FORECAST",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "Does lagged primary fiscal deficit improve out-of-sample forecasts of US CPI inflation over 1-4Q?",
+      "estimand_type": "forecasting",
+      "treatment_concept": "Observed aggregate primary fiscal deficit",
+      "treatment_operational_var": "primary_deficit_gdp_{t-1}",
+      "outcome_concept": "Headline CPI inflation",
+      "outcome_operational_var": "pi_cpi_{t..t+3}",
+      "intervention_definition": "NONE (purely observational conditional expectation E[pi_{t+h} | I_t]).",
+      "conditioning_or_state_set": [
+        "pi_cpi_{t-1}",
+        "u_gap_{t-1}",
+        "pi_oil_{t-1}"
+      ],
+      "horizon_quarters": "1-4Q",
+      "aggregation_level": "Aggregate US macro",
+      "institutional_boundary": "US federal government (sovereign fiat)",
+      "counterfactual_baseline": "Forecast without fiscal variable (AR / Phillips curve benchmark)",
+      "minimum_identifying_evidence": "Strictly out-of-sample forecast loss test (DM/CW) with multiple-testing control; establishes PREDICTION ONLY, never causation.",
+      "school_affiliations": [
+        "Empirical forecasting (school-neutral)"
+      ]
+    },
+    {
+      "estimand_id": "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "What is the total causal impulse response of CPI inflation to an exogenous unexpected +1% of GDP increase in government purchases?",
+      "estimand_type": "total_causal_effect",
+      "treatment_concept": "Unexpected exogenous government purchases shock",
+      "treatment_operational_var": "Z_gov_purchases_shock_t (Ramey military / Blanchard-Perotti SVAR / CBO news)",
+      "outcome_concept": "Headline & Core CPI inflation",
+      "outcome_operational_var": "pi_cpi_{t+h}",
+      "intervention_definition": "do(G_purchases_t = G_t + 1% GDP) holding monetary rule endogenous, financed by standard debt issuance.",
+      "conditioning_or_state_set": [
+        "pre-shock macro lags (pi, GDP, i, debt)"
+      ],
+      "horizon_quarters": "0-12Q",
+      "aggregation_level": "Aggregate US macro",
+      "institutional_boundary": "US sovereign fiat, post-1980 inflation-targeting Fed",
+      "counterfactual_baseline": "No unexpected government spending shock (Z_t = 0)",
+      "minimum_identifying_evidence": "Valid external spending shock IV (F >= 10, exclusion restriction) or controlled intervention; local projection LP-IV.",
+      "school_affiliations": [
+        "New Keynesian",
+        "Mainstream empirical macro"
+      ]
+    },
+    {
+      "estimand_id": "Q_FISC_03_NOMINAL_DEMAND_STEP",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "Does an exogenous fiscal expansion increase nominal aggregate spending (nominal GDP / PCE) on impact?",
+      "estimand_type": "direct_mechanism_effect",
+      "treatment_concept": "Exogenous fiscal expenditure or transfer injection",
+      "treatment_operational_var": "Z_fiscal_t",
+      "outcome_concept": "Nominal aggregate demand (nominal GDP / nominal PCE growth)",
+      "outcome_operational_var": "nom_gdp_g_{t+h}",
+      "intervention_definition": "do(fiscal_outlay_t = +1% GDP) via exogenous legislative or timing variation.",
+      "conditioning_or_state_set": [
+        "pre-shock macro state"
+      ],
+      "horizon_quarters": "0-4Q",
+      "aggregation_level": "Aggregate macro / household sector",
+      "institutional_boundary": "Monetary economy with non-Ricardian households (MPC > 0)",
+      "counterfactual_baseline": "Zero net fiscal injection",
+      "minimum_identifying_evidence": "Exogenous fiscal shock or staggered transfer disbursement; note that raising nominal demand does NOT automatically imply price inflation if real output expands!",
+      "school_affiliations": [
+        "Keynesian",
+        "MMT",
+        "SFC",
+        "HANK"
+      ]
+    },
+    {
+      "estimand_id": "Q_FISC_04_CAPACITY_INTERACTION",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "Does an exogenous demand/fiscal expansion raise prices MORE when physical capacity is tight (cap_util_gap > 0) than when the economy has slack?",
+      "estimand_type": "state_dependent_effect",
+      "treatment_concept": "Interaction of exogenous fiscal demand shock with pre-existing capacity utilization",
+      "treatment_operational_var": "Z_fiscal_t * I(cap_util_gap_{t-1} > 0)",
+      "outcome_concept": "Price inflation vs real output growth split (Delta P / Delta Y)",
+      "outcome_operational_var": "pi_cpi_{t+h} and real_gdp_g_{t+h}",
+      "intervention_definition": "Compare do(G_t = +1% GDP) in tight-capacity state S=1 vs slack state S=0.",
+      "conditioning_or_state_set": [
+        "pre-shock capacity regime S_{t-1}",
+        "oil/supply controls"
+      ],
+      "horizon_quarters": "1-8Q",
+      "aggregation_level": "Aggregate or sectoral bottleneck industries",
+      "institutional_boundary": "Real resource / physical capacity constrained production economy",
+      "counterfactual_baseline": "Same fiscal shock under slack capacity (S=0)",
+      "minimum_identifying_evidence": "Exogenous fiscal shock variation across BOTH tight and slack regimes, testing state-dependent local projections (Auerbach-Gorodnichenko style).",
+      "school_affiliations": [
+        "MMT (reverse-L capacity constraint)",
+        "Nonlinear Keynesian Phillips curve"
+      ]
+    },
+    {
+      "estimand_id": "Q_FISC_05_FTPL_REGIME_VALUATION",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "Holding current real slack and monetary policy fixed, does an unbacked shift in expected future primary surpluses determine the current price level and long-bond yields?",
+      "estimand_type": "regime_expectation_effect",
+      "treatment_concept": "Expected present value of future primary surpluses relative to nominal debt held by public (active fiscal regime news)",
+      "treatment_operational_var": "Delta E_t[PV(s)] (CBO long-run surplus revision / unbacked fiscal event, debt held by public FYGFDPUN)",
+      "outcome_concept": "Simultaneous price level / breakeven inflation jump and long-bond yield rise",
+      "outcome_operational_var": "(pi_cpi_{t+h}, t5yifr_t, yield_10y_t)",
+      "intervention_definition": "do(E_t[PV(s)] drops by 1% GDP without matching future tax backing), holding monetary rule passive.",
+      "conditioning_or_state_set": [
+        "current slack",
+        "oil shocks",
+        "debt maturity structure"
+      ],
+      "horizon_quarters": "0-8Q (expectation & bond impact immediate; price level adjustment 1-8Q)",
+      "aggregation_level": "Sovereign fiscal-monetary regime",
+      "institutional_boundary": "STRICTLY sovereign fiat currency issuer with nominal own-currency debt (excludes Euro Area member treasuries!)",
+      "counterfactual_baseline": "Identical current deficit backed by credible future primary surpluses (Ricardian / passive fiscal regime)",
+      "minimum_identifying_evidence": "Dated unbacked vs backed fiscal news events + joint response of long yields, breakevens, and inflation + failure of timing placebos; UNIDENTIFIABLE from historical deficits alone!",
+      "school_affiliations": [
+        "FTPL (Cochrane, Sims, Leeper)"
+      ]
+    },
+    {
+      "estimand_id": "Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "Does a direct lump-sum fiscal transfer to households (e.g., stimulus check) increase household expenditure?",
+      "estimand_type": "direct_mechanism_effect",
+      "treatment_concept": "Direct household cash transfer (disaggregated from government purchases & interest)",
+      "treatment_operational_var": "household_transfers_t (NIPA A084RC1Q027SBEA or micro staggered rebate timing)",
+      "outcome_concept": "Household personal consumption expenditure (PCE)",
+      "outcome_operational_var": "pce_real_g_{t+h}",
+      "intervention_definition": "do(Transfer_i,t = +$1) exploiting randomized/staggered disbursement timing or cross-household eligibility.",
+      "conditioning_or_state_set": [
+        "household liquidity / income quintile",
+        "pre-transfer spending trend"
+      ],
+      "horizon_quarters": "0-2Q",
+      "aggregation_level": "Household / sectoral consumption (micro-to-macro bridge requires general equilibrium!)",
+      "institutional_boundary": "Direct fiscal transfer payments to private sector",
+      "counterfactual_baseline": "Household receiving transfer in a later disbursement wave (or zero transfer)",
+      "minimum_identifying_evidence": "Staggered disbursement DiD / natural experiment (Parker et al. 2013); establishes MPC on household spending, NOT automatically aggregate inflation!",
+      "school_affiliations": [
+        "HANK",
+        "SFC",
+        "Keynesian / MMT"
+      ]
+    },
+    {
+      "estimand_id": "Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "informal_question": "Does government spending cause inflation?",
+      "precise_question": "Would US 2021-2022 inflation have been lower under a specified counterfactual fiscal path (e.g., no 2021 ARP package) holding energy shocks and Fed policy rule fixed?",
+      "estimand_type": "counterfactual_episode",
+      "treatment_concept": "Historical policy package counterfactual (ARP = 0 vs realized ARP)",
+      "treatment_operational_var": "counterfactual_primary_deficit_2021Q1_Q4",
+      "outcome_concept": "2021Q2-2022Q4 cumulative CPI inflation",
+      "outcome_operational_var": "pi_cpi_2021Q2_2022Q4_counterfactual",
+      "intervention_definition": "Pearl Level-3 counterfactual Y_{ARP=0}(u_{2021-2022}) via Abduction-Action-Prediction.",
+      "conditioning_or_state_set": [
+        "realized 2021-2022 energy, supply-chain, and reopening shocks u_{2021-2022}"
+      ],
+      "horizon_quarters": "2021Q2-2022Q4 (7Q episode)",
+      "aggregation_level": "Single historical US episode (N_episodes = 1)",
+      "institutional_boundary": "US pandemic reopening economy with ZLB Fed and global supply bottlenecks",
+      "counterfactual_baseline": "Realized 2021-2022 historical inflation path",
+      "minimum_identifying_evidence": "Requires FULLY identified structural model (both M6 demand-capacity and M7 expectation channels + structural invariance under Lucas critique); highest rung of causal hierarchy.",
+      "school_affiliations": [
+        "Policy evaluation (MMT vs FTPL vs NK dispute)"
+      ]
+    }
+  ],
+  "pairwise_divergences": [
+    {
+      "pair": "Q_FISC_01_FORECAST vs Q_FISC_02_UNEXPECTED_SPENDING_TOTAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 7,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_01_FORECAST vs Q_FISC_03_NOMINAL_DEMAND_STEP",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_01_FORECAST vs Q_FISC_04_CAPACITY_INTERACTION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_01_FORECAST vs Q_FISC_05_FTPL_REGIME_VALUATION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_01_FORECAST vs Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_01_FORECAST vs Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL vs Q_FISC_03_NOMINAL_DEMAND_STEP",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL vs Q_FISC_04_CAPACITY_INTERACTION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL vs Q_FISC_05_FTPL_REGIME_VALUATION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL vs Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL vs Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_03_NOMINAL_DEMAND_STEP vs Q_FISC_04_CAPACITY_INTERACTION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_03_NOMINAL_DEMAND_STEP vs Q_FISC_05_FTPL_REGIME_VALUATION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_03_NOMINAL_DEMAND_STEP vs Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO",
+      "interchangeable": false,
+      "n_divergent_dimensions": 7,
+      "divergent_dimensions": [
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_03_NOMINAL_DEMAND_STEP vs Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_04_CAPACITY_INTERACTION vs Q_FISC_05_FTPL_REGIME_VALUATION",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_04_CAPACITY_INTERACTION vs Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_04_CAPACITY_INTERACTION vs Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_05_FTPL_REGIME_VALUATION vs Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_05_FTPL_REGIME_VALUATION vs Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    },
+    {
+      "pair": "Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO vs Q_FISC_07_EPISODE_COUNTERFACTUAL",
+      "interchangeable": false,
+      "n_divergent_dimensions": 8,
+      "divergent_dimensions": [
+        "estimand_type",
+        "treatment_operational_var",
+        "outcome_operational_var",
+        "intervention_definition",
+        "horizon_quarters",
+        "aggregation_level",
+        "institutional_boundary",
+        "counterfactual_baseline"
+      ]
+    }
+  ],
+  "disagreement_resolution_analysis": [
+    {
+      "apparent_disagreement": "Forecasting tournament (M4 US T05/S06 raw gain) vs causal skepticism",
+      "estimands_conflated": [
+        "Q_FISC_01_FORECAST",
+        "Q_FISC_02_UNEXPECTED_SPENDING_TOTAL"
+      ],
+      "dissolves_when_disambiguated": true,
+      "explanation": "Both sides can be right simultaneously: a large deficit indicator can correlate with subsequent inflation in one episode (Q_FISC_01) WITHOUT identifying the causal effect of an unexpected spending shock (Q_FISC_02), as proven by our timing placebo & C2 synthetic twin."
+    },
+    {
+      "apparent_disagreement": "MMT ('deficits don't cause inflation below full capacity') vs Keynesian/HANK ('transfers boost demand')",
+      "estimands_conflated": [
+        "Q_FISC_03_NOMINAL_DEMAND_STEP",
+        "Q_FISC_04_CAPACITY_INTERACTION",
+        "Q_FISC_06_HOUSEHOLD_TRANSFER_MICRO"
+      ],
+      "dissolves_when_disambiguated": true,
+      "explanation": "Mostly dissolves once outcome and state-conditioning are separated: transfers raising household expenditure (Q_FISC_06) and nominal demand (Q_FISC_03) are fully compatible with low price inflation under slack and higher inflation under tight capacity (Q_FISC_04)."
+    },
+    {
+      "apparent_disagreement": "MMT/Keynesian (demand-capacity mediation) vs FTPL (unbacked expected-surplus valuation)",
+      "estimands_conflated": [
+        "Q_FISC_04_CAPACITY_INTERACTION",
+        "Q_FISC_05_FTPL_REGIME_VALUATION"
+      ],
+      "dissolves_when_disambiguated": false,
+      "explanation": "GENUINE SUBSTANTIVE DISAGREEMENT REMAINS: Even after disambiguating the estimand, both theories make competing claims about whether unbacked deficits move prices DIRECTLY via expected PV surpluses (even without capacity tightening) vs ONLY indirectly via real demand and capacity bottlenecks. Current aggregate US observational data cannot separate them without dated backed-vs-unbacked fiscal news + long-bond yield + capacity-state variation."
+    },
+    {
+      "apparent_disagreement": "US vs Euro Area fiscal inflation claims",
+      "estimands_conflated": [
+        "Q_FISC_05_FTPL_REGIME_VALUATION (sovereign fiat)",
+        "Euro Area national fiscal deficits (monetary union)"
+      ],
+      "dissolves_when_disambiguated": true,
+      "explanation": "Institutional-boundary error: applying a sovereign-fiat FTPL valuation estimand to a decentralized monetary union (EA) conflates distinct institutional scopes."
+    },
+    {
+      "apparent_disagreement": "Did the 2021 ARP cause the 2021-2022 US inflation surge?",
+      "estimands_conflated": [
+        "Q_FISC_01_FORECAST",
+        "Q_FISC_07_EPISODE_COUNTERFACTUAL"
+      ],
+      "dissolves_when_disambiguated": false,
+      "explanation": "GENUINE IDENTIFICATION BOUNDARY REMAINS: Answering the single-episode Level-3 counterfactual (Q_FISC_07) requires knowing both the capacity-interaction elasticity and expectations/regime invariance during an unprecedented pandemic reopening + global energy shock (N_episodes = 1)."
+    }
+  ]
+}

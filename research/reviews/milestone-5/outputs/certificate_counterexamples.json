@@ -1,0 +1,395 @@
+{
+ "iv_with_direct_effect_and_confounded_instrument": {
+  "truth": "NOT identified: Z->Y violates exclusion and U->Z violates exogeneity",
+  "certificate": {
+   "identified_under_stated_assumptions": true,
+   "identification_method": "iv",
+   "z3_formal_result": "PROVEN_UNIQUE_UNDER_ASSUMPTIONS",
+   "z3_proof_witness": {
+    "theorem": "iv_relevance_and_exclusion_entail_unique_beta",
+    "z3_status": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+    "formula": "beta = Sigma_ZY / Sigma_ZX",
+    "required_assumptions": [
+     "instrument_relevance (pi != 0)",
+     "exclusion_restriction (Cov(Z, U) = Cov(Z, eps_Y) = 0)"
+    ],
+    "implication": "Logically guarantees unique linear parameter identification IF relevance and exclusion hold."
+   },
+   "valid_instruments": [
+    "Z"
+   ],
+   "open_backdoor_paths": [
+    [
+     "X",
+     "Z",
+     "Y"
+    ],
+    [
+     "X",
+     "Z",
+     "U",
+     "Y"
+    ],
+    [
+     "X",
+     "U",
+     "Z",
+     "Y"
+    ],
+    [
+     "X",
+     "U",
+     "Y"
+    ]
+   ],
+   "all_fields": [
+    "causal_claim",
+    "certificate_id",
+    "colliders_avoided",
+    "competing_admissible_structures",
+    "design_regime",
+    "dowhy_estimand_summary",
+    "formal_verification_scope",
+    "graph_directed_edges",
+    "graph_nodes",
+    "identification_method",
+    "identified_under_stated_assumptions",
+    "open_backdoor_paths",
+    "outcome",
+    "testable_implications",
+    "treatment",
+    "unobserved_variables",
+    "untestable_assumptions",
+    "valid_adjustment_set",
+    "valid_instruments",
+    "what_would_identify",
+    "z3_formal_result",
+    "z3_proof_witness"
+   ]
+  }
+ },
+ "instrument_not_in_graph": {
+  "truth": "NOT identified: the graph has no instrument; the named one is a phantom",
+  "certificate": {
+   "identified_under_stated_assumptions": true,
+   "identification_method": "iv",
+   "z3_formal_result": "PROVEN_UNIQUE_UNDER_ASSUMPTIONS",
+   "z3_proof_witness": {
+    "theorem": "iv_relevance_and_exclusion_entail_unique_beta",
+    "z3_status": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+    "formula": "beta = Sigma_ZY / Sigma_ZX",
+    "required_assumptions": [
+     "instrument_relevance (pi != 0)",
+     "exclusion_restriction (Cov(Z, U) = Cov(Z, eps_Y) = 0)"
+    ],
+    "implication": "Logically guarantees unique linear parameter identification IF relevance and exclusion hold."
+   },
+   "valid_instruments": [
+    "NOT_A_VARIABLE"
+   ],
+   "open_backdoor_paths": [
+    [
+     "X",
+     "U",
+     "Y"
+    ]
+   ],
+   "all_fields": [
+    "causal_claim",
+    "certificate_id",
+    "colliders_avoided",
+    "competing_admissible_structures",
+    "design_regime",
+    "dowhy_estimand_summary",
+    "formal_verification_scope",
+    "graph_directed_edges",
+    "graph_nodes",
+    "identification_method",
+    "identified_under_stated_assumptions",
+    "open_backdoor_paths",
+    "outcome",
+    "testable_implications",
+    "treatment",
+    "unobserved_variables",
+    "untestable_assumptions",
+    "valid_adjustment_set",
+    "valid_instruments",
+    "what_would_identify",
+    "z3_formal_result",
+    "z3_proof_witness"
+   ]
+  }
+ },
+ "intervention_on_unobserved_treatment": {
+  "truth": "Not certifiable: X is not measured, so no do(X) experiment can be analysed",
+  "certificate": {
+   "identified_under_stated_assumptions": true,
+   "identification_method": "intervention_do",
+   "z3_formal_result": "PROVEN_UNIQUE_UNDER_ASSUMPTIONS",
+   "z3_proof_witness": {
+    "theorem": "intervention_and_icp_shift_entail_unique_beta",
+    "z3_status_hard_do": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+    "z3_status_soft_icp_shift": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+    "formula_hard_do": "beta = Sigma_XY^(do) / Sigma_XX^(do)",
+    "formula_soft_icp": "beta = (Sigma_XY^(1) - Sigma_XY^(0)) / (Sigma_XX^(1) - Sigma_XX^(0))",
+    "required_assumptions": [
+     "structural_invariance_of_Y_mechanism_across_environments",
+     "non_degenerate_shift_in_X_mechanism"
+    ],
+    "implication": "Hard intervention do(X) or exogenous shift in X's mechanism uniquely identifies beta even under unobserved confounding U."
+   },
+   "valid_instruments": [],
+   "open_backdoor_paths": [],
+   "all_fields": [
+    "causal_claim",
+    "certificate_id",
+    "colliders_avoided",
+    "competing_admissible_structures",
+    "design_regime",
+    "dowhy_estimand_summary",
+    "formal_verification_scope",
+    "graph_directed_edges",
+    "graph_nodes",
+    "identification_method",
+    "identified_under_stated_assumptions",
+    "open_backdoor_paths",
+    "outcome",
+    "testable_implications",
+    "treatment",
+    "unobserved_variables",
+    "untestable_assumptions",
+    "valid_adjustment_set",
+    "valid_instruments",
+    "what_would_identify",
+    "z3_formal_result",
+    "z3_proof_witness"
+   ]
+  }
+ },
+ "environment_with_direct_effect_on_outcome": {
+  "truth": "NOT identified: E->Y breaks invariance; E is an invalid instrument",
+  "certificate": {
+   "identified_under_stated_assumptions": true,
+   "identification_method": "invariance_icp",
+   "z3_formal_result": "PROVEN_UNIQUE_UNDER_ASSUMPTIONS",
+   "z3_proof_witness": {
+    "theorem": "intervention_and_icp_shift_entail_unique_beta",
+    "z3_status_hard_do": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+    "z3_status_soft_icp_shift": "UNSAT_COUNTEREXAMPLE_IMPOSSIBLE",
+    "formula_hard_do": "beta = Sigma_XY^(do) / Sigma_XX^(do)",
+    "formula_soft_icp": "beta = (Sigma_XY^(1) - Sigma_XY^(0)) / (Sigma_XX^(1) - Sigma_XX^(0))",
+    "required_assumptions": [
+     "structural_invariance_of_Y_mechanism_across_environments",
+     "non_degenerate_shift_in_X_mechanism"
+    ],
+    "implication": "Hard intervention do(X) or exogenous shift in X's mechanism uniquely identifies beta even under unobserved confounding U."
+   },
+   "valid_instruments": [],
+   "open_backdoor_paths": [
+    [
+     "X",
+     "E",
+     "Y"
+    ],
+    [
+     "X",
+     "U",
+     "Y"
+    ]
+   ],
+   "all_fields": [
+    "causal_claim",
+    "certificate_id",
+    "colliders_avoided",
+    "competing_admissible_structures",
+    "design_regime",
+    "dowhy_estimand_summary",
+    "formal_verification_scope",
+    "graph_directed_edges",
+    "graph_nodes",
+    "identification_method",
+    "identified_under_stated_assumptions",
+    "open_backdoor_paths",
+    "outcome",
+    "testable_implications",
+    "treatment",
+    "unobserved_variables",
+    "untestable_assumptions",
+    "valid_adjustment_set",
+    "valid_instruments",
+    "what_would_identify",
+    "z3_formal_result",
+    "z3_proof_witness"
+   ]
+  }
+ },
+ "backdoor_longer_than_cutoff": {
+  "truth": "NOT identified: open back-door X<-U0<-...<-U6->W1->Y entirely unobserved (length 10)",
+  "certificate": {
+   "identified_under_stated_assumptions": false,
+   "identification_method": "none_unidentified",
+   "z3_formal_result": "PROVEN_OBSERVATIONALLY_EQUIVALENT",
+   "z3_proof_witness": {
+    "theorem": "unobserved_confounding_implies_observational_equivalence",
+    "z3_status": "SAT_WITNESS_FOUND",
+    "observable_covariance": {
+     "Sigma_XX": "2",
+     "Sigma_XY": "1",
+     "Sigma_YY": "2"
+    },
+    "model_1_non_causal": {
+     "beta": "0",
+     "alpha_U_to_X": "1",
+     "gamma_U_to_Y": "1",
+     "var_ex": "1",
+     "var_ey": "1"
+    },
+    "model_2_causal": {
+     "beta": "1/2",
+     "alpha_U_to_X": "0",
+     "gamma_U_to_Y": "0",
+     "var_ex": "2",
+     "var_ey": "3/2"
+    },
+    "implication": "Zero causal effect (beta=0) and strong causal effect (beta=1/2) induce identical observable moments."
+   },
+   "valid_instruments": [],
+   "open_backdoor_paths": [],
+   "all_fields": [
+    "causal_claim",
+    "certificate_id",
+    "colliders_avoided",
+    "competing_admissible_structures",
+    "design_regime",
+    "dowhy_estimand_summary",
+    "formal_verification_scope",
+    "graph_directed_edges",
+    "graph_nodes",
+    "identification_method",
+    "identified_under_stated_assumptions",
+    "open_backdoor_paths",
+    "outcome",
+    "testable_implications",
+    "treatment",
+    "unobserved_variables",
+    "untestable_assumptions",
+    "valid_adjustment_set",
+    "valid_instruments",
+    "what_would_identify",
+    "z3_formal_result",
+    "z3_proof_witness"
+   ]
+  },
+  "networkx_path_search_open_paths": 0,
+  "networkx_true_d_separated_given_empty_after_removing_X_out": false
+ },
+ "z3_witness_is_world_independent": {
+  "truth": "A proof about a specific world should depend on that world",
+  "witness_world_a": {
+   "theorem": "unobserved_confounding_implies_observational_equivalence",
+   "z3_status": "SAT_WITNESS_FOUND",
+   "observable_covariance": {
+    "Sigma_XX": "2",
+    "Sigma_XY": "1",
+    "Sigma_YY": "2"
+   },
+   "model_1_non_causal": {
+    "beta": "0",
+    "alpha_U_to_X": "1",
+    "gamma_U_to_Y": "1",
+    "var_ex": "1",
+    "var_ey": "1"
+   },
+   "model_2_causal": {
+    "beta": "1/2",
+    "alpha_U_to_X": "0",
+    "gamma_U_to_Y": "0",
+    "var_ex": "2",
+    "var_ey": "3/2"
+   },
+   "implication": "Zero causal effect (beta=0) and strong causal effect (beta=1/2) induce identical observable moments."
+  },
+  "witness_world_b": {
+   "theorem": "unobserved_confounding_implies_observational_equivalence",
+   "z3_status": "SAT_WITNESS_FOUND",
+   "observable_covariance": {
+    "Sigma_XX": "2",
+    "Sigma_XY": "1",
+    "Sigma_YY": "2"
+   },
+   "model_1_non_causal": {
+    "beta": "0",
+    "alpha_U_to_X": "1",
+    "gamma_U_to_Y": "1",
+    "var_ex": "1",
+    "var_ey": "1"
+   },
+   "model_2_causal": {
+    "beta": "1/2",
+    "alpha_U_to_X": "0",
+    "gamma_U_to_Y": "0",
+    "var_ex": "2",
+    "var_ey": "3/2"
+   },
+   "implication": "Zero causal effect (beta=0) and strong causal effect (beta=1/2) induce identical observable moments."
+  },
+  "identical": true
+ },
+ "nongaussian_direction_identifiable": {
+  "truth": "Under non-Gaussian independent errors the causal direction is identified from observational data",
+  "certificate": {
+   "identified_under_stated_assumptions": false,
+   "identification_method": "none_unidentified",
+   "z3_formal_result": "PROVEN_OBSERVATIONALLY_EQUIVALENT",
+   "z3_proof_witness": {
+    "theorem": "reverse_vs_forward_causality_observational_equivalence",
+    "z3_status": "SAT_WITNESS_FOUND",
+    "observable_covariance": {
+     "Sigma_XX": "2",
+     "Sigma_XY": "1",
+     "Sigma_YY": "2"
+    },
+    "model_1_reverse_only": {
+     "beta_X_to_Y": "0",
+     "phi_Y_to_X": "1/2",
+     "var_ex": "3/2",
+     "var_ey": "2"
+    },
+    "model_2_forward_only": {
+     "beta_X_to_Y": "1/2",
+     "phi_Y_to_X": "0",
+     "var_ex": "2",
+     "var_ey": "3/2"
+    },
+    "implication": "Contemporaneous covariance cannot distinguish X -> Y from Y -> X without exclusion or intervention."
+   },
+   "valid_instruments": [],
+   "open_backdoor_paths": [],
+   "all_fields": [
+    "causal_claim",
+    "certificate_id",
+    "colliders_avoided",
+    "competing_admissible_structures",
+    "design_regime",
+    "dowhy_estimand_summary",
+    "formal_verification_scope",
+    "graph_directed_edges",
+    "graph_nodes",
+    "identification_method",
+    "identified_under_stated_assumptions",
+    "open_backdoor_paths",
+    "outcome",
+    "testable_implications",
+    "treatment",
+    "unobserved_variables",
+    "untestable_assumptions",
+    "valid_adjustment_set",
+    "valid_instruments",
+    "what_would_identify",
+    "z3_formal_result",
+    "z3_proof_witness"
+   ]
+  },
+  "skewness_direction_test_correct_of_200": 200
+ }
+}

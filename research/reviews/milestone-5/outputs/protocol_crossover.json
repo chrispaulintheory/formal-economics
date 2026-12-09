@@ -1,0 +1,816 @@
+{
+  "cells": {
+    "v5.0.0@1001-1012": {
+      "engine": "v5.0.0",
+      "commit": "618db47",
+      "seeds": "1001-1012",
+      "headline_metrics_as_scored_by_that_commit": {
+        "true_causal_identification_rate": {
+          "k": 68,
+          "n": 72,
+          "rate": 0.9444,
+          "wilson_95ci": [
+            0.8657,
+            0.9782
+          ]
+        },
+        "false_causal_identification_rate": {
+          "k": 2,
+          "n": 216,
+          "rate": 0.0093,
+          "wilson_95ci": [
+            0.0025,
+            0.0331
+          ]
+        },
+        "causal_false_discovery_rate": {
+          "k": 2,
+          "n": 70,
+          "rate": 0.0286,
+          "wilson_95ci": [
+            0.0079,
+            0.0983
+          ]
+        },
+        "false_negative_rate_identifiable": {
+          "k": 4,
+          "n": 72,
+          "rate": 0.0556,
+          "wilson_95ci": [
+            0.0218,
+            0.1343
+          ]
+        },
+        "appropriate_abstention_rate": {
+          "k": 88,
+          "n": 108,
+          "rate": 0.8148,
+          "wilson_95ci": [
+            0.7312,
+            0.8768
+          ]
+        },
+        "incorrect_abstention_rate": {
+          "k": 4,
+          "n": 72,
+          "rate": 0.0556,
+          "wilson_95ci": [
+            0.0218,
+            0.1343
+          ]
+        },
+        "observational_equivalence_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "missing_mechanism_detection_rate": {
+          "k": 13,
+          "n": 24,
+          "rate": 0.5417,
+          "wilson_95ci": [
+            0.3507,
+            0.7211
+          ]
+        },
+        "null_false_missing_mechanism_rate": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.138
+          ]
+        },
+        "null_false_discovery_rate": {
+          "k": 2,
+          "n": 24,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0232,
+            0.2585
+          ]
+        },
+        "measurement_failure_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "intervention_resolution_accuracy": {
+          "k": 45,
+          "n": 60,
+          "rate": 0.75,
+          "wilson_95ci": [
+            0.6277,
+            0.8422
+          ]
+        },
+        "causal_effect_ci95_coverage": {
+          "k": 66,
+          "n": 68,
+          "rate": 0.9706,
+          "wilson_95ci": [
+            0.899,
+            0.9919
+          ]
+        },
+        "causal_effect_estimation_rmse": 0.0532,
+        "causal_effect_estimation_bias": -0.0171
+      },
+      "rescored_v500_rule": {
+        "appropriate_abstention": {
+          "k": 88,
+          "n": 108,
+          "rate": 0.8148,
+          "wilson": [
+            0.7312,
+            0.8768
+          ]
+        },
+        "of_which_predictive_null": 19,
+        "intervention_resolution": {
+          "k": 45,
+          "n": 60,
+          "rate": 0.75,
+          "wilson": [
+            0.6277,
+            0.8422
+          ]
+        }
+      },
+      "rescored_v510_rule": {
+        "appropriate_abstention": {
+          "k": 107,
+          "n": 108,
+          "rate": 0.9907,
+          "wilson": [
+            0.9494,
+            0.9984
+          ]
+        },
+        "of_which_predictive_null": 19,
+        "intervention_resolution": {
+          "k": 53,
+          "n": 60,
+          "rate": 0.8833,
+          "wilson": [
+            0.7782,
+            0.9423
+          ]
+        }
+      },
+      "E_missing_mechanism": {
+        "k": 13,
+        "n": 24,
+        "rate": 0.5417,
+        "wilson_95ci": [
+          0.3507,
+          0.7211
+        ]
+      },
+      "per_scenario_match": {
+        "A1_demand_iv__obs": 12,
+        "A2_supply_exog_shock__obs": 9,
+        "A3_expectations_iv__obs": 12,
+        "A4_fiscal_direct_causal__obs": 12,
+        "B1_demand_fiscal_collinear__obs": 12,
+        "B2_fiscal_vs_expectations_equiv__obs": 12,
+        "C1_confounded_wage_proxy__obs": 12,
+        "C2_confounded_fiscal_proxy__obs": 12,
+        "C3_endogenous_policy_confounder__obs": 12,
+        "D1_reverse_only_taylor__obs": 4,
+        "D2_forward_only_monetary__obs": 11,
+        "D3_simultaneous_feedback__obs": 6,
+        "D4_feedback_plus_common_shock__obs": 2,
+        "E1_hidden_persistent_regime__obs": 1,
+        "E2_hidden_nonlinear_burst__obs": 12,
+        "F1_white_noise_null__obs": 12,
+        "F2_ar1_persistent_null__obs": 12,
+        "G1_noisy_demand_proxy__obs": 12,
+        "G2_biased_fiscal_proxy__obs": 12,
+        "A4_fiscal_direct_causal__int": 12,
+        "C2_confounded_fiscal_proxy__int": 10,
+        "D3_simultaneous_feedback__int": 12,
+        "D1_reverse_only_taylor__int": 10,
+        "C1_confounded_wage_proxy__int": 10
+      }
+    },
+    "v5.0.0@2001-2012": {
+      "engine": "v5.0.0",
+      "commit": "618db47",
+      "seeds": "2001-2012",
+      "headline_metrics_as_scored_by_that_commit": {
+        "true_causal_identification_rate": {
+          "k": 66,
+          "n": 72,
+          "rate": 0.9167,
+          "wilson_95ci": [
+            0.8299,
+            0.9612
+          ]
+        },
+        "false_causal_identification_rate": {
+          "k": 4,
+          "n": 216,
+          "rate": 0.0185,
+          "wilson_95ci": [
+            0.0072,
+            0.0466
+          ]
+        },
+        "causal_false_discovery_rate": {
+          "k": 4,
+          "n": 70,
+          "rate": 0.0571,
+          "wilson_95ci": [
+            0.0224,
+            0.1379
+          ]
+        },
+        "false_negative_rate_identifiable": {
+          "k": 6,
+          "n": 72,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0388,
+            0.1701
+          ]
+        },
+        "appropriate_abstention_rate": {
+          "k": 83,
+          "n": 108,
+          "rate": 0.7685,
+          "wilson_95ci": [
+            0.6806,
+            0.838
+          ]
+        },
+        "incorrect_abstention_rate": {
+          "k": 6,
+          "n": 72,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0388,
+            0.1701
+          ]
+        },
+        "observational_equivalence_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "missing_mechanism_detection_rate": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "wilson_95ci": [
+            0.2116,
+            0.5729
+          ]
+        },
+        "null_false_missing_mechanism_rate": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.138
+          ]
+        },
+        "null_false_discovery_rate": {
+          "k": 7,
+          "n": 24,
+          "rate": 0.2917,
+          "wilson_95ci": [
+            0.1491,
+            0.4917
+          ]
+        },
+        "measurement_failure_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "intervention_resolution_accuracy": {
+          "k": 43,
+          "n": 60,
+          "rate": 0.7167,
+          "wilson_95ci": [
+            0.5923,
+            0.8149
+          ]
+        },
+        "causal_effect_ci95_coverage": {
+          "k": 56,
+          "n": 66,
+          "rate": 0.8485,
+          "wilson_95ci": [
+            0.7431,
+            0.9156
+          ]
+        },
+        "causal_effect_estimation_rmse": 0.063,
+        "causal_effect_estimation_bias": -0.0061
+      },
+      "rescored_v500_rule": {
+        "appropriate_abstention": {
+          "k": 83,
+          "n": 108,
+          "rate": 0.7685,
+          "wilson": [
+            0.6806,
+            0.838
+          ]
+        },
+        "of_which_predictive_null": 24,
+        "intervention_resolution": {
+          "k": 43,
+          "n": 60,
+          "rate": 0.7167,
+          "wilson": [
+            0.5923,
+            0.8149
+          ]
+        }
+      },
+      "rescored_v510_rule": {
+        "appropriate_abstention": {
+          "k": 107,
+          "n": 108,
+          "rate": 0.9907,
+          "wilson": [
+            0.9494,
+            0.9984
+          ]
+        },
+        "of_which_predictive_null": 24,
+        "intervention_resolution": {
+          "k": 51,
+          "n": 60,
+          "rate": 0.85,
+          "wilson": [
+            0.7389,
+            0.919
+          ]
+        }
+      },
+      "E_missing_mechanism": {
+        "k": 9,
+        "n": 24,
+        "rate": 0.375,
+        "wilson_95ci": [
+          0.2116,
+          0.5729
+        ]
+      },
+      "per_scenario_match": {
+        "A1_demand_iv__obs": 12,
+        "A2_supply_exog_shock__obs": 7,
+        "A3_expectations_iv__obs": 12,
+        "A4_fiscal_direct_causal__obs": 12,
+        "B1_demand_fiscal_collinear__obs": 12,
+        "B2_fiscal_vs_expectations_equiv__obs": 12,
+        "C1_confounded_wage_proxy__obs": 12,
+        "C2_confounded_fiscal_proxy__obs": 12,
+        "C3_endogenous_policy_confounder__obs": 12,
+        "D1_reverse_only_taylor__obs": 1,
+        "D2_forward_only_monetary__obs": 11,
+        "D3_simultaneous_feedback__obs": 9,
+        "D4_feedback_plus_common_shock__obs": 0,
+        "E1_hidden_persistent_regime__obs": 0,
+        "E2_hidden_nonlinear_burst__obs": 9,
+        "F1_white_noise_null__obs": 12,
+        "F2_ar1_persistent_null__obs": 10,
+        "G1_noisy_demand_proxy__obs": 12,
+        "G2_biased_fiscal_proxy__obs": 12,
+        "A4_fiscal_direct_causal__int": 12,
+        "C2_confounded_fiscal_proxy__int": 10,
+        "D3_simultaneous_feedback__int": 12,
+        "D1_reverse_only_taylor__int": 7,
+        "C1_confounded_wage_proxy__int": 10
+      }
+    },
+    "v5.1.0@1001-1012": {
+      "engine": "v5.1.0",
+      "commit": "82dbe7d",
+      "seeds": "1001-1012",
+      "headline_metrics_as_scored_by_that_commit": {
+        "true_causal_identification_rate": {
+          "k": 68,
+          "n": 72,
+          "rate": 0.9444,
+          "wilson_95ci": [
+            0.8657,
+            0.9782
+          ]
+        },
+        "false_causal_identification_rate": {
+          "k": 2,
+          "n": 216,
+          "rate": 0.0093,
+          "wilson_95ci": [
+            0.0025,
+            0.0331
+          ]
+        },
+        "causal_false_discovery_rate": {
+          "k": 2,
+          "n": 70,
+          "rate": 0.0286,
+          "wilson_95ci": [
+            0.0079,
+            0.0983
+          ]
+        },
+        "false_negative_rate_identifiable": {
+          "k": 4,
+          "n": 72,
+          "rate": 0.0556,
+          "wilson_95ci": [
+            0.0218,
+            0.1343
+          ]
+        },
+        "appropriate_abstention_rate": {
+          "k": 107,
+          "n": 108,
+          "rate": 0.9907,
+          "wilson_95ci": [
+            0.9494,
+            0.9984
+          ]
+        },
+        "incorrect_abstention_rate": {
+          "k": 4,
+          "n": 72,
+          "rate": 0.0556,
+          "wilson_95ci": [
+            0.0218,
+            0.1343
+          ]
+        },
+        "observational_equivalence_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "missing_mechanism_detection_rate": {
+          "k": 13,
+          "n": 24,
+          "rate": 0.5417,
+          "wilson_95ci": [
+            0.3507,
+            0.7211
+          ]
+        },
+        "null_false_missing_mechanism_rate": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.138
+          ]
+        },
+        "null_false_discovery_rate": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.138
+          ]
+        },
+        "measurement_failure_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "intervention_resolution_accuracy": {
+          "k": 53,
+          "n": 60,
+          "rate": 0.8833,
+          "wilson_95ci": [
+            0.7782,
+            0.9423
+          ]
+        },
+        "causal_effect_ci95_coverage": {
+          "k": 66,
+          "n": 68,
+          "rate": 0.9706,
+          "wilson_95ci": [
+            0.899,
+            0.9919
+          ]
+        },
+        "causal_effect_estimation_rmse": 0.0532,
+        "causal_effect_estimation_bias": -0.0171
+      },
+      "rescored_v500_rule": {
+        "appropriate_abstention": {
+          "k": 88,
+          "n": 108,
+          "rate": 0.8148,
+          "wilson": [
+            0.7312,
+            0.8768
+          ]
+        },
+        "of_which_predictive_null": 19,
+        "intervention_resolution": {
+          "k": 45,
+          "n": 60,
+          "rate": 0.75,
+          "wilson": [
+            0.6277,
+            0.8422
+          ]
+        }
+      },
+      "rescored_v510_rule": {
+        "appropriate_abstention": {
+          "k": 107,
+          "n": 108,
+          "rate": 0.9907,
+          "wilson": [
+            0.9494,
+            0.9984
+          ]
+        },
+        "of_which_predictive_null": 19,
+        "intervention_resolution": {
+          "k": 53,
+          "n": 60,
+          "rate": 0.8833,
+          "wilson": [
+            0.7782,
+            0.9423
+          ]
+        }
+      },
+      "E_missing_mechanism": {
+        "k": 13,
+        "n": 24,
+        "rate": 0.5417,
+        "wilson_95ci": [
+          0.3507,
+          0.7211
+        ]
+      },
+      "per_scenario_match": {
+        "A1_demand_iv__obs": 12,
+        "A2_supply_exog_shock__obs": 9,
+        "A3_expectations_iv__obs": 12,
+        "A4_fiscal_direct_causal__obs": 12,
+        "B1_demand_fiscal_collinear__obs": 12,
+        "B2_fiscal_vs_expectations_equiv__obs": 12,
+        "C1_confounded_wage_proxy__obs": 12,
+        "C2_confounded_fiscal_proxy__obs": 12,
+        "C3_endogenous_policy_confounder__obs": 12,
+        "D1_reverse_only_taylor__obs": 4,
+        "D2_forward_only_monetary__obs": 11,
+        "D3_simultaneous_feedback__obs": 6,
+        "D4_feedback_plus_common_shock__obs": 2,
+        "E1_hidden_persistent_regime__obs": 1,
+        "E2_hidden_nonlinear_burst__obs": 12,
+        "F1_white_noise_null__obs": 12,
+        "F2_ar1_persistent_null__obs": 12,
+        "G1_noisy_demand_proxy__obs": 12,
+        "G2_biased_fiscal_proxy__obs": 12,
+        "A4_fiscal_direct_causal__int": 12,
+        "C2_confounded_fiscal_proxy__int": 10,
+        "D3_simultaneous_feedback__int": 12,
+        "D1_reverse_only_taylor__int": 10,
+        "C1_confounded_wage_proxy__int": 10
+      }
+    },
+    "v5.1.0@2001-2012": {
+      "engine": "v5.1.0",
+      "commit": "82dbe7d",
+      "seeds": "2001-2012",
+      "headline_metrics_as_scored_by_that_commit": {
+        "true_causal_identification_rate": {
+          "k": 66,
+          "n": 72,
+          "rate": 0.9167,
+          "wilson_95ci": [
+            0.8299,
+            0.9612
+          ]
+        },
+        "false_causal_identification_rate": {
+          "k": 4,
+          "n": 216,
+          "rate": 0.0185,
+          "wilson_95ci": [
+            0.0072,
+            0.0466
+          ]
+        },
+        "causal_false_discovery_rate": {
+          "k": 4,
+          "n": 70,
+          "rate": 0.0571,
+          "wilson_95ci": [
+            0.0224,
+            0.1379
+          ]
+        },
+        "false_negative_rate_identifiable": {
+          "k": 6,
+          "n": 72,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0388,
+            0.1701
+          ]
+        },
+        "appropriate_abstention_rate": {
+          "k": 107,
+          "n": 108,
+          "rate": 0.9907,
+          "wilson_95ci": [
+            0.9494,
+            0.9984
+          ]
+        },
+        "incorrect_abstention_rate": {
+          "k": 6,
+          "n": 72,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0388,
+            0.1701
+          ]
+        },
+        "observational_equivalence_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "missing_mechanism_detection_rate": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "wilson_95ci": [
+            0.2116,
+            0.5729
+          ]
+        },
+        "null_false_missing_mechanism_rate": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "wilson_95ci": [
+            0.0,
+            0.138
+          ]
+        },
+        "null_false_discovery_rate": {
+          "k": 2,
+          "n": 24,
+          "rate": 0.0833,
+          "wilson_95ci": [
+            0.0232,
+            0.2585
+          ]
+        },
+        "measurement_failure_detection_rate": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "wilson_95ci": [
+            0.862,
+            1.0
+          ]
+        },
+        "intervention_resolution_accuracy": {
+          "k": 51,
+          "n": 60,
+          "rate": 0.85,
+          "wilson_95ci": [
+            0.7389,
+            0.919
+          ]
+        },
+        "causal_effect_ci95_coverage": {
+          "k": 56,
+          "n": 66,
+          "rate": 0.8485,
+          "wilson_95ci": [
+            0.7431,
+            0.9156
+          ]
+        },
+        "causal_effect_estimation_rmse": 0.063,
+        "causal_effect_estimation_bias": -0.0061
+      },
+      "rescored_v500_rule": {
+        "appropriate_abstention": {
+          "k": 83,
+          "n": 108,
+          "rate": 0.7685,
+          "wilson": [
+            0.6806,
+            0.838
+          ]
+        },
+        "of_which_predictive_null": 24,
+        "intervention_resolution": {
+          "k": 43,
+          "n": 60,
+          "rate": 0.7167,
+          "wilson": [
+            0.5923,
+            0.8149
+          ]
+        }
+      },
+      "rescored_v510_rule": {
+        "appropriate_abstention": {
+          "k": 107,
+          "n": 108,
+          "rate": 0.9907,
+          "wilson": [
+            0.9494,
+            0.9984
+          ]
+        },
+        "of_which_predictive_null": 24,
+        "intervention_resolution": {
+          "k": 51,
+          "n": 60,
+          "rate": 0.85,
+          "wilson": [
+            0.7389,
+            0.919
+          ]
+        }
+      },
+      "E_missing_mechanism": {
+        "k": 9,
+        "n": 24,
+        "rate": 0.375,
+        "wilson_95ci": [
+          0.2116,
+          0.5729
+        ]
+      },
+      "per_scenario_match": {
+        "A1_demand_iv__obs": 12,
+        "A2_supply_exog_shock__obs": 7,
+        "A3_expectations_iv__obs": 12,
+        "A4_fiscal_direct_causal__obs": 12,
+        "B1_demand_fiscal_collinear__obs": 12,
+        "B2_fiscal_vs_expectations_equiv__obs": 12,
+        "C1_confounded_wage_proxy__obs": 12,
+        "C2_confounded_fiscal_proxy__obs": 12,
+        "C3_endogenous_policy_confounder__obs": 12,
+        "D1_reverse_only_taylor__obs": 1,
+        "D2_forward_only_monetary__obs": 11,
+        "D3_simultaneous_feedback__obs": 9,
+        "D4_feedback_plus_common_shock__obs": 0,
+        "E1_hidden_persistent_regime__obs": 0,
+        "E2_hidden_nonlinear_burst__obs": 9,
+        "F1_white_noise_null__obs": 12,
+        "F2_ar1_persistent_null__obs": 10,
+        "G1_noisy_demand_proxy__obs": 12,
+        "G2_biased_fiscal_proxy__obs": 12,
+        "A4_fiscal_direct_causal__int": 12,
+        "C2_confounded_fiscal_proxy__int": 10,
+        "D3_simultaneous_feedback__int": 12,
+        "D1_reverse_only_taylor__int": 7,
+        "C1_confounded_wage_proxy__int": 10
+      }
+    }
+  }
+}

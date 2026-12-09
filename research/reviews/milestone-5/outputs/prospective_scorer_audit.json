@@ -1,0 +1,61 @@
+{
+ "register_integrity_on_real_repo": true,
+ "caveat_label_bug": {
+  "n_scored": 54,
+  "n_unconditional_scored": 48,
+  "n_unconditional_flagged_as_hypothetical_conditional": 48
+ },
+ "release_sequence": {
+  "2027-01_release(Dec_2026)": {
+   "n_scored": 6,
+   "n_pending": 78,
+   "max_target_scored": "2026Q4"
+  },
+  "2027-03_release(Feb_2027_partial_Q1)": {
+   "n_scored": 6,
+   "n_pending": 78,
+   "max_target_scored": "2026Q4"
+  },
+  "2027-04_release(Mar_2027)": {
+   "n_scored": 12,
+   "n_pending": 72,
+   "max_target_scored": "2027Q1"
+  },
+  "2028-01_release(Dec_2027)": {
+   "n_scored": 33,
+   "n_pending": 51,
+   "max_target_scored": "2027Q4"
+  }
+ },
+ "revision_changes_realised_values": true,
+ "idempotence": {
+  "cli_rc": [
+   0,
+   0
+  ],
+  "ledger_entries_after_two_identical_runs": 2,
+  "duplicate_detection": false
+ },
+ "missing_month": {
+  "n_scored": 6,
+  "n_pending": 78,
+  "status_values": [
+   "PENDING_ECONOMY_DATA_NOT_SUPPLIED",
+   "PENDING_FUTURE_RELEASE"
+  ]
+ },
+ "alfred_multi_column_file": {
+  "rc": 1,
+  "stdout": "[Prospective Scorer] Register 0210958 integrity_ok=True sha256=f5913c51b958729f...",
+  "stderr": "et_axis\n    self._validate_set_axis(axis, new_labels)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Volumes/projects/formal_economics/research/milestone-5/.venv/lib/python3.13/site-packages/pandas/core/internals/managers.py\", line 290, in _validate_set_axis\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Length mismatch: Expected axis has 3 elements, new values have 2 elements"
+ },
+ "release_date_vs_data_check": {
+  "rc": 0,
+  "stdout": "[Prospective Scorer] Register 0210958 integrity_ok=True sha256=f5913c51b958729f...\n[Prospective Scorer] DRY RUN: 54 scored, 30 pending.",
+  "stderr": ""
+ },
+ "tamper_detection": {
+  "clean_clone_ok": true,
+  "after_one_digit_edit_ok": false
+ }
+}

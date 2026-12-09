@@ -1,0 +1,44 @@
+{
+ "commitment_root_sha256": "672390c19300c8e0ca3c92218b8293a7897ff9e23ff345cd20919e6cab2db4c2",
+ "counts": {
+  "block_A_attacks": 27,
+  "block_B_families": 15,
+  "block_CAL_families": 4,
+  "block_C_families": 9,
+  "block_D_families": 20,
+  "block_E_families": 18,
+  "block_F_families": 23
+ },
+ "description": "M7.1 independent sealed validation suite commitment (made before any engine run on sealed data).",
+ "groups": {
+  "data": {
+   "n_files": 3798,
+   "root": "a4f088561891345d70d30e96e6f9a1b20b89481651211e986975679a8d8b69f2"
+  },
+  "keys": {
+   "n_files": 27,
+   "root": "c29639b9f5990094f77ae647cb21cac659aa8d36cd3894c5181252b1f0e08446"
+  },
+  "specs": {
+   "n_files": 99,
+   "root": "ac2b391df7b27befc35550bebe17ccb67789b47add39253159170f512272b19b"
+  },
+  "suite_code": {
+   "files": {
+    "attacks_block_a.py": "468fc1b4ff68fffdc70c5e8b803e3c9fd71f9fb2a3c0ba0507002cd6d467d9fb",
+    "common.py": "1201964f440789a2d6d895ca4c20df247f4708361995c96303a84b27a78e9433",
+    "gen_suite.py": "74199656e64a43741ddc998d4b1adfc3ef21bb64d4f9f9843fd077f367aa6173",
+    "run_suite.py": "b2c84a340011e4d1806404782559c09102d830875af9792c8d802c5bc2e8fcc6",
+    "score_suite.py": "8effa0069522afb1b6216d5cd627df9cc547c7784b799623c8893863f3ed4c00"
+   },
+   "n_files": 5,
+   "root": "592ed9cb638a56dcd3696c6ec2956fc1b03a4727e9a40254ad42fe546c0c2219"
+  }
+ },
+ "implementation": {
+  "commit": "1aa1a46d43b2b04abf05d478341c0e843442bf82",
+  "m7_code_version_digest": "f0e1b6ffc0ae4f8c485cd9c5",
+  "src_tree_hash": "62fa476455e72a4ad05cdf98aa7b8bcc0e7abfb3"
+ },
+ "preregistration_sha256": "fd2246ce6d58ecc833197c22bc873592f4ef5168bd7f7d6d6a1414f31499d394"
+}

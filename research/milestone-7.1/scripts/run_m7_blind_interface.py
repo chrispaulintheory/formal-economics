@@ -43,6 +43,7 @@ from m7.experiments import (
     CandidateExperiment,
     CausalEstimand,
     EconomicHypothesis,
+    EvidenceLineageMetadata,
     ExperimentAssumptionItem,
     ExperimentFeasibility,
     ExperimentKind,
@@ -346,14 +347,24 @@ def main() -> int:
         cands = {e["experiment_id"]: _parse_experiment(e) for e in spec["candidate_experiments"]}
         exp = cands[args.experiment_id]
         seen = []
+        seen_summaries = []
         if args.prior_report and args.prior_report.exists():
             pr = json.loads(args.prior_report.read_text(encoding="utf-8"))
             priors = pr.get("updated_posteriors") or pr.get("current_hypothesis_posteriors")
             seen = pr.get("seen_dataset_fingerprints", [])
+            seen_summaries = pr.get("seen_evidence_summaries", [])
         else:
             priors = spec.get("prior_probs") or {h.hypothesis_id: 1.0 / len(hyps) for h in hyps}
+        lineage = EvidenceLineageMetadata.from_dict(spec.get("evidence_lineage")) if "evidence_lineage" in spec else None
         upd = update_hypotheses_sequentially(
-            hyps, priors, exp, new_df, seen_dataset_fingerprints=seen, seed=int(spec.get("seed", 9999))
+            hyps,
+            priors,
+            exp,
+            new_df,
+            seen_dataset_fingerprints=seen,
+            seen_evidence_summaries=seen_summaries,
+            evidence_lineage=lineage,
+            seed=int(spec.get("seed", 9999)),
         )
         args.out.write_text(json.dumps(upd, indent=2, sort_keys=True), encoding="utf-8")
         return 0

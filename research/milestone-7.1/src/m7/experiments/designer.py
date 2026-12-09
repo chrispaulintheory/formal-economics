@@ -70,6 +70,13 @@ from ..inadequacy import (
     estimate_effective_sample_size,
 )
 from .hypotheses import EconomicHypothesis, gaussian_kl_divergence
+from .lineage import (
+    EvidenceLineageMetadata,
+    build_dataset_evidence_summary,
+    check_evidence_dependence_and_regime_shift,
+    compute_order_invariant_content_hash,
+    deduplicate_within_dataset,
+)
 
 
 class ExperimentKind(str, Enum):
@@ -220,16 +227,8 @@ def _shannon_entropy_bits(probs: Sequence[float]) -> float:
 
 
 def _data_fingerprint(exp_id: str, df: pd.DataFrame, cols: Sequence[str]) -> str:
-    present = sorted(c for c in set(cols) if c in df.columns)
-    if not present:
-        return hashlib.sha256(exp_id.encode("utf-8")).hexdigest()[:16]
-    arr = df[present].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
-    arr_clean = np.nan_to_num(arr, nan=-999999.0)
-    h = hashlib.sha256()
-    h.update(exp_id.encode("utf-8"))
-    h.update((",".join(present)).encode("utf-8"))
-    h.update(np.round(arr_clean, 6).tobytes())
-    return h.hexdigest()[:20]
+    """Order-invariant, experiment-id-independent canonical row-multiset SHA-256 hash (Repair F Layer 1)."""
+    return compute_order_invariant_content_hash(df, cols)
 
 
 def _simulate_violation_moments(
@@ -359,17 +358,18 @@ def compute_unbiased_eig(
         }
 
     # Strictly DISJOINT outer RNG for simulating datasets!
+    # Order-invariant stratification: iterate hypotheses in canonical signature order!
     rng_out = np.random.default_rng((seed * 97 + 13579) % (2 ** 31 - 1))
     p_hold = exp.effective_prob_assumptions_hold() if include_assumption_mixture else 1.0
 
-    # Stratified outer allocation across hypotheses
+    canon_order = sorted(range(K), key=lambda k: (repr(sigs[k]), k))
     h_indices: List[int] = []
-    for k in range(K):
+    for k in canon_order:
         if priors[k] > 1e-4:
             cnt = max(8, int(round(n_mc_outer * priors[k])))
             h_indices.extend([k] * cnt)
     if not h_indices:
-        h_indices = list(range(K)) * 8
+        h_indices = canon_order * 8
 
     weights = np.array([priors[k] / h_indices.count(k) for k in h_indices], dtype=float)
     weights /= np.sum(weights)
@@ -488,21 +488,30 @@ def compute_unbiased_eig(
     rob_eig = max(0.0, min(prior_ent, rob_mean))
     wc_eig = max(0.0, min(prior_ent, wc_mean))
 
-    # Clamp numerical MC noise to zero if indistinguishable from 0 and tiny
+    # Explicit status instead of silent max(0, .) collapse!
     indist_zero = bool(nom_eig < 0.015 and nom_eig < 1.5 * nom_se)
     if indist_zero:
         nom_eig = 0.0
         rob_eig = 0.0
+        rob_eig_status = "INDISTINGUISHABLE_FROM_ZERO_MC"
+    elif rob_mean < -0.005:
+        rob_eig_status = "NEGATIVE_NESTED_MC_NOISE_INCREASE_DRAWS"
+    elif rob_eig < 0.015 and rob_eig < 1.5 * rob_se:
+        rob_eig_status = "INDISTINGUISHABLE_FROM_ZERO_MC"
+    else:
+        rob_eig_status = "POSITIVE"
 
-    # Value of preliminary assumption validation: knowing whether assumptions hold recovers
-    # up to p_hold * nom_eig + (1 - p_hold) * wc_eig vs acting blindly (and avoids confident error!)
+    # Value of preliminary assumption validation
     val_validation = max(0.0, (p_hold * nom_eig) - rob_eig) if p_hold < 1.0 else 0.0
 
     return {
         "nominal_eig_bits": round(nom_eig, 5),
+        "nominal_eig_raw_bits": round(nom_mean, 5),
         "nominal_mc_se_bits": round(nom_se, 5),
         "nominal_power_post80": round(float(np.sum(weights * np.asarray(hit_nom_samples))), 4),
         "assumption_robust_eig_bits": round(rob_eig, 5),
+        "assumption_robust_eig_raw_bits": round(rob_mean, 5),
+        "assumption_robust_eig_status": rob_eig_status,
         "assumption_robust_mc_se_bits": round(rob_se, 5),
         "assumption_robust_power_post80": round(float(np.sum(weights * np.asarray(hit_rob_samples))), 4),
         "worst_case_eig_bits": round(wc_eig, 5),
@@ -644,12 +653,25 @@ def design_assumption_aware_experiments(
         if e["sufficiently_informative_nominal"] and e["experiment"]["feasibility"] == ExperimentFeasibility.HYPOTHETICAL_ONLY.value
     ]
 
+    feasible_any_informative = [
+        e for e in evals
+        if e["experiment"]["feasibility"] != ExperimentFeasibility.HYPOTHETICAL_ONLY.value
+        and (
+            e["assumption_robust_eig_bits"] > 0.02
+            or (e["nominal_eig_bits"] > 0.05 and e["confident_wrong_error_risk"] < 0.30)
+        )
+    ]
+
     if feasible_robust:
         rec_id = feasible_robust[0]["experiment"]["experiment_id"]
         rec_status = "RECOMMENDED_ASSUMPTION_ROBUST_EXPERIMENT"
     elif feasible_needs_val:
         rec_id = feasible_needs_val[0]["experiment"]["experiment_id"]
         rec_status = "RECOMMEND_VALIDATE_ASSUMPTIONS_BEFORE_DISCRIMINATION"
+    elif feasible_any_informative:
+        # Avoid over-abstention ("hypothetical only") when a feasible experiment is informative!
+        rec_id = feasible_any_informative[0]["experiment"]["experiment_id"]
+        rec_status = "RECOMMENDED_BEST_FEASIBLE_WITH_LOW_POWER_WARNING"
     elif hyp_only_inf:
         rec_id = None
         rec_status = "HYPOTHETICAL_ONLY_NO_FEASIBLE_EXPERIMENT"
@@ -742,51 +764,84 @@ def update_hypotheses_sequentially(
     experiment: CandidateExperiment,
     new_evidence_df: pd.DataFrame,
     seen_dataset_fingerprints: Optional[Sequence[str]] = None,
+    seen_evidence_summaries: Optional[Sequence[Dict[str, Any]]] = None,
+    evidence_lineage: Optional[EvidenceLineageMetadata] = None,
     n_param_draws: int = 40,
     seed: int = 9999,
     scope: Optional[Scope] = None,
 ) -> Dict[str, Any]:
-    """Repaired sequential Bayesian updater (Directive §§12, 15).
-
-    Safeguards:
-      1. Dataset provenance fingerprint deduplication (refuses to double-count identical data!).
-      2. Autocorrelation-adjusted effective sample size N_eff tempering!
-      3. Assumption-failure mixture likelihood when `effective_prob_assumptions_hold() < 1.0`
-         (prevents overconfident 0.999 wrong posteriors when exclusion/spillover fails!).
-      4. Nuisance-robust model inadequacy diagnosis (`diagnose_model_inadequacy`) before
-         attributing misfit to a missing mechanism; tempers posterior confidence when
-         structural inadequacy is detected!
-      5. Issues warrant-validated `ScientificVerdict` explicitly conditional on the supplied library!
-    """
+    """Repaired sequential Bayesian updater with 3-layer content deduplication, lineage tracking,
+    within-dataset deduplication, cross-round regime-switch detection, and disclosed tempering (Repair F)."""
     hyps = list(hypotheses)
     K = len(hyps)
     priors = np.array([float(prior_posteriors.get(h.hypothesis_id, 1.0 / K)) for h in hyps], dtype=float)
     priors = priors / np.sum(priors)
     prior_ent = _shannon_entropy_bits(priors)
 
-    fp = _data_fingerprint(experiment.experiment_id, new_evidence_df, experiment.observed_variables_after)
-    seen = set(seen_dataset_fingerprints or ())
-    if fp in seen:
+    present = [v for v in experiment.observed_variables_after if v in new_evidence_df.columns]
+    # Layer 3: Detect & deduplicate repeated rows within a single delivery BEFORE hashing/likelihood!
+    dedup_df, within_dup_info = deduplicate_within_dataset(new_evidence_df, present)
+
+    # Layer 1 & Layer 2: Build order-invariant content hash + standardized sketch + sufficient statistics
+    new_summary = build_dataset_evidence_summary(
+        dedup_df,
+        present,
+        experiment_id=experiment.experiment_id,
+        lineage=evidence_lineage,
+        do_interventions=experiment.do_interventions,
+    )
+    fp = new_summary["content_hash"]
+    seen_hashes = set(seen_dataset_fingerprints or ())
+    seen_sums = list(seen_evidence_summaries or ())
+
+    dep_check = check_evidence_dependence_and_regime_shift(new_summary, sorted(seen_hashes), seen_sums)
+    independence_limitation_note = (
+        "Content-level hashing, nearest-neighbor overlap, and lineage metadata detect exact, permuted, "
+        "relabelled, jittered, and overlapping datasets; arbitrary nonlinearly transformed duplicates or "
+        "undisclosed latent-unit sharing cannot be detected perfectly without external lineage records."
+    )
+    if dep_check["is_duplicate_or_dependent"]:
         return {
             "experiment_id": experiment.experiment_id,
             "dataset_fingerprint": fp,
             "duplicate_evidence_rejected": True,
+            "dependence_check": dep_check,
+            "within_dataset_duplication": within_dup_info,
             "prior_posteriors": {h.hypothesis_id: round(float(p), 5) for h, p in zip(hyps, priors)},
             "updated_posteriors": {h.hypothesis_id: round(float(p), 5) for h, p in zip(hyps, priors)},
             "prior_entropy_bits": round(prior_ent, 4),
             "posterior_entropy_bits": round(prior_ent, 4),
             "actual_information_gain_bits": 0.0,
-            "update_status": "DUPLICATE_EVIDENCE_IGNORED_PROVENANCE_MATCH",
-            "seen_dataset_fingerprints": sorted(seen),
+            "update_status": f"DUPLICATE_OR_DEPENDENT_EVIDENCE_IGNORED:{dep_check['dependence_status']}",
+            "seen_dataset_fingerprints": sorted(seen_hashes),
+            "seen_evidence_summaries": seen_sums,
+            "independence_limitation_note": independence_limitation_note,
         }
 
-    present = [v for v in experiment.observed_variables_after if v in new_evidence_df.columns]
-    sub = new_evidence_df[present].apply(pd.to_numeric, errors="coerce").dropna()
-    X = sub.values.astype(float)
+    X = dedup_df[present].to_numpy(dtype=float)
     n, d = X.shape
     n_eff, max_rho = estimate_effective_sample_size(X)
-    # Effective sample size tempering factor (prevents AR rows from inflating certainty!)
-    temper = min(1.0, n_eff / max(float(n), 1.0))
+    temper_neff = min(1.0, n_eff / max(float(n), 1.0))
+
+    # Manipulation check for declared do-interventions (detects failed/compromised intervention!)
+    invalid_intervention_detected = False
+    intervention_check_details: List[str] = []
+    if experiment.do_interventions and n >= 12:
+        for ivar, (mu_do, sd_do) in experiment.do_interventions.items():
+            if ivar in present:
+                j_idx = present.index(ivar)
+                col_vals = X[:, j_idx]
+                emp_m = float(np.mean(col_vals))
+                emp_sd = float(np.std(col_vals, ddof=1))
+                se_m = max(float(sd_do), 1e-6) / math.sqrt(max(1.0, n_eff))
+                z_m = abs(emp_m - float(mu_do)) / max(se_m, 1e-6)
+                sd_ratio = max(emp_sd / max(float(sd_do), 1e-6), max(float(sd_do), 1e-6) / max(emp_sd, 1e-6))
+                if z_m > 3.5 or sd_ratio > 1.65:
+                    invalid_intervention_detected = True
+                    intervention_check_details.append(
+                        f"Intervened variable '{ivar}' deviated from declared do({ivar})~N({mu_do},{sd_do}^2): "
+                        f"emp_mean={emp_m:.3f} (z={z_m:.2f}), emp_sd={emp_sd:.3f} (ratio={sd_ratio:.2f})."
+                    )
 
     p_hold = experiment.effective_prob_assumptions_hold()
     log_p_hold = math.log(max(p_hold, 1e-12))
@@ -813,10 +868,10 @@ def update_hypotheses_sequentially(
             )
             sig_eff = _apply_noise_to_cov(present, sig, experiment.measurement_reliability, experiment.contamination_sd)
             moms_nom.append((mu, sig_eff))
-            lls_n.append(temper * _gaussian_ll(X, mu, sig_eff))
+            lls_n.append(temper_neff * _gaussian_ll(X, mu, sig_eff))
             if p_hold < 1.0:
                 mu_v, sig_v = _simulate_violation_moments(h, present, experiment, ov, rng_h)
-                lls_v.append(temper * _gaussian_ll(X, mu_v, sig_v))
+                lls_v.append(temper_neff * _gaussian_ll(X, mu_v, sig_v))
         cand_moms[h.hypothesis_id] = moms_nom
         free_fns[h.hypothesis_id] = lambda X_in, scm=h.scm, pv=present, di=experiment.do_interventions: scm.fit_free_dag_correlation(X_in, pv, do_interventions=di)
 
@@ -825,52 +880,114 @@ def update_hypotheses_sequentially(
         if p_hold < 1.0 and lls_v:
             ll_v = float(logsumexp(lls_v) - math.log(len(lls_v)))
             ll_viol_vec[idx_h] = ll_v
-            # Also include a diffuse fallback scale so severe assumption failure pushes posterior weight
-            # toward the violation mixture rather than letting the least-bad nominal model hit 0.999!
             ll_vec[idx_h] = float(logsumexp([log_p_hold + ll_n, log_p_fail + ll_v]))
         else:
             ll_viol_vec[idx_h] = ll_n
             ll_vec[idx_h] = ll_n
 
-    # Nuisance-robust inadequacy diagnosis
-    inad = diagnose_model_inadequacy(new_evidence_df, present, cand_moms, candidate_free_corr_fn=free_fns)
+    # Nuisance-robust, non-short-circuiting inadequacy diagnosis (Repair E)
+    inad = diagnose_model_inadequacy(dedup_df, present, cand_moms, candidate_free_corr_fn=free_fns)
 
-    # Check if the assumption-failure component explains the data BETTER than nominal across all hypotheses!
     assumption_failure_favored = bool(
         p_hold < 1.0 and (float(np.max(ll_viol_vec)) > float(np.max(ll_nom_vec)) + 2.0)
     )
+    cross_round_regime_switch = bool(dep_check.get("cross_round_regime_switch", False))
+    unresolved_or_structural = bool(
+        inad.get("structural_mechanism_inadequacy_suspected")
+        or (not inad.get("cause_resolved", True))
+        or inad.get("classification") == InadequacyClassification.MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED.value
+    )
+    needs_conservative_cap = bool(
+        unresolved_or_structural
+        or assumption_failure_favored
+        or invalid_intervention_detected
+        or cross_round_regime_switch
+    )
 
-    # If nuisance-only scale/heavy-tail mismatch occurred, re-temper by conservative factor (0.5)
-    # so variance misspecification doesn't distort relative Bayes factors;
-    # if structural inadequacy OR assumption failure is favored, temper strongly toward prior to preserve uncertainty!
-    if inad.get("structural_mechanism_inadequacy_suspected") or assumption_failure_favored:
-        # Preserve uncertainty: pull log-likelihood contrast sharply toward uninformative (max 15% shift)
+    tempering_disclosure: List[str] = []
+    if within_dup_info["within_dataset_duplicates_detected"]:
+        tempering_disclosure.append(
+            f"Within-dataset deduplication removed {within_dup_info['n_duplicate_rows_within_dataset']} repeated rows "
+            f"(unique ratio {within_dup_info['unique_row_ratio']:.2f})."
+        )
+    if temper_neff < 0.999:
+        tempering_disclosure.append(
+            f"Autocorrelation N_eff tempering applied: factor={temper_neff:.3f} (N_eff={n_eff:.1f}/{n}, max|rho1|={max_rho:.3f})."
+        )
+
+    if needs_conservative_cap:
+        # Preserve uncertainty: pull log-likelihood contrast sharply toward uninformative AND cap posterior <= 0.80!
         ll_centered = ll_vec - float(np.mean(ll_vec))
         max_span = max(float(np.max(np.abs(ll_centered))), 1e-9)
-        ll_eff = ll_centered * min(1.0, 0.45 / max_span)
+        cap_scale = min(1.0, 0.30 / max_span)
+        ll_eff = ll_centered * cap_scale
+        log_post_raw = np.log(np.maximum(priors, 1e-15)) + ll_eff
+        log_post_raw -= float(logsumexp(log_post_raw))
+        post_raw = np.exp(log_post_raw)
+        # If prior was already sharp (e.g., cross-round regime switch), soften toward uniform so unresolved
+        # anomaly is NEVER presented with >= 0.85 confidence!
+        if cross_round_regime_switch or invalid_intervention_detected or unresolved_or_structural:
+            if float(np.max(post_raw)) > 0.78:
+                unif = np.ones(K, dtype=float) / K
+                # Solve linear blend alpha*post_raw + (1-alpha)*unif <= 0.75
+                mx = float(np.max(post_raw))
+                blend = min(1.0, (0.75 - 1.0 / K) / max(mx - 1.0 / K, 1e-9))
+                post = blend * post_raw + (1.0 - blend) * unif
+                post = post / np.sum(post)
+            else:
+                post = post_raw
+        else:
+            post = post_raw
+        reasons_cap = []
+        if unresolved_or_structural:
+            reasons_cap.append(f"inadequacy={inad['classification']}")
+        if assumption_failure_favored:
+            reasons_cap.append("assumption_failure_favored")
+        if invalid_intervention_detected:
+            reasons_cap.append("invalid_intervention_manipulation")
+        if cross_round_regime_switch:
+            reasons_cap.append(f"cross_round_regime_switch(max_dR={dep_check['max_cross_round_corr_shift']:.3f})")
+        tempering_disclosure.append(
+            f"Conservative uncertainty-preserving tempering applied (scale={cap_scale:.4f}, posterior capped <=0.78) "
+            f"due to: {', '.join(reasons_cap)}. This is an explicit protective attenuation, not an unmodified Gaussian likelihood."
+        )
     elif inad.get("is_nuisance_only"):
-        # Recompute scale-free correlation-tempered log-likelihood (gentle tempering 0.5)
         ll_eff = 0.5 * ll_vec
+        log_post = np.log(np.maximum(priors, 1e-15)) + ll_eff
+        log_post -= float(logsumexp(log_post))
+        post = np.exp(log_post)
+        tempering_disclosure.append(
+            f"Nuisance-only likelihood tempering (factor=0.50) applied due to {inad['classification']}."
+        )
     else:
         ll_eff = ll_vec
+        log_post = np.log(np.maximum(priors, 1e-15)) + ll_eff
+        log_post -= float(logsumexp(log_post))
+        post = np.exp(log_post)
 
-    log_post = np.log(np.maximum(priors, 1e-15)) + ll_eff
-    log_post -= float(logsumexp(log_post))
-    post = np.exp(log_post)
     post_ent = _shannon_entropy_bits(post)
     actual_ig = prior_ent - post_ent
-
     top_idx = int(np.argmax(post))
     top_id = hyps[top_idx].hypothesis_id
     top_p = float(post[top_idx])
 
-    # Determine controlled VerdictStatus via warrant architecture!
-    eff_scope = scope or Scope(
-        population_or_economy="sequential_evidence_sample",
-        time_period=f"n={n}_neff={n_eff}",
-        institutional_regime=",".join(hyps[0].actors_and_institutions) if hyps else "unspecified",
-        data_provenance="unspecified",
+    base_lims = tuple(scope.limitations) if scope is not None else ()
+    all_lims = tuple(dict.fromkeys(list(base_lims) + tempering_disclosure + [independence_limitation_note]))
+    eff_scope = Scope(
+        population_or_economy=scope.population_or_economy if scope else "sequential_evidence_sample",
+        time_period=scope.time_period if scope else f"n={n}_neff={n_eff}",
+        institutional_regime=scope.institutional_regime if scope else (",".join(hyps[0].actors_and_institutions) if hyps else "unspecified"),
+        model_class=scope.model_class if scope else "linear_structural_model",
+        data_provenance=scope.data_provenance if scope else "unspecified",
+        is_hypothetical_only=scope.is_hypothetical_only if scope else False,
+        is_developer_self_test=scope.is_developer_self_test if scope else False,
+        is_independent_validation=scope.is_independent_validation if scope else False,
+        reviewer_id=scope.reviewer_id if scope else None,
+        reviewer_attestation=scope.reviewer_attestation if scope else None,
+        scope_conditions=scope.scope_conditions if scope else (),
+        limitations=all_lims,
     )
+
     disc_prelim = DiscriminationResult(
         hypothesis_ids=tuple(h.hypothesis_id for h in hyps),
         posteriors=tuple((h.hypothesis_id, float(p)) for h, p in zip(hyps, post)),
@@ -881,7 +998,7 @@ def update_hypotheses_sequentially(
         is_hypothetical_parameterization=False,
         library_conditional_only=True,
         claims_novel_discovery=False,
-        experiment_assumptions_validated=not assumption_failure_favored,
+        experiment_assumptions_validated=not (assumption_failure_favored or invalid_intervention_detected),
         effective_sample_size=n_eff,
         dataset_fingerprint=fp,
     )
@@ -908,7 +1025,13 @@ def update_hypotheses_sequentially(
         provenance=disc_prov,
     )
 
-    if inad.get("structural_mechanism_inadequacy_suspected"):
+    if cross_round_regime_switch:
+        v_status = VerdictStatus.INCONCLUSIVE_CONFLICTING_EVIDENCE
+        u_status = "CROSS_ROUND_REGIME_SWITCH_DETECTED_UNCERTAINTY_PRESERVED"
+    elif invalid_intervention_detected:
+        v_status = VerdictStatus.INCONCLUSIVE_CONFLICTING_EVIDENCE
+        u_status = "INVALID_INTERVENTION_DETECTED_UNCERTAINTY_PRESERVED"
+    elif unresolved_or_structural:
         if inad["classification"] == InadequacyClassification.MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED.value or not inad["cause_resolved"]:
             v_status = VerdictStatus.MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED
             u_status = "MODEL_INADEQUACY_DETECTED_CAUSE_UNRESOLVED"
@@ -938,6 +1061,13 @@ def update_hypotheses_sequentially(
         "experiment_id": experiment.experiment_id,
         "dataset_fingerprint": fp,
         "duplicate_evidence_rejected": False,
+        "dependence_check": dep_check,
+        "within_dataset_duplication": within_dup_info,
+        "invalid_intervention_detected": invalid_intervention_detected,
+        "intervention_check_details": intervention_check_details,
+        "cross_round_regime_switch": cross_round_regime_switch,
+        "tempering_disclosure": tempering_disclosure,
+        "independence_limitation_note": independence_limitation_note,
         "n": int(n),
         "n_eff": n_eff,
         "max_abs_lag1_autocorr": max_rho,
@@ -951,6 +1081,7 @@ def update_hypotheses_sequentially(
         "assumption_failure_favored": assumption_failure_favored,
         "inadequacy_diagnosis": inad,
         "update_status": u_status,
-        "seen_dataset_fingerprints": sorted(seen | {fp}),
+        "seen_dataset_fingerprints": sorted(seen_hashes | {fp}),
+        "seen_evidence_summaries": seen_sums + [new_summary],
         "verdict": verdict.to_dict(),
     }

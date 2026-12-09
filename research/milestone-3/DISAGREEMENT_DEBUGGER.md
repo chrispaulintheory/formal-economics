@@ -4,9 +4,10 @@
 
 **Answer: yes, for disagreements that can be written as blocks of equations.** The prototype found three things:
 
-- **A conflict between rival mechanisms.** It found the minimal conflicting set of seven assumptions in the joint model and proved that set unique. Lean agrees.
-- **What a reconciliation costs.** It listed every single-assumption repair, and each corresponds to a named economic position.
-- **Rules nobody wrote down.** By enumerating the whole model space it found consistency rules, including one that is new to this project (AUTOMATED_DISCOVERY_ROADMAP §2).
+- **A conflict in a stylized hybrid closure.** It found the 7-block minimal conflicting set (`14` scalar equations in `13` unknowns) in `JOINT_PREDET` and proved that set unique (distinct from Lean's 2-period 7-equation scalar core; neither school accepts all conflicting blocks).
+- **What a reconciliation costs.** It listed every single-block repair, though some repairs (such as dropping `WAGES_CONFLICT` alone) are algebraic rather than economically sensible.
+- **Closure rules in the block library (revised).** The 112-model enumeration extracted exact closure rules over the 3-period library, though the earlier claim that Rule 2 discovered a general requirement for forward-looking households in FTPL has been retracted as a finite-horizon equation-counting artifact (`AUTOMATED_DISCOVERY_ROADMAP.md` §2).
+- **Soundness fix (Milestone 3 revision).** `solver.eq_consistent()` and `solver.check()` now apply **Rabinowitsch denominator saturation** (`f * z - 1 = 0` for every distinct irreducible non-constant denominator factor `f`), preventing clearing denominators from admitting spurious zero-denominator roots (such as `[Eq(x/y, 2), Eq(x/y, 3)]`). As a bonus, eliminating degenerate `P1=0, P2=0` branches sped up exact solving of `MMT_SFC` by ~60× (`66.9 s → ~1 s`).
 
 It is weak in three places:
 
@@ -45,8 +46,8 @@ python3 -I models/run_comparison.py joint      → models/results/joint.json
 | MUS | {BUDGET, TERMINAL, FISCAL_ACTIVE_EARLY, FISCAL_ACTIVE_LATE, PEG, PRICES_CONFLICT, WAGES_CONFLICT} |
 | Unique? | **Yes**. Every one of the 7 blocks is a single-block repair, so every MUS contains all of them. |
 | MCS | 7 singletons, one per block |
-| Structure | 20 equations, 19 unknowns; the over-determined part is exactly the MUS |
-| Lean | `JointModel.fiscal_core_unsat` and `fiscal_core_minimal` (7 witnesses) |
+| Structure | Full `JOINT_PREDET` has 20 equations in 19 unknowns; the 7-block MUS contains **14 equations in 13 unknowns** |
+| Lean | `JointModel.fiscal_core_unsat` and `fiscal_core_minimal` prove a separate 2-period scalar core (**7 scalar equations in 6 unknowns**, 7 witnesses) |
 
 **The repair menu, with economic labels.** These are the "points of divergence" the brief asks for.
 
@@ -118,7 +119,7 @@ So the two models' near-agreement on the impact price effect (+0.058 against +0.
 
 Ten of the 16 lattice models do not close. They are:
 
-- **Inconsistent.** Example: FTPL_FLEX with stock-flow consumption and nothing else changed. The fiscal theory's valuation equation needs a household that can jump, the same rule the enumeration found.
+- **Inconsistent.** Example: `FTPL_FLEX` with 3-date `CONSFN` and `TERMINAL` still active gives 20 equations in 19 unknowns—a finite-horizon boundary double-counting artifact (retracted as an economic requirement; see `AUTOMATED_DISCOVERY_ROADMAP.md` §2 and `tests/test_m3_revisions.py`).
 - **Indeterminate.** Example: the tax rule with Euler households and no terminal condition.
 
 So the question "how much of the disagreement is due to the consumption function?" **has no answer that does not depend on the order of the swaps**. The two models are not neighbours in model space: every path between them passes through models that do not close.

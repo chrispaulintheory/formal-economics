@@ -72,9 +72,10 @@ def make_blocks(p=PARAMS) -> dict[str, Block]:
         lambda p: [sp.Eq(p["B0"], P[0] * s[0] + Q[0] * B[0]),
                    sp.Eq(B[0], P[1] * s[1] + Q[1] * B[1])])
     b["TERMINAL"] = Block("TERMINAL", "boundary",
-        "No government debt is held after the horizon (B_3 = 0): B_2 = P_3 s_3. Finite-horizon "
+        "No government debt is held after the horizon (B_3 = 0): B_2 = P_3 s_3. Stylized finite-horizon "
         "stand-in for the transversality condition; requires that nobody wants to hold money or "
-        "bonds after the last date.",
+        "bonds after the last date. Explicitly rejected by MMT (public debt is private net wealth) "
+        "and violated in infinite-horizon economies with convenience yield / r < g.",
         ["FTPL-04 (M1 = 0 is demanded)", "C-FTPL-GEN P2/P5"],
         lambda p: [sp.Eq(B[1], P[2] * s[2])])
     b["FISCAL_ACTIVE_EARLY"] = Block("FISCAL_ACTIVE_EARLY", "policy_rule",
@@ -105,7 +106,8 @@ def make_blocks(p=PARAMS) -> dict[str, Block]:
         lambda p: [sp.Eq(Q[t] * P[t + 1] * C[t + 1], p["beta"] * P[t] * C[t]) for t in range(2)])
     b["CONSFN"] = Block("CONSFN", "behavioural",
         "Stock-flow consumption function (Godley-Lavoie SIM type): C_t = alpha1 ((1 - tau) Y_t + transfer_t) + "
-        "alpha2 * real wealth B_{t-1}/P_t. Alternative to EULER.",
+        "alpha2 * real wealth B_{t-1}/P_t for t = 1, 2, 3 (3 equations, leaving terminal wealth B_3 endogenous). "
+        "Note: pairing 3-date CONSFN with TERMINAL (B_3 = 0) double-counts the terminal boundary (20 eqs in 19 unknowns).",
         ["MWW ch. 5 sectoral balances; Godley and Lavoie (2007) model SIM (not in corpus)"],
         lambda p: [sp.Eq(C[t] * P[t], p["alpha1"] * ((1 - p["tau"]) * Y[t] + p["transfer"][t]) * P[t] + p["alpha2"] * (p["B0"] if t == 0 else B[t - 1]))
                    for t in range(T)])
@@ -132,10 +134,11 @@ def make_blocks(p=PARAMS) -> dict[str, Block]:
         lambda p: [sp.Eq(W[t], Wm[t] * (1 + p["theta_w"] * (p["omega_w"] - _omega(Wm[t], Pm[t], p))))
                    for t in range(T)])
     b["PRICES_CONFLICT"] = Block("PRICES_CONFLICT", "behavioural",
-        "Firms raise prices when last period's wage share is above what they accept (mark-up "
-        "defence), and do not respond to current demand: P_t = P_{t-1} (1 + theta_f (omega_{t-1} - omega_f)). "
-        "Prices are predetermined at t.",
-        ["MMT-04", "MMT-06 (mark-up pricing below capacity)", "MMT-26 (catalogue pricing)"],
+        "Stylized purely backward-looking mark-up defence: firms raise prices from last period's wage "
+        "share and do not respond to current demand: P_t = P_{t-1} (1 + theta_f (omega_{t-1} - omega_f)). "
+        "Prices are predetermined at t. Fidelity caveat (M3 revision): this is an unfaithful simplification "
+        "of MMT-26 (MWW sec. 11.8), which states firms 'forecast their expected costs over some future period'.",
+        ["MMT-04", "MMT-06 (mark-up pricing below capacity)", "MMT-26 (stylized; omits forward-looking cost forecasts)"],
         lambda p: [sp.Eq(P[t], Pm[t] * (1 + p["theta_f"] * (_omega(Wm[t], Pm[t], p) - p["omega_f"])))
                    for t in range(T)])
     b["PRICES_CONFLICT_DEMAND"] = Block("PRICES_CONFLICT_DEMAND", "behavioural",

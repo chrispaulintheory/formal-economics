@@ -87,8 +87,58 @@ def _triangular_solve(G, gens):
     return [tuple(b[g] for g in gens) for b in branches if len(b) == len(gens)]
 
 
+def _collect_denom_factors(eqs):
+    """Collect distinct non-constant irreducible polynomial denominator factors across all
+    subexpressions of eqs (before and after clearing denominators). Enforcing f * z - 1 = 0
+    (Rabinowitsch saturation) prevents spurious zero-denominator roots."""
+    denoms = set()
+
+    def walk(expr):
+        if expr.is_Pow and expr.exp.is_number and expr.exp < 0:
+            base = expr.base
+            if base.free_symbols:
+                n, d = sp.fraction(sp.together(base))
+                if n.free_symbols:
+                    denoms.add(n)
+                if d.free_symbols:
+                    denoms.add(d)
+        for a in expr.args:
+            walk(a)
+
+    for e in eqs:
+        walk(e.lhs)
+        walk(e.rhs)
+        _, d = sp.fraction(sp.together(e.lhs - e.rhs))
+        if d.free_symbols:
+            denoms.add(d)
+
+    factors = set()
+    for d in denoms:
+        num = sp.numer(sp.together(d))
+        _, flist = sp.factor_list(num)
+        for f, _ in flist:
+            if f.free_symbols:
+                factors.add(sp.expand(f))
+    return sorted(factors, key=str)
+
+
+def _saturate_polys(eqs, plain):
+    """Convert rational equalities to polynomial equations plus Rabinowitsch saturation
+    constraints (f * z_i - 1 = 0) forbidding any denominator factor from vanishing.
+    Returns (polys, zvars, denom_factors_plain)."""
+    polys = [sp.numer(sp.together(e.lhs - e.rhs)).xreplace(plain) for e in eqs]
+    denom_factors = [f.xreplace(plain) for f in _collect_denom_factors(eqs)]
+    zvars = [sp.Dummy(f"rab_{i}") for i in range(len(denom_factors))]
+    sat_polys = polys + [sp.expand(f * z - 1) for f, z in zip(denom_factors, zvars)]
+    return sat_polys, zvars, denom_factors
+
+
 def check(relations, unknowns=None) -> Result:
-    eqs, ineqs = _split(relations)
+    if any(r is sp.false or r == sp.false for r in relations):
+        return Result("unsat", note="relation simplified identically to False")
+    eqs, ineqs = _split([r for r in relations if r is not sp.true and r != sp.true])
+    if any(e.has(sp.zoo, sp.nan, sp.oo, -sp.oo) for e in eqs):
+        return Result("unsat", note="equality contains undefined/infinite expression")
     syms = set()
     for r in relations:
         syms |= r.free_symbols
@@ -96,16 +146,21 @@ def check(relations, unknowns=None) -> Result:
     positives = [u for u in unknowns if u.is_positive]
     if not eqs:
         return Result("indeterminate", free=unknowns, note="no equations")
-    polys = [sp.numer(sp.together(e.lhs - e.rhs)) for e in eqs]
     plain = {u: sp.Symbol(u.name) for u in unknowns}   # generic symbols for the algebra
     back = {v: k for k, v in plain.items()}
     gens = list(plain.values())
-    polys_plain = [p.xreplace(plain) for p in polys]
-    G = sp.groebner(polys_plain, *gens, order="lex", domain="QQ")
+    polys_plain = [sp.numer(sp.together(e.lhs - e.rhs)).xreplace(plain) for e in eqs]
+    polys_sat, zvars, denom_factors = _saturate_polys(eqs, plain)
+    # Place Rabinowitsch variables before gens in lex order so the elimination ideal
+    # (G restricted to gens) is the exact reduced lex Groebner basis of the saturated ideal.
+    G = sp.groebner(polys_sat, *(zvars + gens), order="lex", domain="QQ")
     if list(G.exprs) == [1]:
-        return Result("unsat", note="Groebner basis is {1}: equalities have no solution, even complex")
+        return Result("unsat", note="Groebner basis (with Rabinowitsch denominator saturation) is {1}: "
+                      "equalities have no solution with nonzero denominators, even complex")
     if G.is_zero_dimensional:
-        raw = _triangular_solve(list(G.exprs), gens)
+        zset = set(zvars)
+        elim = [p for p in G.exprs if not (p.free_symbols & zset)]
+        raw = _triangular_solve(elim, gens)
         good, why = [], []
         for tup in raw:
             vals = {back[g]: v for g, v in zip(gens, tup)}
@@ -114,6 +169,11 @@ def check(relations, unknowns=None) -> Result:
                 why.append("complex")
                 continue                      # complex root
             num = {k: sp.re(v) for k, v in num.items()}
+            num_plain = {plain[k]: v for k, v in num.items()}
+            zero_den = [str(f) for f in denom_factors if abs(sp.N(f.subs(num_plain), 40)) < sp.Float("1e-25", 40)]
+            if zero_den:
+                why.append("zero denominator " + ",".join(zero_den))
+                continue
             neg = [str(k) for k in positives if k in num and num[k] <= 0]
             if neg:
                 why.append("non-positive " + ",".join(neg))
@@ -181,13 +241,19 @@ def _structurally_free(polys, gens):
 
 
 def eq_consistent(relations) -> bool:
-    """Exact: do the equalities have a common complex solution? (Groebner basis != {1}).
+    """Exact: do the equalities have a common complex solution with all denominators nonzero?
+    Uses Rabinowitsch saturation (f * z - 1 = 0 for every irreducible non-constant denominator
+    factor f) so clearing denominators cannot admit spurious zero-denominator roots.
     Inequalities and positivity are ignored here; see check() for admissibility."""
+    if any(r is sp.false or r == sp.false for r in relations):
+        return False
     eqs = [r for r in relations if isinstance(r, sp.Equality)]
     if not eqs:
         return True
+    if any(e.has(sp.zoo, sp.nan, sp.oo, -sp.oo) for e in eqs):
+        return False
     syms = sorted(set().union(*[r.free_symbols for r in eqs]), key=str)
     plain = {u: sp.Symbol(u.name) for u in syms}
-    polys = [sp.numer(sp.together(e.lhs - e.rhs)).xreplace(plain) for e in eqs]
-    G = sp.groebner(polys, *plain.values(), order="grevlex", domain="QQ")
+    polys_sat, zvars, _ = _saturate_polys(eqs, plain)
+    G = sp.groebner(polys_sat, *(list(plain.values()) + zvars), order="grevlex", domain="QQ")
     return list(G.exprs) != [1]

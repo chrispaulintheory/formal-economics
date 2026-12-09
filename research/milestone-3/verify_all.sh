@@ -24,11 +24,12 @@ $PY tools/locate_corpus.py | tail -1
 $PY tools/check_claims.py | tail -1
 $PY tools/test_check_claims.py | tail -1
 
-step "Milestone 3: mechanism library, controls, forecast scoring"
+step "Milestone 3: mechanism library, controls, forecast scoring, revision regression tests"
 cd "$ROOT/research/milestone-3"
 $PY mechanisms/check_library.py | head -1
 $PY controls/run_controls.py
 $PY forecast/score.py >/dev/null && echo "forecast/results.json regenerated"
+$PY tests/test_m3_revisions.py
 git -C "$ROOT" diff --stat -- research/milestone-3/forecast/results.json research/milestone-3/controls/results.json
 
 if [ "${FULL:-0}" = "1" ]; then

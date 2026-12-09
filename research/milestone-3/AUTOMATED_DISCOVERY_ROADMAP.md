@@ -4,7 +4,7 @@
 
 **Short answer.** The front half of Chris's 12-step process already works at small scale in this repository: define mechanisms, check consistency, generate combinations, reject inconsistent ones, simulate the survivors.
 
-The demonstration below enumerated **112 models** from the block library and classified each one exactly. It then **induced 18 exact rules** saying which combinations of assumptions close, which over-determine and which leave the model indeterminate. One of those rules was not written into the library and is not stated in either corpus. It is a real, if modest, discovery about this model space (§2).
+The demonstration below enumerated **112 models** from the block library and classified each one exactly. It then **induced 18 exact rules** saying which combinations of assumptions close, which over-determine and which leave the model indeterminate. **Revision note (after independent review):** The originally claimed "new discovery" from Rule 2 (`fiscal=active_all AND households=sfc => overdetermined`) is **retracted**. Independent auditing showed it is a finite-horizon equation-counting artifact (`20` equations in `19` unknowns because `CONSFN` contributes 3 equations while `EULER` contributes 2, and `TERMINAL` adds a 4th household/boundary condition; non-active `tax_rule_terminal + sfc` triggers the exact same Rule 5). Fifty-two of the 56 overdetermined models simply have 20 or 21 equations in 19 unknowns (§2).
 
 The back half is the bottleneck: estimation, held-out evaluation, prospective testing. The reason is not software. Economics offers few independent episodes, the decisive variables cannot be observed, and every test is conditional on policy regimes.
 
@@ -60,17 +60,30 @@ That gives 128 combinations, minus 16 that duplicate a constraint, so **112 mode
 | fiscal = passive late AND horizon = open AND households = Euler | under-determined | 8 |
 | fiscal = passive late AND horizon = open AND households = stock-flow | determinate | 8 |
 
-**The first rule is the joint-model conflict found by hand** (DYNAMIC_MODEL_COMPARISON §4.1). The enumeration rediscovered it with no guidance.
+**The first rule is the stylized `JOINT_PREDET` conflict** (DYNAMIC_MODEL_COMPARISON §4.1). The enumeration rediscovered it with no guidance.
 
-**The third rule is new to this project.** An active fiscal rule is inconsistent with a backward-looking stock-flow consumption function, **whatever the pricing block**. Reading: FTPL needs exactly one "jump" variable, a quantity free to move on impact so that the valuation equation can hold. The Euler equation leaves date-1 consumption free to jump. A stock-flow consumption function pins consumption to income and wealth, so nothing is left to jump.
+**RETRACTED — Rule 2 (`fiscal=active_all AND households=sfc`) is a finite-horizon equation-counting artifact, NOT an economic requirement of FTPL.**
 
-In plain terms: **the fiscal theory's price determination needs forward-looking households.** Coupled to a stock-flow household sector of the kind MMT authors use, it over-determines the model.
+In `models/blocks.py`, every model has **19 unknowns** (`P1..3, Y1..3, C1..3, W1..3, s1..3, B1..2, Q1..2`). Counting scalar equations across the 112 enumerated models shows:
 
-Three caveats:
+| Total Equations | Classification | Model Count |
+|---:|---|---:|
+| 18 | `underdetermined` | 16 (100%) |
+| 19 | `determinate` | 40 (100%) |
+| 19 | `overdetermined` | 4 (`active_all + conflict_predet` and `tax_rule_terminal + flex_endowment`) |
+| **20** | `overdetermined` | **40** |
+| **21** | `overdetermined` | **12** |
 
-- This parallels the Blanchard–Kahn counting condition for determinacy in rational-expectations models, cited from general knowledge.
-- It is a theorem about *this block library*, not about economies.
-- It could be weakened by mixing household types (a share of hand-to-mouth households), which the library does not yet contain.
+Fifty-two of the 56 "overdetermined" models simply have 20 or 21 equations in 19 unknowns:
+- `EULER` supplies $T - 1 = 2$ intertemporal conditions, so `EULER` + `TERMINAL` ($B_3 = 0$) supply $2 + 1 = 3$ household/boundary conditions.
+- `CONSFN` supplies $T = 3$ consumption equations ($t=1,2,3$), leaving $B_3$ endogenous. Adding `TERMINAL` ($B_3 = 0$) imposes a 4th condition and double-counts the terminal period.
+- **Confirmatory smoking gun:** Rule 5 (`IF fiscal=tax_rule_terminal AND households=sfc THEN overdetermined`, $n=14$) triggers the exact same overdetermination even though `tax_rule_terminal` is **not active fiscal policy**.
+- **Three machine-verified counterexamples** (`tests/test_m3_revisions.py`, incorporating Gemini's audit) prove that active FTPL closes uniquely with:
+  1. Backward-looking SFC households with consistent terminal wealth liquidation (`CONSFN_T12` at $t=1,2$ + `TERMINAL`, 19 eqs in 19 unknowns);
+  2. Full 3-period `CONSFN` + active surpluses WITHOUT artificial $B_3 = 0$ (Patinkin real-balance FTPL, 19 eqs in 19 unknowns);
+  3. 50% hand-to-mouth TANK households + 50% bond-pricing intermediaries (distinguishing forward-looking asset valuation from forward-looking household consumption).
+
+Lesson carried into Milestone 4: **never interpret equation-counting mismatches in a finite-horizon block library as discoveries about the real economy**, and enforce typed boundary interfaces so double-counting cannot occur by construction.
 
 **The under-determined class** is a passive late surplus with Euler households and an open horizon, under either monetary rule. That leaves one free unknown. With flexible prices and an endowment, the free unknown is the price level itself: the textbook price-level indeterminacy under passive fiscal policy (Sargent–Wallace; Leeper; cited from general knowledge). The enumeration found it without guidance. The finite-horizon Taylor-type rule does not remove the indeterminacy here; that is a limit of the three-period set-up, not a general result.
 

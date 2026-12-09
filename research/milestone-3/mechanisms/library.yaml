@@ -20,7 +20,7 @@ entries:
     observable_implications: [price-level path shifts permanently after an unbacked transfer, with no later reversal (DYNAMIC_MODEL_COMPARISON sec. 5)]
     falsifiers: [an independently measured fall in expected backing with no price response, holding discount rates fixed]
     independently_testable: false   # requires latents L.expected_pv_surpluses and L.discount_factor
-    supporting_evidence: [FTPL-19/20 (author's episode account), F5 forecast cells pass (but tie a random walk)]
+    supporting_evidence: [FTPL-19/20 (author's episode account), F5 forecast cells pass (but tie both random walk and information-matched SPF 2022Q2)]
     contradicting_evidence: [FTPL-09 (little immediate debt-inflation correlation; used by the author to motivate the PV form)]
     blocks: [BUDGET, TERMINAL, FISCAL_ACTIVE_EARLY, FISCAL_ACTIVE_LATE]
     sources: [FTPL-01, FTPL-04, FTPL-05, FTPL-07]
@@ -44,7 +44,7 @@ entries:
     falsifiers: [sustained inflation with a stable, measured wage share and no change in margins]
     independently_testable: partly   # wage share observable; targets latent
     supporting_evidence: [MMT_SFC conflict shock reproduces stagflation; MMT-04 (author's account)]
-    contradicting_evidence: [F3 primary cell failed - no stagflation by Dec 2024 (EMPIRICAL_FORECAST_EVALUATION sec. 5)]
+    contradicting_evidence: []  # M3 revision: removed unsupported F3 attribution; MMT-36 explicitly attributed expected stagflation to Fed rate hikes (Volcker analogy), not M-CONFLICT, and F3 is definition-dependent.
     blocks: [WAGES_CONFLICT, PRICES_CONFLICT]
     sources: [MMT-04, MMT-06, MMT-26]
 

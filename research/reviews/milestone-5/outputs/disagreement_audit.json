@@ -1,0 +1,42 @@
+{
+ "rule": "interchangeable iff 8 string fields byte-identical; conditioning set, treatment concept, outcome concept and minimum identifying evidence are not compared",
+ "pairs": {
+  "P1_cosmetic": {
+   "should_be_interchangeable": true,
+   "engine_interchangeable": false,
+   "correct": false,
+   "divergent_fields": [
+    "intervention_definition"
+   ]
+  },
+  "P2_horizon_format": {
+   "should_be_interchangeable": true,
+   "engine_interchangeable": false,
+   "correct": false,
+   "divergent_fields": [
+    "horizon_quarters"
+   ]
+  },
+  "P3_conditioning_set": {
+   "should_be_interchangeable": false,
+   "engine_interchangeable": true,
+   "correct": false,
+   "divergent_fields": []
+  },
+  "P4_treatment_concept": {
+   "should_be_interchangeable": false,
+   "engine_interchangeable": true,
+   "correct": false,
+   "divergent_fields": []
+  },
+  "P5_sign_flip": {
+   "should_be_interchangeable": false,
+   "engine_interchangeable": false,
+   "correct": true,
+   "divergent_fields": [
+    "intervention_definition"
+   ]
+  }
+ },
+ "n_correct": 1
+}

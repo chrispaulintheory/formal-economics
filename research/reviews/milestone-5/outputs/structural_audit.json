@@ -1,0 +1,309 @@
+{
+ "compiler": {
+  "S1_explosive_inflation_root_1.5": {
+   "passed": true,
+   "dimensional_ok": true,
+   "denominator_safe": true,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [],
+   "warnings": []
+  },
+  "S1_reference_clean": {
+   "passed": true,
+   "dimensional_ok": true,
+   "denominator_safe": true,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [],
+   "warnings": []
+  },
+  "S2_policy_rate_reachability": {
+   "endogenous": [
+    "pi",
+    "slack",
+    "u",
+    "g",
+    "g_nom",
+    "b",
+    "s_prim",
+    "s_tot",
+    "i_rate",
+    "pi_e"
+   ],
+   "i_rate_out_edges": [
+    "b",
+    "s_tot"
+   ],
+   "i_rate_reaches_pi": true,
+   "i_rate_reaches_slack": false,
+   "slack_equation": "Eq(slack, rho_s*slack_l)",
+   "note": "i_eff_l (debt-law interest rate) mapped to i_rate generously; still no path to pi/slack is a finding if false."
+  },
+  "S3a_max_of_mismatched_units": {
+   "passed": false,
+   "dimensional_ok": false,
+   "denominator_safe": true,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [
+    "BEH_inflation: Dimensional mismatch in addition (beta_imp*pi_imp_l + beta_oil*pi_oil + beta_oil_lag*pi_oil_l + c_pi + kappa_lin*slack_l + kappa_nl*Max(0, slack_l)**2 + phi_ftpl*Max(0, -d_bar - gamma_pass*(-b_bar + b_l) - s_prim_l) + pi_e_l*psi + pi_l*rho_pi + Max(0, b_l)): term 'c_pi' has [pct_per_yr] but term 'Max(0, b_l)' has [pct_gdp]."
+   ],
+   "warnings": []
+  },
+  "S3b_exp_of_dimensioned_argument": {
+   "passed": false,
+   "dimensional_ok": false,
+   "denominator_safe": true,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [
+    "BEH_inflation: Unsupported AST node exp in dimensional checker: exp(b_l)"
+   ],
+   "warnings": []
+  },
+  "S3c_log_of_dimensioned_argument": {
+   "passed": false,
+   "dimensional_ok": false,
+   "denominator_safe": true,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [
+    "BEH_inflation: Unsupported AST node log in dimensional checker: log(b_l + 1)"
+   ],
+   "warnings": []
+  },
+  "S3d_square_root_of_rate": {
+   "passed": false,
+   "dimensional_ok": false,
+   "denominator_safe": true,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [
+    "BEH_inflation: Unsupported AST node Abs in dimensional checker: Abs(pi_l)"
+   ],
+   "warnings": []
+  },
+  "S4_denominator_zero_at_interior_combination": {
+   "passed": false,
+   "dimensional_ok": true,
+   "denominator_safe": false,
+   "spectral_radius_at_default": 0.8122,
+   "dynamically_stable_at_default": true,
+   "errors": [
+    "Z3 denominator vanishes in BEH_inflation: factor (4*psi + 4*rho_pi - 3) == 0 at {'psi': '3/4', 'rho_pi': '0'}",
+    "Z3 denominator vanishes in BEH_inflation: factor (4*psi + 4*rho_pi - 3) == 0 at {'psi': '3/4', 'rho_pi': '0'}"
+   ],
+   "warnings": []
+  },
+  "S4_domain_box_rho_pi_psi": {
+   "rho_pi": [
+    0.0,
+    0.95
+   ],
+   "psi": [
+    0.0,
+    0.95
+   ],
+   "c_pi": [
+    -3.0,
+    6.0
+   ]
+  }
+ },
+ "solver": {
+  "V1_continuum_x_eq_y": {
+   "expected": "infinite / underdetermined",
+   "result": {
+    "status": "underdetermined_or_many",
+    "n_solutions_found": 5,
+    "witnesses": [
+     {
+      "x": "0",
+      "y": "0"
+     },
+     {
+      "x": "2",
+      "y": "2"
+     },
+     {
+      "x": "3",
+      "y": "3"
+     },
+     {
+      "x": "4",
+      "y": "4"
+     },
+     {
+      "x": "5",
+      "y": "5"
+     }
+    ]
+   }
+  },
+  "V2_irrational_cube_root": {
+   "expected": "unique, x = 2^(1/3)",
+   "result": {
+    "status": "unique",
+    "n_solutions_found": 1,
+    "witnesses": [
+     {
+      "x": "1.2599210498?"
+     }
+    ]
+   }
+  },
+  "V3_abs_two_roots": {
+   "expected": "two solutions",
+   "result": {
+    "status": "unsupported"
+   }
+  },
+  "V4_circle_and_line": {
+   "expected": "two solutions",
+   "result": {
+    "status": "finite_multiple",
+    "n_solutions_found": 2,
+    "witnesses": [
+     {
+      "x": "-0.7071067811?",
+      "y": "-0.7071067811?"
+     },
+     {
+      "x": "0.7071067811?",
+      "y": "0.7071067811?"
+     }
+    ]
+   }
+  },
+  "V5_identity_with_pole": {
+   "expected": "unsat (pole)",
+   "result": {
+    "status": "unique",
+    "n_solutions_found": 1,
+    "witnesses": [
+     {
+      "x": "1"
+     }
+    ]
+   }
+  },
+  "V6_min_unique": {
+   "expected": "unique x=1/2",
+   "result": {
+    "status": "unique",
+    "n_solutions_found": 1,
+    "witnesses": [
+     {
+      "x": "1/2"
+     }
+    ]
+   }
+  },
+  "V7_no_real_root": {
+   "expected": "unsat over reals",
+   "result": {
+    "status": "unsat",
+    "n_solutions_found": 0,
+    "witnesses": [],
+    "note": "Folded to False by symbol assumptions."
+   }
+  },
+  "V8_quartic_four_roots": {
+   "expected": "four solutions",
+   "result": {
+    "status": "finite_multiple",
+    "n_solutions_found": 4,
+    "witnesses": [
+     {
+      "x": "-2"
+     },
+     {
+      "x": "-1"
+     },
+     {
+      "x": "1"
+     },
+     {
+      "x": "2"
+     }
+    ]
+   }
+  },
+  "V9_continuum_on_circle": {
+   "expected": "infinite",
+   "result": {
+    "status": "underdetermined_or_many",
+    "n_solutions_found": 5,
+    "witnesses": [
+     {
+      "x": "0",
+      "y": "-1"
+     },
+     {
+      "x": "-0.4841229182?",
+      "y": "-7/8"
+     },
+     {
+      "x": "-3/8",
+      "y": "-0.9270248108?"
+     },
+     {
+      "x": "-1",
+      "y": "0"
+     },
+     {
+      "x": "1",
+      "y": "0"
+     }
+    ]
+   }
+  },
+  "V10_transcendental": {
+   "expected": "unique x=ln 2 (or explicit unsupported)",
+   "result": {
+    "status": "unsupported"
+   }
+  },
+  "V11_three_vars_two_eqs": {
+   "expected": "infinite",
+   "result": {
+    "status": "underdetermined_or_many",
+    "n_solutions_found": 5,
+    "witnesses": [
+     {
+      "x": "0",
+      "y": "0",
+      "z": "1"
+     },
+     {
+      "x": "1/4",
+      "y": "1/4",
+      "z": "1/2"
+     },
+     {
+      "x": "5/16",
+      "y": "5/16",
+      "z": "3/8"
+     },
+     {
+      "x": "21/64",
+      "y": "21/64",
+      "z": "11/32"
+     },
+     {
+      "x": "21/32",
+      "y": "21/32",
+      "z": "-5/16"
+     }
+    ]
+   }
+  },
+  "V12_floor": {
+   "expected": "unique or explicit unsupported",
+   "result": {
+    "status": "unsupported"
+   }
+  }
+ }
+}

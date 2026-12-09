@@ -1,0 +1,522 @@
+{
+ "009a8f74d819ec44": {
+  "seed": 2203,
+  "sha256": "d6626e43e363fbde4c015352332f90d3bf97f8208f0f3dd274af43934dbd38b7",
+  "variant": "B_supply_strong"
+ },
+ "00e9abfc19f1e83b": {
+  "seed": 4409,
+  "sha256": "d0cdbd4b7cc842bd717770091c6e43ca6116418dd80553b0e3352f36beff072e",
+  "variant": "B_supply_weak"
+ },
+ "09ca5683cc9722ee": {
+  "seed": 5501,
+  "sha256": "f998033dcf029aad6069ca974c3cc20a2d970d9b75d6393c52eadde9ad736bbf",
+  "variant": "G_null_high_noise"
+ },
+ "0d508a1688403cfa": {
+  "seed": 7703,
+  "sha256": "658e433e7716f87288b37c7b4ce5d1e82d952135bfc8da2c59b2861a8e5aa370",
+  "variant": "C_expectations"
+ },
+ "0fbdbd5ca74f2d58": {
+  "seed": 2203,
+  "sha256": "3e8ed80aec3d9a330840435f53f69df2e499fbe5b96771630d5428946307216d",
+  "variant": "A_demand_strong"
+ },
+ "10979651cfa3c600": {
+  "seed": 1101,
+  "sha256": "0d9bb43d6a4fe929cd9a8774fb1675fe479a0cc265877812fc2cd23965eea32c",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "11990f6d1f137023": {
+  "seed": 4409,
+  "sha256": "fa56566765928944566720516b4e892ac58c25840af360bde345c9a3c58db62f",
+  "variant": "E_missing_high_var"
+ },
+ "1782e48e7e9dea08": {
+  "seed": 3307,
+  "sha256": "cbfe09acc73325039c54a8822e24e4b82d428e905cfef1de2e8b44ef36b2c415",
+  "variant": "A_demand_strong"
+ },
+ "1ab1f8d387f3b706": {
+  "seed": 3307,
+  "sha256": "479b2414e565dc80198e4ec5c02486edbfa72ca941dd6f23530d8bdda349388a",
+  "variant": "E_missing_high_var"
+ },
+ "1bcb3099022a556f": {
+  "seed": 8807,
+  "sha256": "9b7da65b1808b37de4203e206a37f82f746af7477c36dc344af35997e234365a",
+  "variant": "A_demand_weak"
+ },
+ "1d065002d36e165a": {
+  "seed": 4409,
+  "sha256": "e3d9ca6709a7efe60064e9f6decb3f7f7870ecc13bbf0c146dcb3891581b255d",
+  "variant": "A_demand_weak"
+ },
+ "205111095e733673": {
+  "seed": 2203,
+  "sha256": "7b44d78cdf82a2b09cdc51b818f293e06770405d865b5eddc80d72ca7414547b",
+  "variant": "B_supply_weak"
+ },
+ "20ddd62db64d39ce": {
+  "seed": 7703,
+  "sha256": "fffb6395741964aae2f4e163ea244a91f47505229a96f30ea3a496b033558d46",
+  "variant": "F1_confound_wages"
+ },
+ "256d2c06a773b52a": {
+  "seed": 1101,
+  "sha256": "43929b8cbc7cf50960327e4383057034db8577e5ed44dffd1f6a6170fbc60cf6",
+  "variant": "C_expectations"
+ },
+ "2746916fe2c4c559": {
+  "seed": 3307,
+  "sha256": "bf25433572993f10d98b13c1f3d00b784ce39efb80d9e0adbb152a3301b379a3",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "2e723ca68486266b": {
+  "seed": 8807,
+  "sha256": "de811872059e316c1cd9f9157167e92ac8c73ad39dc1aa1f7e8841e0d1ad8173",
+  "variant": "G_null_high_noise"
+ },
+ "3452aaf97176b0d9": {
+  "seed": 2203,
+  "sha256": "06f09d85a82c32f3430d266db715a5d9e8795a83c7d69005060d0726429bf0e8",
+  "variant": "E_missing_high_var"
+ },
+ "3468b0709d006c3f": {
+  "seed": 1101,
+  "sha256": "83581aaf8b089409bd239e0c112284eb81f7ee804fc32852f0f23815a4dcd4f3",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "38cdc4ff2ae5ea11": {
+  "seed": 7703,
+  "sha256": "570225ac8365f3be42af6c6e1549d27adcaa02d25cde247c38d082a5fcbe7629",
+  "variant": "E_missing_low_var"
+ },
+ "3d2dbb56b7577cc7": {
+  "seed": 2203,
+  "sha256": "e029320370a9a847fa2c7fe4c2088c8362c42aa6c59c02873229cbf97ab4b0d6",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "3e1ba36f164fbd07": {
+  "seed": 8807,
+  "sha256": "7a7c21b9617e3c50ec28c2640742f4baedba3bdb3c0b4c22fcc97754a2d6834a",
+  "variant": "F1_confound_wages"
+ },
+ "4242d22c5bd99de1": {
+  "seed": 8807,
+  "sha256": "d1dd233ba082060a1b8f54e7e4efe0d89c75769fcb49a8fb35872f73ed1d24c0",
+  "variant": "F2_confound_fiscal"
+ },
+ "48a7078d7476a213": {
+  "seed": 1101,
+  "sha256": "bde79a149d2f462ee7514108bd3411457f9fef96fa8bbfa47cf320645390577e",
+  "variant": "A_demand_weak"
+ },
+ "4a37e433c198cf5f": {
+  "seed": 3307,
+  "sha256": "04e3436d5fb8309625d658d53a907efb957124fb92126644ac7d37c41915fc68",
+  "variant": "C_expectations"
+ },
+ "4e444691b329ac54": {
+  "seed": 3307,
+  "sha256": "e1c634d218d081de98693d1810da23837ef5bd0d4ec22682f392aef5dae30201",
+  "variant": "B_supply_weak"
+ },
+ "50774c520539b1d5": {
+  "seed": 7703,
+  "sha256": "ebfcad025b3570c75e742d4a5ea4f60f72eef27674d1ff0afaa487641cb6697d",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "50b3e8c946e4e9c6": {
+  "seed": 8807,
+  "sha256": "0c132c570b98d9d4be0066ae84d54ba72b867e6ed38fb9823b1ed98c9d387e2b",
+  "variant": "A_demand_strong"
+ },
+ "518c5182d727c4a5": {
+  "seed": 1101,
+  "sha256": "a3b66c50dee22d15906f1e87f829c1c05ed5fd8c0f61502ef81d1f095f85ca67",
+  "variant": "B_supply_strong"
+ },
+ "5271cdc1a21d25ff": {
+  "seed": 4409,
+  "sha256": "b90a78ab310487d5ab3e824d2a2d54767255c9e0b22863794e840014f9080495",
+  "variant": "G_null_low_noise"
+ },
+ "541572f15b78ce14": {
+  "seed": 7703,
+  "sha256": "c0b3d36a420a5563b4d5a65a2749204b2856e92b3621ce33a3b684a47e2e9687",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "5475db9e1b46b377": {
+  "seed": 7703,
+  "sha256": "7035c301a2a3585e28780d761ba269663aafda04973967bff4d19eaf07716c7d",
+  "variant": "G_null_high_noise"
+ },
+ "54c2588699fdcba3": {
+  "seed": 6607,
+  "sha256": "3789e84e26dcd662ba20fcd779a1d2ef34a3ff2d8079a08918b17c1004606b66",
+  "variant": "G_null_high_noise"
+ },
+ "5670f72df78576e7": {
+  "seed": 8807,
+  "sha256": "b10e2effa680315883d3b69ba4f8a7e7679f3fe869d2a6f60aae58a857d78fae",
+  "variant": "G_null_low_noise"
+ },
+ "5a2921e153ab1b8d": {
+  "seed": 8807,
+  "sha256": "1ae7d1fd961d9da51df27d68e62bb34630be87eba41bc665ff35c0d37aeb1097",
+  "variant": "B_supply_strong"
+ },
+ "5aeb4d80e6c12bc2": {
+  "seed": 3307,
+  "sha256": "c15465de9a51d02ad4a63cd7c127aefdb86600bad9a8ece6a034d8960aca4e7a",
+  "variant": "F1_confound_wages"
+ },
+ "5d3049ed14003995": {
+  "seed": 2203,
+  "sha256": "66c23366abc7bf5f0f40e88946c799442ef24c523cf3f8fe34edbd05b6f4855f",
+  "variant": "C_expectations"
+ },
+ "5f428e873c9a191c": {
+  "seed": 8807,
+  "sha256": "aabef8e191e7d9239041d9d166bd21bf7e1e580e7de9dd34a17a5cd446e945b3",
+  "variant": "B_supply_weak"
+ },
+ "60afd0cc107167f7": {
+  "seed": 5501,
+  "sha256": "0b407458f9cabd282cf057b8597a6e8ef8ed5c140acec4745d55a4873e723bce",
+  "variant": "A_demand_strong"
+ },
+ "61b4c218de2b412a": {
+  "seed": 5501,
+  "sha256": "38d9b8728006835b738f0a554c4c94d9708653d5fcbec3ced4055dc9349076fe",
+  "variant": "C_expectations"
+ },
+ "657cef29c7ba7dc7": {
+  "seed": 1101,
+  "sha256": "0cc63e2f797ff3673271dea54cf71dde3a298e05117376ba7c4c72f1719a7b22",
+  "variant": "F1_confound_wages"
+ },
+ "66c1ac2ba24f6539": {
+  "seed": 6607,
+  "sha256": "0d1a827a8951e2097aadcea7cc02bc55c1d366eb846be1c987474600e123b356",
+  "variant": "G_null_low_noise"
+ },
+ "68cbdefdd00177ca": {
+  "seed": 7703,
+  "sha256": "bf6b3519e48bf317df356b6416657d2dba97fe1b53ea4336ea6f2241f636c9f6",
+  "variant": "F2_confound_fiscal"
+ },
+ "6c49dc0ddb313c50": {
+  "seed": 7703,
+  "sha256": "0e17f6812e949a79e9c3a3b43737bf434562432ee414e6be187df6d92c521067",
+  "variant": "A_demand_weak"
+ },
+ "700863ee14f14123": {
+  "seed": 7703,
+  "sha256": "19756ff29dc85635baf6500a37fb06fbdaa6f57a36351d87f71f143ded2acb54",
+  "variant": "B_supply_weak"
+ },
+ "72c3ac79dba1b72f": {
+  "seed": 2203,
+  "sha256": "c55b49c881ace027c0f8552491ef776f2230ec994cbd4e25382c768d9c8730be",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "784b419ce77c7efc": {
+  "seed": 7703,
+  "sha256": "e739e109570bac077bd52bff1fb9dde43ac4b690377f73d7ade36e64ec5bdbce",
+  "variant": "G_null_low_noise"
+ },
+ "78d3323c3bb08daa": {
+  "seed": 5501,
+  "sha256": "7cc31fdd2de15e2879a331357a16906b31e9f464b94d2e20bfe7c3b1e52d5682",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "7a5437abd1eee94d": {
+  "seed": 3307,
+  "sha256": "3ee11476629089d76b67c1f9f1e284588255207535122ddd059f8c906cf92d23",
+  "variant": "G_null_high_noise"
+ },
+ "809165dcc97bcadb": {
+  "seed": 4409,
+  "sha256": "9e0a972b33f6f35cb8ccb1e329768c2cc61f61d1df4c70dac91292460613633c",
+  "variant": "E_missing_low_var"
+ },
+ "831aec6a357e1eb7": {
+  "seed": 5501,
+  "sha256": "0e260138c6b86d4d7a00d6c249c08da5d6b3edb98cf9437b76813a95d1245df3",
+  "variant": "B_supply_strong"
+ },
+ "83a4dd91f923647f": {
+  "seed": 7703,
+  "sha256": "349b3d86bc6ae5ec2826da2a950b02e978fde3bf1de1f2257d4b895f84b039a4",
+  "variant": "B_supply_strong"
+ },
+ "8473ec15a72229e6": {
+  "seed": 6607,
+  "sha256": "9bca4bced342818845f818955f17589d982b4815390786236aa68c77a286cde8",
+  "variant": "A_demand_weak"
+ },
+ "8690a2f818ef9007": {
+  "seed": 2203,
+  "sha256": "41de7215f687a92aeca5e8182183b2ded51d91ab0b5398f46cd3a6cf0dba9098",
+  "variant": "G_null_high_noise"
+ },
+ "89814dd5f8b58c2b": {
+  "seed": 6607,
+  "sha256": "b90448b3bce425abd485d60242b1b5a1ee05711e930b0da7971bf520f633370c",
+  "variant": "E_missing_high_var"
+ },
+ "8f5c73e35e6de39c": {
+  "seed": 2203,
+  "sha256": "715cb4a54d42f316af5e946468d6a3fd7186975d437aa522ff3d1a38a7dccac7",
+  "variant": "F2_confound_fiscal"
+ },
+ "903503b692d7d0ab": {
+  "seed": 1101,
+  "sha256": "8faa4e759bd8346786697699d572d6ff5470fcc9e7883b872a49449adeb8b700",
+  "variant": "B_supply_weak"
+ },
+ "9157d2c3f88367b7": {
+  "seed": 5501,
+  "sha256": "b7af28745d89eb7e300b241884d2c125fd55179296a176165de3cb67be14e69d",
+  "variant": "F1_confound_wages"
+ },
+ "929af99f83d3d08d": {
+  "seed": 4409,
+  "sha256": "bd1315a07804e5866bd1f6d651917310946c29817ba579d201e9670f18ce30e1",
+  "variant": "C_expectations"
+ },
+ "93ec147746aca6d6": {
+  "seed": 8807,
+  "sha256": "6787f469b52592a3c0b8b5238d1831c879692e1b04597dbc0ed585bf35d1fa10",
+  "variant": "E_missing_high_var"
+ },
+ "94b18290f67819cc": {
+  "seed": 1101,
+  "sha256": "3e1f6e4f5114e53eb53b2cdf29670b9561a3693cb14c30aee4efc3aa44715ec8",
+  "variant": "F2_confound_fiscal"
+ },
+ "9cb428aba8fcc185": {
+  "seed": 4409,
+  "sha256": "1466a64081798a1544316c3f6ee1d0b3c090fb281d0755ac4b5f8641119cd5c5",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "a5e23ee1c7498569": {
+  "seed": 4409,
+  "sha256": "aed13121cf22ab11c7ad3f22af09f6e4e52f45cab34d7d28666d352dfbf8a8fc",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "a63b4b42dc9e60e4": {
+  "seed": 6607,
+  "sha256": "b67b479358029f27dd78e28cee54c07cb6e5e9dedde4d356a9edda0674c75646",
+  "variant": "A_demand_strong"
+ },
+ "a7a759cbdb9051ad": {
+  "seed": 3307,
+  "sha256": "cf28e428a3340617436aac2a9391ebd0e55e62d3ac64124a5f38be13a1d83a6d",
+  "variant": "G_null_low_noise"
+ },
+ "a890b3784f401054": {
+  "seed": 6607,
+  "sha256": "71f221e51a5798b0294ba81f52116991773722a8c97cba583b2acd59a3d920e3",
+  "variant": "B_supply_strong"
+ },
+ "adb5258cc06563f2": {
+  "seed": 3307,
+  "sha256": "af127c3b73fce6ffd7db52dd36f9f618988dbeeec79cd2c3ab8aa77f3c43bcd2",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "afa98b44f5dc3d26": {
+  "seed": 6607,
+  "sha256": "6945f71f8843d38f8d5ed03197370059f66972876b77f49325ae1a8f53da19dc",
+  "variant": "F1_confound_wages"
+ },
+ "b277b279baad6440": {
+  "seed": 5501,
+  "sha256": "23d0f82a9f58b323275938757189409b35c01d38c99144248d2a36a19c16b561",
+  "variant": "F2_confound_fiscal"
+ },
+ "b28527eafd04bcb2": {
+  "seed": 5501,
+  "sha256": "708673a9c3aaac47c36f2a03145218fc776d3c548de4b0651c062cf825ec9861",
+  "variant": "B_supply_weak"
+ },
+ "b3a2ca5fe8f76ebd": {
+  "seed": 1101,
+  "sha256": "a1842f302b5f01b14d51cf5accdaada09c0db32e67d437fa1039383ef185105d",
+  "variant": "G_null_high_noise"
+ },
+ "b6fdb3adacba6018": {
+  "seed": 2203,
+  "sha256": "b82661b2571ab14ae09c418ae87525bb4c75e03e4448722ef2df7aec7420d32f",
+  "variant": "A_demand_weak"
+ },
+ "b71e6eab291715f4": {
+  "seed": 5501,
+  "sha256": "d45bf36ce9b1a8709c813603f1dec1434c8c6e5b8a0f5f697d681a0add64cb85",
+  "variant": "A_demand_weak"
+ },
+ "bb23ff2953f62083": {
+  "seed": 6607,
+  "sha256": "0b99862252aaedd80c85204af2ecaeea70fa89bb49f59728311c41998fd4e134",
+  "variant": "B_supply_weak"
+ },
+ "bb9fcdfa1e4533f8": {
+  "seed": 8807,
+  "sha256": "4426a997ab7f086092d628c6767daef6e2660cb207dc39c023632067cb5ffa26",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "bd4f556a6b9e4d21": {
+  "seed": 6607,
+  "sha256": "267ef8156855328ceafbe4f6aca9a2625d08d5d1e52661be99d0b2455a740e50",
+  "variant": "E_missing_low_var"
+ },
+ "befa5546c5fbd0be": {
+  "seed": 4409,
+  "sha256": "0da35fef76019de33e2d11928cd15c8061743c7aeb7abe945414a6a5d85d4ba8",
+  "variant": "G_null_high_noise"
+ },
+ "bf4ea34dd891d8ca": {
+  "seed": 7703,
+  "sha256": "c364baf72b1cc936199185463d2b40c4c841eaeb500b9c4ecb8b232456448865",
+  "variant": "E_missing_high_var"
+ },
+ "c29611b174ef768c": {
+  "seed": 8807,
+  "sha256": "bf480b1b40e3272fb089b0ebb6d9042eadb8137203dba02acd735be8bd6b2bfe",
+  "variant": "E_missing_low_var"
+ },
+ "c42c79fa07e4f3d2": {
+  "seed": 3307,
+  "sha256": "46da864e43b3828daa8662d6d70f52d04146477ffe9ccfed958b55c6708e21d5",
+  "variant": "B_supply_strong"
+ },
+ "c4e3a585e27a58ee": {
+  "seed": 5501,
+  "sha256": "73d221db5f3f3a0b2e30addbfae30a0e688fad67ba84297d95814dbf1c4d1435",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "c575244891bfc73c": {
+  "seed": 6607,
+  "sha256": "808862353fdb2a6abc135cc25273245f37a7a736e9517e29eff8239b4a1a3510",
+  "variant": "C_expectations"
+ },
+ "c8405c58a7708bec": {
+  "seed": 2203,
+  "sha256": "d4bdbe56fcf0a8d7b1c4d9ac618777e2c2b62fe4e69f4642ea9f027348655da4",
+  "variant": "G_null_low_noise"
+ },
+ "ce2f00cd306eceb3": {
+  "seed": 7703,
+  "sha256": "ac8fd2a9decce50f3530224db3a234a76c54fbd7774b72d7a0024d15a81004e8",
+  "variant": "A_demand_strong"
+ },
+ "cf45c1faf7a66bc1": {
+  "seed": 2203,
+  "sha256": "72aae45357f088bfff50fd505d2e83440fd13a80fdbeec9f4ea6e5ea1b02623d",
+  "variant": "E_missing_low_var"
+ },
+ "d1edbd74c7092125": {
+  "seed": 3307,
+  "sha256": "eb9e29ef19433ecec780335d021bc2dc9bbe24b259ca8a3603bbeec8e13cb0c9",
+  "variant": "A_demand_weak"
+ },
+ "d29ea90dbd9acf2a": {
+  "seed": 2203,
+  "sha256": "627fa65ecdb10ced22625ab3664f68be08c0877922310c3b4fa016ea24c395ec",
+  "variant": "F1_confound_wages"
+ },
+ "d5359dbf5b85053f": {
+  "seed": 1101,
+  "sha256": "388c6b3f5a269209a9701fba2fb4bd07903efac0076b0af9a4f5f2173cb3af8b",
+  "variant": "A_demand_strong"
+ },
+ "d5d01ffe81ed814d": {
+  "seed": 8807,
+  "sha256": "0352cc6c4bb6fdd32a2bae21e6242fa5af41758de9ef27881a9d7a2e43a175c8",
+  "variant": "D2_equiv_oil_vs_slack"
+ },
+ "da4ec849a9d9d05f": {
+  "seed": 6607,
+  "sha256": "f0d41dea0de4a38704078abd304a250c2a35afb24b65615a814d846f04f978dc",
+  "variant": "F2_confound_fiscal"
+ },
+ "daffe05fbd8e8b1d": {
+  "seed": 4409,
+  "sha256": "5cfe8ccf74e31eb62136daa58fb91ab516b7eb8fe830780905c25981e70ce679",
+  "variant": "F1_confound_wages"
+ },
+ "db9605a4ce274e81": {
+  "seed": 8807,
+  "sha256": "fe36a1d231503bf23fc9a9dca03cfcf019fffe8755d0458063a2152a3b851de6",
+  "variant": "C_expectations"
+ },
+ "dbddb00be13b5103": {
+  "seed": 5501,
+  "sha256": "1839e038e5891b1085332f9a25ffd19ed70ff8c4e96a35d3cea632760e7446c3",
+  "variant": "G_null_low_noise"
+ },
+ "dbded17c627b43a4": {
+  "seed": 3307,
+  "sha256": "5ec36e1644e2d6af4140841da65452e1f6c66b7809dea37fa9ab4b5e7b263019",
+  "variant": "E_missing_low_var"
+ },
+ "e0e2d6683c9fff84": {
+  "seed": 1101,
+  "sha256": "6d29d6a424e7445cc8c123c968f817d2bd12d49435d51da7ffa183608ace3307",
+  "variant": "E_missing_low_var"
+ },
+ "e1ea7ea8912ac696": {
+  "seed": 3307,
+  "sha256": "cae3f0731ae92e9ceafc92b84952c47d331b81b0c3e5e603c5b973fc69c09936",
+  "variant": "F2_confound_fiscal"
+ },
+ "e2ad6cf8e088bf18": {
+  "seed": 1101,
+  "sha256": "ab5b5116de5911db6b22d1840cfbc2cac6378d292a5b7cb16ff723a39583644b",
+  "variant": "G_null_low_noise"
+ },
+ "e5501cb63a480e56": {
+  "seed": 4409,
+  "sha256": "3b82aba5744bc9d1b545447722c2de8cc44b2baddf0df01fe3e4288f405f3986",
+  "variant": "B_supply_strong"
+ },
+ "e62a35d6adcdbf21": {
+  "seed": 5501,
+  "sha256": "b3a2a9bd12f38d32c4f6e7888262b9bb26359b13ef71ed9aae36eae7af714706",
+  "variant": "E_missing_high_var"
+ },
+ "e7d653cb3920ef65": {
+  "seed": 4409,
+  "sha256": "30fa2c54831d3945871828dc148e23966e4a994e5b23ee406a88c742e460f0b9",
+  "variant": "A_demand_strong"
+ },
+ "e8481501f1382acb": {
+  "seed": 6607,
+  "sha256": "cea2c9a7952d9bf1db8647135c5ddf77fa65c1318d5af5ca8a76202c72b9d652",
+  "variant": "D1_equiv_slack_vs_deficit"
+ },
+ "ec0ace6f075585e2": {
+  "seed": 5501,
+  "sha256": "d0103454d93de1c660890204f7eb84a1dfe79676ed8a146c4e8730686632b095",
+  "variant": "E_missing_low_var"
+ },
+ "f3588287e7b92c31": {
+  "seed": 1101,
+  "sha256": "c11f26df5135040bdbbb7f37c33d65c3ea4929443832d1b30465aca68b10a00a",
+  "variant": "E_missing_high_var"
+ },
+ "fae68756faec6cc1": {
+  "seed": 4409,
+  "sha256": "fed0be7bd3b3c09971257764e902c3b5a90fd0365aae4a7d222e824e3075fd7e",
+  "variant": "F2_confound_fiscal"
+ },
+ "fd1746302a19c2c8": {
+  "seed": 6607,
+  "sha256": "9c90e02036adbed7150015eeda5a76ecca4468e330181b73e9a299d64c2e215c",
+  "variant": "D2_equiv_oil_vs_slack"
+ }
+}

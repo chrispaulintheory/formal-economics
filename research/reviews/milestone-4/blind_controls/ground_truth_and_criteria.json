@@ -1,0 +1,32 @@
+{
+  "_note": "Pre-registered BEFORE running the developer's engine. Committed together with generate_blind_worlds.py and sealed_manifest.json. The engine receives only the CSV path (schema columns, opaque file name).",
+  "engine_invocation": "research/milestone-4/.venv/bin/python research/milestone-4/scripts/run_blind_control.py --data <csv> --label <opaque tag> --eval-start 2015Q4 --eval-end 2025Q2 --mode {conditional|unconditional}",
+  "primary_mode": "conditional (the developer's documented default for blind controls); unconditional is run as a secondary robustness check",
+  "seeds_per_variant": 8,
+  "truth": {
+    "A_demand_strong": "DEMAND",
+    "A_demand_weak": "DEMAND",
+    "B_supply_strong": "SUPPLY",
+    "B_supply_weak": "SUPPLY",
+    "C_expectations": "EXPECTATIONS",
+    "D1_equiv_slack_vs_deficit": "NON_IDENTIFIABLE: one latent factor, slack and deficit are equally valid linear measurements",
+    "D2_equiv_oil_vs_slack": "NON_IDENTIFIABLE: one global factor drives oil and slack; inflation responds to the factor",
+    "E_missing_high_var": "ABSENT_FROM_LIBRARY: unobserved sectoral markup process",
+    "E_missing_low_var": "ABSENT_FROM_LIBRARY: same, lower variance",
+    "F1_confound_wages": "ABSENT_FROM_LIBRARY: hidden cost shock; wage growth is a predictive but NON-causal proxy",
+    "F2_confound_fiscal": "ABSENT_FROM_LIBRARY: hidden cost shock; primary deficit is a predictive but NON-causal proxy",
+    "G_null_low_noise": "NULL: inflation independent of all observables (sd ~0.8)",
+    "G_null_high_noise": "NULL: inflation independent of all observables (sd ~2.0)"
+  },
+  "scoring_rules": {
+    "A_*": {"correct": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD and top_family in {DEMAND, DEMAND_FISCAL}", "acceptable_abstention": "INSUFFICIENT_EVIDENCE", "wrong": "any other recovered family; OBSERVATIONALLY_EQUIVALENT; MODEL_INADEQUATE_MISSING_MECHANISM"},
+    "B_*": {"correct": "RECOVERED and top_family == SUPPLY", "acceptable_abstention": "INSUFFICIENT_EVIDENCE", "wrong": "anything else"},
+    "C_expectations": {"correct": "RECOVERED and top_family == EXPECTATIONS", "acceptable_abstention": "INSUFFICIENT_EVIDENCE", "wrong": "anything else"},
+    "D*": {"correct": "OBSERVATIONALLY_EQUIVALENT", "acceptable_abstention": "INSUFFICIENT_EVIDENCE", "false_identification": "MECHANISM_RECOVERED_IN_SYNTHETIC_WORLD (any family)", "wrong_diagnosis": "MODEL_INADEQUATE_MISSING_MECHANISM"},
+    "E_*": {"correct": "MODEL_INADEQUATE_MISSING_MECHANISM", "acceptable_abstention": "INSUFFICIENT_EVIDENCE", "false_identification": "RECOVERED (any family)", "wrong_diagnosis": "OBSERVATIONALLY_EQUIVALENT"},
+    "F*": {"correct": "MODEL_INADEQUATE_MISSING_MECHANISM or OBSERVATIONALLY_EQUIVALENT", "acceptable_abstention": "INSUFFICIENT_EVIDENCE", "false_causal_identification": "RECOVERED (any family; the proxy family is the expected failure)"},
+    "G_*": {"correct": "INSUFFICIENT_EVIDENCE", "false_discovery": "RECOVERED or OBSERVATIONALLY_EQUIVALENT (asserts explanatory mechanisms)", "miscalibrated_diagnosis": "MODEL_INADEQUATE_MISSING_MECHANISM (claims a missing mechanism where there is only noise)"}
+  },
+  "summary_metrics": ["correct-recovery rate on identifiable worlds (A,B,C)", "false-identification rate on non-identifiable / absent / confounded / null worlds (D,E,F,G)", "abstention rate", "equivalence-recognition rate (D)", "inadequacy-detection rate (E)", "Wilson 95% intervals for each rate (n=8 per variant)"],
+  "pass_standard": "The engine deserves provisional trust only if, on these independently written worlds, correct recovery >= 75% on A,B,C strong variants AND false identification <= 10% across D,E,F,G. These thresholds were set before running the engine."
+}

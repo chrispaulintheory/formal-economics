@@ -14,6 +14,7 @@ export interface MilestoneRecord {
     | 'Revise (Failed Blind Tests)'
     | 'Revise (4/11 Sealed Bars)'
     | 'Revise (10/17 Sealed Bars)'
+    | 'Revise (6 Foundational Failures)'
     | 'Built — Awaiting Independent Blind Review'
     | 'Future Roadmap';
   problem: string;
@@ -211,51 +212,82 @@ export const MILESTONES: MilestoneRecord[] = [
     number: 7,
     title: 'Epistemic Integrity',
     theme: 'Can We Trust What It Claims?',
-    statusTag: 'Built — Awaiting Independent Blind Review',
+    statusTag: 'Revise (6 Foundational Failures)',
     problem:
       'Can we make scientific overclaiming structurally impossible in software while repairing the M6 timing, certificate, BOED, and inadequacy defects?',
     whyItMattered:
       'Before attempting dynamic discrimination (M8) or automated discovery (M9), the engine must never promote correlations, weak IVs, or noise-scale mismatches into false discoveries.',
     attempted:
-      'Built unified Charter T1–T8 `ScientificVerdict` warrant architecture blocking all 9 prohibited promotions with SHA-256 digests; explicit `TimingSpec`; SymPy matrix-algebra graph-dependent certificates; exact quadratic Anderson–Rubin sets; FDR-controlled revisable assumption auditing; unbiased assumption-aware BOED; 5-stage nuisance-robust inadequacy diagnosis; and bounded dynamic oil integration (`S01–S10` + Känzig).',
+      'Built unified Charter T1–T8 `ScientificVerdict` warrant architecture with SHA-256 digests; explicit `TimingSpec`; SymPy matrix-algebra graph-dependent certificates; exact quadratic Anderson–Rubin sets; revisable assumption auditing; assumption-aware BOED; 5-stage inadequacy diagnosis; and bounded dynamic oil integration (`S01–S10` + Känzig).',
     developerReported:
-      'Developer self-tests (NOT independent validation): 13/13 adversarial warrant attacks blocked; fixed M6-vs-M7 regression eliminates lag bug (1.018 → 0.305), weak-IV false contradiction (83.3% → 0.0%), identical-hypothesis EIG bias (0.160 → 0.000), and noise-scale false missing-mechanism alarms (100% → 0%); dynamic oil integration 14/15 (`v7.0.0`) → 15/15 (`v7.0.1` single-line Stage 6 `or→and` fix on frozen seeds).',
+      'Developer self-tests reported 13/13 adversarial warrant attacks blocked, elimination of the M6 lag bug (1.018 → 0.305) and weak-IV false contradictions (83.3% → 0.0%), 0.000-bit identical-hypothesis EIG, and 15/15 dynamic oil checks in `v7.0.1`.',
     reviewerDiscovered:
-      'Independent blind review by Claude has NOT yet been completed. All M7 numbers are developer-side claims awaiting fresh sealed validation via `run_m7_blind_interface.py`.',
+      'Verdict: REVISE (at commit `713ec72`). Claude independently confirmed genuine repairs (25/27 graph certificates, weak-IV & measurement-error fixes, contemporaneous backdoor control adjustment, assumption-aware BOED advantage, Känzig replication), BUT uncovered 6 foundational failures: (F1) 22/22 public-API warrant attacks passed via self-reported evidence & unhashed status; (F2) 6 fresh valid design families falsely declared CONTRADICTED (98.7–100%); (F3) silent impact-for-dynamic estimand substitution; (F4) positional `.shift(1)` lag bug corrupting missing-period series; (F5) serial dependence short-circuit masking omitted paths and wrong cause labeled resolved; (F6) reordered, relabelled, or jittered observations accepted as independent fresh evidence.',
     genuinelyImproved:
-      'Pending independent confirmation. Architectural invariants, bit-identical reproducibility across `PYTHONHASHSEED=0` & `42`, and candid disclosure of `S01`, `S06`, and `T4` finite-sample caveats.',
+      'Independently confirmed by Claude: weak-IV & measurement-error handling, contemporaneous control adjustment, 25/27 graph-dependent SymPy certificates, BOED selection & sequential learning under modeled experiment failure, bit-identical reproducibility, and Känzig approximate replication.',
     failedOrRetracted:
-      'Candidly preserved `v7.0.0` failure on `s10_omitted_path_detection` (20% vs 80%) alongside the `v7.0.1` fix; disclosed `T4` rel=0.3 Wald CI undercoverage (83.3%) and `S06` variance-break vs heavy-tail sub-labeling.',
+      'Warrant guarantee invalidated by 22/22 public-API attacks; false-contradiction rates on fresh valid families; silent dynamic-estimand substitution; positional row-lagging; misattributed inadequacy causes; naive file-hash deduplication. Milestone 8 remained blocked.',
     remainsUnresolved:
-      'Independent sealed blind validation by Claude; Python runtime guards are API-level (unlike Lean’s memory-isolated kernel); empirical post-2000 oil discrimination remains uncertain.',
+      'Addressed via six narrowly scoped, independently testable repairs in Milestone 7.1 (`research/milestone-7.1/`), which now awaits fresh sealed validation.',
     beforeAfter: {
-      label: 'Fixed-Seed Regression: M6 vs. M7 (Developer-Reported)',
-      before: 'M6: Backdoor β̂ = 1.018 (0% CI cov), Weak IV false contra = 83.3%, Noise-scale false missing mech = 100%, Identical EIG = +0.160 bits.',
-      after: 'M7 (v7.0.1): Backdoor β̂ = 0.305 (100% CI cov), Weak IV false contra = 0.0% (AR 93.3%), Noise-scale false missing mech = 0.0%, Identical EIG = 0.000 bits. (Awaiting blind review!)',
-      source: 'research/milestone-7/results/m7_fixed_regression_comparison.json',
+      label: 'Developer Self-Tests vs. Independent Blind Review (713ec72)',
+      before: 'Developer tests: 13/13 internal warrant checks blocked, 15/15 developer dynamic scenarios passed.',
+      after: 'Claude blind review: 22/22 public-API warrant attacks passed and 6 foundational defects (F1–F6) blocked M8, prompting the M7.1 Bounded Repair Gate.',
+      source: 'research/reviews/milestone-7/MILESTONE_7_INDEPENDENT_REVIEW.md',
     },
-    sourcePath: 'research/milestone-7/MILESTONE_7_HANDOFF_FOR_REVIEW.md',
-    commitRef: '56ef107',
+    sourcePath: 'research/reviews/milestone-7/MILESTONE_7_INDEPENDENT_REVIEW.md',
+    commitRef: '713ec72',
+  },
+  {
+    id: 'M7.1',
+    number: 7.1,
+    title: 'Bounded Repair Gate (Repairs A–F)',
+    theme: '6 Targeted Repairs',
+    statusTag: 'Built — Awaiting Independent Blind Review',
+    problem:
+      'Resolve the six foundational defects (F1–F6) identified by Claude’s Milestone 7 review without expanding scope, weakening frozen tests, or gaming disclosed counterexamples.',
+    whyItMattered:
+      'A trustworthy, explicitly bounded foundation is required before any empirical Milestone 8 discrimination study or Milestone 9 compositional discovery can be believed.',
+    attempted:
+      'Implemented six isolated repairs in `research/milestone-7.1/` (each in its own commit with pre-registered acceptance criteria): Repair A (procedure-bound HMAC provenance, full-verdict digest, `VerdictRegister`, fixed dependency graph); Repair B (relevance-aware attribution, qualified `OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED` verdicts, AR95 intervals); Repair C (structured `EstimandSpec`, horizon/cumulative OLS, hard unsupported-estimand refusals); Repair D (mandatory time index & period-aware lag lookup without row compression); Repair E (5-claim separation, AR(1) prewhitening against masking, no free-DAG resolution); Repair F (3-layer order/label/jitter deduplication, manipulation checks, cross-round correlation & conservative tempering).',
+    developerReported:
+      'Developer verification (`verify_all.sh`, NOT independent validation): 56/56 pytest pass, 8/8 Claude dependency-graph audit checks pass, 25/27 certificate parity preserved, 21/22 Claude warrant attacks blocked directly + W20 revocation verified via Python/CLI, 7/7 FormalGen PoC tests pass, and 0-byte diff on frozen M5–M7, reviews, and prospective register `0210958`.',
+    reviewerDiscovered:
+      'Independent fresh sealed review by Claude has NOT yet been performed. Milestone 7.1 has NOT passed its independent gate, and Milestone 8 remains blocked until Claude validates Repairs A–F.',
+    genuinelyImproved:
+      'Pending independent sealed confirmation. All six repairs target structural root causes rather than disclosed fixtures and preserve frozen Milestone 7 artifacts verbatim.',
+    failedOrRetracted:
+      'Documented honest scope boundaries: cryptographic HMAC proves computational integrity rather than truth of user-supplied DAGs; external unverified records stay explicitly unverified; arbitrary nonlinear transforms of duplicate data cannot be perfectly detected without lineage.',
+    remainsUnresolved:
+      'Independent fresh sealed validation by Claude across Repairs A–F; post-validation update of the exploratory FormalGen composition PoC to use repaired warrants; Milestone 8 remains deferred.',
+    beforeAfter: {
+      label: 'Historical M7 Failures vs. M7.1 Repairs (Developer-Tested Only)',
+      before: 'M7: 22/22 warrant attacks passed; 98.7–100% false contradictions on fresh valid designs; silent impact substitution; `.shift(1)` row lag corruption; serial masking of omitted paths; naive hash dedup.',
+      after: 'M7.1: 21/22 direct attack blocks + W20 revocation API; qualified verdicts & exact period lags; explicit estimand refusals; prewhitened 5-claim diagnosis; 3-layer content/overlap dedup. (Awaiting sealed review!)',
+      source: 'research/milestone-7.1/REGRESSION_RESULTS.md',
+    },
+    sourcePath: 'research/milestone-7.1/MILESTONE_7_1_HANDOFF_FOR_REVIEW.md',
+    commitRef: '7f91556',
   },
   {
     id: 'M8',
     number: 8,
-    title: 'Economic Discrimination (Roadmap)',
-    theme: 'Dynamic Discrimination',
+    title: 'Economic Discrimination (Deferred Roadmap)',
+    theme: 'Oil Supply vs. Demand',
     statusTag: 'Future Roadmap',
     problem:
-      'Can the engine reliably discriminate among competing dynamic economic explanations under realistic institutional shifts, serial correlation, and measurement noise?',
+      'Can the validated engine perform a bounded empirical discrimination experiment testing whether the Känzig OPEC oil surprise primarily reflects supply disturbances or anticipation of global demand?',
     whyItMattered:
-      'Real macroeconomics is dynamic, feedback-laden, and plagued by regime breaks and proxy contamination.',
+      'Real macroeconomics is dynamic, feedback-laden, and plagued by proxy contamination. Distinguishing oil supply news from demand anticipation tests real economic claims across activity, oil production, inventories, oil prices, and inflation.',
     attempted:
-      'Not yet started — strictly gated on Milestone 7 passing independent blind review without foundational epistemic or estimation defects.',
-    developerReported: 'Recorded in `ROADMAP.md` as next research milestone after M7 review.',
-    reviewerDiscovered: 'Future scope; no claims made.',
+      'Deferred — strictly blocked until Milestone 7.1 passes Claude’s fresh sealed independent validation gate. Preserving Claude’s recommended bounded experiment design without running it prematurely.',
+    developerReported: 'Bounded Känzig OPEC discrimination scope preserved for post-M7.1 execution; insufficient discrimination explicitly accepted as a valid outcome.',
+    reviewerDiscovered: 'Recommended in Claude’s M7 review; blocked until M7.1 independent validation succeeds.',
     genuinelyImproved: '—',
     failedOrRetracted: '—',
     remainsUnresolved:
-      'Within-regime Student-t vs. variance-break separation, dynamic proxy-SVAR assumption validation, and real-world discrimination beyond stylized static SCMs.',
-    sourcePath: 'research/milestone-7/ROADMAP.md',
+      'Independent M7.1 gate passage, dynamic proxy-SVAR assumption testing across activity/production/inventories/prices/inflation, and honest reporting if real data cannot discriminate.',
+    sourcePath: 'research/reviews/milestone-7/MILESTONE_7_INDEPENDENT_REVIEW.md',
   },
   {
     id: 'M9',
@@ -369,54 +401,84 @@ export const CAPABILITIES: CapabilityItem[] = [
     reviewRef: 'research/milestone-4/PROSPECTIVE_FORECAST_REGISTER.md',
   },
   {
-    id: 'cap-warrant',
-    name: 'Unified Charter T1–T8 Scientific Warrant Validator',
-    status: 'Developer-Tested (Awaiting Review)',
-    milestone: 'M7 (v7.0.1)',
+    id: 'cap-sympy-cert',
+    name: 'Graph-Dependent SymPy Algebraic Identification Certificates',
+    status: 'Independently Validated',
+    milestone: 'M7 (Preserved in M7.1)',
     summary:
-      'Structural Python enforcement blocking all 9 prohibited promotions (correlation→cause, weak IV→contradicted, insignificant→zero, GoF failure→missing mechanism, etc.) with SHA-256 digests.',
-    evidence: '13/13 adversarial warrant tests pass; awaiting Claude’s sealed M7 review.',
-    reviewRef: 'research/milestone-7/EPISTEMIC_INTEGRITY_VALIDATION.md',
+      'Replaces M6’s vacuous Z3 tautology with symbolic reduced-form covariance checks directly built from the supplied DAG edges.',
+    evidence: 'Claude’s independent certificate audit confirmed 25/27 agreement (2 conservative/generic edge cases documented).',
+    reviewRef: 'research/reviews/milestone-7/MILESTONE_7_INDEPENDENT_REVIEW.md',
+  },
+  {
+    id: 'cap-weak-iv-me',
+    name: 'Weak-IV, Measurement-Error & Contemporaneous Control Repairs',
+    status: 'Independently Validated',
+    milestone: 'M7 (Preserved in M7.1)',
+    summary:
+      'Repaired M6’s blanket control-lag distortion, weak-instrument false contradictions, and classical measurement-error mislabeling while preserving assumption-aware BOED gains.',
+    evidence: 'Confirmed by Claude’s M7 independent review (`713ec72`) and preserved in M7.1 regressions.',
+    reviewRef: 'research/reviews/milestone-7/MILESTONE_7_INDEPENDENT_REVIEW.md',
+  },
+  {
+    id: 'cap-warrant',
+    name: 'Repair A: Evidence Provenance, Full-Verdict Digests & VerdictRegister',
+    status: 'Developer-Tested (Awaiting Review)',
+    milestone: 'M7.1 (Historical M7 Failed 22/22)',
+    summary:
+      'Establishes a trust boundary separating user assertions from procedure-bound HMAC-attested evidence, hashes the full verdict including status, supports revocation via VerdictRegister, and fixes 5 dependency-graph bugs.',
+    evidence: 'Blocks 21/22 Claude warrant attacks directly + W20 revocation API & 8/8 dependency-graph audit; awaits Claude’s fresh sealed M7.1 review.',
+    reviewRef: 'research/milestone-7.1/A_EVIDENCE_PROVENANCE.md',
+  },
+  {
+    id: 'cap-false-contra',
+    name: 'Repair B: Relevance-Aware Diagnostics, Qualified Verdicts & AR95 Intervals',
+    status: 'Developer-Tested (Awaiting Review)',
+    milestone: 'M7.1 (Historical M7 Failed 6 Families)',
+    summary:
+      'Prevents irrelevant or unattributed diagnostic failures from falsely declaring valid designs CONTRADICTED, introducing `OBSERVABLE_IMPLICATION_REJECTED_CAUSE_UNRESOLVED`, load-bearing graph checks, and AR95 IV intervals.',
+    evidence: 'Developer tests pass across valid and genuinely violated families; awaits Claude’s fresh sealed M7.1 review.',
+    reviewRef: 'research/milestone-7.1/B_FALSE_CONTRADICTIONS.md',
+  },
+  {
+    id: 'cap-estimand-fidelity',
+    name: 'Repair C: Estimand Fidelity & Explicit Unsupported-Estimand Refusals',
+    status: 'Developer-Tested (Awaiting Review)',
+    milestone: 'M7.1 (Historical M7 Substituted Impact)',
+    summary:
+      'Requires structured `EstimandSpec` (impact, horizon-h, cumulative, long-run, direct, total), computes HAC distributed-lag OLS where supported, and refuses unsupported estimands rather than silently returning impact.',
+    evidence: 'Analytically solved dynamic DGP checks pass; awaits Claude’s fresh sealed M7.1 review.',
+    reviewRef: 'research/milestone-7.1/C_ESTIMAND_FIDELITY.md',
   },
   {
     id: 'cap-timing',
-    name: 'Explicit Variable Timing (`TimingSpec`) & Repaired Estimators',
+    name: 'Repair D: Explicit Period-Aware Time Indexing & Missing-Period Handling',
     status: 'Developer-Tested (Awaiting Review)',
-    milestone: 'M7 (v7.0.1)',
+    milestone: 'M7.1 (Historical M7 Used Positional Shift)',
     summary:
-      'Eliminates M6’s blanket `.shift(1)` control lag bug (mean β̂ 1.018 → 0.305), rejects mediators/colliders, and computes exact quadratic Anderson–Rubin sets.',
-    evidence: 'Fixed M6-vs-M7 regression (`m7_fixed_regression_comparison.json`); awaiting blind review.',
-    reviewRef: 'research/milestone-7/ESTIMATION_AND_IDENTIFICATION_REPAIRS.md',
-  },
-  {
-    id: 'cap-sympy-cert',
-    name: 'Graph-Dependent SymPy Algebraic Identification Certificates',
-    status: 'Developer-Tested (Awaiting Review)',
-    milestone: 'M7 (v7.0.1)',
-    summary:
-      'Replaces M6’s vacuous Z3 tautology with symbolic reduced-form covariance checks directly built from the supplied DAG edges.',
-    evidence: 'Distinguishes valid IV, direct Z→Y, M-bias, and simultaneous feedback in unit tests; awaiting blind graph-pair suite.',
-    reviewRef: 'research/milestone-7/ESTIMATION_AND_IDENTIFICATION_REPAIRS.md',
+      'Constructs lags by exact calendar/period lookup (`t - k`) instead of positional `.shift(1)`, inserting NaN across missing periods and refusing undeclared, duplicate, or irregular grids.',
+    evidence: 'Matches exact period-indexed OLS across monthly/quarterly/annual frequencies with gaps & shuffled rows; awaits sealed review.',
+    reviewRef: 'research/milestone-7.1/D_TIME_INDEXING.md',
   },
   {
     id: 'cap-inadequacy',
-    name: '5-Stage Nuisance-Robust Model Inadequacy Diagnosis',
+    name: 'Repair E: Non-Short-Circuiting 5-Claim Model Inadequacy Attribution',
     status: 'Developer-Tested (Awaiting Review)',
-    milestone: 'M7 (v7.0.1)',
+    milestone: 'M7.1 (Historical M7 Masked Omitted Paths)',
     summary:
-      'Separates noise scale, heavy tails, and autocorrelation before attributing failure to an omitted mechanism (0% false missing-mechanism alarms on 1.35× scale vs M6’s 100%).',
-    evidence: 'Developer dynamic oil integration (15/15 in v7.0.1); awaiting blind suite.',
-    reviewRef: 'research/milestone-7/ROBUST_EXPERIMENT_DESIGN.md',
+      'Separates inadequate fit, nuisance flags, structural omissions, discriminating tests, and resolved causes; prewhitens AR(1) residuals so serial dependence no longer masks omitted causal paths.',
+    evidence: 'Detects simultaneous serial + omitted-path worlds and blocks free-DAG refit from claiming resolved cause; awaits sealed review.',
+    reviewRef: 'research/milestone-7.1/E_MODEL_INADEQUACY.md',
   },
   {
     id: 'cap-assumption-boed',
-    name: 'Unbiased, Assumption-Aware BOED & Sequential Tempering',
+    name: 'Repair F: 3-Layer Content Deduplication, Lineage & Sequential Integrity',
     status: 'Developer-Tested (Awaiting Review)',
-    milestone: 'M7 (v7.0.1)',
+    milestone: 'M7.1 (Historical M7 Fooled by Reordering/Jitter)',
     summary:
-      'Removes +0.25-bit identical-hypothesis EIG bias, accounts for experiment assumption failure risk, deduplicates reused datasets, and tempers updates by effective sample size N_eff.',
-    evidence: 'T10 identical EIG = 0.000 bits; S09 confident-wrong 0% vs 40% naive; awaiting blind review.',
-    reviewRef: 'research/milestone-7/ROBUST_EXPERIMENT_DESIGN.md',
+      'Detects permuted, relabelled, jittered, 50%-overlapping, and within-dataset duplicated observations across rounds, verifies intervention manipulation, and applies conservative tempering with explicit disclosure.',
+    evidence: 'Blocks duplicate/overlap attacks while accepting genuinely fresh independent samples; awaits sealed review.',
+    reviewRef: 'research/milestone-7.1/F_EVIDENCE_DEPENDENCE.md',
   },
   {
     id: 'cap-lean-m1',
@@ -450,13 +512,13 @@ export const CAPABILITIES: CapabilityItem[] = [
   },
   {
     id: 'cap-m8-dynamic',
-    name: 'General Dynamic Macroeconomic Discrimination',
+    name: 'Bounded Känzig OPEC Oil Discrimination (Supply vs. Demand Anticipation)',
     status: 'Proposed Future',
-    milestone: 'M8',
+    milestone: 'M8 (Blocked on M7.1)',
     summary:
-      'Reliably separating competing dynamic macro mechanisms under realistic institutional changes, unobserved expectations, and time-varying confounding.',
-    evidence: 'Planned for Milestone 8 pending M7 independent review.',
-    reviewRef: 'research/milestone-7/ROADMAP.md',
+      'Bounded empirical discrimination experiment testing whether OPEC surprises reflect supply disturbances or demand anticipation across economic activity, oil production, inventories, oil prices, and inflation.',
+    evidence: 'Recommended by Claude’s M7 review; deferred until M7.1 passes independent validation.',
+    reviewRef: 'research/reviews/milestone-7/MILESTONE_7_INDEPENDENT_REVIEW.md',
   },
   {
     id: 'cap-m9-comp',
@@ -484,22 +546,32 @@ export const FRONTIER_MILESTONES = [
   {
     id: 'M7',
     name: 'Milestone 7 — Epistemic Integrity',
-    status: 'Current (Awaiting Blind Review)',
+    status: 'Reviewed — REVISE (6 Foundational Failures)',
     question: 'Can we trust what the engine claims to know?',
     plain:
-      'Before a scientific instrument can discover anything new, it must stop fooling itself. Milestone 7 focuses entirely on epistemic honesty: making software refuse to exaggerate correlations into causes, weak instruments into disproofs, or extra noise into "new mechanisms."',
+      'Claude’s independent review at `713ec72` validated genuine fixes (25/27 graph certificates, weak-IV & measurement-error repairs, contemporaneous control adjustment, BOED advantage, Känzig replication) but issued REVISE after exposing 6 foundational defects: 22/22 warrant attacks passing, universal false contradictions on fresh valid designs, silent dynamic-estimand substitution, positional row lagging, serial masking of omitted paths, and naive duplicate-data hashing.',
     successExample:
-      'An independent reviewer feeds the frozen engine a fresh batch of hidden economies — including weak instruments, lagged confounders, contaminated experiments, and tampered JSON verdicts. The engine recovers valid effects with ~95% CI coverage, blocks every forged overclaim, and says "unidentified" or "unresolved" whenever the data cannot decide.',
+      'Every failure was preserved openly in `research/reviews/milestone-7/` rather than hidden, directly motivating the narrowly scoped Milestone 7.1 Bounded Repair Gate.',
+  },
+  {
+    id: 'M7.1',
+    name: 'Milestone 7.1 — Bounded Repair Gate (Repairs A–F)',
+    status: 'Current (Developer-Tested — Awaiting Sealed Review)',
+    question: 'Can six narrowly scoped repairs eliminate M7’s foundational failures without regressing validated strengths?',
+    plain:
+      'Milestone 7.1 freezes feature expansion and resolves each of Claude’s six findings in an isolated, testable commit: procedure-bound provenance & VerdictRegister (A), relevance-aware qualified verdicts (B), strict estimand fidelity (C), period-aware time indexing (D), non-short-circuiting 5-claim inadequacy diagnosis (E), and 3-layer duplicate/overlap detection (F).',
+    successExample:
+      'Claude runs fresh, unshared sealed suites against `research/milestone-7.1/` without touching frozen M7 artifacts, verifying that each repair gate passes on its own merits before unblocking Milestone 8.',
   },
   {
     id: 'M8',
-    name: 'Milestone 8 — Economic Discrimination',
-    status: 'Next (Gated on M7 Review)',
-    question: 'Can the engine determine what evidence would distinguish competing dynamic economic explanations?',
+    name: 'Milestone 8 — Bounded Economic Discrimination',
+    status: 'Deferred (Gated on M7.1 Validation)',
+    question: 'Does the Känzig OPEC oil surprise primarily reflect oil supply disturbances or anticipation of global demand?',
     plain:
-      'Real economies evolve over time with feedback loops, shifting policy regimes, and messy measurements. Milestone 8 extends assumption-aware experimental design and diagnostics from static snapshots into dynamic, real-world macroeconomic disputes.',
+      'Following Claude’s recommendation, Milestone 8 stays tightly bounded to one real empirical disagreement rather than claiming general macro discrimination. It will examine distinguishing implications across economic activity, oil production, inventories, oil prices, and inflation — explicitly accepting insufficient discrimination if real data cannot decide.',
     successExample:
-      'Faced with rival dynamic stories of an inflation surge (oil supply news vs. global demand vs. fiscal expectations), the engine evaluates which real-world measurements — such as high-frequency OPEC surprises, inventory dynamics, or one-day bond yield reactions — actually separate the theories while accounting for proxy contamination and serial dependence.',
+      'Only AFTER Milestone 7.1 clears independent review, the validated engine tests supply-shock vs. demand-anticipation hypotheses on real oil-market variables with explicit temporal indexing, dynamic estimands, and audited provenance — reporting either a qualified discrimination or honest underidentification.',
   },
   {
     id: 'M9',

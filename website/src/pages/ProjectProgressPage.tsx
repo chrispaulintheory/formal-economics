@@ -7,6 +7,7 @@ import {
   RESEARCH_SNAPSHOT,
 } from '../data/projectData';
 import { StatusBadge } from '../components/EpistemicUI';
+import { M71RepairGateLab } from '../components/M71RepairGateLab';
 import { BlindTestGame } from './ExperimentPage';
 
 const CAP_STATUS_ORDER: CapabilityStatus[] = [
@@ -135,7 +136,11 @@ function ProspectiveForecastExplorer() {
 }
 
 export function ProjectProgressPage() {
-  const [selectedMs, setSelectedMs] = useState(6); // default highlight M7 (index 6)
+  const defaultM71Idx = Math.max(
+    0,
+    MILESTONES.findIndex((m) => m.id === 'M7.1')
+  );
+  const [selectedMs, setSelectedMs] = useState(defaultM71Idx);
   const [capFilter, setCapFilter] = useState<CapabilityStatus | 'ALL'>('ALL');
 
   const ms = MILESTONES[selectedMs];
@@ -160,11 +165,11 @@ export function ProjectProgressPage() {
         </p>
       </header>
 
-      {/* SECTION 5: Interactive Milestone Timeline (M1–M10) */}
+      {/* SECTION 5: Interactive Milestone Timeline (M1–M7.1–M10) */}
       <section className="card">
-        <h2 style={{ marginBottom: '0.35rem' }}>Interactive Milestone Timeline (M1–M10)</h2>
+        <h2 style={{ marginBottom: '0.35rem' }}>Interactive Milestone Timeline (M1–M7.1–M10)</h2>
         <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9rem', marginBottom: '1rem' }}>
-          Select any milestone from M1 through M10 to inspect the problem, what the developer reported, what independent reviewers discovered, and what remains unresolved.
+          Select any milestone from M1 through M10 (including the Milestone 7.1 Bounded Repair Gate) to inspect the problem, what the developer reported, what independent reviewers discovered, and what remains unresolved.
         </p>
 
         {/* Horizontal Timeline Selector */}
@@ -222,7 +227,7 @@ export function ProjectProgressPage() {
               className={`status-badge ${
                 ms.number >= 8
                   ? 'badge-future'
-                  : ms.number === 7
+                  : ms.id === 'M7.1'
                   ? 'badge-actual'
                   : ms.number === 1
                   ? 'badge-validated'
@@ -287,6 +292,9 @@ export function ProjectProgressPage() {
           </div>
         </div>
       </section>
+
+      {/* SECTION 5B: Interactive M7.1 Six-Failure Repair Gate Lab */}
+      <M71RepairGateLab />
 
       {/* SECTION 6: Developer vs. Independent Reviewer */}
       <section className="card">

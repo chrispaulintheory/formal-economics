@@ -29,7 +29,7 @@ export function ResearchFrontierPage({
       <header className="card" style={{ borderTop: '4px solid var(--sci-frontier)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.55rem' }}>
           <span className="mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--sci-frontier)' }}>
-            LONG-TERM SCIENTIFIC ROADMAP (MILESTONES 7–10)
+            LONG-TERM SCIENTIFIC ROADMAP (MILESTONES 7–10, INCLUDING M7.1 REPAIR GATE)
           </span>
           <StatusBadge kind="future" customLabel="Roadmap from research/milestone-7/ROADMAP.md" />
         </div>
@@ -41,31 +41,45 @@ export function ResearchFrontierPage({
 
       {/* Milestones 7–10 Concrete Examples */}
       <section style={{ display: 'grid', gap: '1.15rem' }}>
-        {FRONTIER_MILESTONES.map((fm, idx) => (
-          <div
-            key={fm.id}
-            className="card"
-            style={{
-              borderLeft: `5px solid ${idx === 0 ? 'var(--sci-math)' : 'var(--sci-frontier)'}`,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.6rem' }}>
-              <div>
-                <h2 style={{ fontSize: '1.65rem' }}>{fm.name}</h2>
-                <p style={{ fontSize: '1.04rem', fontWeight: 650, color: 'var(--sci-observation)', margin: '0.25rem 0 0' }}>
-                  Central Question: &ldquo;{fm.question}&rdquo;
-                </p>
+        {FRONTIER_MILESTONES.map((fm) => {
+          const borderColor =
+            fm.id === 'M7'
+              ? 'var(--sci-assumption)'
+              : fm.id === 'M7.1'
+              ? 'var(--sci-math)'
+              : 'var(--sci-frontier)';
+          const badgeClass =
+            fm.id === 'M7'
+              ? 'badge-warning'
+              : fm.id === 'M7.1'
+              ? 'badge-actual'
+              : 'badge-future';
+          return (
+            <div
+              key={fm.id}
+              className="card"
+              style={{
+                borderLeft: `5px solid ${borderColor}`,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.6rem' }}>
+                <div>
+                  <h2 style={{ fontSize: '1.65rem' }}>{fm.name}</h2>
+                  <p style={{ fontSize: '1.04rem', fontWeight: 650, color: 'var(--sci-observation)', margin: '0.25rem 0 0' }}>
+                    Central Question: &ldquo;{fm.question}&rdquo;
+                  </p>
+                </div>
+                <span className={`status-badge ${badgeClass}`}>
+                  {fm.status}
+                </span>
               </div>
-              <span className={`status-badge ${idx === 0 ? 'badge-actual' : 'badge-future'}`}>
-                {fm.status}
-              </span>
+              <p style={{ color: 'var(--ink-secondary)', marginBottom: '0.85rem' }}>{fm.plain}</p>
+              <div className="callout callout-validated" style={{ fontSize: '0.88rem' }}>
+                <strong>What Success Would Look Like (Concrete Example):</strong> {fm.successExample}
+              </div>
             </div>
-            <p style={{ color: 'var(--ink-secondary)', marginBottom: '0.85rem' }}>{fm.plain}</p>
-            <div className="callout callout-validated" style={{ fontSize: '0.88rem' }}>
-              <strong>What Success Would Look Like (Concrete Example):</strong> {fm.successExample}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
 
       {/* Compositional Discovery Principle */}

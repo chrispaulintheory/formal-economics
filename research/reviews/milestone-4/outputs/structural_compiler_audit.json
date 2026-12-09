@@ -1,0 +1,266 @@
+{
+  "C1_z3_denominator_blind_spot": {
+    "parameter_denominator_phi_pi_minus_1": {
+      "denominator_can_vanish_on_domain": true,
+      "z3_denominator_safe_reported": true,
+      "errors": []
+    },
+    "state_denominator_debt_gap": {
+      "denominator_can_vanish_on_domain": true,
+      "z3_denominator_safe_reported": true,
+      "errors": []
+    },
+    "control_slack_l": {
+      "denominator_can_vanish_on_domain": true,
+      "z3_denominator_safe_reported": false,
+      "errors": [
+        "Z3 denominator safety FAIL in REVIEW_extra: factor (slack_l) vanishes at [theta_u = 1/20, g = 0, pi = 0, slack_l = 0]"
+      ]
+    },
+    "finding": "_sympy_to_z3 returns None for any factor with a symbol outside {g, pi, slack_l, theta_u}; the caller then `continue`s, so such denominators are certified safe without any check. Only the control case is caught."
+  },
+  "C2_dimensional_check_vacuous": {
+    "literal_ok_strings_in_builder": 13,
+    "units_algebra_present": false,
+    "inconsistent_equation_added": "Eq(pi, b_l + beta_imp*pi_imp_l + beta_oil*pi_oil + beta_oil_lag*pi_oil_l + c_pi + kappa_lin*slack_l + pi_e*psi + pi_l*(1 - psi))",
+    "dimensional_errors_reported": [],
+    "closure_still_ok": true,
+    "finding": "No unit algebra exists. dimensional_ok is False only when spec.inject_dimensional_mismatch is set, because that branch appends a hand-written error string. The negative test therefore tests the flag, not a dimensional checker. Same for accounting_ok, which only checks that equation NAMES are present in a dict."
+  },
+  "C3_verified_vs_estimated_mismatch": {
+    "symbolic_BEH_inflation_verified": "pi = beta_imp*pi_imp_l + beta_oil*pi_oil + beta_oil_lag*pi_oil_l + c_pi + kappa_lin*slack_l + pi_e*psi + pi_l*(1 - psi)   [%/yr]",
+    "numerical_equation_estimated": "pi_t = c_pi + rho_pi*pi_{t-1} + psi*pi_e_{t-1} + kappa_lin*slack_{t-1} + beta_oil*pi_oil_t + beta_oil_lag*pi_oil_{t-1} + beta_imp*pi_imp_{t-1}",
+    "fitted_pre2020": {
+      "c_pi": 0.7294,
+      "rho_pi": 0.0,
+      "psi": 0.604
+    },
+    "symbolic_restriction_rho_plus_psi_eq_1_and_no_intercept": "psi*pi_e + (1 - psi)*pi_l, intercept c_pi",
+    "fitted_rho_plus_psi": 0.604,
+    "symbolic_unfunded_l_is_free_symbol": "unfunded_l (M7) and slack_pos_sq (M2) are free symbols, not functions of b, s_prim, slack",
+    "finding": "SymPy/Z3 verify a system with convex expectation weights, contemporaneous pi_e and a fiscal-valuation regressor unconnected to debt; the estimator fits a different equation (free intercept, independent rho_pi and psi, lagged pi_e) and the simulator uses yet another expectations timing. Verification does not certify the estimated model."
+  },
+  "C4_accounting_irrelevance": {
+    "S01_Core_Accounting_Inertial": {
+      "mechanisms": [],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "debt_forecast_change_pp_gdp_h8": 219.55,
+      "inflation_invariant": true
+    },
+    "T01_Conventional_NK_Lite": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "debt_forecast_change_pp_gdp_h8": 220.27,
+      "inflation_invariant": true
+    },
+    "T02_Conventional_NK_Supply": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "debt_forecast_change_pp_gdp_h8": 223.56,
+      "inflation_invariant": true
+    },
+    "H02_Nonlinear_PC_Supply_Exp": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M2_CAPACITY_NONLINEAR",
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "debt_forecast_change_pp_gdp_h8": 219.61,
+      "inflation_invariant": true
+    },
+    "T08_Cost_Push_Conflict_Exp": {
+      "mechanisms": [
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M4_WAGE_CONFLICT",
+        "M5_EXPECTATIONS_ANCHORED"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "debt_forecast_change_pp_gdp_h8": 220.89,
+      "inflation_invariant": true
+    },
+    "H09_US_Survey_Exp_NK_Supply": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "debt_forecast_change_pp_gdp_h8": 217.55,
+      "inflation_invariant": true
+    },
+    "H03_SFC_Fiscal_Supply_Exp": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M6_FISCAL_TRANSFER_DEMAND",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.0,
+        "4": -0.00484,
+        "8": -0.014248
+      },
+      "debt_forecast_change_pp_gdp_h8": 222.08,
+      "inflation_invariant": false
+    },
+    "T06_FTPL_Inspired_Sticky_Supply": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M7_FISCAL_VALUATION_FTPL",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": 0.142185,
+        "4": -0.073177,
+        "8": -0.160529
+      },
+      "debt_forecast_change_pp_gdp_h8": 219.94,
+      "inflation_invariant": false
+    },
+    "H08_Full_Composite_8Mech": {
+      "mechanisms": [
+        "M1_DEMAND_SLACK",
+        "M2_CAPACITY_NONLINEAR",
+        "M3_ENERGY_IMPORT_SUPPLY",
+        "M4_WAGE_CONFLICT",
+        "M5_EXPECTATIONS_ANCHORED",
+        "M6_FISCAL_TRANSFER_DEMAND",
+        "M7_FISCAL_VALUATION_FTPL",
+        "M8_MONETARY_CREDIT"
+      ],
+      "inflation_forecast_change_pp": {
+        "1": -0.028941,
+        "4": -0.240982,
+        "8": -0.287128
+      },
+      "debt_forecast_change_pp_gdp_h8": 224.18,
+      "inflation_invariant": false
+    },
+    "finding": "6/9 probed models produce bit-identical inflation forecasts when debt is tripled, the primary balance is reversed and yields rise 5pp. Debt and the fiscal balance feed inflation only through M6 (via slack) and M7. For the remaining models the 'shared accounting substrate' is simulated alongside inflation but cannot constrain it.",
+    "models_without_M6_or_M7": "13/24"
+  },
+  "C5_bound_pinning": {
+    "T05_FTPL_Inspired_Core": {
+      "c_pi": 1.7048,
+      "rho_pi": 0.2129,
+      "psi": 0.0,
+      "kappa_lin": 0.0,
+      "phi_ftpl": 0.0
+    },
+    "T01_Conventional_NK_Lite": {
+      "sigma_r": 0.0298,
+      "c_pi": 1.7048,
+      "rho_pi": 0.2129,
+      "psi": 0.0,
+      "kappa_lin": 0.0
+    },
+    "T07_Private_Credit_Monetary": {
+      "sigma_r": 0.0298,
+      "delta_cr": 0.0,
+      "delta_ds": 0.0,
+      "c_pi": 1.7048,
+      "rho_pi": 0.2129,
+      "psi": 0.0,
+      "kappa_lin": 0.0
+    },
+    "S06_Fiscal_Valuation_FTPL": {
+      "c_pi": 1.7048,
+      "rho_pi": 0.2129,
+      "phi_ftpl": 0.0
+    },
+    "H02_Nonlinear_PC_Supply_Exp": {
+      "sigma_r": 0.0298,
+      "c_pi": 0.7294,
+      "rho_pi": 0.0,
+      "psi": 0.604,
+      "kappa_lin": 0.1155,
+      "kappa_nl": 0.0
+    },
+    "S01_Core_Accounting_Inertial": {
+      "c_pi": 1.7048,
+      "rho_pi": 0.2129
+    },
+    "identical_T05_S01_inflation_eq": true,
+    "S06_unconstrained_OLS_through_2019Q4": {
+      "phi_ftpl_ols": -0.0528,
+      "se": 0.1035,
+      "t": -0.51,
+      "bounded_ridge_phi_ftpl": 0.0,
+      "share_of_quarters_with_unfunded_gt_0": 0.737,
+      "unfunded_max": 6.77
+    },
+    "S06_unconstrained_OLS_through_2022Q4": {
+      "phi_ftpl_ols": 0.1456,
+      "se": 0.0529,
+      "t": 2.75,
+      "bounded_ridge_phi_ftpl": 0.1446,
+      "share_of_quarters_with_unfunded_gt_0": 0.73,
+      "unfunded_max": 29.92
+    },
+    "S06_unconstrained_OLS_through_2025Q3": {
+      "phi_ftpl_ols": 0.1501,
+      "se": 0.0514,
+      "t": 2.92,
+      "bounded_ridge_phi_ftpl": 0.1491,
+      "share_of_quarters_with_unfunded_gt_0": 0.738,
+      "unfunded_max": 29.69
+    },
+    "finding": "Pre-2020, every mechanism coefficient of T05 (psi, kappa_lin, phi_ftpl) sits at its lower bound 0, so T05 is numerically identical to the null S01; likewise T07 = T01 because delta_cr = delta_ds = 0. 'Ties the null' is therefore an identity, not an empirical finding. The unconstrained pre-2020 phi_ftpl is reported above: the zero is produced by the non-negativity bound."
+  },
+  "C6_expectations_timing": {
+    "construction_rule_prepare_py": "pi_exp_adaptive_t = 0.60*pi_e_{t-1} + 0.15*pi_t + 0.25*2.0 (hard-coded)",
+    "ols_with_contemporaneous_pi_(true_timing)": {
+      "lam_e": 0.15,
+      "anc_e": 0.25
+    },
+    "ols_with_lagged_pi_(engine_timing)": {
+      "lam_e": 0.0511,
+      "anc_e": 0.4595
+    },
+    "engine_bounded_ridge_estimate": {
+      "lam_e": 0.0506,
+      "anc_e": 0.4571
+    },
+    "finding": "For the adaptive variant, M5 'estimates' a rule the data pipeline already imposed (0.15/0.25 toward 2%), and does so with the wrong timing, roughly doubling the anchoring weight. The simulator then updates with contemporaneous pi_t using the mis-estimated weights. 'Expectations anchoring' in the adaptive models is a hard-coded shrinkage toward 2%, not a measured expectations mechanism."
+  }
+}

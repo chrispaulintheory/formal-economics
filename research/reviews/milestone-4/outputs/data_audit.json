@@ -1,0 +1,216 @@
+{
+ "D1_cross_country_debt_implied_surplus": {
+  "US": {
+   "n": 125,
+   "corr_s_prim_pi_full": 0.178,
+   "corr_s_prim_pi_2020on": 0.275,
+   "share_var_s_prim_explained_by_mech_term_2020on": 0.071,
+   "mech_term_pp_gdp_per_1pp_pi_at_mean_debt": -0.832,
+   "s_prim_sd": 8.89,
+   "s_prim_min": -48.42,
+   "s_prim_min_q": "2020Q3",
+   "s_prim_max": 18.12,
+   "s_prim_max_q": "2022Q2"
+  },
+  "GBR": {
+   "n": 125,
+   "corr_s_prim_pi_full": 0.078,
+   "corr_s_prim_pi_2020on": 0.189,
+   "share_var_s_prim_explained_by_mech_term_2020on": 0.028,
+   "mech_term_pp_gdp_per_1pp_pi_at_mean_debt": -0.737,
+   "s_prim_sd": 15.25,
+   "s_prim_min": -84.87,
+   "s_prim_min_q": "2020Q3",
+   "s_prim_max": 57.94,
+   "s_prim_max_q": "2020Q2"
+  },
+  "EA": {
+   "n": 108,
+   "corr_s_prim_pi_full": 0.272,
+   "corr_s_prim_pi_2020on": 0.312,
+   "share_var_s_prim_explained_by_mech_term_2020on": 0.086,
+   "mech_term_pp_gdp_per_1pp_pi_at_mean_debt": -0.867,
+   "s_prim_sd": 7.86,
+   "s_prim_min": -55.63,
+   "s_prim_min_q": "2020Q3",
+   "s_prim_max": 15.69,
+   "s_prim_max_q": "2022Q2"
+  },
+  "CAN": {
+   "n": 125,
+   "corr_s_prim_pi_full": 0.297,
+   "corr_s_prim_pi_2020on": 0.594,
+   "share_var_s_prim_explained_by_mech_term_2020on": 0.353,
+   "mech_term_pp_gdp_per_1pp_pi_at_mean_debt": -0.856,
+   "s_prim_sd": 8.88,
+   "s_prim_min": -42.74,
+   "s_prim_min_q": "2020Q3",
+   "s_prim_max": 25.19,
+   "s_prim_max_q": "2022Q1"
+  },
+  "AUS": {
+   "n": 125,
+   "corr_s_prim_pi_full": 0.01,
+   "corr_s_prim_pi_2020on": 0.11,
+   "share_var_s_prim_explained_by_mech_term_2020on": 0.014,
+   "mech_term_pp_gdp_per_1pp_pi_at_mean_debt": -0.3,
+   "s_prim_sd": 5.63,
+   "s_prim_min": -41.25,
+   "s_prim_min_q": "2020Q3",
+   "s_prim_max": 8.89,
+   "s_prim_max_q": "2023Q2"
+  },
+  "JPN": {
+   "n": 114,
+   "corr_s_prim_pi_full": 0.134,
+   "corr_s_prim_pi_2020on": 0.129,
+   "share_var_s_prim_explained_by_mech_term_2020on": 0.015,
+   "mech_term_pp_gdp_per_1pp_pi_at_mean_debt": -1.72,
+   "s_prim_sd": 13.16,
+   "s_prim_min": -62.94,
+   "s_prim_min_q": "2020Q3",
+   "s_prim_max": 38.43,
+   "s_prim_max_q": "2023Q3"
+  }
+ },
+ "D2_us_nipa_vs_debt_implied": {
+  "corr_full": 0.679,
+  "sd_sfa": 5.43,
+  "window_2019_2023": {
+   "2019Q1": {
+    "primary_surplus_gdp": -2.16,
+    "primary_surplus_debt_implied": 1.85,
+    "sfa_gdp": -4.01,
+    "pi_cpi": 1.07
+   },
+   "2019Q2": {
+    "primary_surplus_gdp": -2.19,
+    "primary_surplus_debt_implied": 2.75,
+    "sfa_gdp": -4.94,
+    "pi_cpi": 2.93
+   },
+   "2019Q3": {
+    "primary_surplus_gdp": -2.24,
+    "primary_surplus_debt_implied": -10.4,
+    "sfa_gdp": 8.16,
+    "pi_cpi": 1.32
+   },
+   "2019Q4": {
+    "primary_surplus_gdp": -2.08,
+    "primary_surplus_debt_implied": -6.78,
+    "sfa_gdp": 4.7,
+    "pi_cpi": 2.8
+   },
+   "2020Q1": {
+    "primary_surplus_gdp": -2.44,
+    "primary_surplus_debt_implied": 1.49,
+    "sfa_gdp": -3.93,
+    "pi_cpi": 1.44
+   },
+   "2020Q2": {
+    "primary_surplus_gdp": -24.26,
+    "primary_surplus_debt_implied": -61.98,
+    "sfa_gdp": 37.72,
+    "pi_cpi": -3.92
+   },
+   "2020Q3": {
+    "primary_surplus_gdp": -13.22,
+    "primary_surplus_debt_implied": -6.74,
+    "sfa_gdp": -6.48,
+    "pi_cpi": 4.55
+   },
+   "2020Q4": {
+    "primary_surplus_gdp": -6.65,
+    "primary_surplus_debt_implied": -13.94,
+    "sfa_gdp": 7.29,
+    "pi_cpi": 2.88
+   },
+   "2021Q1": {
+    "primary_surplus_gdp": -16.19,
+    "primary_surplus_debt_implied": -5.96,
+    "sfa_gdp": -10.23,
+    "pi_cpi": 4.04
+   },
+   "2021Q2": {
+    "primary_surplus_gdp": -12.05,
+    "primary_surplus_debt_implied": -5.58,
+    "sfa_gdp": -6.47,
+    "pi_cpi": 7.23
+   },
+   "2021Q3": {
+    "primary_surplus_gdp": -6.99,
+    "primary_surplus_debt_implied": 3.0,
+    "sfa_gdp": -10.0,
+    "pi_cpi": 6.32
+   },
+   "2021Q4": {
+    "primary_surplus_gdp": -3.8,
+    "primary_surplus_debt_implied": -18.0,
+    "sfa_gdp": 14.2,
+    "pi_cpi": 8.62
+   },
+   "2022Q1": {
+    "primary_surplus_gdp": -1.14,
+    "primary_surplus_debt_implied": -11.11,
+    "sfa_gdp": 9.97,
+    "pi_cpi": 8.71
+   },
+   "2022Q2": {
+    "primary_surplus_gdp": -1.05,
+    "primary_surplus_debt_implied": -0.95,
+    "sfa_gdp": -0.1,
+    "pi_cpi": 9.3
+   },
+   "2022Q3": {
+    "primary_surplus_gdp": -1.07,
+    "primary_surplus_debt_implied": -2.91,
+    "sfa_gdp": 1.84,
+    "pi_cpi": 5.24
+   },
+   "2022Q4": {
+    "primary_surplus_gdp": -1.42,
+    "primary_surplus_debt_implied": -4.08,
+    "sfa_gdp": 2.66,
+    "pi_cpi": 4.16
+   },
+   "2023Q1": {
+    "primary_surplus_gdp": -2.89,
+    "primary_surplus_debt_implied": 3.81,
+    "sfa_gdp": -6.7,
+    "pi_cpi": 3.59
+   },
+   "2023Q2": {
+    "primary_surplus_gdp": -2.9,
+    "primary_surplus_debt_implied": -8.17,
+    "sfa_gdp": 5.26,
+    "pi_cpi": 2.87
+   },
+   "2023Q3": {
+    "primary_surplus_gdp": -2.6,
+    "primary_surplus_debt_implied": -7.16,
+    "sfa_gdp": 4.56,
+    "pi_cpi": 3.4
+   },
+   "2023Q4": {
+    "primary_surplus_gdp": -2.53,
+    "primary_surplus_debt_implied": -6.41,
+    "sfa_gdp": 3.88,
+    "pi_cpi": 2.87
+   }
+  }
+ },
+ "D3_spf_timing": {
+  "survey_minus_origin_quarters": [
+   1
+  ],
+  "note": "h1 benchmark = survey(t+1) forecast for quarter t+1: a mid-quarter nowcast. The structural models at origin t have no data from quarter t+1. SPF h1 therefore has an information advantage; h4 uses quarters t+1..t+4 from the same mid-quarter survey.",
+  "spf_sd_hardcoded": {
+   "h1": 1.2,
+   "h4": 0.9
+  }
+ },
+ "D4_mich_horizon": {
+  "corr_with_next_quarter": 0.279,
+  "corr_with_next_4q_average": 0.195
+ }
+}

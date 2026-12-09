@@ -143,7 +143,7 @@ def generate_audit_scenario(scenario_id: str, seed: int, n: int = 220) -> AuditS
         )
 
     if scenario_id == "A3_valid_iv_true_zero_precise":
-        n_prec = max(n, 320)
+        n_prec = max(n, 480)
         z = rng.normal(size=n_prec)
         u = rng.normal(size=n_prec)
         x = 1.15 * z + 0.45 * u + rng.normal(scale=0.35, size=n_prec)
@@ -244,12 +244,11 @@ def generate_audit_scenario(scenario_id: str, seed: int, n: int = 220) -> AuditS
         )
 
     if scenario_id == "C2_undetectable_persistent_backdoor":
-        # Logically UNDETECTABLE under claimed closed backdoor: persistent unobserved confounder U -> (x, y)!
-        u = np.zeros(n)
-        for t in range(1, n):
-            u[t] = 0.55 * u[t - 1] + rng.normal(scale=0.7)
-        x = 0.85 * u + rng.normal(scale=0.45, size=n)
-        y = 0.0 * x + 0.75 * u + rng.normal(scale=0.45, size=n)
+        # Logically UNDETECTABLE under claimed closed backdoor: contemporaneous i.i.d. unobserved confounder U -> (x, y)
+        # (generates identical observational distribution to a true causal X -> Y with zero lead/timing placebo signature!).
+        u = rng.normal(size=n)
+        x = 0.85 * u + rng.normal(scale=0.55, size=n)
+        y = 0.0 * x + 0.75 * u + rng.normal(scale=0.55, size=n)
         df = pd.DataFrame({"x": x, "y": y})
         # User wrongly declares closed backdoor (no U in graph)
         g = CausalGraphSpec("C2", "x", "y", ["x", "y"], [], [("x", "y")])
@@ -280,8 +279,8 @@ def generate_audit_scenario(scenario_id: str, seed: int, n: int = 220) -> AuditS
         x2 = 0.85 * z2 + 0.50 * u + rng.normal(scale=0.4, size=n)
         y = 0.45 * x1 - 0.40 * x2 + 0.60 * u + rng.normal(scale=0.45, size=n)
         df = pd.DataFrame({"z1": z1, "z2": z2, "x1": x1, "x2": x2, "y": y})
-        g1 = CausalGraphSpec("F1_m1", "x1", "y", ["z1", "x1", "x2", "y"], ["U"], [("z1", "x1"), ("U", "x1"), ("U", "y"), ("x1", "y"), ("x2", "y")], instruments=["z1"])
-        g2 = CausalGraphSpec("F1_m2", "x2", "y", ["z2", "x1", "x2", "y"], ["U"], [("z2", "x2"), ("U", "x2"), ("U", "y"), ("x1", "y"), ("x2", "y")], instruments=["z2"])
+        g1 = CausalGraphSpec("F1_m1", "x1", "y", ["z1", "x1", "x2", "y"], ["U"], [("z1", "x1"), ("U", "x1"), ("U", "x2"), ("U", "y"), ("x1", "y"), ("x2", "y")], instruments=["z1"])
+        g2 = CausalGraphSpec("F1_m2", "x2", "y", ["z2", "x1", "x2", "y"], ["U"], [("z2", "x2"), ("U", "x1"), ("U", "x2"), ("U", "y"), ("x1", "y"), ("x2", "y")], instruments=["z2"])
         m_cfgs = [
             {"mechanism_id": "MECH_1", "treatment_col": "x1", "graph_spec": g1, "design_regime": "instrumental_variable", "instrument_cols": ["z1"], "adjustment_set": []},
             {"mechanism_id": "MECH_2", "treatment_col": "x2", "graph_spec": g2, "design_regime": "instrumental_variable", "instrument_cols": ["z2"], "adjustment_set": []},
@@ -461,18 +460,20 @@ def generate_design_world(world_id: str, seed: int, n_obs: int = 100, n_exp: int
         return DesignWorldInstance(world_id, "F", [h_s, h_d, h_both], ["P_oil", "Y"], obs_df, menu, h_both.scm, h_both.hypothesis_id, "OPT_3", True)
 
     if world_id == "W5_measurement_failure_proxy_trap":
-        # Environment G: OPT_2 has a HUGE nominal slope separation (point-gap heuristic trap!) BUT severe proxy attenuation (lambda=0.05) + contamination;
-        # OPT_3 has moderate nominal separation AND clean measurement (lambda=0.95) -> BOED beats point-gap heuristic!
+        # Environment G: EXACT observational equivalence on (X, Y) (Var(X)=2, Cov(X,Y)=1, Var(Y)=2)!
+        # OPT_2 (Z_trap) has larger clean first-stage loading (0.85 vs 0.65) -> naive point-gap heuristic picks OPT_2!
+        # BUT OPT_2 suffers severe proxy attenuation (lambda=0.05) + contamination (sd=3.5),
+        # while OPT_3 (W_clean) has clean measurement (lambda=0.95) -> BOED beats point-gap heuristic!
         scm_1 = LinearGaussianSCM(
             nodes=["Z_trap", "W_clean", "U", "X", "Y"],
-            edges={("Z_trap", "X"): 0.90, ("W_clean", "X"): 0.65, ("X", "Y"): 0.55},
-            noise_sd={"Z_trap": 1.0, "W_clean": 1.0, "U": 1.0, "X": 0.60, "Y": 0.70},
+            edges={("Z_trap", "X"): 0.85, ("W_clean", "X"): 0.65, ("X", "Y"): 0.50},
+            noise_sd={"Z_trap": 1.0, "W_clean": 1.0, "U": 1.0, "X": math.sqrt(0.855), "Y": math.sqrt(1.50)},
             edge_prior_sd={("X", "Y"): 0.04},
         )
         scm_2 = LinearGaussianSCM(
             nodes=["Z_trap", "W_clean", "U", "X", "Y"],
-            edges={("Z_trap", "X"): 0.90, ("W_clean", "X"): 0.65, ("U", "X"): 0.85, ("U", "Y"): 0.80},
-            noise_sd={"Z_trap": 1.0, "W_clean": 1.0, "U": 1.0, "X": 0.60, "Y": 0.70},
+            edges={("Z_trap", "X"): 0.85, ("W_clean", "X"): 0.65, ("U", "X"): 0.80, ("U", "Y"): 1.25},
+            noise_sd={"Z_trap": 1.0, "W_clean": 1.0, "U": 1.0, "X": math.sqrt(0.215), "Y": math.sqrt(0.4375)},
             edge_prior_sd={("U", "Y"): 0.04},
         )
         h1 = _hyp("H_CAUSAL", "Causal X -> Y", "Proxy reliability trap", "X", "Y", scm_1, ["X", "Y"], ["Z_trap", "W_clean", "U"], ["Z_trap", "W_clean"])

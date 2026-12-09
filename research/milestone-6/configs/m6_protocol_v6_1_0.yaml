@@ -1,0 +1,50 @@
+protocol_version: "6.1.0-frozen"
+milestone: 6
+title: "Milestone 6 Pre-Registered Synthetic Evaluation Protocol v6.1.0 (Disjoint Seeds, Preserving v6.0.0)"
+status: "FROZEN_PRIOR_TO_V6_1_0_EVALUATION"
+changelog_from_v6_0_0:
+  - "Preserved v6.0.0 results (11/16 passed on seeds 6001..6015 / 7001..7012) completely unmodified in results/m6_synthetic_evaluation_results_v6_0_0.json."
+  - "ZERO changes to any pre-registered acceptance criterion or scoring rule."
+  - "Engine fix 1: Enabled debiased=True in linearmodels IV2SLS HAC fit for finite-sample CI calibration."
+  - "Engine fix 2: Preserved uniform diagnostic prior in BOED when all candidate hypotheses fail observational GoF (prevents posterior collapse before experiment selection in out-of-library worlds)."
+  - "Generator fix 3: Added missing (U->x2)/(U->x1) edges in F1 multi-mechanism DAGs, exact observational equivalence calibration on (X,Y) in W5 proxy trap, genuinely undetectable contemporaneous confounder in C2, and N=480 in A3 TOST benchmark."
+  - "Evaluated on brand-new disjoint seeds 6101..6115 and 7101..7112."
+
+engine_parameters_frozen:
+  alpha_statistical: 0.05
+  alpha_assumption_contradiction: 0.01
+  alpha_cross_regime_stability: 0.005
+  min_first_stage_f: 10.0
+  sesoi_std_default: 0.10
+  sesoi_std_zero_scenario: 0.15
+  conley_gamma_max_std: 0.10
+  boed_min_eig_bits: 0.15
+  boed_min_power_post80: 0.55
+  boed_n_mc_outer: 36
+  boed_n_param_inner: 16
+
+evaluation_grid:
+  part1_audit_seeds: [6101, 6102, 6103, 6104, 6105, 6106, 6107, 6108, 6109, 6110, 6111, 6112, 6113, 6114, 6115]
+  part1_sample_size_n: 220
+  part2_design_seeds: [7101, 7102, 7103, 7104, 7105, 7106, 7107, 7108, 7109, 7110, 7111, 7112]
+  part2_n_obs: 100
+  part2_n_exp: 90
+
+# IDENTICAL to v6.0.0 — ZERO scoring-rule or threshold modifications!
+preregistered_acceptance_criteria:
+  part1_true_conditional_identification_rate_min: 0.85
+  part1_false_negligible_rejection_of_real_effect_max: 0.05
+  part1_true_negligible_tost_detection_rate_min: 0.75
+  part1_testable_assumption_violation_detection_min: 0.85
+  part1_unsupported_causal_promotion_on_detectably_invalid_max: 0.10
+  part1_untestable_assumption_honest_boundary_rate_min: 1.00
+  part1_observational_equivalence_abstention_rate_min: 0.90
+  part1_multi_mechanism_both_supported_rate_min: 0.85
+  part1_causal_effect_ci95_coverage_range: [0.85, 0.99]
+  part2_informative_world_optimal_selection_rate_min: 0.80
+  part2_boed_beats_more_obs_ig_gain_bits_min: 0.35
+  part2_boed_beats_random_ig_gain_bits_min: 0.15
+  part2_boed_beats_point_heuristic_on_proxy_trap_min: 0.75
+  part2_weak_world_correct_abstention_rate_min: 0.80
+  part2_in_library_sequential_accuracy_min: 0.80
+  part2_absent_truth_misspecification_detection_min: 0.80

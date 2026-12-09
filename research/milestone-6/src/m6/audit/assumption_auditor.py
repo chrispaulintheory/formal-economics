@@ -489,7 +489,7 @@ def _audit_iv_assumptions(
         endog=work[["x"]],
         instruments=work[z_names],
     )
-    iv_res = iv_mod.fit(cov_type="kernel", kernel="bartlett", bandwidth=4)
+    iv_res = iv_mod.fit(cov_type="kernel", kernel="bartlett", bandwidth=4, debiased=True)
     beta_iv = float(iv_res.params["x"])
     se_iv = float(iv_res.std_errors["x"])
     p_iv = float(iv_res.pvalues["x"])

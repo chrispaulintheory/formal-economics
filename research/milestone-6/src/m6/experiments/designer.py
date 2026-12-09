@@ -613,6 +613,9 @@ def design_discriminating_experiments(
 
     curr_entropy = _shannon_entropy_bits(post)
     post_dict = {h.hypothesis_id: float(p) for h, p in zip(hyps, post)}
+    # If ALL candidate hypotheses fail observational goodness-of-fit, do NOT let posterior collapse
+    # onto a misspecified model before selecting an informative diagnostic experiment!
+    design_priors = (np.ones(K, dtype=float) / K) if existing_summary.get("all_hypotheses_misspecified_on_obs") else post
 
     # 2. Pairwise structural & equivalence diagnostics
     pair_rels = []
@@ -649,7 +652,7 @@ def design_discriminating_experiments(
         ev = _evaluate_single_experiment(
             exp=exp,
             hypotheses=hyps,
-            priors=post,
+            priors=design_priors,
             n_mc_outer=n_mc_outer,
             n_param_inner=n_param_inner,
             seed=seed + 100 * (idx + 1),

@@ -370,11 +370,17 @@ def run_part2_design_suite(cfg: dict) -> Dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=M6_DIR / "configs" / "m6_protocol_v6_1_0.yaml")
+    ap.add_argument("--out", type=Path, default=M6_DIR / "results" / "m6_synthetic_evaluation_results.json")
+    args = ap.parse_args()
+
     t0 = time.time()
-    cfg = yaml.safe_load((M6_DIR / "configs" / "m6_protocol_frozen.yaml").read_text(encoding="utf-8"))
-    print("[M6 Synthetic] Running Part 1: Assumption Auditing & Causal Verdicts (13 scenarios x 15 seeds = 195 runs)...")
+    cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    print(f"[M6 Synthetic {cfg['protocol_version']}] Running Part 1: Assumption Auditing & Causal Verdicts (13 scenarios x 15 seeds = 195 runs)...")
     p1 = run_part1_audit_suite(cfg)
-    print("[M6 Synthetic] Running Part 2: Direct Experimental Design Benchmarks (6 worlds x 12 seeds = 72 trials)...")
+    print(f"[M6 Synthetic {cfg['protocol_version']}] Running Part 2: Direct Experimental Design Benchmarks (6 worlds x 12 seeds = 72 trials)...")
     p2 = run_part2_design_suite(cfg)
 
     crit = cfg["preregistered_acceptance_criteria"]
@@ -411,7 +417,7 @@ def main() -> None:
         "n_criteria_total": len(checks),
         "all_criteria_passed": all(checks.values()),
     }
-    out_path = M6_DIR / "results" / "m6_synthetic_evaluation_results.json"
+    out_path = args.out
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
 

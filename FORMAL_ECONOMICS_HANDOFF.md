@@ -256,3 +256,61 @@ Paste this into the coding agent in the project folder:
 - Distinguish what was **verified** from what was **assumed** in every report.
 - Keep the empirical forecasting track (section 2) separate. It doesn't depend on the Lean work.
 - Don't treat any AI, including the one reading this, as the authority on economic truth.
+
+## 8. Layer 0 — Protocol v0.1 (complete)
+
+Delivered the executable Layer 0 epistemology foundation as a standalone, additive
+layer (no existing files modified; the two pre-existing `website/...` edits were
+left untouched and unstaged).
+
+**What was delivered**
+- `SPEC.md` — Layer 0 Epistemological Acceptance Rules: the 9 epistemic categories
+  (`definition`, `theorem`, `accounting_identity`, `physical_constraint`,
+  `institutional_rule`, `empirical_observation`, `causal_mechanism`, `prediction`,
+  `normative_preference`); the status lifecycle
+  (`draft` → `pending_review` → `accepted`, with `contested` / `falsified`);
+  school-neutrality rules (no `accepted` by authority or self-assigned label;
+  evidence matched to category; normative preferences cannot derive positive
+  conclusions); the evidence-per-category matrix; and T1–T8 tier mapping aligned
+  with Milestone 7.1 and the Project Charter.
+- `schema/epistemology_v0_1.py` — stdlib-only, frozen, strictly typed dataclasses
+  and enums: `EpistemicCategory`, `VerificationStatus`, `UnitKind`
+  (`REAL` vs `NOMINAL`), `Unit`, `SystemBoundary`; `RealAsset` (no counterparty
+  liability) vs `FinancialClaim` (explicit `holder`, `issuer`, `settlement_unit`,
+  `accounting_standard`); `InstitutionalRule` with documentary citations and
+  effective dates (never booleans); six typed evidence artifacts
+  (`LeanProofArtifact`, `AccountingDerivationArtifact`,
+  `DocumentaryEvidenceArtifact`, `EmpiricalSeriesArtifact`,
+  `CausalIdentificationArtifact`, `FalsificationSpecArtifact`); deterministic
+  `verify_epistemic_gate()` and `FormalClaim.validate_structure()` that reject
+  category errors, missing definitions, unverified `ACCEPTED` claims, and
+  unfalsifiable predictions.
+- `claims/banks_lend_deposits.py` — reference vertical slice encoding
+  "banks lend out their customers' deposits": explicit term definitions
+  (`bank_deposit`, `central_bank_reserve`, `commercial_bank_loan`); double-entry
+  loan-origination rule vs reserve / capital / liquidity-coverage / settlement
+  constraints; where the colloquial claim fails on balance-sheet mechanics versus
+  where constraints genuinely bind. Left at `pending_review` (T4) — structure and
+  gate pass, but `accepted` is a review decision.
+- `tests/test_epistemology_v0_1.py` — 38 tests covering valid `ACCEPTED`
+  statements per category, `sorry`/non-zero-exit theorem rejection, the
+  normative→positive firewall, unfalsifiable-prediction rejection, category
+  errors, institutional-rule citation/date requirements, the reference slice,
+  status lifecycle, immutability, and content-hash determinism. **All 38 pass.**
+
+**Boundaries left for the next task (Layers 3–4)**
+- Wire `schema/ledger_v0_1.py`: a double-entry Transaction Flow Matrix verifier
+  (accounts, entries, balancing check) for the accounting layer.
+- Wire `schema/lean_verifier.py`: real Lean file/build verification (invoke
+  `lake build`, parse `PrintAxioms` output, detect `sorry`/non-zero exit) to
+  back the `LeanProofArtifact` checks currently placeholder-constants.
+- Add the next macro claims: `claims/romney_2011_greece.py` and
+  `claims/ai_profit_paradox.py`, each built on `FormalClaim` with
+  category-matched evidence and passing `verify_epistemic_gate()`.
+- Extend `tests/` with ledger, Lean-verifier, and macro-claim suites.
+
+Run the Layer 0 gate from the repository root:
+
+```sh
+research/milestone-5/.venv/bin/python -m pytest tests/ -q
+```

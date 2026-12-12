@@ -27,6 +27,7 @@
 - [What this project is not](#what-this-project-is-not)
 - [Repository map](#repository-map)
 - [Reproducing everything](#reproducing-everything)
+- [Protocol v0.1: Layer 0 Epistemology](#protocol-v01-layer-0-epistemology)
 - [Predictions on the record](#predictions-on-the-record)
 - [Open problems and what comes next](#open-problems-and-what-comes-next)
 - [How to challenge a result](#how-to-challenge-a-result)
@@ -269,6 +270,10 @@ Five milestones in, these are the conclusions that have survived independent rev
 ├── DESIGN_DECISIONS.md             every modelling choice (DD-1 …) and what would force a revision
 ├── OPEN_QUESTIONS.md               unresolved design questions
 ├── ARGUMENT_TEST_SET.md            template + 20 slots for real arguments from both directions
+├── SPEC.md                         Protocol v0.1 Layer 0 epistemology acceptance rules and gatekeeper
+├── schema/                         Layer 0 typed epistemic schema (epistemology_v0_1.py)
+├── claims/                         Layer 0 reference vertical-slice claims
+├── tests/                          Layer 0 verification suite (pytest)
 ├── lean/                           Lean 4 project (v4.36.0, no external dependencies)
 │   ├── FormalEconomics/MonetaryObligations.lean        M1: 35 theorems
 │   ├── FormalEconomics/Experimental/Disagreement.lean  M2: disagreement and residual-inference results
@@ -327,6 +332,27 @@ python3 -I tools/locate_corpus.py      # every quotation found verbatim in its s
 python3 -I tools/check_claims.py       # schema and consistency checks on all claim records
 python3 -I tools/test_check_claims.py  # mutation tests: the checker must catch planted errors
 ```
+
+### Protocol / Layer 0
+
+Layer 0 (Protocol v0.1) is the epistemic gatekeeper: typed claim categories, a status lifecycle,
+evidence-matched acceptance rules, and a normative/positive firewall. It is dependency-free
+(Python standard library only).
+
+- [`SPEC.md`](SPEC.md) — acceptance rules, status lifecycle, neutrality rules,
+  evidence-per-category matrix.
+- [`schema/epistemology_v0_1.py`](schema/epistemology_v0_1.py) — frozen dataclasses/enums and
+  `verify_epistemic_gate()` / `FormalClaim.validate_structure()`.
+- [`claims/banks_lend_deposits.py`](claims/banks_lend_deposits.py) — reference slice:
+  "banks lend out their customers' deposits" (balance-sheet mechanics vs reserve/capital/
+  liquidity constraints).
+- [`tests/test_epistemology_v0_1.py`](tests/test_epistemology_v0_1.py) — 38 tests.
+
+```sh
+research/milestone-5/.venv/bin/python -m pytest tests/ -q
+```
+
+All tests must pass before a claim is treated as established.
 
 ---
 
